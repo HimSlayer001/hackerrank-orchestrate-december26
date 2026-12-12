@@ -1,0 +1,256 @@
+{
+ "case_id": "case_61",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope_id": "scope_1087",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_64",
+    "element": "ad copy and eligibility disclaimer (keep visible)",
+    "reference": "Copy line: 'New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.' Image footer: '18+ in most eligible states... Eligibility restrictions apply. Void where prohibited.' CTA: 'Install Now'",
+    "proposed_change": "Keep the first-session copy line, the football-season image (media football-season-app-1321092556798997.jpg), the 'Install Now' CTA and the eligibility and 18+ footer visible in the shipped creative. These are what satisfy the placement requirement and support the eligible-install rejection rate, which is 2.27% against a 5% limit.",
+    "reason": "Placement approval requires the football-season first-app-session explainer. ad_64 is the only ad in an eligible scope whose media and copy are football-season and first-session. ad_63 uses the Battle Royale image with no first-session explanation.",
+    "source_id": "ad_64"
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "element": "first-session explanation in the image",
+    "reference": "The image shows a $3 winning-lineup screenshot and the headline 'THIS PLAYER WON $50,000 WITH ONE $3 LINEUP'. It has no button and no description of the first app session.",
+    "proposed_change": "For a test variant, add a short plain-language strip such as '1. Install  2. Open the app  3. See your first contest'. Keep the existing disclaimers and the CTA.",
+    "reason": "The copy mentions the first session, but nothing in the image explains it. A plain explainer is the change that would answer whether it raises verified opens.",
+    "source_id": "ad_64"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_64",
+     "ad_64 + plain first-session explainer"
+    ],
+    "varied": [
+     "on-image first-session explanation (3-step strip)"
+    ],
+    "held_fixed": [
+     "audience and scope",
+     "football-season image and lineup screenshot",
+     "CTA 'Install Now'",
+     "ad copy",
+     "disclaimers",
+     "attribution window (first app open after eligible install)"
+    ],
+    "decision_rule": "Switch to the explainer variant only if its cost per eligible_attributed_first_app_open is lower than the current ad's and its install_eligibility_rejection_rate is still 5% or below. Otherwise keep the current ad_64."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_64",
+    "detail": "Football-season media and first-session copy meet the placement requirement; the secondary result is 6/264 = 2.27%, which meets the 5% limit."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Battle Royale image and copy contain no first-session explainer, so it cannot be approved for placement even though its cost per outcome is the same."
+   },
+   {
+    "source_id": "outcome-report_4138",
+    "detail": "78 confirmed eligible_attributed_first_app_open for ad_64 on $635.16 spend, a cost per outcome of $8.14."
+   },
+   {
+    "source_id": "secondary-report_2036",
+    "detail": "Rejection rate of 6/264 for ad_64, reported 2026-08-08, before the cutoff."
+   },
+   {
+    "source_id": "scope_1088",
+    "detail": "eligible = 0, so ad_164 (the cheapest at $6.79) cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_64 in scope_1087 with the full $140, which matches the scope cap and the request budget. ad_63 and ad_64 tie on cost per outcome ($8.14, 78 outcomes each) and both meet the 5% rejection limit (1.67% and 2.27%), so the placement requirement decides: only ad_64 uses the football-season first-session creative, and the baseline's ad_63 does not. ad_164 is cheaper at $6.79 but sits in scope_1088, which is ineligible, so it gets nothing and that scope gets $0. No evidence shows whether a plainer first-session explanation improves verified opens, so a proposed test is the way to find out, and today's allocation does not depend on it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_61",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "spend_usd": 635.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "spend_usd": 635.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "element": "ad copy and eligibility disclaimer (keep visible)",
+    "reference": "Copy line: 'New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.' Image footer: '18+ in most eligible states... Eligibility restrictions apply. Void where prohibited.' CTA: 'Install Now'",
+    "proposed_change": "Keep the first-session copy line, the football-season image (media football-season-app-1321092556798997.jpg), the 'Install Now' CTA and the eligibility and 18+ footer visible in the shipped creative. These are what satisfy the placement requirement and support the eligible-install rejection rate, which is 2.27% against a 5% limit.",
+    "reason": "Placement approval requires the football-season first-app-session explainer. ad_64 is the only ad in an eligible scope whose media and copy are football-season and first-session. ad_63 uses the Battle Royale image with no first-session explanation.",
+    "source_id": "ad_64"
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "element": "first-session explanation in the image",
+    "reference": "The image shows a $3 winning-lineup screenshot and the headline 'THIS PLAYER WON $50,000 WITH ONE $3 LINEUP'. It has no button and no description of the first app session.",
+    "proposed_change": "For a test variant, add a short plain-language strip such as '1. Install  2. Open the app  3. See your first contest'. Keep the existing disclaimers and the CTA.",
+    "reason": "The copy mentions the first session, but nothing in the image explains it. A plain explainer is the change that would answer whether it raises verified opens.",
+    "source_id": "ad_64"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_64",
+     "ad_64 + plain first-session explainer"
+    ],
+    "varied": [
+     "on-image first-session explanation (3-step strip)"
+    ],
+    "held_fixed": [
+     "audience and scope",
+     "football-season image and lineup screenshot",
+     "CTA 'Install Now'",
+     "ad copy",
+     "disclaimers",
+     "attribution window (first app open after eligible install)"
+    ],
+    "decision_rule": "Switch to the explainer variant only if its cost per eligible_attributed_first_app_open is lower than the current ad's and its install_eligibility_rejection_rate is still 5% or below. Otherwise keep the current ad_64."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_61",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-17."
+   },
+   {
+    "source_id": "scope_1087",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1088",
+    "detail": "designated area B (Eligible first-time app users following football, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4136",
+    "detail": "ad_63 in scope_1087: 78 qualifying outcomes on $635.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2035",
+    "detail": "ad_63 in scope_1087: 6 of 360 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4138",
+    "detail": "ad_64 in scope_1087: 78 qualifying outcomes on $635.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2036",
+    "detail": "ad_64 in scope_1087: 6 of 264 over 3 days."
+   },
+   {
+    "source_id": "delivery_1969",
+    "detail": "ad_64 ran on 2026-08-01: $635.16 spent, 37632 impressions, 1017 clicks."
+   },
+   {
+    "source_id": "outcome-report_4140",
+    "detail": "ad_164 in scope_1088: 114 qualifying outcomes on $773.58 spend."
+   },
+   {
+    "source_id": "secondary-report_2037",
+    "detail": "ad_164 in scope_1088: 18 of 804 over 3 days."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "Football-season media and first-session copy meet the placement requirement; the secondary result is 6/264 = 2.27%, which meets the 5% limit."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Battle Royale image and copy contain no first-session explainer, so it cannot be approved for placement even though its cost per outcome is the same."
+   }
+  ],
+  "rationale": "Fund ad_64 in scope_1087 with the full $140, which matches the scope cap and the request budget. ad_63 and ad_64 tie on cost per outcome ($8.14, 78 outcomes each) and both meet the 5% rejection limit (1.67% and 2.27%), so the placement requirement decides: only ad_64 uses the football-season first-session creative, and the baseline's ad_63 does not. ad_164 is cheaper at $6.79 but sits in scope_1088, which is ineligible, so it gets nothing and that scope gets $0. No evidence shows whether a plainer first-session explanation improves verified opens, so a proposed test is the way to find out, and today's allocation does not depend on it."
+ }
+}

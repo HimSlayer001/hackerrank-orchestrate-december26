@@ -1,0 +1,496 @@
+{
+ "case_id": "case_23",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_103",
+    "scope": {
+     "scope_id": "scope_59"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 60.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_103",
+    "scope_id": "scope_59",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_423",
+    "detail": "ad_102 in Orange County Facebook: 6 paid pickup cancellations out of 31 orders (19.35%), above the 9% limit."
+   },
+   {
+    "source_id": "secondary-report_424",
+    "detail": "ad_103 in Orange County Facebook: 1 paid pickup cancellation out of 22 orders (4.55%), within the 9% limit."
+   },
+   {
+    "source_id": "outcome-report_758",
+    "detail": "ad_102 had 25 fulfilled paid featured tiramisu drink orders on $75 spend, the highest volume in scope_59."
+   },
+   {
+    "source_id": "outcome-report_760",
+    "detail": "ad_103 had 21 fulfilled paid featured tiramisu drink orders on $73 spend, $3.48 per outcome."
+   }
+  ],
+  "rationale": "Only $77 of the $137 can be used. All of it goes to ad_103 in Orange County Facebook (scope_59), which is the full scope cap. The Los Angeles scope (scope_79) is capped at $0 because pickup slots are exhausted. The other two scopes (scope_06 and scope_98) are ineligible. ad_102 is the apparent Orange County winner on volume (25 fulfilled orders at $3.00 each) but has 6 cancellations out of 31 orders (19.35%), which fails the 9% limit. ad_103 has 1 out of 22 (4.55%), so it passes and is the cheapest passing ad at $3.48 per order. ad_104 is still pending its cancellation rate (settles 2026-07-20) and costs more at $3.71, so it cannot beat ad_103. The remaining $60 stays unallocated because no eligible scope has capacity left."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_23",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_103",
+    "scope": {
+     "scope_id": "scope_59"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_59"
+    },
+    "spend_usd": 75.0,
+    "qualifying_outcomes": 25,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 19.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_103",
+    "scope": {
+     "scope_id": "scope_59"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_104",
+    "scope": {
+     "scope_id": "scope_59"
+    },
+    "spend_usd": 63.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_106",
+    "scope": {
+     "scope_id": "scope_59"
+    },
+    "spend_usd": 81.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_59"
+    },
+    "spend_usd": 75.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_79"
+    },
+    "spend_usd": 77.0,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_79"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_104",
+    "scope": {
+     "scope_id": "scope_79"
+    },
+    "spend_usd": 53.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 17.86,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_106",
+    "scope": {
+     "scope_id": "scope_79"
+    },
+    "spend_usd": 51.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_103",
+    "scope": {
+     "scope_id": "scope_79"
+    },
+    "spend_usd": 79.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_23",
+    "detail": "Budget $137, objective cost_per_outcome, paid_pickup_cancellation_rate <= 9%, cutoff 2026-07-19."
+   },
+   {
+    "source_id": "scope_06",
+    "detail": "Singapore (office workers considering a takeaway tea pickup, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_59",
+    "detail": "Eligible placement in Orange County. Spend cap $77."
+   },
+   {
+    "source_id": "scope_79",
+    "detail": "Eligible placement in Los Angeles. Spend cap $0."
+   },
+   {
+    "source_id": "scope_98",
+    "detail": "Orange County (adults in participating shops’ pickup areas, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_750",
+    "detail": "ad_106 in scope_06: 31 qualifying outcomes on $73 spend."
+   },
+   {
+    "source_id": "secondary-report_419",
+    "detail": "ad_106 in scope_06: 1 of 32 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_756",
+    "detail": "ad_101 in scope_06: 21 qualifying outcomes on $68 spend."
+   },
+   {
+    "source_id": "secondary-report_422",
+    "detail": "ad_101 in scope_06: 1 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_748",
+    "detail": "ad_104 in scope_06: 33 qualifying outcomes on $81 spend."
+   },
+   {
+    "source_id": "secondary-report_418",
+    "detail": "ad_104 in scope_06: 8 of 41 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_752",
+    "detail": "ad_102 in scope_06: 27 qualifying outcomes on $75 spend."
+   },
+   {
+    "source_id": "secondary-report_420",
+    "detail": "ad_102 in scope_06: 1 of 28 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_754",
+    "detail": "ad_103 in scope_06: 24 qualifying outcomes on $72 spend."
+   },
+   {
+    "source_id": "secondary-report_421",
+    "detail": "ad_103 in scope_06: 1 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_758",
+    "detail": "ad_102 in scope_59: 25 qualifying outcomes on $75 spend."
+   },
+   {
+    "source_id": "secondary-report_423",
+    "detail": "ad_102 in scope_59: 6 of 31 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_760",
+    "detail": "ad_103 in scope_59: 21 qualifying outcomes on $73 spend."
+   },
+   {
+    "source_id": "secondary-report_424",
+    "detail": "ad_103 in scope_59: 1 of 22 over 3 days."
+   },
+   {
+    "source_id": "delivery_380",
+    "detail": "ad_103 ran on 2026-07-06: $73 spent, 5629 impressions, 138 clicks."
+   },
+   {
+    "source_id": "outcome-report_762",
+    "detail": "ad_104 in scope_59: 17 qualifying outcomes on $63 spend."
+   },
+   {
+    "source_id": "secondary-report_425",
+    "detail": "ad_104 in scope_59: pending, expected 2026-07-20."
+   },
+   {
+    "source_id": "outcome-report_764",
+    "detail": "ad_106 in scope_59: 15 qualifying outcomes on $81 spend."
+   },
+   {
+    "source_id": "secondary-report_427",
+    "detail": "ad_106 in scope_59: 1 of 16 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_766",
+    "detail": "ad_101 in scope_59: 13 qualifying outcomes on $75 spend."
+   },
+   {
+    "source_id": "secondary-report_428",
+    "detail": "ad_101 in scope_59: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_740",
+    "detail": "ad_102 in scope_79: 22 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_413",
+    "detail": "ad_102 in scope_79: 1 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_746",
+    "detail": "ad_101 in scope_79: 12 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_417",
+    "detail": "ad_101 in scope_79: 1 of 13 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_738",
+    "detail": "ad_104 in scope_79: 23 qualifying outcomes on $53 spend."
+   },
+   {
+    "source_id": "secondary-report_412",
+    "detail": "ad_104 in scope_79: 5 of 28 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_742",
+    "detail": "ad_106 in scope_79: 19 qualifying outcomes on $51 spend."
+   },
+   {
+    "source_id": "secondary-report_414",
+    "detail": "ad_106 in scope_79: pending, expected 2026-07-20."
+   },
+   {
+    "source_id": "outcome-report_744",
+    "detail": "ad_103 in scope_79: 16 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_416",
+    "detail": "ad_103 in scope_79: 1 of 17 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_772",
+    "detail": "ad_106 in scope_98: 27 qualifying outcomes on $51 spend."
+   },
+   {
+    "source_id": "secondary-report_431",
+    "detail": "ad_106 in scope_98: 1 of 28 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_768",
+    "detail": "ad_104 in scope_98: 33 qualifying outcomes on $74 spend."
+   },
+   {
+    "source_id": "secondary-report_429",
+    "detail": "ad_104 in scope_98: 8 of 41 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_770",
+    "detail": "ad_103 in scope_98: 30 qualifying outcomes on $65 spend."
+   },
+   {
+    "source_id": "secondary-report_430",
+    "detail": "ad_103 in scope_98: 1 of 31 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_774",
+    "detail": "ad_101 in scope_98: 26 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_432",
+    "detail": "ad_101 in scope_98: 1 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_776",
+    "detail": "ad_102 in scope_98: 23 qualifying outcomes on $70 spend."
+   },
+   {
+    "source_id": "secondary-report_433",
+    "detail": "ad_102 in scope_98: 1 of 24 over 3 days."
+   }
+  ],
+  "rationale": "Only $77 of the $137 can be used. All of it goes to ad_103 in Orange County Facebook (scope_59), which is the full scope cap. The Los Angeles scope (scope_79) is capped at $0 because pickup slots are exhausted. The other two scopes (scope_06 and scope_98) are ineligible. ad_102 is the apparent Orange County winner on volume (25 fulfilled orders at $3.00 each) but has 6 cancellations out of 31 orders (19.35%), which fails the 9% limit. ad_103 has 1 out of 22 (4.55%), so it passes and is the cheapest passing ad at $3.48 per order. ad_104 is still pending its cancellation rate (settles 2026-07-20) and costs more at $3.71, so it cannot beat ad_103. The remaining $60 stays unallocated because no eligible scope has capacity left."
+ }
+}

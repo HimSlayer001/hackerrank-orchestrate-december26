@@ -1,0 +1,452 @@
+{
+ "case_id": "case_12",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_53",
+    "scope_id": "scope_101",
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope_id": "scope_46",
+    "allocation_usd": 50
+   }
+  ],
+  "unit_values": {
+   "ad_53": 26,
+   "ad_50": 26
+  },
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_388",
+    "detail": "ad_53 in scope_101: 15 retained orders on $61 spend, $4.07 per outcome"
+   },
+   {
+    "source_id": "secondary-report_216",
+    "detail": "ad_53 in scope_101: return rate 1/16 = 6.25%, within the 13% limit"
+   },
+   {
+    "source_id": "outcome-report_372",
+    "detail": "ad_53 in scope_46: 16 retained orders on $73 spend, $4.56 per outcome"
+   },
+   {
+    "source_id": "secondary-report_207",
+    "detail": "ad_53 in scope_46: return rate 1/17 = 5.88%, within the 13% limit"
+   },
+   {
+    "source_id": "outcome-report_376",
+    "detail": "ad_50 in scope_46: 8 orders on $58, $7.25 per outcome, a lower-ranked fallback"
+   },
+   {
+    "source_id": "outcome-report_392",
+    "detail": "ad_50 in scope_101: 8 orders on $76, $9.50 per outcome, the lowest-ranked option"
+   }
+  ],
+  "rationale": "Reserve in this order: (1) ad_53 in Midwest scope_101 for $75, its cap, at $4.07 per retained order and 6.25% returns, giving $26 / $4.07 ≈ 6.4 contribution per ad dollar; (2) ad_53 in Northeast scope_46 for the remaining $50, at $4.56 per order and 5.88% returns, ≈ 5.7 per dollar. This uses the full $125 and matches the default plan. No incentive cost was stated, so net value is $26 per retained order. Fallbacks, if ad_53 inventory is unavailable, are ad_50 in scope_46 (≈3.6 per dollar) and then scope_101 (≈2.7), both within the return limit. ad_51 fails the 13% return limit in both eligible scopes (18.18% and 17.39%). ad_52's return rate is pending until 12-17, and its cost per outcome ($5.54 and $6.67) is worse than ad_53's, so it could not beat the funded ads. scope_102 and scope_41 are ineligible (eligible = 0) and get nothing."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_12",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "spend_usd": 61.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "net_value",
+     "value": 329.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_52",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "spend_usd": 72.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "net_value",
+     "value": 266.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 13.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "spend_usd": 76.0,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "net_value",
+     "value": 132.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "spend_usd": 76.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "net_value",
+     "value": 392.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 18.18,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "spend_usd": 58.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "net_value",
+     "value": 436.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 17.39,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "net_value",
+     "value": 343.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "spend_usd": 58.0,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "net_value",
+     "value": 150.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 13.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_52",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "value": 232.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "playset_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 13.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_12",
+    "detail": "Budget $125, objective net_value, playset_return_rate <= 13%, cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_101",
+    "detail": "Eligible placement in Midwest. Spend cap $75."
+   },
+   {
+    "source_id": "scope_102",
+    "detail": "Northeast (eligible holiday playset shoppers, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_41",
+    "detail": "Midwest (eligible holiday playset shoppers, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_46",
+    "detail": "Eligible placement in Northeast. Spend cap $89."
+   },
+   {
+    "source_id": "outcome-report_388",
+    "detail": "ad_53 in scope_101: 15 qualifying outcomes on $61 spend."
+   },
+   {
+    "source_id": "secondary-report_216",
+    "detail": "ad_53 in scope_101: 1 of 16 over 3 days."
+   },
+   {
+    "source_id": "delivery_194",
+    "detail": "ad_53 ran on 2026-12-04: $61 spent, 7649 impressions, 105 clicks."
+   },
+   {
+    "source_id": "outcome-report_390",
+    "detail": "ad_52 in scope_101: 13 qualifying outcomes on $72 spend."
+   },
+   {
+    "source_id": "secondary-report_217",
+    "detail": "ad_52 in scope_101: pending, expected 2026-12-17."
+   },
+   {
+    "source_id": "outcome-report_392",
+    "detail": "ad_50 in scope_101: 8 qualifying outcomes on $76 spend."
+   },
+   {
+    "source_id": "secondary-report_219",
+    "detail": "ad_50 in scope_101: 1 of 9 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_386",
+    "detail": "ad_51 in scope_101: 18 qualifying outcomes on $76 spend."
+   },
+   {
+    "source_id": "secondary-report_215",
+    "detail": "ad_51 in scope_101: 4 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_380",
+    "detail": "ad_50 in scope_102: 26 qualifying outcomes on $69 spend."
+   },
+   {
+    "source_id": "secondary-report_212",
+    "detail": "ad_50 in scope_102: 1 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_384",
+    "detail": "ad_52 in scope_102: 20 qualifying outcomes on $69 spend."
+   },
+   {
+    "source_id": "secondary-report_214",
+    "detail": "ad_52 in scope_102: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_378",
+    "detail": "ad_51 in scope_102: 27 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_211",
+    "detail": "ad_51 in scope_102: 6 of 33 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_382",
+    "detail": "ad_53 in scope_102: 21 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_213",
+    "detail": "ad_53 in scope_102: 1 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_396",
+    "detail": "ad_51 in scope_41: 25 qualifying outcomes on $71 spend."
+   },
+   {
+    "source_id": "secondary-report_221",
+    "detail": "ad_51 in scope_41: 1 of 26 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_398",
+    "detail": "ad_53 in scope_41: 23 qualifying outcomes on $53 spend."
+   },
+   {
+    "source_id": "secondary-report_222",
+    "detail": "ad_53 in scope_41: 1 of 24 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_400",
+    "detail": "ad_50 in scope_41: 19 qualifying outcomes on $78 spend."
+   },
+   {
+    "source_id": "secondary-report_223",
+    "detail": "ad_50 in scope_41: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_394",
+    "detail": "ad_52 in scope_41: 27 qualifying outcomes on $71 spend."
+   },
+   {
+    "source_id": "secondary-report_220",
+    "detail": "ad_52 in scope_41: 6 of 33 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_370",
+    "detail": "ad_51 in scope_46: 19 qualifying outcomes on $58 spend."
+   },
+   {
+    "source_id": "secondary-report_206",
+    "detail": "ad_51 in scope_46: 4 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_372",
+    "detail": "ad_53 in scope_46: 16 qualifying outcomes on $73 spend."
+   },
+   {
+    "source_id": "secondary-report_207",
+    "detail": "ad_53 in scope_46: 1 of 17 over 3 days."
+   },
+   {
+    "source_id": "delivery_186",
+    "detail": "ad_53 ran on 2026-12-03: $73 spent, 5251 impressions, 101 clicks."
+   },
+   {
+    "source_id": "outcome-report_376",
+    "detail": "ad_50 in scope_46: 8 qualifying outcomes on $58 spend."
+   },
+   {
+    "source_id": "secondary-report_210",
+    "detail": "ad_50 in scope_46: 1 of 9 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_374",
+    "detail": "ad_52 in scope_46: 12 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_208",
+    "detail": "ad_52 in scope_46: pending, expected 2026-12-17."
+   }
+  ],
+  "rationale": "Reserve in this order: (1) ad_53 in Midwest scope_101 for $75, its cap, at $4.07 per retained order and 6.25% returns, giving $26 / $4.07 ≈ 6.4 contribution per ad dollar; (2) ad_53 in Northeast scope_46 for the remaining $50, at $4.56 per order and 5.88% returns, ≈ 5.7 per dollar. This uses the full $125 and matches the default plan. No incentive cost was stated, so net value is $26 per retained order. Fallbacks, if ad_53 inventory is unavailable, are ad_50 in scope_46 (≈3.6 per dollar) and then scope_101 (≈2.7), both within the return limit. ad_51 fails the 13% return limit in both eligible scopes (18.18% and 17.39%). ad_52's return rate is pending until 12-17, and its cost per outcome ($5.54 and $6.67) is worse than ad_53's, so it could not beat the funded ads. scope_102 and scope_41 are ineligible (eligible = 0) and get nothing."
+ }
+}

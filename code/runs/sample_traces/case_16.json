@@ -1,0 +1,476 @@
+{
+ "case_id": "case_16",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_69",
+    "scope": {
+     "scope_id": "scope_93"
+    },
+    "allocation_usd": 30
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_121"
+    },
+    "allocation_usd": 89
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_93"
+    },
+    "allocation_usd": 45
+   }
+  ],
+  "unallocated": 36.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_69",
+    "scope_id": "scope_93",
+    "allocation_usd": 30
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope_id": "scope_121",
+    "allocation_usd": 89
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope_id": "scope_93",
+    "allocation_usd": 45
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_05",
+    "detail": "Caps ad_69 in scope_93 at $30 of additional spend because of available stock."
+   },
+   {
+    "source_id": "secondary-report_283",
+    "detail": "ad_69 in scope_93 has a cancellation rate of 1/17 (5.88%), within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_292",
+    "detail": "ad_70 in scope_121 has a cancellation rate of 1/19 (5.26%), within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_286",
+    "detail": "ad_70 in scope_93 has a cancellation rate of 1/12 (8.33%), within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_282",
+    "detail": "ad_68 in scope_93 has a cancellation rate of 5/25 (20%), which fails the limit."
+   },
+   {
+    "source_id": "secondary-report_291",
+    "detail": "ad_67 in scope_121 has a cancellation rate of 5/25 (20%), which fails the limit."
+   }
+  ],
+  "rationale": "Order of placement, cheapest confirmed cost per fulfilled order first: (1) the ad-specific London top-up for ad_69 in scope_93, $30 at $3.62 per order, limited by ad-limit_05; (2) the West Midlands buy for ad_70 in scope_121, $89 at $4.56, which fills that scope's $89 cap; (3) the other London booking for ad_70 in scope_93, $45 at $6.64, which fills the remaining $45 of the $75 scope cap. After all three, $164 is placed and $36 of the $200 budget stays unallocated, because both eligible scopes are at their caps and scope_30 and scope_77 are flagged ineligible. ad_67 and ad_68 fail the 10% cancellation limit in scope_121 (ad_67) and scope_93 (ad_68), and ad_69 in scope_121 and ad_67 in scope_93 have a pending cancellation rate until 2026-12-18. Both pending ads show a lower cost per order than the ad_70 booking in their scope ($4.36 vs $4.56, and $4.00 vs $6.64), so revisit them once their reports settle, which is before the 12-19 deadline."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_16",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_69",
+    "scope": {
+     "scope_id": "scope_93"
+    },
+    "allocation_usd": 30
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_121"
+    },
+    "allocation_usd": 89
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_93"
+    },
+    "allocation_usd": 45
+   }
+  ],
+  "unallocated_budget_usd": 36,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_121"
+    },
+    "spend_usd": 59.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "multipack_stock_cancellation_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_69",
+    "scope": {
+     "scope_id": "scope_121"
+    },
+    "spend_usd": 61.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "multipack_stock_cancellation_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_121"
+    },
+    "spend_usd": 76.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "multipack_stock_cancellation_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_121"
+    },
+    "spend_usd": 82.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "multipack_stock_cancellation_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_93"
+    },
+    "spend_usd": 52.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "multipack_stock_cancellation_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_93"
+    },
+    "spend_usd": 67.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "multipack_stock_cancellation_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_69",
+    "scope": {
+     "scope_id": "scope_93"
+    },
+    "spend_usd": 58.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "multipack_stock_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_93"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "multipack_stock_cancellation_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_16",
+    "detail": "Budget $200, objective cost_per_outcome, multipack_stock_cancellation_rate <= 10%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_121",
+    "detail": "Eligible placement in West Midlands. Spend cap $89."
+   },
+   {
+    "source_id": "scope_30",
+    "detail": "West Midlands (adults in eligible retailer delivery areas, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_77",
+    "detail": "Greater London (adults in eligible retailer delivery areas, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_93",
+    "detail": "Eligible placement in Greater London. Spend cap $75."
+   },
+   {
+    "source_id": "outcome-report_522",
+    "detail": "ad_67 in scope_121: 20 qualifying outcomes on $59 spend."
+   },
+   {
+    "source_id": "secondary-report_291",
+    "detail": "ad_67 in scope_121: 5 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_526",
+    "detail": "ad_69 in scope_121: 14 qualifying outcomes on $61 spend."
+   },
+   {
+    "source_id": "secondary-report_293",
+    "detail": "ad_69 in scope_121: pending, expected 2026-12-18."
+   },
+   {
+    "source_id": "outcome-report_528",
+    "detail": "ad_68 in scope_121: 12 qualifying outcomes on $76 spend."
+   },
+   {
+    "source_id": "secondary-report_295",
+    "detail": "ad_68 in scope_121: 1 of 13 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_524",
+    "detail": "ad_70 in scope_121: 18 qualifying outcomes on $82 spend."
+   },
+   {
+    "source_id": "secondary-report_292",
+    "detail": "ad_70 in scope_121: 1 of 19 over 3 days."
+   },
+   {
+    "source_id": "delivery_262",
+    "detail": "ad_70 ran on 2026-12-06: $82 spent, 5252 impressions, 61 clicks."
+   },
+   {
+    "source_id": "outcome-report_532",
+    "detail": "ad_69 in scope_30: 28 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_297",
+    "detail": "ad_69 in scope_30: 1 of 29 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_530",
+    "detail": "ad_67 in scope_30: 29 qualifying outcomes on $70 spend."
+   },
+   {
+    "source_id": "secondary-report_296",
+    "detail": "ad_67 in scope_30: 7 of 36 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_534",
+    "detail": "ad_70 in scope_30: 25 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_298",
+    "detail": "ad_70 in scope_30: 1 of 26 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_536",
+    "detail": "ad_68 in scope_30: 21 qualifying outcomes on $57 spend."
+   },
+   {
+    "source_id": "secondary-report_299",
+    "detail": "ad_68 in scope_30: 1 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_514",
+    "detail": "ad_69 in scope_77: 29 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_287",
+    "detail": "ad_69 in scope_77: 7 of 36 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_518",
+    "detail": "ad_68 in scope_77: 23 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_289",
+    "detail": "ad_68 in scope_77: 1 of 24 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_520",
+    "detail": "ad_67 in scope_77: 22 qualifying outcomes on $59 spend."
+   },
+   {
+    "source_id": "secondary-report_290",
+    "detail": "ad_67 in scope_77: 1 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_516",
+    "detail": "ad_70 in scope_77: 27 qualifying outcomes on $72 spend."
+   },
+   {
+    "source_id": "secondary-report_288",
+    "detail": "ad_70 in scope_77: 1 of 28 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_510",
+    "detail": "ad_67 in scope_93: 13 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_284",
+    "detail": "ad_67 in scope_93: pending, expected 2026-12-18."
+   },
+   {
+    "source_id": "outcome-report_506",
+    "detail": "ad_68 in scope_93: 20 qualifying outcomes on $67 spend."
+   },
+   {
+    "source_id": "secondary-report_282",
+    "detail": "ad_68 in scope_93: 5 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_508",
+    "detail": "ad_69 in scope_93: 16 qualifying outcomes on $58 spend."
+   },
+   {
+    "source_id": "secondary-report_283",
+    "detail": "ad_69 in scope_93: 1 of 17 over 3 days."
+   },
+   {
+    "source_id": "delivery_254",
+    "detail": "ad_69 ran on 2026-12-05: $58 spent, 6384 impressions, 132 clicks."
+   },
+   {
+    "source_id": "outcome-report_512",
+    "detail": "ad_70 in scope_93: 11 qualifying outcomes on $73 spend."
+   },
+   {
+    "source_id": "secondary-report_286",
+    "detail": "ad_70 in scope_93: 1 of 12 over 3 days."
+   },
+   {
+    "source_id": "delivery_256",
+    "detail": "ad_70 ran on 2026-12-06: $73 spent, 7324 impressions, 93 clicks."
+   },
+   {
+    "source_id": "ad-limit_05",
+    "detail": "ad_69 in scope_93: max $30. The available stock supports only $30 of additional spend for this version in the scope."
+   }
+  ],
+  "rationale": "Order of placement, cheapest confirmed cost per fulfilled order first: (1) the ad-specific London top-up for ad_69 in scope_93, $30 at $3.62 per order, limited by ad-limit_05; (2) the West Midlands buy for ad_70 in scope_121, $89 at $4.56, which fills that scope's $89 cap; (3) the other London booking for ad_70 in scope_93, $45 at $6.64, which fills the remaining $45 of the $75 scope cap. After all three, $164 is placed and $36 of the $200 budget stays unallocated, because both eligible scopes are at their caps and scope_30 and scope_77 are flagged ineligible. ad_67 and ad_68 fail the 10% cancellation limit in scope_121 (ad_67) and scope_93 (ad_68), and ad_69 in scope_121 and ad_67 in scope_93 have a pending cancellation rate until 2026-12-18. Both pending ads show a lower cost per order than the ad_70 booking in their scope ($4.36 vs $4.56, and $4.00 vs $6.64), so revisit them once their reports settle, which is before the 12-19 deadline."
+ }
+}

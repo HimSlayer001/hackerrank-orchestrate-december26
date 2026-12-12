@@ -1,0 +1,446 @@
+{
+ "case_id": "case_29",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "allocation_usd": 96
+   }
+  ],
+  "unallocated": 49.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope_id": "scope_55",
+    "allocation_usd": 96
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_962",
+    "detail": "Highest verified-publish count in the archive: 27 for ad_133 in scope_95 (Mexico City), delivery_481. This is above the 26 for ad_132 in scope_80 (Dublin, outcome-report_946)."
+   },
+   {
+    "source_id": "secondary-report_538",
+    "detail": "The 27-publish delivery has a verification rate of 27/33 = 81.82%, below the 90% limit, so it fails on its own terms."
+   },
+   {
+    "source_id": "scope_95",
+    "detail": "scope_95 has eligible = 0 and no spend cap, so it cannot receive money. scope_80 (Dublin) is also ineligible."
+   },
+   {
+    "source_id": "delivery_470",
+    "detail": "Texas scope_55, ad_132: 15 verified publishes on $60 spend ($4.00 each), with verification 15/16 = 93.75% (secondary-report_525), which meets the 90% limit. This is the only Texas delivery that is both confirmed and passing."
+   },
+   {
+    "source_id": "outcome-report_940",
+    "detail": "Confirmed primary result for delivery_470: 15 verified first sandbox campaigns published."
+   },
+   {
+    "source_id": "delivery_469",
+    "detail": "Texas ad_133 is cheaper at $3.00 per outcome but verifies at 80.95% (secondary-report_524), so it fails the limit."
+   },
+   {
+    "source_id": "delivery_471",
+    "detail": "Texas ad_131: verification rate is pending until 2026-09-09 (secondary-report_526), so it gets nothing now."
+   },
+   {
+    "source_id": "delivery_472",
+    "detail": "Texas ad_134 verifies at 87.5% (secondary-report_528) and costs $10.43 per outcome, so it fails the limit."
+   }
+  ],
+  "rationale": "The highest verified-publish count in the archive is 27, for ad_133 in scope_95 (Mexico City). That scope has eligible = 0 and no spend cap, and the ad's verification rate of 81.82% is below the 90% limit, so the overseas report cannot justify or receive this money. In Texas (scope_55, eligible, cap $96), ad_132 (delivery_470) is the only ad with a confirmed outcome count and a verification rate that meets the limit (15 publishes at $4.00 each, 93.75%), so it gets the full $96 cap. The other Texas ads are rejected: ad_133 verifies at 80.95%, ad_134 at 87.5%, and ad_131 is pending until 2026-09-09. The remaining $49 stays unallocated because of the scope cap, and New York scope_47 has a $0 cap. ad_131's Texas result could change the plan only if it passes the limit at a cost per outcome below $4.00, and its confirmed cost so far is $5.20."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_29",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "allocation_usd": 96
+   }
+  ],
+  "unallocated_budget_usd": 49,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_134",
+    "scope": {
+     "scope_id": "scope_47"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 80.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_47"
+    },
+    "spend_usd": 51.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 93.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_133",
+    "scope": {
+     "scope_id": "scope_47"
+    },
+    "spend_usd": 56.0,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 90.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_47"
+    },
+    "spend_usd": 61.0,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 88.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "spend_usd": 60.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 93.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "spend_usd": 52.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 90.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_133",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "spend_usd": 51.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 80.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_134",
+    "scope": {
+     "scope_id": "scope_55"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "sandbox_publish_verification_rate",
+     "value": 87.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 90.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_29",
+    "detail": "Budget $145, objective cost_per_outcome, sandbox_publish_verification_rate >= 90%, cutoff 2026-09-08."
+   },
+   {
+    "source_id": "scope_47",
+    "detail": "Eligible placement in New York. Spend cap $0."
+   },
+   {
+    "source_id": "scope_55",
+    "detail": "Eligible placement in Texas. Spend cap $96."
+   },
+   {
+    "source_id": "scope_80",
+    "detail": "Dublin (B2B marketers at recruitment and professional services firms, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_95",
+    "detail": "Mexico City (event and trade association teams planning a first B2B campaign, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_954",
+    "detail": "ad_134 in scope_47: 16 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_533",
+    "detail": "ad_134 in scope_47: 16 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_956",
+    "detail": "ad_132 in scope_47: 15 qualifying outcomes on $51 spend."
+   },
+   {
+    "source_id": "secondary-report_534",
+    "detail": "ad_132 in scope_47: 15 of 16 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_958",
+    "detail": "ad_133 in scope_47: 11 qualifying outcomes on $56 spend."
+   },
+   {
+    "source_id": "secondary-report_535",
+    "detail": "ad_133 in scope_47: pending, expected 2026-09-09."
+   },
+   {
+    "source_id": "outcome-report_960",
+    "detail": "ad_131 in scope_47: 8 qualifying outcomes on $61 spend."
+   },
+   {
+    "source_id": "secondary-report_537",
+    "detail": "ad_131 in scope_47: 8 of 9 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_940",
+    "detail": "ad_132 in scope_55: 15 qualifying outcomes on $60 spend."
+   },
+   {
+    "source_id": "secondary-report_525",
+    "detail": "ad_132 in scope_55: 15 of 16 over 3 days."
+   },
+   {
+    "source_id": "delivery_470",
+    "detail": "ad_132 ran on 2026-08-26: $60 spent, 2940 impressions, 139 clicks."
+   },
+   {
+    "source_id": "outcome-report_942",
+    "detail": "ad_131 in scope_55: 10 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_526",
+    "detail": "ad_131 in scope_55: pending, expected 2026-09-09."
+   },
+   {
+    "source_id": "outcome-report_938",
+    "detail": "ad_133 in scope_55: 17 qualifying outcomes on $51 spend."
+   },
+   {
+    "source_id": "secondary-report_524",
+    "detail": "ad_133 in scope_55: 17 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_944",
+    "detail": "ad_134 in scope_55: 7 qualifying outcomes on $73 spend."
+   },
+   {
+    "source_id": "secondary-report_528",
+    "detail": "ad_134 in scope_55: 7 of 8 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_950",
+    "detail": "ad_131 in scope_80: 20 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_531",
+    "detail": "ad_131 in scope_80: 20 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_952",
+    "detail": "ad_133 in scope_80: 17 qualifying outcomes on $58 spend."
+   },
+   {
+    "source_id": "secondary-report_532",
+    "detail": "ad_133 in scope_80: 17 of 18 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_946",
+    "detail": "ad_132 in scope_80: 26 qualifying outcomes on $69 spend."
+   },
+   {
+    "source_id": "secondary-report_529",
+    "detail": "ad_132 in scope_80: 26 of 32 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_948",
+    "detail": "ad_134 in scope_80: 25 qualifying outcomes on $59 spend."
+   },
+   {
+    "source_id": "secondary-report_530",
+    "detail": "ad_134 in scope_80: 25 of 26 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_962",
+    "detail": "ad_133 in scope_95: 27 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_538",
+    "detail": "ad_133 in scope_95: 27 of 33 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_966",
+    "detail": "ad_132 in scope_95: 21 qualifying outcomes on $75 spend."
+   },
+   {
+    "source_id": "secondary-report_540",
+    "detail": "ad_132 in scope_95: 21 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_968",
+    "detail": "ad_131 in scope_95: 19 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_541",
+    "detail": "ad_131 in scope_95: 19 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_964",
+    "detail": "ad_134 in scope_95: 24 qualifying outcomes on $56 spend."
+   },
+   {
+    "source_id": "secondary-report_539",
+    "detail": "ad_134 in scope_95: 24 of 25 over 3 days."
+   },
+   {
+    "source_id": "delivery_469",
+    "detail": "Texas ad_133 is cheaper at $3.00 per outcome but verifies at 80.95% (secondary-report_524), so it fails the limit."
+   },
+   {
+    "source_id": "delivery_471",
+    "detail": "Texas ad_131: verification rate is pending until 2026-09-09 (secondary-report_526), so it gets nothing now."
+   },
+   {
+    "source_id": "delivery_472",
+    "detail": "Texas ad_134 verifies at 87.5% (secondary-report_528) and costs $10.43 per outcome, so it fails the limit."
+   }
+  ],
+  "rationale": "The highest verified-publish count in the archive is 27, for ad_133 in scope_95 (Mexico City). That scope has eligible = 0 and no spend cap, and the ad's verification rate of 81.82% is below the 90% limit, so the overseas report cannot justify or receive this money. In Texas (scope_55, eligible, cap $96), ad_132 (delivery_470) is the only ad with a confirmed outcome count and a verification rate that meets the limit (15 publishes at $4.00 each, 93.75%), so it gets the full $96 cap. The other Texas ads are rejected: ad_133 verifies at 80.95%, ad_134 at 87.5%, and ad_131 is pending until 2026-09-09. The remaining $49 stays unallocated because of the scope cap, and New York scope_47 has a $0 cap. ad_131's Texas result could change the plan only if it passes the limit at a cost per outcome below $4.00, and its confirmed cost so far is $5.20."
+ }
+}

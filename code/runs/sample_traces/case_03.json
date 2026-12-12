@@ -1,0 +1,492 @@
+{
+ "case_id": "case_03",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_06",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated": 112.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_06",
+    "scope_id": "scope_76",
+    "allocation_usd": 73
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_39",
+    "detail": "ad_08 in Chicago scope_76 has the most fulfilled units (19) and 4 late of 23 reviewed (17.39%). At the 6% limit the cohort could tolerate at most 1 late order (1/23 = 4.35%; 2/23 = 8.70% fails)."
+   },
+   {
+    "source_id": "secondary-report_40",
+    "detail": "ad_06 in scope_76 has 1 late of 24 (4.17%), which meets the 6% limit with 15 confirmed net fulfilled units at $4.27 each."
+   },
+   {
+    "source_id": "outcome-report_72",
+    "detail": "ad_06 has 15 confirmed net fulfilled featured Apple units in scope_76 for $64 of spend."
+   }
+  ],
+  "rationale": "The Chicago slot goes to ad_06 in scope_76 for $73, the scope's max_spend_usd. It is the only Chicago ad with a confirmed result that meets the 6% late limit (4.17%). The Chicago creative with the most fulfilled units, ad_08 (19 units), logged 4 late of 23 reviewed orders (17.39%). Its cohort could tolerate at most 1 late order (4.35%), so it fails and gets nothing. ad_07 and ad_09 also fail in scope_76, and ad_11 is pending until 2026-12-12. Twin Cities scope_115 is eligible but capped at $0, and its ads either fail the limit or are pending, so the remaining $112 stays unallocated. scope_111 and scope_50 are ineligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_03",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_06",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_budget_usd": 112,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_08",
+    "scope": {
+     "scope_id": "scope_115"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 17,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 19.05,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_06",
+    "scope": {
+     "scope_id": "scope_115"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 14,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_115"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 8,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_07",
+    "scope": {
+     "scope_id": "scope_115"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 6,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 6,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_115"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 11,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_07",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 5,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 5,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_06",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 15,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 9,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_08",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 19,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 17.39,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 13,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_03",
+    "detail": "Budget $185, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-11."
+   },
+   {
+    "source_id": "scope_111",
+    "detail": "Chicago (eligible holiday gift shoppers, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_115",
+    "detail": "Eligible placement in Twin Cities. Spend cap $0."
+   },
+   {
+    "source_id": "scope_50",
+    "detail": "Twin Cities (eligible holiday gift shoppers, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_76",
+    "detail": "Eligible placement in Chicago. Spend cap $73."
+   },
+   {
+    "source_id": "outcome-report_82",
+    "detail": "ad_09 in scope_111: 26 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_46",
+    "detail": "ad_09 in scope_111: 1 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_86",
+    "detail": "ad_07 in scope_111: 19 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_48",
+    "detail": "ad_07 in scope_111: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_80",
+    "detail": "ad_11 in scope_111: 27 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_45",
+    "detail": "ad_11 in scope_111: 6 of 33 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_84",
+    "detail": "ad_08 in scope_111: 22 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_47",
+    "detail": "ad_08 in scope_111: 1 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_88",
+    "detail": "ad_06 in scope_111: 15 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_49",
+    "detail": "ad_06 in scope_111: 1 of 16 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_50",
+    "detail": "ad_08 in scope_115: 17 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_28",
+    "detail": "ad_08 in scope_115: 4 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_52",
+    "detail": "ad_06 in scope_115: 14 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_29",
+    "detail": "ad_06 in scope_115: 1 of 15 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_56",
+    "detail": "ad_09 in scope_115: 8 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_32",
+    "detail": "ad_09 in scope_115: 1 of 9 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_58",
+    "detail": "ad_07 in scope_115: 6 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_33",
+    "detail": "ad_07 in scope_115: 1 of 7 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_54",
+    "detail": "ad_11 in scope_115: 11 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_30",
+    "detail": "ad_11 in scope_115: pending, expected 2026-12-12."
+   },
+   {
+    "source_id": "outcome-report_68",
+    "detail": "ad_07 in scope_50: 17 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_38",
+    "detail": "ad_07 in scope_50: 1 of 18 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_60",
+    "detail": "ad_11 in scope_50: 29 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_34",
+    "detail": "ad_11 in scope_50: 7 of 36 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_62",
+    "detail": "ad_08 in scope_50: 26 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_35",
+    "detail": "ad_08 in scope_50: 1 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_64",
+    "detail": "ad_09 in scope_50: 22 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_36",
+    "detail": "ad_09 in scope_50: 1 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_66",
+    "detail": "ad_06 in scope_50: 20 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_37",
+    "detail": "ad_06 in scope_50: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_78",
+    "detail": "ad_07 in scope_76: 5 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_44",
+    "detail": "ad_07 in scope_76: 1 of 6 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_72",
+    "detail": "ad_06 in scope_76: 15 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_40",
+    "detail": "ad_06 in scope_76: 1 of 24 over 3 days."
+   },
+   {
+    "source_id": "delivery_36",
+    "detail": "ad_06 ran on 2026-11-29: $64 spent, 7263 impressions, 71 clicks."
+   },
+   {
+    "source_id": "outcome-report_76",
+    "detail": "ad_09 in scope_76: 9 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_43",
+    "detail": "ad_09 in scope_76: 1 of 10 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_70",
+    "detail": "ad_08 in scope_76: 19 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_39",
+    "detail": "ad_08 in scope_76: 4 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_74",
+    "detail": "ad_11 in scope_76: 13 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_41",
+    "detail": "ad_11 in scope_76: pending, expected 2026-12-12."
+   }
+  ],
+  "rationale": "The Chicago slot goes to ad_06 in scope_76 for $73, the scope's max_spend_usd. It is the only Chicago ad with a confirmed result that meets the 6% late limit (4.17%). The Chicago creative with the most fulfilled units, ad_08 (19 units), logged 4 late of 23 reviewed orders (17.39%). Its cohort could tolerate at most 1 late order (4.35%), so it fails and gets nothing. ad_07 and ad_09 also fail in scope_76, and ad_11 is pending until 2026-12-12. Twin Cities scope_115 is eligible but capped at $0, and its ads either fail the limit or are pending, so the remaining $112 stays unallocated. scope_111 and scope_50 are ineligible."
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "case_id": "case_34",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening (first 3 seconds)",
+    "reference": "00:00-00:02: blurry dark shot of the woman holding the green drink, with the '[FUNKY MUSIC]' caption box and the 'Coffee break? We've got you.' headline. Move the 00:05-00:07 'Pickup time' dropdown (3-6 mins or schedule; ASAP in 3-6 mins; 11:10-11:15; 11:15-11:20) to 00:00-00:02.",
+    "proposed_change": "Single edit for a future test: replace the 00:00-00:02 opening with the pickup-time selector UI. Keep the existing headline, 'Install Now' CTA, end card, copy and targeting unchanged.",
+    "reason": "Viewers who reached the selector segment (4.0-7.8s) clicked the CTA at 5.28 per 100 playbacks, against 0.71 per 100 in the first 3 seconds. Only 598 of 980 playbacks (61%) survived the first 3 seconds, so the strongest hook is currently seen by far fewer viewers. CTA clicks are only a funnel signal, so the edit must be judged on fulfilled first orders.",
+    "source_id": "video-segment_443"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_opening",
+     "selector_first_opening"
+    ],
+    "varied": [
+     "content of 00:00-00:02 (current blurry drink shot and headline vs pickup-time selector UI)"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA 'Install Now'",
+     "end card at 00:08",
+     "Seattle scope (Facebook feed, iOS, en-US, new iPhone customers)",
+     "attribution windows (install within 24h of click, first paid order within 48h of install)",
+     "budget split and flight dates"
+    ],
+    "decision_rule": "Once fulfilled orders and 7-day uninstalls settle for both arms, compare cost per first fulfilled attributed app order, counting only new customers who installed after clicking the ad, once each, with canceled, refunded and duplicate orders excluded. Switch to selector_first_opening only if its cost per fulfilled order is lower than the current opening's AND its 7-day uninstall rate is <= 10%. The current ad's baseline is $6.00 per order (9 orders on $54) and 7.14% uninstalls (3 of 42). CTA clicks per 100 playbacks and 3-second retention are diagnostic only. If either arm's orders or uninstalls are still pending, do not switch the plan."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "video-segment_443",
+    "detail": "0-3000ms (current opening): 7 CTA clicks on 980 playbacks at start = 0.71 per 100; playbacks fell to 598."
+   },
+   {
+    "source_id": "video-segment_444",
+    "detail": "3000-4000ms ('Order ahead in the app' hand-with-phone shot): 11 clicks on 598 playbacks = 1.84 per 100."
+   },
+   {
+    "source_id": "video-segment_473",
+    "detail": "4000-7800ms (covers the 00:05-00:07 pickup-time selector): 29 clicks on 549 playbacks = 5.28 per 100, the highest rate in the ad. The segment starts at 4.0s, slightly before the selector appears."
+   },
+   {
+    "source_id": "video-segment_474",
+    "detail": "7800-10005ms (end card): 6 clicks on 301 playbacks = 1.99 per 100."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Timeline and on-screen text for the opening and selector. Baseline results from delivery_520: 9 fulfilled first orders on $54 spend ($6.00 each), 7-day uninstall rate 3/42 = 7.14%, which meets the <=10% limit."
+   }
+  ],
+  "rationale": "No money is allocated: the request budget is $0 and scope_125 (Seattle) has max_spend_usd 0, so there is nothing to fund even though ad_13 is confirmed at $6.00 per order with a 7.14% uninstall rate. At the start of each segment, the opening (0-3s) drew 0.71 CTA clicks per 100 playbacks and the selector segment (4.0-7.8s) drew 5.28. These are funnel clicks from viewers who had already stayed, so they are suggestive rather than proof. The single proposed edit is to move the pickup-time selector to 00:00-00:02 and judge it only on cost per fulfilled first order from new installs, with 7-day uninstalls at or below 10%, once both have settled. The Dunkin' peer ad (ad_17) is a static image with different measurement and markets, so it is not used as a benchmark."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_34",
+  "allocations_json": [],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_125"
+    },
+    "spend_usd": 54.0,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening (first 3 seconds)",
+    "reference": "00:00-00:02: blurry dark shot of the woman holding the green drink, with the '[FUNKY MUSIC]' caption box and the 'Coffee break? We've got you.' headline. Move the 00:05-00:07 'Pickup time' dropdown (3-6 mins or schedule; ASAP in 3-6 mins; 11:10-11:15; 11:15-11:20) to 00:00-00:02.",
+    "proposed_change": "Single edit for a future test: replace the 00:00-00:02 opening with the pickup-time selector UI. Keep the existing headline, 'Install Now' CTA, end card, copy and targeting unchanged.",
+    "reason": "Viewers who reached the selector segment (4.0-7.8s) clicked the CTA at 5.28 per 100 playbacks, against 0.71 per 100 in the first 3 seconds. Only 598 of 980 playbacks (61%) survived the first 3 seconds, so the strongest hook is currently seen by far fewer viewers. CTA clicks are only a funnel signal, so the edit must be judged on fulfilled first orders.",
+    "source_id": "video-segment_443"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_opening",
+     "selector_first_opening"
+    ],
+    "varied": [
+     "content of 00:00-00:02 (current blurry drink shot and headline vs pickup-time selector UI)"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA 'Install Now'",
+     "end card at 00:08",
+     "Seattle scope (Facebook feed, iOS, en-US, new iPhone customers)",
+     "attribution windows (install within 24h of click, first paid order within 48h of install)",
+     "budget split and flight dates"
+    ],
+    "decision_rule": "Once fulfilled orders and 7-day uninstalls settle for both arms, compare cost per first fulfilled attributed app order, counting only new customers who installed after clicking the ad, once each, with canceled, refunded and duplicate orders excluded. Switch to selector_first_opening only if its cost per fulfilled order is lower than the current opening's AND its 7-day uninstall rate is <= 10%. The current ad's baseline is $6.00 per order (9 orders on $54) and 7.14% uninstalls (3 of 42). CTA clicks per 100 playbacks and 3-second retention are diagnostic only. If either arm's orders or uninstalls are still pending, do not switch the plan."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_34",
+    "detail": "Budget $0, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-15."
+   },
+   {
+    "source_id": "scope_125",
+    "detail": "Eligible placement in Seattle. Spend cap $0."
+   },
+   {
+    "source_id": "outcome-report_1040",
+    "detail": "ad_13 in scope_125: 9 qualifying outcomes on $54 spend."
+   },
+   {
+    "source_id": "secondary-report_581",
+    "detail": "ad_13 in scope_125: 3 of 42 over 7 days."
+   },
+   {
+    "source_id": "video-segment_443",
+    "detail": "0-3000ms (current opening): 7 CTA clicks on 980 playbacks at start = 0.71 per 100; playbacks fell to 598."
+   },
+   {
+    "source_id": "video-segment_444",
+    "detail": "3000-4000ms ('Order ahead in the app' hand-with-phone shot): 11 clicks on 598 playbacks = 1.84 per 100."
+   },
+   {
+    "source_id": "video-segment_473",
+    "detail": "4000-7800ms (covers the 00:05-00:07 pickup-time selector): 29 clicks on 549 playbacks = 5.28 per 100, the highest rate in the ad. The segment starts at 4.0s, slightly before the selector appears."
+   },
+   {
+    "source_id": "video-segment_474",
+    "detail": "7800-10005ms (end card): 6 clicks on 301 playbacks = 1.99 per 100."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Timeline and on-screen text for the opening and selector. Baseline results from delivery_520: 9 fulfilled first orders on $54 spend ($6.00 each), 7-day uninstall rate 3/42 = 7.14%, which meets the <=10% limit."
+   }
+  ],
+  "rationale": "No money is allocated: the request budget is $0 and scope_125 (Seattle) has max_spend_usd 0, so there is nothing to fund even though ad_13 is confirmed at $6.00 per order with a 7.14% uninstall rate. At the start of each segment, the opening (0-3s) drew 0.71 CTA clicks per 100 playbacks and the selector segment (4.0-7.8s) drew 5.28. These are funnel clicks from viewers who had already stayed, so they are suggestive rather than proof. The single proposed edit is to move the pickup-time selector to 00:00-00:02 and judge it only on cost per fulfilled first order from new installs, with 7-day uninstalls at or below 10%, once both have settled. The Dunkin' peer ad (ad_17) is a static image with different measurement and markets, so it is not used as a benchmark."
+ }
+}

@@ -1,0 +1,444 @@
+{
+ "case_id": "case_27",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_26"
+    },
+    "allocation_usd": 84
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_07"
+    },
+    "allocation_usd": 86
+   }
+  ],
+  "unallocated": 27.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope_id": "scope_26",
+    "allocation_usd": 84
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_07",
+    "allocation_usd": 86
+   }
+  ],
+  "unit_values": {
+   "ad_124": 42,
+   "ad_123": 42
+  },
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_438",
+    "detail": "New York, ad_124: $52 spend and 16 retained eligible orders (outcome-report_876). 16 x $42 - $52 = $620 observed net contribution. Reversing one order gives $578, a $42 drop."
+   },
+   {
+    "source_id": "secondary-report_489",
+    "detail": "New York, ad_124 return rate is 1/17 = 5.88%, which meets the 7% limit."
+   },
+   {
+    "source_id": "delivery_446",
+    "detail": "Massachusetts, ad_123: $52 spend and 14 retained eligible orders (outcome-report_892). 14 x $42 - $52 = $536 observed net contribution. Reversing one order gives $494, a $42 drop."
+   },
+   {
+    "source_id": "secondary-report_498",
+    "detail": "Massachusetts, ad_123 return rate is 1/15 = 6.67%, which meets the 7% limit."
+   }
+  ],
+  "rationale": "I fund ad_124 in New York (scope_26) at $84 and ad_123 in Massachusetts (scope_07) at $86, both at their scope caps. Each is the only ad in its scope with a confirmed result and a return rate within the 7% limit. The incentive cost is blank, so I treated it as $0, and each ad's net value per dollar is $42 divided by its cost per outcome. The other ads in these scopes either fail the limit (ad_126 and ad_125 in New York, ad_124 and ad_126 in Massachusetts) or have return rates still pending until 2026-06-28 (ad_123 in New York, ad_125 in Massachusetts). Both pending ads cost more per outcome than the funded ads ($5.83 vs $3.25, and $7.09 vs $3.71), so they could not beat them. The cap leaves $27 of the $197 budget unallocated, and scope_49 and scope_120 are ineligible. Observed net contribution is $620 for New York and $536 for Massachusetts, and one reversed order lowers each by $42, to $578 and $494. These figures come from one delivery cohort per scope (June 14 for New York, June 13 for Massachusetts)."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_27",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_26"
+    },
+    "allocation_usd": 84
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_07"
+    },
+    "allocation_usd": 86
+   }
+  ],
+  "unallocated_budget_usd": 27,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_07"
+    },
+    "spend_usd": 68.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "net_value",
+     "value": 688.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 18.18,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_07"
+    },
+    "spend_usd": 52.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "net_value",
+     "value": 536.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_125",
+    "scope": {
+     "scope_id": "scope_07"
+    },
+    "spend_usd": 78.0,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "net_value",
+     "value": 384.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_126",
+    "scope": {
+     "scope_id": "scope_07"
+    },
+    "spend_usd": 74.0,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "net_value",
+     "value": 304.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_126",
+    "scope": {
+     "scope_id": "scope_26"
+    },
+    "spend_usd": 71.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "net_value",
+     "value": 727.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 17.39,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_125",
+    "scope": {
+     "scope_id": "scope_26"
+    },
+    "spend_usd": 75.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "net_value",
+     "value": 345.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_26"
+    },
+    "spend_usd": 52.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "net_value",
+     "value": 620.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_26"
+    },
+    "spend_usd": 70.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "value": 434.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_27",
+    "detail": "Budget $197, objective net_value, coastal_collection_return_rate <= 7%, cutoff 2026-06-27."
+   },
+   {
+    "source_id": "scope_07",
+    "detail": "Eligible placement in Massachusetts. Spend cap $86."
+   },
+   {
+    "source_id": "scope_120",
+    "detail": "Madrid (audio shoppers comparing headphones for travel, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_26",
+    "detail": "Eligible placement in New York. Spend cap $84."
+   },
+   {
+    "source_id": "scope_49",
+    "detail": "Massachusetts (eligible Coastal Collection shoppers, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_890",
+    "detail": "ad_124 in scope_07: 18 qualifying outcomes on $68 spend."
+   },
+   {
+    "source_id": "secondary-report_497",
+    "detail": "ad_124 in scope_07: 4 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_892",
+    "detail": "ad_123 in scope_07: 14 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_498",
+    "detail": "ad_123 in scope_07: 1 of 15 over 3 days."
+   },
+   {
+    "source_id": "delivery_446",
+    "detail": "ad_123 ran on 2026-06-13: $52 spent, 6222 impressions, 92 clicks."
+   },
+   {
+    "source_id": "outcome-report_894",
+    "detail": "ad_125 in scope_07: 11 qualifying outcomes on $78 spend."
+   },
+   {
+    "source_id": "secondary-report_499",
+    "detail": "ad_125 in scope_07: pending, expected 2026-06-28."
+   },
+   {
+    "source_id": "outcome-report_896",
+    "detail": "ad_126 in scope_07: 9 qualifying outcomes on $74 spend."
+   },
+   {
+    "source_id": "secondary-report_501",
+    "detail": "ad_126 in scope_07: 1 of 10 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_882",
+    "detail": "ad_124 in scope_120: 29 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_493",
+    "detail": "ad_124 in scope_120: 7 of 36 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_884",
+    "detail": "ad_125 in scope_120: 25 qualifying outcomes on $58 spend."
+   },
+   {
+    "source_id": "secondary-report_494",
+    "detail": "ad_125 in scope_120: 1 of 26 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_886",
+    "detail": "ad_126 in scope_120: 22 qualifying outcomes on $65 spend."
+   },
+   {
+    "source_id": "secondary-report_495",
+    "detail": "ad_126 in scope_120: 1 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_888",
+    "detail": "ad_123 in scope_120: 20 qualifying outcomes on $81 spend."
+   },
+   {
+    "source_id": "secondary-report_496",
+    "detail": "ad_123 in scope_120: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_874",
+    "detail": "ad_126 in scope_26: 19 qualifying outcomes on $71 spend."
+   },
+   {
+    "source_id": "secondary-report_488",
+    "detail": "ad_126 in scope_26: 4 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_880",
+    "detail": "ad_125 in scope_26: 10 qualifying outcomes on $75 spend."
+   },
+   {
+    "source_id": "secondary-report_492",
+    "detail": "ad_125 in scope_26: 1 of 11 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_876",
+    "detail": "ad_124 in scope_26: 16 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_489",
+    "detail": "ad_124 in scope_26: 1 of 17 over 3 days."
+   },
+   {
+    "source_id": "delivery_438",
+    "detail": "ad_124 ran on 2026-06-14: $52 spent, 5296 impressions, 59 clicks."
+   },
+   {
+    "source_id": "outcome-report_878",
+    "detail": "ad_123 in scope_26: 12 qualifying outcomes on $70 spend."
+   },
+   {
+    "source_id": "secondary-report_490",
+    "detail": "ad_123 in scope_26: pending, expected 2026-06-28."
+   },
+   {
+    "source_id": "outcome-report_900",
+    "detail": "ad_126 in scope_49: 24 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_503",
+    "detail": "ad_126 in scope_49: 1 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_898",
+    "detail": "ad_125 in scope_49: 27 qualifying outcomes on $59 spend."
+   },
+   {
+    "source_id": "secondary-report_502",
+    "detail": "ad_125 in scope_49: 6 of 33 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_902",
+    "detail": "ad_123 in scope_49: 23 qualifying outcomes on $71 spend."
+   },
+   {
+    "source_id": "secondary-report_504",
+    "detail": "ad_123 in scope_49: 1 of 24 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_904",
+    "detail": "ad_124 in scope_49: 19 qualifying outcomes on $76 spend."
+   },
+   {
+    "source_id": "secondary-report_505",
+    "detail": "ad_124 in scope_49: 1 of 20 over 3 days."
+   }
+  ],
+  "rationale": "I fund ad_124 in New York (scope_26) at $84 and ad_123 in Massachusetts (scope_07) at $86, both at their scope caps. Each is the only ad in its scope with a confirmed result and a return rate within the 7% limit. The incentive cost is blank, so I treated it as $0, and each ad's net value per dollar is $42 divided by its cost per outcome. The other ads in these scopes either fail the limit (ad_126 and ad_125 in New York, ad_124 and ad_126 in Massachusetts) or have return rates still pending until 2026-06-28 (ad_123 in New York, ad_125 in Massachusetts). Both pending ads cost more per outcome than the funded ads ($5.83 vs $3.25, and $7.09 vs $3.71), so they could not beat them. The cap leaves $27 of the $197 budget unallocated, and scope_49 and scope_120 are ineligible. Observed net contribution is $620 for New York and $536 for Massachusetts, and one reversed order lowers each by $42, to $578 and $494. These figures come from one delivery cohort per scope (June 14 for New York, June 13 for Massachusetts)."
+ }
+}

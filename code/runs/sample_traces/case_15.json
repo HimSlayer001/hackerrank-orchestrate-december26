@@ -1,0 +1,430 @@
+{
+ "case_id": "case_15",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated": 101.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_99",
+    "allocation_usd": 70
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "scope_99",
+    "detail": "The only bookable area B scope: eligible=1, en-US Android, max_spend_usd 70."
+   },
+   {
+    "source_id": "scope_58",
+    "detail": "The historic area B delivery (es-US Android) is flagged eligible=0 with no spend cap, so it cannot be funded even though ad_63 and ad_66 show about $2.04 and $2.08 per outcome there."
+   },
+   {
+    "source_id": "scope_73",
+    "detail": "Area A en-US iOS is eligible=1 but max_spend_usd is 0, so no money can be placed."
+   },
+   {
+    "source_id": "scope_39",
+    "detail": "Area A es-US iOS is flagged eligible=0."
+   },
+   {
+    "source_id": "delivery_246",
+    "detail": "ad_63 in scope_99: $62 spend, 18 eligible attributed first app opens ($3.44 each), rejection rate 1/25 = 4.0%, which meets the 5% limit."
+   },
+   {
+    "source_id": "delivery_247",
+    "detail": "ad_65 in scope_99: secondary result still pending until 2026-09-21. Its $4.00 cost per outcome is above ad_63's, so it could not beat the funded ad."
+   }
+  ],
+  "rationale": "I fund ad_63 in scope_99 (area B, en-US Android) with $70. It is the only area B audience that is both eligible and bookable, and the scope's $70 max_spend_usd binds. ad_63 has the lowest confirmed cost per outcome ($3.44) that meets the rejection limit (4.0% vs 5%); ad_66 (18.52%) and ad_64 (7.69%) fail it, and ad_65 is pending and costs more ($4.00). The historic area B delivery in scope_58 (es-US) and the area A es-US scope_39 are both flagged ineligible, so their stronger numbers cannot be used. Area A en-US (scope_73) is eligible but capped at $0, so it gets nothing. The remaining $101 stays unallocated because no other eligible scope has a cap; the plan would change only if a cap above $0 were published for scope_73 or scope_99 with a qualifying ad."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_15",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 101,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_65",
+    "scope": {
+     "scope_id": "scope_73"
+    },
+    "spend_usd": 68.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_73"
+    },
+    "spend_usd": 54.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 19.23,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_66",
+    "scope": {
+     "scope_id": "scope_73"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_73"
+    },
+    "spend_usd": 74.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_66",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "spend_usd": 79.0,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 18.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_65",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "spend_usd": 82.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "spend_usd": 62.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_session_eligibility_rejection_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_15",
+    "detail": "Budget $171, objective cost_per_outcome, first_session_eligibility_rejection_rate <= 5%, cutoff 2026-09-20."
+   },
+   {
+    "source_id": "scope_39",
+    "detail": "designated area A (eligible adult first-time app users, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_58",
+    "detail": "designated area B (eligible adult first-time app users, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_73",
+    "detail": "Eligible placement in designated area A. Spend cap $0."
+   },
+   {
+    "source_id": "scope_99",
+    "detail": "Eligible placement in designated area B. Spend cap $70."
+   },
+   {
+    "source_id": "outcome-report_488",
+    "detail": "ad_65 in scope_39: 23 qualifying outcomes on $82 spend."
+   },
+   {
+    "source_id": "secondary-report_272",
+    "detail": "ad_65 in scope_39: 1 of 24 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_482",
+    "detail": "ad_66 in scope_39: 32 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_269",
+    "detail": "ad_66 in scope_39: 8 of 40 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_484",
+    "detail": "ad_64 in scope_39: 29 qualifying outcomes on $51 spend."
+   },
+   {
+    "source_id": "secondary-report_270",
+    "detail": "ad_64 in scope_39: 1 of 30 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_486",
+    "detail": "ad_63 in scope_39: 24 qualifying outcomes on $78 spend."
+   },
+   {
+    "source_id": "secondary-report_271",
+    "detail": "ad_63 in scope_39: 1 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_498",
+    "detail": "ad_64 in scope_58: 30 qualifying outcomes on $61 spend."
+   },
+   {
+    "source_id": "secondary-report_278",
+    "detail": "ad_64 in scope_58: 7 of 37 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_500",
+    "detail": "ad_63 in scope_58: 28 qualifying outcomes on $57 spend."
+   },
+   {
+    "source_id": "secondary-report_279",
+    "detail": "ad_63 in scope_58: 1 of 29 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_502",
+    "detail": "ad_66 in scope_58: 25 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_280",
+    "detail": "ad_66 in scope_58: 1 of 26 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_504",
+    "detail": "ad_65 in scope_58: 22 qualifying outcomes on $67 spend."
+   },
+   {
+    "source_id": "secondary-report_281",
+    "detail": "ad_65 in scope_58: 1 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_476",
+    "detail": "ad_65 in scope_73: 19 qualifying outcomes on $68 spend."
+   },
+   {
+    "source_id": "secondary-report_265",
+    "detail": "ad_65 in scope_73: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_474",
+    "detail": "ad_64 in scope_73: 21 qualifying outcomes on $54 spend."
+   },
+   {
+    "source_id": "secondary-report_264",
+    "detail": "ad_64 in scope_73: 5 of 26 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_478",
+    "detail": "ad_66 in scope_73: 16 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_266",
+    "detail": "ad_66 in scope_73: pending, expected 2026-09-21."
+   },
+   {
+    "source_id": "outcome-report_480",
+    "detail": "ad_63 in scope_73: 12 qualifying outcomes on $74 spend."
+   },
+   {
+    "source_id": "secondary-report_268",
+    "detail": "ad_63 in scope_73: 1 of 13 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_490",
+    "detail": "ad_66 in scope_99: 22 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_273",
+    "detail": "ad_66 in scope_99: 5 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_494",
+    "detail": "ad_65 in scope_99: 16 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_275",
+    "detail": "ad_65 in scope_99: pending, expected 2026-09-21."
+   },
+   {
+    "source_id": "outcome-report_496",
+    "detail": "ad_64 in scope_99: 12 qualifying outcomes on $82 spend."
+   },
+   {
+    "source_id": "secondary-report_277",
+    "detail": "ad_64 in scope_99: 1 of 13 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_492",
+    "detail": "ad_63 in scope_99: 18 qualifying outcomes on $62 spend."
+   },
+   {
+    "source_id": "secondary-report_274",
+    "detail": "ad_63 in scope_99: 1 of 25 over 3 days."
+   },
+   {
+    "source_id": "delivery_246",
+    "detail": "ad_63 ran on 2026-09-09: $62 spent, 2946 impressions, 109 clicks."
+   },
+   {
+    "source_id": "delivery_247",
+    "detail": "ad_65 in scope_99: secondary result still pending until 2026-09-21. Its $4.00 cost per outcome is above ad_63's, so it could not beat the funded ad."
+   }
+  ],
+  "rationale": "I fund ad_63 in scope_99 (area B, en-US Android) with $70. It is the only area B audience that is both eligible and bookable, and the scope's $70 max_spend_usd binds. ad_63 has the lowest confirmed cost per outcome ($3.44) that meets the rejection limit (4.0% vs 5%); ad_66 (18.52%) and ad_64 (7.69%) fail it, and ad_65 is pending and costs more ($4.00). The historic area B delivery in scope_58 (es-US) and the area A es-US scope_39 are both flagged ineligible, so their stronger numbers cannot be used. Area A en-US (scope_73) is eligible but capped at $0, so it gets nothing. The remaining $101 stays unallocated because no other eligible scope has a cap; the plan would change only if a cap above $0 were published for scope_73 or scope_99 with a qualifying ad."
+ }
+}

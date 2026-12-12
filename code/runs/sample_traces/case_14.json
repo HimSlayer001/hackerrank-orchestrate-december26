@@ -1,0 +1,515 @@
+{
+ "case_id": "case_14",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_59",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_60",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "allocation_usd": 88
+   }
+  ],
+  "unallocated": 3.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_60",
+    "scope_id": "scope_14",
+    "allocation_usd": 88
+   },
+   {
+    "ad_variant_id": "ad_59",
+    "scope_id": "scope_57",
+    "allocation_usd": 69
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_464",
+    "detail": "ad_60 had the most confirmed two-channel publishes (29) in any Pacific cell (scope_108), but its success rate is 29/36 = 80.56%, below the 89% floor (secondary-report_259). scope_108 is also ineligible."
+   },
+   {
+    "source_id": "outcome-report_454",
+    "detail": "In the eligible Pacific scope_57, ad_58 has the most confirmed publishes (20), but its 20/25 = 80% rate (secondary-report_253) fails the floor."
+   },
+   {
+    "source_id": "secondary-report_244",
+    "detail": "ad_59 in scope_14 has a pending success-rate denominator (13) that settles 2026-04-02, so it gets no funds yet."
+   }
+  ],
+  "rationale": "The Pacific promo with the most confirmed two-channel publishes is ad_60 in scope_108 (29), but it fails the 89% floor at 80.56% and that scope is ineligible, so it does not qualify. In the eligible Pacific scope_57, ad_58 has the most publishes (20) but its 80% rate also fails. I funded ad_60 in Eastern scope_14 ($88, the scope cap; $4.31 per outcome, 94.12% rate) and ad_59 in Pacific scope_57 ($69, the scope cap; $4.29 per outcome, 94.44% rate), leaving $3 unallocated because both caps bind. scope_37 and scope_108 are ineligible. The other ads either fail the floor (ad_58, ad_61) or have a pending secondary result (ad_59 in scope_14 at $4.25, which is slightly cheaper than ad_60 and worth revisiting after 2026-04-02; ad_62 in scope_57 at $5.64, which cannot beat ad_59)."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_14",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_60",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "allocation_usd": 88
+   },
+   {
+    "ad_variant_id": "ad_59",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "allocation_usd": 69
+   }
+  ],
+  "unallocated_budget_usd": 3,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_62",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "spend_usd": 55.0,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 90.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_59",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "spend_usd": 51.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 89.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "spend_usd": 54.0,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 87.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "spend_usd": 55.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 82.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_60",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "spend_usd": 69.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 94.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_59",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 94.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_60",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "spend_usd": 77.0,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 91.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "spend_usd": 62.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 80.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_62",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "spend_usd": 79.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 89.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "spend_usd": 62.0,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publish_success_rate",
+     "value": 87.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 89.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_14",
+    "detail": "Budget $160, objective cost_per_outcome, two_channel_publish_success_rate >= 89%, cutoff 2026-04-01."
+   },
+   {
+    "source_id": "scope_108",
+    "detail": "US Pacific (marketing workspaces with one connected publishing channel, workspace_prompt) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_14",
+    "detail": "Eligible placement in US Eastern. Spend cap $88."
+   },
+   {
+    "source_id": "scope_37",
+    "detail": "US Eastern (experienced marketing workspaces that have published to both channels, workspace_prompt) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_57",
+    "detail": "Eligible placement in US Pacific. Spend cap $69."
+   },
+   {
+    "source_id": "outcome-report_468",
+    "detail": "ad_62 in scope_108: 22 qualifying outcomes on $59 spend."
+   },
+   {
+    "source_id": "secondary-report_261",
+    "detail": "ad_62 in scope_108: 22 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_470",
+    "detail": "ad_59 in scope_108: 21 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_262",
+    "detail": "ad_59 in scope_108: 21 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_472",
+    "detail": "ad_58 in scope_108: 18 qualifying outcomes on $69 spend."
+   },
+   {
+    "source_id": "secondary-report_263",
+    "detail": "ad_58 in scope_108: 18 of 19 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_464",
+    "detail": "ad_60 in scope_108: 29 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_259",
+    "detail": "ad_60 in scope_108: 29 of 36 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_466",
+    "detail": "ad_61 in scope_108: 25 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_260",
+    "detail": "ad_61 in scope_108: 25 of 26 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_440",
+    "detail": "ad_62 in scope_14: 9 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_246",
+    "detail": "ad_62 in scope_14: 9 of 10 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_438",
+    "detail": "ad_59 in scope_14: 12 qualifying outcomes on $51 spend."
+   },
+   {
+    "source_id": "secondary-report_244",
+    "detail": "ad_59 in scope_14: pending, expected 2026-04-02."
+   },
+   {
+    "source_id": "outcome-report_442",
+    "detail": "ad_61 in scope_14: 7 qualifying outcomes on $54 spend."
+   },
+   {
+    "source_id": "secondary-report_247",
+    "detail": "ad_61 in scope_14: 7 of 8 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_434",
+    "detail": "ad_58 in scope_14: 19 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_242",
+    "detail": "ad_58 in scope_14: 19 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_436",
+    "detail": "ad_60 in scope_14: 16 qualifying outcomes on $69 spend."
+   },
+   {
+    "source_id": "secondary-report_243",
+    "detail": "ad_60 in scope_14: 16 of 17 over 3 days."
+   },
+   {
+    "source_id": "delivery_218",
+    "detail": "ad_60 ran on 2026-03-21: $69 spent, 8854 impressions, 134 clicks."
+   },
+   {
+    "source_id": "outcome-report_448",
+    "detail": "ad_62 in scope_37: 23 qualifying outcomes on $63 spend."
+   },
+   {
+    "source_id": "secondary-report_250",
+    "detail": "ad_62 in scope_37: 23 of 24 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_452",
+    "detail": "ad_60 in scope_37: 16 qualifying outcomes on $67 spend."
+   },
+   {
+    "source_id": "secondary-report_252",
+    "detail": "ad_60 in scope_37: 16 of 17 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_444",
+    "detail": "ad_61 in scope_37: 29 qualifying outcomes on $63 spend."
+   },
+   {
+    "source_id": "secondary-report_248",
+    "detail": "ad_61 in scope_37: 29 of 36 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_446",
+    "detail": "ad_58 in scope_37: 26 qualifying outcomes on $70 spend."
+   },
+   {
+    "source_id": "secondary-report_249",
+    "detail": "ad_58 in scope_37: 26 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_450",
+    "detail": "ad_59 in scope_37: 20 qualifying outcomes on $75 spend."
+   },
+   {
+    "source_id": "secondary-report_251",
+    "detail": "ad_59 in scope_37: 20 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_456",
+    "detail": "ad_59 in scope_57: 17 qualifying outcomes on $73 spend."
+   },
+   {
+    "source_id": "secondary-report_254",
+    "detail": "ad_59 in scope_57: 17 of 18 over 3 days."
+   },
+   {
+    "source_id": "delivery_228",
+    "detail": "ad_59 ran on 2026-03-19: $73 spent, 9048 impressions, 140 clicks."
+   },
+   {
+    "source_id": "outcome-report_460",
+    "detail": "ad_60 in scope_57: 11 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_257",
+    "detail": "ad_60 in scope_57: 11 of 12 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_454",
+    "detail": "ad_58 in scope_57: 20 qualifying outcomes on $62 spend."
+   },
+   {
+    "source_id": "secondary-report_253",
+    "detail": "ad_58 in scope_57: 20 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_458",
+    "detail": "ad_62 in scope_57: 14 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_255",
+    "detail": "ad_62 in scope_57: pending, expected 2026-04-02."
+   },
+   {
+    "source_id": "outcome-report_462",
+    "detail": "ad_61 in scope_57: 7 qualifying outcomes on $62 spend."
+   },
+   {
+    "source_id": "secondary-report_258",
+    "detail": "ad_61 in scope_57: 7 of 8 over 3 days."
+   }
+  ],
+  "rationale": "The Pacific promo with the most confirmed two-channel publishes is ad_60 in scope_108 (29), but it fails the 89% floor at 80.56% and that scope is ineligible, so it does not qualify. In the eligible Pacific scope_57, ad_58 has the most publishes (20) but its 80% rate also fails. I funded ad_60 in Eastern scope_14 ($88, the scope cap; $4.31 per outcome, 94.12% rate) and ad_59 in Pacific scope_57 ($69, the scope cap; $4.29 per outcome, 94.44% rate), leaving $3 unallocated because both caps bind. scope_37 and scope_108 are ineligible. The other ads either fail the floor (ad_58, ad_61) or have a pending secondary result (ad_59 in scope_14 at $4.25, which is slightly cheaper than ad_60 and worth revisiting after 2026-04-02; ad_62 in scope_57 at $5.64, which cannot beat ad_59)."
+ }
+}

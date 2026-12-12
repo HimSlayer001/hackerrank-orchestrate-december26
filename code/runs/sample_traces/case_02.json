@@ -1,0 +1,531 @@
+{
+ "case_id": "case_02",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_54"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_04",
+    "scope": {
+     "scope_id": "scope_40"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 17.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope_id": "scope_54",
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_04",
+    "scope_id": "scope_40",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_20",
+    "detail": "The 30 Chicago kit requests match ad_03 in scope_35 (outcome-report_40, 30 confirmed requests, $63 spend). That scope has eligible=0 (age band 18–24), so it cannot be booked."
+   },
+   {
+    "source_id": "scope_40",
+    "detail": "The only eligible Chicago scope (age band 18+, cap $77). Its confirmed ad_04 cell has a $3.95 cost per outcome and a 5.0% rejection rate."
+   },
+   {
+    "source_id": "secondary-report_18",
+    "detail": "ad_04 in scope_40: 1 rejection of 20 requests (5.0%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_12",
+    "detail": "ad_05 in scope_54: 19 confirmed requests on $52, a $2.74 cost per outcome."
+   },
+   {
+    "source_id": "secondary-report_07",
+    "detail": "ad_05 in scope_54: 1 rejection of 20 requests (5.0%), within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_17",
+    "detail": "ad_05 in scope_40: 5 rejections of 25 (20%), over the limit, so it is not funded in Chicago despite its $3.60 cost per outcome."
+   }
+  ],
+  "rationale": "I funded ad_05 in New York scope_54 ($77, $2.74 per outcome, 5.0% rejection) and ad_04 in Chicago scope_40 ($77, $3.95 per outcome, 5.0% rejection). Each allocation sits at its scope's $77 cap, which binds, so $17 of the $171 stays unallocated. The 30 Chicago requests came from delivery_20 (ad_03 in scope_35, an 18–24 audience), and that scope is flagged ineligible and cannot be booked. Chicago's cheapest cells are in scope_35 (for example ad_03 at $2.10), so picking by city name alone would send money to an unbookable audience. In scope_40, ad_05 fails the 8% rejection limit at 20%, ad_03 fails at 9.09%, ad_01 is funded-eligible but costs more at $4.77, and ad_02's rejection rate is pending until 2026-01-18. ad_02 in scope_40 would cost $5.12 per outcome, above ad_04's $3.95, so it would not beat the funded ad. In New York, ad_02 and ad_01 fail the limit, ad_03 costs more at $5.00, and ad_04 is pending until 2026-01-18 at $5.12, so it cannot beat ad_05. This matches the baseline plan, and nothing in the question or the limits gives a reason to change it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_02",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_54"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_04",
+    "scope": {
+     "scope_id": "scope_40"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 17,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_40"
+    },
+    "spend_usd": 62.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_03",
+    "scope": {
+     "scope_id": "scope_40"
+    },
+    "spend_usd": 58.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_02",
+    "scope": {
+     "scope_id": "scope_40"
+    },
+    "spend_usd": 82.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_40"
+    },
+    "spend_usd": 72.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_04",
+    "scope": {
+     "scope_id": "scope_40"
+    },
+    "spend_usd": 75.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_03",
+    "scope": {
+     "scope_id": "scope_54"
+    },
+    "spend_usd": 65.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_02",
+    "scope": {
+     "scope_id": "scope_54"
+    },
+    "spend_usd": 68.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": 19.23,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_54"
+    },
+    "spend_usd": 52.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_04",
+    "scope": {
+     "scope_id": "scope_54"
+    },
+    "spend_usd": 82.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_54"
+    },
+    "spend_usd": 79.0,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_request_rejection_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_02",
+    "detail": "Budget $171, objective cost_per_outcome, kit_request_rejection_rate <= 8%, cutoff 2026-01-17."
+   },
+   {
+    "source_id": "scope_35",
+    "detail": "Chicago (eligible dresser owners, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_40",
+    "detail": "Eligible placement in Chicago. Spend cap $77."
+   },
+   {
+    "source_id": "scope_54",
+    "detail": "Eligible placement in New York City. Spend cap $77."
+   },
+   {
+    "source_id": "scope_64",
+    "detail": "Stockholm (apartment residents researching furniture installation, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_40",
+    "detail": "ad_03 in scope_35: 30 qualifying outcomes on $63 spend."
+   },
+   {
+    "source_id": "secondary-report_23",
+    "detail": "ad_03 in scope_35: 7 of 37 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_44",
+    "detail": "ad_05 in scope_35: 24 qualifying outcomes on $68 spend."
+   },
+   {
+    "source_id": "secondary-report_25",
+    "detail": "ad_05 in scope_35: 1 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_46",
+    "detail": "ad_01 in scope_35: 21 qualifying outcomes on $68 spend."
+   },
+   {
+    "source_id": "secondary-report_26",
+    "detail": "ad_01 in scope_35: 1 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_48",
+    "detail": "ad_04 in scope_35: 19 qualifying outcomes on $59 spend."
+   },
+   {
+    "source_id": "secondary-report_27",
+    "detail": "ad_04 in scope_35: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_42",
+    "detail": "ad_02 in scope_35: 27 qualifying outcomes on $75 spend."
+   },
+   {
+    "source_id": "secondary-report_24",
+    "detail": "ad_02 in scope_35: 1 of 28 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_36",
+    "detail": "ad_01 in scope_40: 13 qualifying outcomes on $62 spend."
+   },
+   {
+    "source_id": "secondary-report_21",
+    "detail": "ad_01 in scope_40: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_38",
+    "detail": "ad_03 in scope_40: 10 qualifying outcomes on $58 spend."
+   },
+   {
+    "source_id": "secondary-report_22",
+    "detail": "ad_03 in scope_40: 1 of 11 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_34",
+    "detail": "ad_02 in scope_40: 16 qualifying outcomes on $82 spend."
+   },
+   {
+    "source_id": "secondary-report_19",
+    "detail": "ad_02 in scope_40: pending, expected 2026-01-18."
+   },
+   {
+    "source_id": "outcome-report_30",
+    "detail": "ad_05 in scope_40: 20 qualifying outcomes on $72 spend."
+   },
+   {
+    "source_id": "secondary-report_17",
+    "detail": "ad_05 in scope_40: 5 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_32",
+    "detail": "ad_04 in scope_40: 19 qualifying outcomes on $75 spend."
+   },
+   {
+    "source_id": "secondary-report_18",
+    "detail": "ad_04 in scope_40: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "delivery_16",
+    "detail": "ad_04 ran on 2026-01-06: $75 spent, 8601 impressions, 98 clicks."
+   },
+   {
+    "source_id": "outcome-report_16",
+    "detail": "ad_03 in scope_54: 13 qualifying outcomes on $65 spend."
+   },
+   {
+    "source_id": "secondary-report_10",
+    "detail": "ad_03 in scope_54: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_10",
+    "detail": "ad_02 in scope_54: 21 qualifying outcomes on $68 spend."
+   },
+   {
+    "source_id": "secondary-report_06",
+    "detail": "ad_02 in scope_54: 5 of 26 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_12",
+    "detail": "ad_05 in scope_54: 19 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_07",
+    "detail": "ad_05 in scope_54: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "delivery_06",
+    "detail": "ad_05 ran on 2026-01-06: $52 spent, 5020 impressions, 129 clicks."
+   },
+   {
+    "source_id": "outcome-report_14",
+    "detail": "ad_04 in scope_54: 16 qualifying outcomes on $82 spend."
+   },
+   {
+    "source_id": "secondary-report_08",
+    "detail": "ad_04 in scope_54: pending, expected 2026-01-18."
+   },
+   {
+    "source_id": "outcome-report_18",
+    "detail": "ad_01 in scope_54: 8 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_11",
+    "detail": "ad_01 in scope_54: 1 of 9 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_24",
+    "detail": "ad_02 in scope_64: 26 qualifying outcomes on $53 spend."
+   },
+   {
+    "source_id": "secondary-report_14",
+    "detail": "ad_02 in scope_64: 1 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_26",
+    "detail": "ad_04 in scope_64: 23 qualifying outcomes on $60 spend."
+   },
+   {
+    "source_id": "secondary-report_15",
+    "detail": "ad_04 in scope_64: 1 of 24 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_20",
+    "detail": "ad_01 in scope_64: 30 qualifying outcomes on $70 spend."
+   },
+   {
+    "source_id": "secondary-report_12",
+    "detail": "ad_01 in scope_64: 7 of 37 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_22",
+    "detail": "ad_05 in scope_64: 27 qualifying outcomes on $57 spend."
+   },
+   {
+    "source_id": "secondary-report_13",
+    "detail": "ad_05 in scope_64: 1 of 28 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_28",
+    "detail": "ad_03 in scope_64: 19 qualifying outcomes on $50 spend."
+   },
+   {
+    "source_id": "secondary-report_16",
+    "detail": "ad_03 in scope_64: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "delivery_20",
+    "detail": "The 30 Chicago kit requests match ad_03 in scope_35 (outcome-report_40, 30 confirmed requests, $63 spend). That scope has eligible=0 (age band 18–24), so it cannot be booked."
+   }
+  ],
+  "rationale": "I funded ad_05 in New York scope_54 ($77, $2.74 per outcome, 5.0% rejection) and ad_04 in Chicago scope_40 ($77, $3.95 per outcome, 5.0% rejection). Each allocation sits at its scope's $77 cap, which binds, so $17 of the $171 stays unallocated. The 30 Chicago requests came from delivery_20 (ad_03 in scope_35, an 18–24 audience), and that scope is flagged ineligible and cannot be booked. Chicago's cheapest cells are in scope_35 (for example ad_03 at $2.10), so picking by city name alone would send money to an unbookable audience. In scope_40, ad_05 fails the 8% rejection limit at 20%, ad_03 fails at 9.09%, ad_01 is funded-eligible but costs more at $4.77, and ad_02's rejection rate is pending until 2026-01-18. ad_02 in scope_40 would cost $5.12 per outcome, above ad_04's $3.95, so it would not beat the funded ad. In New York, ad_02 and ad_01 fail the limit, ad_03 costs more at $5.00, and ad_04 is pending until 2026-01-18 at $5.12, so it cannot beat ad_05. This matches the baseline plan, and nothing in the question or the limits gives a reason to change it."
+ }
+}

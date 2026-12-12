@@ -2,17 +2,23 @@
 import csv
 import re
 import sqlite3
+import threading
 from functools import lru_cache
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "dataset"
 
 
-@lru_cache(None)
+_local = threading.local()
+
+
 def _db(name):
-    c = sqlite3.connect(DATA / f"{name}.sqlite", check_same_thread=False)
-    c.row_factory = sqlite3.Row
-    return c
+    """One read-only connection per thread and database (sqlite connections are not thread-safe)."""
+    conns = _local.__dict__.setdefault("conns", {})
+    if name not in conns:
+        conns[name] = sqlite3.connect(f"file:{DATA / name}.sqlite?mode=ro", uri=True)
+        conns[name].row_factory = sqlite3.Row
+    return conns[name]
 
 
 def q(db, sql, args=()):

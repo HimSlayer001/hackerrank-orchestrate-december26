@@ -1,0 +1,441 @@
+{
+ "case_id": "case_21",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_68"
+    },
+    "allocation_usd": 99
+   },
+   {
+    "ad_variant_id": "ad_94",
+    "scope": {
+     "scope_id": "scope_08"
+    },
+    "allocation_usd": 55
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope_id": "scope_68",
+    "allocation_usd": 99
+   },
+   {
+    "ad_variant_id": "ad_94",
+    "scope_id": "scope_08",
+    "allocation_usd": 55
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_377",
+    "detail": "ad_92 in California (scope_68): 1 return out of 17 orders = 5.88%, which leaves a cushion of 4.12 percentage points under the 10% ceiling."
+   },
+   {
+    "source_id": "outcome-report_676",
+    "detail": "ad_92 in California: 16 retained eligible orders on $63 spend, $3.94 per retained order."
+   },
+   {
+    "source_id": "secondary-report_386",
+    "detail": "ad_94 in New York (scope_08): 1 return out of 18 orders = 5.56%, which leaves a cushion of 4.44 percentage points under the 10% ceiling."
+   },
+   {
+    "source_id": "outcome-report_692",
+    "detail": "ad_94 in New York: 17 retained eligible orders on $80 spend, $4.71 per retained order."
+   }
+  ],
+  "rationale": "Fund ad_92 in California (scope_68) with $99 and ad_94 in New York (scope_08) with $55, which uses the full $154 budget and keeps the baseline plan. California is capped at $99, so the remaining $55 goes to New York, which has $16 of its $71 cap unused. ad_92 in California has the lowest cost per retained order ($3.94) among ads that meet the return limit, with a 5.88% return rate (1/17) and a cushion of 4.12 percentage points. ad_94 in New York is the cheapest passing ad there ($4.71) at 5.56% (1/18), a cushion of 4.44 points. ad_96 in California (3.33, 18.18% returns) and ad_93 in New York (4.21, 17.39% returns) fail the 10% ceiling, and ad_93 in California and ad_96 in New York have returns pending until 2026-10-01. Neither pending ad could beat the funded ad on cost (4.50 vs 3.94 and 5.92 vs 4.71). Mexico and Brazil scopes are ineligible, and the New Balance peer ads are not Nike evidence. The cushions rest on very small return samples (17 and 18 orders) with a 7-day window, so a single extra return would cut each cushion by roughly 5.5 to 5.9 points."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_21",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_68"
+    },
+    "allocation_usd": 99
+   },
+   {
+    "ad_variant_id": "ad_94",
+    "scope": {
+     "scope_id": "scope_08"
+    },
+    "allocation_usd": 55
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_08"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "air_monarch_return_rate",
+     "value": 17.39,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_08"
+    },
+    "spend_usd": 55.0,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "air_monarch_return_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_94",
+    "scope": {
+     "scope_id": "scope_08"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "air_monarch_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_96",
+    "scope": {
+     "scope_id": "scope_08"
+    },
+    "spend_usd": 77.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "air_monarch_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_68"
+    },
+    "spend_usd": 63.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "air_monarch_return_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_96",
+    "scope": {
+     "scope_id": "scope_68"
+    },
+    "spend_usd": 60.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "air_monarch_return_rate",
+     "value": 18.18,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_68"
+    },
+    "spend_usd": 63.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "air_monarch_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_94",
+    "scope": {
+     "scope_id": "scope_68"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "air_monarch_return_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_21",
+    "detail": "Budget $154, objective cost_per_outcome, air_monarch_return_rate <= 10%, cutoff 2026-09-30."
+   },
+   {
+    "source_id": "scope_08",
+    "detail": "Eligible placement in New York. Spend cap $71."
+   },
+   {
+    "source_id": "scope_68",
+    "detail": "Eligible placement in California. Spend cap $99."
+   },
+   {
+    "source_id": "scope_89",
+    "detail": "Guadalajara (gym members and recreational sports shoppers, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_97",
+    "detail": "São Paulo (shoppers looking for sneakers for everyday wear, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_690",
+    "detail": "ad_93 in scope_08: 19 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_385",
+    "detail": "ad_93 in scope_08: 4 of 23 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_696",
+    "detail": "ad_92 in scope_08: 9 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_389",
+    "detail": "ad_92 in scope_08: 1 of 10 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_692",
+    "detail": "ad_94 in scope_08: 17 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_386",
+    "detail": "ad_94 in scope_08: 1 of 18 over 7 days."
+   },
+   {
+    "source_id": "delivery_346",
+    "detail": "ad_94 ran on 2026-09-18: $80 spent, 6497 impressions, 140 clicks."
+   },
+   {
+    "source_id": "outcome-report_694",
+    "detail": "ad_96 in scope_08: 13 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_387",
+    "detail": "ad_96 in scope_08: pending, expected 2026-10-01."
+   },
+   {
+    "source_id": "outcome-report_676",
+    "detail": "ad_92 in scope_68: 16 qualifying outcomes on $63 spend."
+   },
+   {
+    "source_id": "secondary-report_377",
+    "detail": "ad_92 in scope_68: 1 of 17 over 7 days."
+   },
+   {
+    "source_id": "delivery_338",
+    "detail": "ad_92 ran on 2026-09-16: $63 spent, 8260 impressions, 129 clicks."
+   },
+   {
+    "source_id": "outcome-report_674",
+    "detail": "ad_96 in scope_68: 18 qualifying outcomes on $60 spend."
+   },
+   {
+    "source_id": "secondary-report_376",
+    "detail": "ad_96 in scope_68: 4 of 22 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_678",
+    "detail": "ad_93 in scope_68: 14 qualifying outcomes on $63 spend."
+   },
+   {
+    "source_id": "secondary-report_378",
+    "detail": "ad_93 in scope_68: pending, expected 2026-10-01."
+   },
+   {
+    "source_id": "outcome-report_680",
+    "detail": "ad_94 in scope_68: 11 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_380",
+    "detail": "ad_94 in scope_68: 1 of 12 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_702",
+    "detail": "ad_93 in scope_89: 22 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_392",
+    "detail": "ad_93 in scope_89: 1 of 23 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_704",
+    "detail": "ad_94 in scope_89: 21 qualifying outcomes on $63 spend."
+   },
+   {
+    "source_id": "secondary-report_393",
+    "detail": "ad_94 in scope_89: 1 of 22 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_698",
+    "detail": "ad_92 in scope_89: 30 qualifying outcomes on $50 spend."
+   },
+   {
+    "source_id": "secondary-report_390",
+    "detail": "ad_92 in scope_89: 7 of 37 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_700",
+    "detail": "ad_96 in scope_89: 27 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_391",
+    "detail": "ad_96 in scope_89: 1 of 28 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_682",
+    "detail": "ad_96 in scope_97: 30 qualifying outcomes on $72 spend."
+   },
+   {
+    "source_id": "secondary-report_381",
+    "detail": "ad_96 in scope_97: 7 of 37 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_688",
+    "detail": "ad_94 in scope_97: 20 qualifying outcomes on $57 spend."
+   },
+   {
+    "source_id": "secondary-report_384",
+    "detail": "ad_94 in scope_97: 1 of 21 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_684",
+    "detail": "ad_93 in scope_97: 25 qualifying outcomes on $56 spend."
+   },
+   {
+    "source_id": "secondary-report_382",
+    "detail": "ad_93 in scope_97: 1 of 26 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_686",
+    "detail": "ad_92 in scope_97: 23 qualifying outcomes on $51 spend."
+   },
+   {
+    "source_id": "secondary-report_383",
+    "detail": "ad_92 in scope_97: 1 of 24 over 7 days."
+   }
+  ],
+  "rationale": "Fund ad_92 in California (scope_68) with $99 and ad_94 in New York (scope_08) with $55, which uses the full $154 budget and keeps the baseline plan. California is capped at $99, so the remaining $55 goes to New York, which has $16 of its $71 cap unused. ad_92 in California has the lowest cost per retained order ($3.94) among ads that meet the return limit, with a 5.88% return rate (1/17) and a cushion of 4.12 percentage points. ad_94 in New York is the cheapest passing ad there ($4.71) at 5.56% (1/18), a cushion of 4.44 points. ad_96 in California (3.33, 18.18% returns) and ad_93 in New York (4.21, 17.39% returns) fail the 10% ceiling, and ad_93 in California and ad_96 in New York have returns pending until 2026-10-01. Neither pending ad could beat the funded ad on cost (4.50 vs 3.94 and 5.92 vs 4.71). Mexico and Brazil scopes are ineligible, and the New Balance peer ads are not Nike evidence. The cushions rest on very small return samples (17 and 18 orders) with a 7-day window, so a single extra return would cut each cushion by roughly 5.5 to 5.9 points."
+ }
+}

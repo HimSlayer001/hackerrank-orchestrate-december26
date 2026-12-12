@@ -1,0 +1,214 @@
+{
+ "case_id": "case_636",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_327"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated": 60.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_327",
+    "allocation_usd": 90
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "With verification sentence",
+     "Without verification sentence"
+    ],
+    "varied": [
+     "Ad copy sentence about verification: 'Run the assigned steps and check the result in your practice organization.' (present vs removed)"
+    ],
+    "held_fixed": [
+     "Video media (automate-release-notes, 12s)",
+     "Rest of the ad copy",
+     "CTA Download",
+     "Scope_327 (US Northeast, Facebook feed, iOS mobile, en-US, 18+)",
+     "Budget per arm $25",
+     "Delivery window and 6-day measurement window"
+    ],
+    "decision_rule": "Switch the copy only if the arm with the verification sentence has a lower cost per first verified assigned workflow after install than the arm without it AND its workflow_verification_failure_rate is <= 6%. Otherwise keep the current ad_139 copy. Both arms need confirmed primary and secondary results before the decision.",
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 60,
+    "fits_budget": true,
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_69",
+    "detail": "Signed Northeast rollout clearance capping ad_139 in scope_327 at $90, effective 2026-11-22."
+   },
+   {
+    "source_id": "outcome-report_1620",
+    "detail": "ad_139: 19 confirmed first verified workflows on $80 spend, $4.21 per outcome."
+   },
+   {
+    "source_id": "secondary-report_879",
+    "detail": "ad_139: 1 of 20 failed verification (5.0%), within the 6% limit."
+   },
+   {
+    "source_id": "secondary-report_880",
+    "detail": "ad_142: 2 of 24 failed verification (8.33%), above the 6% limit, so it gets no funding."
+   },
+   {
+    "source_id": "outcome-report_1622",
+    "detail": "ad_142 has the lower cost per outcome ($3.64, 22 outcomes on $80), but it fails the secondary limit."
+   }
+  ],
+  "rationale": "ad_139 is funded at $90 in scope_327, the signed Northeast rollout cap (ad-limit_69). It has 19 confirmed verified workflows at $4.21 each and a 5.0% failure rate, which meets the 6% limit. ad_142 is cheaper ($3.64) but fails the limit at 8.33%, so it gets nothing. Of the $150 budget, $60 stays unallocated. The two $25 test arms use $50, leaving $10 of room above the experiment's minimum. The test is not run before the 2026-11-25 deadline, since earlier deliveries took about 6 days to report. The existing ad_139 vs ad_142 results differ in the whole copy, so they cannot credit the verification sentence, and the plan does not depend on the test."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_636",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_327"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_327"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_142",
+    "scope": {
+     "scope_id": "scope_327"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "With verification sentence",
+     "Without verification sentence"
+    ],
+    "varied": [
+     "Ad copy sentence about verification: 'Run the assigned steps and check the result in your practice organization.' (present vs removed)"
+    ],
+    "held_fixed": [
+     "Video media (automate-release-notes, 12s)",
+     "Rest of the ad copy",
+     "CTA Download",
+     "Scope_327 (US Northeast, Facebook feed, iOS mobile, en-US, 18+)",
+     "Budget per arm $25",
+     "Delivery window and 6-day measurement window"
+    ],
+    "decision_rule": "Switch the copy only if the arm with the verification sentence has a lower cost per first verified assigned workflow after install than the arm without it AND its workflow_verification_failure_rate is <= 6%. Otherwise keep the current ad_139 copy. Both arms need confirmed primary and secondary results before the decision.",
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 60,
+    "fits_budget": true,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_636",
+    "detail": "Budget $150, objective cost_per_outcome, workflow_verification_failure_rate <= 6%, cutoff 2026-11-22."
+   },
+   {
+    "source_id": "scope_327",
+    "detail": "Eligible placement in Northeast. Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_1620",
+    "detail": "ad_139 in scope_327: 19 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_879",
+    "detail": "ad_139 in scope_327: 1 of 20 over 6 days."
+   },
+   {
+    "source_id": "delivery_810",
+    "detail": "ad_139 ran on 2026-11-13: $80 spent, 6200 impressions, 176 clicks."
+   },
+   {
+    "source_id": "outcome-report_1622",
+    "detail": "ad_142 in scope_327: 22 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_880",
+    "detail": "ad_142 in scope_327: 2 of 24 over 6 days."
+   },
+   {
+    "source_id": "ad-limit_69",
+    "detail": "ad_139 in scope_327: max $90. Signed Northeast rollout clearance for the workflow-led ad."
+   }
+  ],
+  "rationale": "ad_139 is funded at $90 in scope_327, the signed Northeast rollout cap (ad-limit_69). It has 19 confirmed verified workflows at $4.21 each and a 5.0% failure rate, which meets the 6% limit. ad_142 is cheaper ($3.64) but fails the limit at 8.33%, so it gets nothing. Of the $150 budget, $60 stays unallocated. The two $25 test arms use $50, leaving $10 of room above the experiment's minimum. The test is not run before the 2026-11-25 deadline, since earlier deliveries took about 6 days to report. The existing ad_139 vs ad_142 results differ in the whole copy, so they cannot credit the verification sentence, and the plan does not depend on the test."
+ }
+}

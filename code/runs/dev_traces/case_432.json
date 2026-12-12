@@ -1,0 +1,180 @@
+{
+ "case_id": "case_432",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated": 68.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_552",
+    "allocation_usd": 67
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2411",
+    "detail": "ad_21 in scope_552 has a null confirmed-claim count with qualification review open until 2026-12-12. The cohort is pending, not a settled zero."
+   },
+   {
+    "source_id": "outcome-report_2415",
+    "detail": "The dashboard display count of 0 is a placeholder. The signed qualifying outcome report controls the decision, so it does not make the count a settled zero."
+   },
+   {
+    "source_id": "outcome-report_2410",
+    "detail": "ad_23 in scope_552 has 50 confirmed claims on $406.60 spend, or $8.13 per claim."
+   },
+   {
+    "source_id": "secondary-report_1224",
+    "detail": "ad_23 has a rejected eligible-area claim rate of 30/495 = 6.06%, within the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_112",
+    "detail": "The latest ad limit caps ad_23 in scope_552 at $67, effective 2026-12-08."
+   }
+  ],
+  "rationale": "Fund ad_23 in scope_552 at $67. It is the only ad with a confirmed result: 50 claims at $8.13 each, with a 6.06% rejection rate against the 8% limit. The $67 ad limit binds, so the remaining $68 stays unallocated. scope_553 gets nothing because it is flagged ineligible, even though ad_21 there has confirmed claims (10, at $17.12 each). ad_21 in scope_552 is pending, since the qualification review stays open until 2026-12-12 and the 0 on the dashboard is only a placeholder. The follow-up test for ad_21 is therefore not proposed, because the account note requires a settled count of zero. Revisit once the signed report arrives: a settled zero would trigger the creative test, and a positive count at a lower cost per claim than $8.13 could change the funding."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_432",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 342.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 406.6,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_432",
+    "detail": "Budget $135, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-09."
+   },
+   {
+    "source_id": "scope_552",
+    "detail": "Eligible placement in Greater London."
+   },
+   {
+    "source_id": "scope_553",
+    "detail": "West Midlands (Gift shoppers who opened the Secret Santa poster map, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2411",
+    "detail": "ad_21 in scope_552: outcome count pending until 2026-12-12."
+   },
+   {
+    "source_id": "secondary-report_1223",
+    "detail": "ad_21 in scope_552: 40 of 670 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2410",
+    "detail": "ad_23 in scope_552: 50 qualifying outcomes on $406.6 spend."
+   },
+   {
+    "source_id": "secondary-report_1224",
+    "detail": "ad_23 in scope_552: 30 of 495 over 3 days."
+   },
+   {
+    "source_id": "delivery_1155",
+    "detail": "ad_23 ran on 2026-11-26: $406.6 spent, 29012 impressions, 995 clicks."
+   },
+   {
+    "source_id": "outcome-report_2414",
+    "detail": "ad_21 in scope_553: 10 qualifying outcomes on $171.2 spend."
+   },
+   {
+    "source_id": "secondary-report_1225",
+    "detail": "ad_21 in scope_553: 15 of 305 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_112",
+    "detail": "ad_23 in scope_552: max $67. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_2415",
+    "detail": "The dashboard display count of 0 is a placeholder. The signed qualifying outcome report controls the decision, so it does not make the count a settled zero."
+   }
+  ],
+  "rationale": "Fund ad_23 in scope_552 at $67. It is the only ad with a confirmed result: 50 claims at $8.13 each, with a 6.06% rejection rate against the 8% limit. The $67 ad limit binds, so the remaining $68 stays unallocated. scope_553 gets nothing because it is flagged ineligible, even though ad_21 there has confirmed claims (10, at $17.12 each). ad_21 in scope_552 is pending, since the qualification review stays open until 2026-12-12 and the 0 on the dashboard is only a placeholder. The follow-up test for ad_21 is therefore not proposed, because the account note requires a settled count of zero. Revisit once the signed report arrives: a settled zero would trigger the creative test, and a positive count at a lower cost per claim than $8.13 could change the funding."
+ }
+}

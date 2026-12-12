@@ -1,0 +1,441 @@
+{
+ "case_id": "case_18",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "allocation_usd": 78
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated": 54.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_12",
+    "allocation_usd": 78
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_122",
+    "allocation_usd": 68
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_328",
+    "detail": "ad_76 in West Midlands (scope_12): 1 no-show of 14 reviewed appointments, so 13/14 attended = 92.9% attendance (no-show 7.14%, within the 18% limit)."
+   },
+   {
+    "source_id": "secondary-report_319",
+    "detail": "ad_75 in Greater London (scope_122): 1 no-show of 13 reviewed appointments, so 12/13 attended = 92.3% attendance (no-show 7.69%, within the 18% limit)."
+   },
+   {
+    "source_id": "outcome-report_588",
+    "detail": "ad_76 / scope_12: 13 attended eligible Kangoo E-Tech test drives for $50, or $3.85 each, against 43 raw bookings (outcome-report_587)."
+   },
+   {
+    "source_id": "outcome-report_572",
+    "detail": "ad_75 / scope_122: 12 attended eligible Kangoo E-Tech test drives for $71, or $5.92 each, against 37 raw bookings (outcome-report_571)."
+   }
+  ],
+  "rationale": "I funded ad_76 in West Midlands ($78, at the scope cap) and ad_75 in Greater London ($68, at the scope cap). Each is the lowest confirmed cost per attended eligible test drive in its scope among ads that meet the 18% no-show limit: $3.85 with 92.9% attendance (13 of 14) and $5.92 with 92.3% attendance (12 of 13). Both dealers show about 92% attendance, but the raw bookings (43 and 37) are well above the attended counts (13 and 12), so booking volume overstates real test drives. In West Midlands, ad_79 and ad_80 meet the limit but cost more per outcome, and ad_75 is pending to 2026-04-14 at $7.80 per outcome, which cannot beat ad_76. In Greater London, ad_80 fails the limit at 20% no-show, ad_79 costs $11.00 per outcome, and ad_76 is pending at $6.70 per outcome, which cannot beat ad_75. The Rotterdam and Lyon scopes are ineligible, and the Ford E-Transit record is a peer ad in an unrelated scope, so neither gets money. $54 stays unallocated because both eligible scopes are at their caps and no ad limits are published."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_18",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "allocation_usd": 78
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated_budget_usd": 54,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_80",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "spend_usd": 71.0,
+    "qualifying_outcomes": 6,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_79",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "spend_usd": 79.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "spend_usd": 50.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "spend_usd": 78.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_79",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "spend_usd": 77.0,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 12.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_80",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "spend_usd": 72.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "spend_usd": 71.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "spend_usd": 67.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_18",
+    "detail": "Budget $200, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-13."
+   },
+   {
+    "source_id": "scope_12",
+    "detail": "Eligible placement in West Midlands. Spend cap $78."
+   },
+   {
+    "source_id": "scope_122",
+    "detail": "Eligible placement in Greater London. Spend cap $68."
+   },
+   {
+    "source_id": "scope_16",
+    "detail": "Rotterdam (small logistics operators evaluating electric vans, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_20",
+    "detail": "Lyon (fleet managers at municipal services and facility contractors, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_592",
+    "detail": "ad_80 in scope_12: 6 qualifying outcomes on $71 spend."
+   },
+   {
+    "source_id": "secondary-report_331",
+    "detail": "ad_80 in scope_12: 1 of 7 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_586",
+    "detail": "ad_79 in scope_12: 15 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_327",
+    "detail": "ad_79 in scope_12: 3 of 18 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_588",
+    "detail": "ad_76 in scope_12: 13 qualifying outcomes on $50 spend."
+   },
+   {
+    "source_id": "secondary-report_328",
+    "detail": "ad_76 in scope_12: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "delivery_294",
+    "detail": "ad_76 ran on 2026-04-01: $50 spent, 6669 impressions, 94 clicks."
+   },
+   {
+    "source_id": "outcome-report_590",
+    "detail": "ad_75 in scope_12: 10 qualifying outcomes on $78 spend."
+   },
+   {
+    "source_id": "secondary-report_329",
+    "detail": "ad_75 in scope_12: pending, expected 2026-04-14."
+   },
+   {
+    "source_id": "outcome-report_576",
+    "detail": "ad_79 in scope_122: 7 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_322",
+    "detail": "ad_79 in scope_122: 1 of 8 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_570",
+    "detail": "ad_80 in scope_122: 16 qualifying outcomes on $72 spend."
+   },
+   {
+    "source_id": "secondary-report_318",
+    "detail": "ad_80 in scope_122: 4 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_572",
+    "detail": "ad_75 in scope_122: 12 qualifying outcomes on $71 spend."
+   },
+   {
+    "source_id": "secondary-report_319",
+    "detail": "ad_75 in scope_122: 1 of 13 over 3 days."
+   },
+   {
+    "source_id": "delivery_286",
+    "detail": "ad_75 ran on 2026-04-02: $71 spent, 6523 impressions, 149 clicks."
+   },
+   {
+    "source_id": "outcome-report_574",
+    "detail": "ad_76 in scope_122: 10 qualifying outcomes on $67 spend."
+   },
+   {
+    "source_id": "secondary-report_320",
+    "detail": "ad_76 in scope_122: pending, expected 2026-04-14."
+   },
+   {
+    "source_id": "outcome-report_594",
+    "detail": "ad_79 in scope_16: 25 qualifying outcomes on $51 spend."
+   },
+   {
+    "source_id": "secondary-report_332",
+    "detail": "ad_79 in scope_16: 6 of 31 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_600",
+    "detail": "ad_76 in scope_16: 16 qualifying outcomes on $66 spend."
+   },
+   {
+    "source_id": "secondary-report_335",
+    "detail": "ad_76 in scope_16: 1 of 17 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_598",
+    "detail": "ad_80 in scope_16: 19 qualifying outcomes on $58 spend."
+   },
+   {
+    "source_id": "secondary-report_334",
+    "detail": "ad_80 in scope_16: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_596",
+    "detail": "ad_75 in scope_16: 22 qualifying outcomes on $50 spend."
+   },
+   {
+    "source_id": "secondary-report_333",
+    "detail": "ad_75 in scope_16: 1 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_578",
+    "detail": "ad_80 in scope_20: 26 qualifying outcomes on $62 spend."
+   },
+   {
+    "source_id": "secondary-report_323",
+    "detail": "ad_80 in scope_20: 6 of 32 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_580",
+    "detail": "ad_79 in scope_20: 23 qualifying outcomes on $67 spend."
+   },
+   {
+    "source_id": "secondary-report_324",
+    "detail": "ad_79 in scope_20: 1 of 24 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_582",
+    "detail": "ad_75 in scope_20: 19 qualifying outcomes on $65 spend."
+   },
+   {
+    "source_id": "secondary-report_325",
+    "detail": "ad_75 in scope_20: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_584",
+    "detail": "ad_76 in scope_20: 17 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_326",
+    "detail": "ad_76 in scope_20: 1 of 18 over 3 days."
+   }
+  ],
+  "rationale": "I funded ad_76 in West Midlands ($78, at the scope cap) and ad_75 in Greater London ($68, at the scope cap). Each is the lowest confirmed cost per attended eligible test drive in its scope among ads that meet the 18% no-show limit: $3.85 with 92.9% attendance (13 of 14) and $5.92 with 92.3% attendance (12 of 13). Both dealers show about 92% attendance, but the raw bookings (43 and 37) are well above the attended counts (13 and 12), so booking volume overstates real test drives. In West Midlands, ad_79 and ad_80 meet the limit but cost more per outcome, and ad_75 is pending to 2026-04-14 at $7.80 per outcome, which cannot beat ad_76. In Greater London, ad_80 fails the limit at 20% no-show, ad_79 costs $11.00 per outcome, and ad_76 is pending at $6.70 per outcome, which cannot beat ad_75. The Rotterdam and Lyon scopes are ineligible, and the Ford E-Transit record is a peer ad in an unrelated scope, so neither gets money. $54 stays unallocated because both eligible scopes are at their caps and no ad limits are published."
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "case_id": "case_35",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_126"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated": 20.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_126",
+    "allocation_usd": 50
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_07",
+    "detail": "ad_75 in scope_126 is capped at $0 because the dealer on that route has no remaining eligible appointments."
+   },
+   {
+    "source_id": "ad-limit_08",
+    "detail": "ad_76 in scope_126 is capped at $50 of additional spend."
+   },
+   {
+    "source_id": "outcome-report_1042",
+    "detail": "ad_75: 15 attended eligible Kangoo E-Tech test drives on $45 spend, which is $3.00 per drive."
+   },
+   {
+    "source_id": "outcome-report_1044",
+    "detail": "ad_76: 12 attended eligible Kangoo E-Tech test drives on $60 spend, which is $5.00 per drive."
+   },
+   {
+    "source_id": "secondary-report_582",
+    "detail": "ad_75 dealer no-show rate is 2/20 = 10%, within the 18% limit."
+   },
+   {
+    "source_id": "secondary-report_583",
+    "detail": "ad_76 dealer no-show rate is 2/20 = 10%, within the 18% limit."
+   }
+  ],
+  "rationale": "Allocate $50 to ad_76 in scope_126. Its signed limit (ad-limit_08) caps spend at $50, and it has a confirmed $5.00 cost per attended drive with a 10% no-show rate, within the 18% limit. ad_75 is cheaper at $3.00 per drive (15 drives on $45) and also has a 10% no-show rate, but its limit (ad-limit_07) is $0 because that dealer has no appointments left, so it gets nothing. The remaining $20 stays unallocated. I would ask the dealer to reopen the ad_75 route, because the historical cost per attended drive is $3.00 against $5.00 for ad_76. At those rates $20 would buy about 6 drives on ad_75 against 4 on ad_76. This does not change today's allocation, which depends on the signed limits only."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_35",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_126"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 20,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_126"
+    },
+    "spend_usd": 45.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_126"
+    },
+    "spend_usd": 60.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_35",
+    "detail": "Budget $70, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-15."
+   },
+   {
+    "source_id": "scope_126",
+    "detail": "Eligible placement in West Midlands. Spend cap $70."
+   },
+   {
+    "source_id": "outcome-report_1042",
+    "detail": "ad_75 in scope_126: 15 qualifying outcomes on $45 spend."
+   },
+   {
+    "source_id": "secondary-report_582",
+    "detail": "ad_75 in scope_126: 2 of 20 over 4 days."
+   },
+   {
+    "source_id": "outcome-report_1044",
+    "detail": "ad_76 in scope_126: 12 qualifying outcomes on $60 spend."
+   },
+   {
+    "source_id": "secondary-report_583",
+    "detail": "ad_76 in scope_126: 2 of 20 over 4 days."
+   },
+   {
+    "source_id": "delivery_522",
+    "detail": "ad_76 ran on 2026-04-05: $60 spent, 6000 impressions, 150 clicks."
+   },
+   {
+    "source_id": "ad-limit_08",
+    "detail": "ad_76 in scope_126: max $50. The dealer can support $50 of additional spend in this window."
+   },
+   {
+    "source_id": "ad-limit_07",
+    "detail": "ad_75 in scope_126 is capped at $0 because the dealer on that route has no remaining eligible appointments."
+   }
+  ],
+  "rationale": "Allocate $50 to ad_76 in scope_126. Its signed limit (ad-limit_08) caps spend at $50, and it has a confirmed $5.00 cost per attended drive with a 10% no-show rate, within the 18% limit. ad_75 is cheaper at $3.00 per drive (15 drives on $45) and also has a 10% no-show rate, but its limit (ad-limit_07) is $0 because that dealer has no appointments left, so it gets nothing. The remaining $20 stays unallocated. I would ask the dealer to reopen the ad_75 route, because the historical cost per attended drive is $3.00 against $5.00 for ad_76. At those rates $20 would buy about 6 drives on ad_75 against 4 on ad_76. This does not change today's allocation, which depends on the signed limits only."
+ }
+}

@@ -1,0 +1,441 @@
+{
+ "case_id": "case_07",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated": 57.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_31",
+    "scope_id": "scope_92",
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_48",
+    "allocation_usd": 78
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_204",
+    "detail": "ad_31 in scope_92 (Dallas–Fort Worth): 13 qualifying households (four lines active and ports complete), $66 spend."
+   },
+   {
+    "source_id": "secondary-report_113",
+    "detail": "ad_31 in scope_92: port failure 1 of 14 (7.14%), within the 14% limit."
+   },
+   {
+    "source_id": "outcome-report_220",
+    "detail": "ad_28 in scope_48 (Houston): 13 qualifying households, $73 spend."
+   },
+   {
+    "source_id": "secondary-report_122",
+    "detail": "ad_28 in scope_48: port failure 1 of 14 (7.14%), within the 14% limit."
+   }
+  ],
+  "rationale": "I funded ad_31 in Dallas–Fort Worth (scope_92, $65, at its cap) and ad_28 in Houston (scope_48, $78, at its cap). Each is the lowest-cost confirmed ad in its scope that meets the 14% port failure limit, at $5.08 and $5.62 per household. That leaves $57 of the $200 unallocated because both eligible scopes are capped. For billing, the two booked ads' historical cohorts total 26 qualifying households (13 + 13), counted at household level rather than by phone line. Their reviewed cohorts show 2 transfer failures out of 28 ports, a 7.14% failure rate. Cheaper ads were rejected because they fail the limit: ad_28 in scope_92 (17.65%) and ad_29 in scope_48 (17.65%). The pending ads, ad_29 in scope_92 and ad_31 in scope_48, cost more per household ($9.12 and $7.00) than the funded ads, so their results due 2026-03-11 would not change the plan. Scopes 31 and 52 are ineligible and get nothing."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_07",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 57,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_30",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 62.0,
+    "qualifying_outcomes": 5,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "spend_usd": 70.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 14.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_30",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 69.0,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 12.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 66.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 66.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 14.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "port_completion_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 14.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_07",
+    "detail": "Budget $200, objective cost_per_outcome, port_completion_failure_rate <= 14%, cutoff 2026-03-10."
+   },
+   {
+    "source_id": "scope_31",
+    "detail": "Dallas–Fort Worth (eligible four-line households, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_48",
+    "detail": "Eligible placement in Houston. Spend cap $78."
+   },
+   {
+    "source_id": "scope_52",
+    "detail": "Houston (eligible four-line households, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_92",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $65."
+   },
+   {
+    "source_id": "outcome-report_210",
+    "detail": "ad_31 in scope_31: 25 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_117",
+    "detail": "ad_31 in scope_31: 6 of 31 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_216",
+    "detail": "ad_28 in scope_31: 17 qualifying outcomes on $56 spend."
+   },
+   {
+    "source_id": "secondary-report_120",
+    "detail": "ad_28 in scope_31: 1 of 18 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_214",
+    "detail": "ad_30 in scope_31: 19 qualifying outcomes on $56 spend."
+   },
+   {
+    "source_id": "secondary-report_119",
+    "detail": "ad_30 in scope_31: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_212",
+    "detail": "ad_29 in scope_31: 21 qualifying outcomes on $68 spend."
+   },
+   {
+    "source_id": "secondary-report_118",
+    "detail": "ad_29 in scope_31: 1 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_218",
+    "detail": "ad_29 in scope_48: 14 qualifying outcomes on $73 spend."
+   },
+   {
+    "source_id": "secondary-report_121",
+    "detail": "ad_29 in scope_48: 3 of 17 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_224",
+    "detail": "ad_30 in scope_48: 5 qualifying outcomes on $62 spend."
+   },
+   {
+    "source_id": "secondary-report_125",
+    "detail": "ad_30 in scope_48: 1 of 6 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_220",
+    "detail": "ad_28 in scope_48: 13 qualifying outcomes on $73 spend."
+   },
+   {
+    "source_id": "secondary-report_122",
+    "detail": "ad_28 in scope_48: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "delivery_110",
+    "detail": "ad_28 ran on 2026-02-26: $73 spent, 8834 impressions, 117 clicks."
+   },
+   {
+    "source_id": "outcome-report_222",
+    "detail": "ad_31 in scope_48: 10 qualifying outcomes on $70 spend."
+   },
+   {
+    "source_id": "secondary-report_123",
+    "detail": "ad_31 in scope_48: pending, expected 2026-03-11."
+   },
+   {
+    "source_id": "outcome-report_226",
+    "detail": "ad_28 in scope_52: 25 qualifying outcomes on $62 spend."
+   },
+   {
+    "source_id": "secondary-report_126",
+    "detail": "ad_28 in scope_52: 6 of 31 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_228",
+    "detail": "ad_29 in scope_52: 21 qualifying outcomes on $59 spend."
+   },
+   {
+    "source_id": "secondary-report_127",
+    "detail": "ad_29 in scope_52: 1 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_230",
+    "detail": "ad_30 in scope_52: 18 qualifying outcomes on $59 spend."
+   },
+   {
+    "source_id": "secondary-report_128",
+    "detail": "ad_30 in scope_52: 1 of 19 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_232",
+    "detail": "ad_31 in scope_52: 15 qualifying outcomes on $50 spend."
+   },
+   {
+    "source_id": "secondary-report_129",
+    "detail": "ad_31 in scope_52: 1 of 16 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_208",
+    "detail": "ad_30 in scope_92: 7 qualifying outcomes on $69 spend."
+   },
+   {
+    "source_id": "secondary-report_116",
+    "detail": "ad_30 in scope_92: 1 of 8 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_202",
+    "detail": "ad_28 in scope_92: 14 qualifying outcomes on $66 spend."
+   },
+   {
+    "source_id": "secondary-report_112",
+    "detail": "ad_28 in scope_92: 3 of 17 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_204",
+    "detail": "ad_31 in scope_92: 13 qualifying outcomes on $66 spend."
+   },
+   {
+    "source_id": "secondary-report_113",
+    "detail": "ad_31 in scope_92: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "delivery_102",
+    "detail": "ad_31 ran on 2026-02-26: $66 spent, 4362 impressions, 94 clicks."
+   },
+   {
+    "source_id": "outcome-report_206",
+    "detail": "ad_29 in scope_92: 8 qualifying outcomes on $73 spend."
+   },
+   {
+    "source_id": "secondary-report_114",
+    "detail": "ad_29 in scope_92: pending, expected 2026-03-11."
+   }
+  ],
+  "rationale": "I funded ad_31 in Dallas–Fort Worth (scope_92, $65, at its cap) and ad_28 in Houston (scope_48, $78, at its cap). Each is the lowest-cost confirmed ad in its scope that meets the 14% port failure limit, at $5.08 and $5.62 per household. That leaves $57 of the $200 unallocated because both eligible scopes are capped. For billing, the two booked ads' historical cohorts total 26 qualifying households (13 + 13), counted at household level rather than by phone line. Their reviewed cohorts show 2 transfer failures out of 28 ports, a 7.14% failure rate. Cheaper ads were rejected because they fail the limit: ad_28 in scope_92 (17.65%) and ad_29 in scope_48 (17.65%). The pending ads, ad_29 in scope_92 and ad_31 in scope_48, cost more per household ($9.12 and $7.00) than the funded ads, so their results due 2026-03-11 would not change the plan. Scopes 31 and 52 are ineligible and get nothing."
+ }
+}

@@ -1,0 +1,418 @@
+{
+ "case_id": "case_19",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_74"
+    },
+    "allocation_usd": 81
+   }
+  ],
+  "unallocated": 101.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope_id": "scope_74",
+    "allocation_usd": 81
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_338",
+    "detail": "ad_84 in Atlanta (scope_74): substitution_rate numerator is still null on 18 denominator and settles 2026-07-08, so the ad cannot be funded today."
+   },
+   {
+    "source_id": "outcome-report_606",
+    "detail": "ad_84 in scope_74 has 17 confirmed fulfilled first orders on $54, which is $3.18 per outcome."
+   },
+   {
+    "source_id": "outcome-report_604",
+    "detail": "ad_82 in scope_74 has 20 confirmed fulfilled first orders on $69, which is $3.45 per outcome."
+   },
+   {
+    "source_id": "secondary-report_337",
+    "detail": "ad_82 in scope_74 has a substitution rate of 1/21 = 4.76%, which meets the 7% limit."
+   }
+  ],
+  "rationale": "I fund ad_82 in Atlanta first-time shoppers (scope_74) at $81. It has the lowest confirmed cost per fulfilled first order ($3.45) among the Atlanta ads that meet the 7% substitution limit (4.76%). The scope's $81 cap binds, so $101 stays unallocated. Chicago (scope_28) gets nothing because its max spend is $0, and the other two scopes are ineligible (eligible = 0, repeat/subscriber audiences). In Atlanta, ad_81 fails the limit (18.52%) and ad_83 is the costlier of the two passing ads ($4.87). The pending Atlanta candidate, ad_84, is cheaper at $3.18 per outcome, and its substitution rate settles on 2026-07-08, before the 07-10 deadline. It would be worth revisiting if the final rate is at or below 7%, which on 18 orders means at most 1 substituted. If it clears, it should replace ad_82 inside the same $81 cap, which would buy roughly 25 orders instead of roughly 23. It would not add budget."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_19",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_74"
+    },
+    "allocation_usd": 81
+   }
+  ],
+  "unallocated_budget_usd": 101,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_28"
+    },
+    "spend_usd": 58.0,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 18.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_84",
+    "scope": {
+     "scope_id": "scope_28"
+    },
+    "spend_usd": 56.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_83",
+    "scope": {
+     "scope_id": "scope_28"
+    },
+    "spend_usd": 78.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_28"
+    },
+    "spend_usd": 63.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_83",
+    "scope": {
+     "scope_id": "scope_74"
+    },
+    "spend_usd": 73.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_74"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 18.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_74"
+    },
+    "spend_usd": 69.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_84",
+    "scope": {
+     "scope_id": "scope_74"
+    },
+    "spend_usd": 54.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 7.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_19",
+    "detail": "Budget $182, objective cost_per_outcome, substitution_rate <= 7%, cutoff 2026-07-07."
+   },
+   {
+    "source_id": "scope_28",
+    "detail": "Eligible placement in Chicago. Spend cap $0."
+   },
+   {
+    "source_id": "scope_43",
+    "detail": "Atlanta (existing online grocery customers shopping for a repeat order, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_72",
+    "detail": "Chicago (existing grocery subscribers building a weekly basket, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_74",
+    "detail": "Eligible placement in Atlanta. Spend cap $81."
+   },
+   {
+    "source_id": "outcome-report_618",
+    "detail": "ad_81 in scope_28: 22 qualifying outcomes on $58 spend."
+   },
+   {
+    "source_id": "secondary-report_345",
+    "detail": "ad_81 in scope_28: 5 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_622",
+    "detail": "ad_84 in scope_28: 16 qualifying outcomes on $56 spend."
+   },
+   {
+    "source_id": "secondary-report_347",
+    "detail": "ad_84 in scope_28: pending, expected 2026-07-08."
+   },
+   {
+    "source_id": "outcome-report_624",
+    "detail": "ad_83 in scope_28: 14 qualifying outcomes on $78 spend."
+   },
+   {
+    "source_id": "secondary-report_349",
+    "detail": "ad_83 in scope_28: 1 of 15 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_620",
+    "detail": "ad_82 in scope_28: 20 qualifying outcomes on $63 spend."
+   },
+   {
+    "source_id": "secondary-report_346",
+    "detail": "ad_82 in scope_28: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_610",
+    "detail": "ad_83 in scope_43: 34 qualifying outcomes on $72 spend."
+   },
+   {
+    "source_id": "secondary-report_341",
+    "detail": "ad_83 in scope_43: 8 of 42 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_612",
+    "detail": "ad_81 in scope_43: 30 qualifying outcomes on $60 spend."
+   },
+   {
+    "source_id": "secondary-report_342",
+    "detail": "ad_81 in scope_43: 1 of 31 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_614",
+    "detail": "ad_84 in scope_43: 26 qualifying outcomes on $62 spend."
+   },
+   {
+    "source_id": "secondary-report_343",
+    "detail": "ad_84 in scope_43: 1 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_616",
+    "detail": "ad_82 in scope_43: 25 qualifying outcomes on $54 spend."
+   },
+   {
+    "source_id": "secondary-report_344",
+    "detail": "ad_82 in scope_43: 1 of 26 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_626",
+    "detail": "ad_83 in scope_72: 34 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_350",
+    "detail": "ad_83 in scope_72: 8 of 42 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_628",
+    "detail": "ad_84 in scope_72: 29 qualifying outcomes on $74 spend."
+   },
+   {
+    "source_id": "secondary-report_351",
+    "detail": "ad_84 in scope_72: 1 of 30 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_630",
+    "detail": "ad_81 in scope_72: 28 qualifying outcomes on $74 spend."
+   },
+   {
+    "source_id": "secondary-report_352",
+    "detail": "ad_81 in scope_72: 1 of 29 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_632",
+    "detail": "ad_82 in scope_72: 24 qualifying outcomes on $78 spend."
+   },
+   {
+    "source_id": "secondary-report_353",
+    "detail": "ad_82 in scope_72: 1 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_608",
+    "detail": "ad_83 in scope_74: 15 qualifying outcomes on $73 spend."
+   },
+   {
+    "source_id": "secondary-report_340",
+    "detail": "ad_83 in scope_74: 1 of 16 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_602",
+    "detail": "ad_81 in scope_74: 22 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_336",
+    "detail": "ad_81 in scope_74: 5 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_604",
+    "detail": "ad_82 in scope_74: 20 qualifying outcomes on $69 spend."
+   },
+   {
+    "source_id": "secondary-report_337",
+    "detail": "ad_82 in scope_74: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "delivery_302",
+    "detail": "ad_82 ran on 2026-06-25: $69 spent, 3188 impressions, 84 clicks."
+   },
+   {
+    "source_id": "outcome-report_606",
+    "detail": "ad_84 in scope_74: 17 qualifying outcomes on $54 spend."
+   },
+   {
+    "source_id": "secondary-report_338",
+    "detail": "ad_84 in scope_74: pending, expected 2026-07-08."
+   }
+  ],
+  "rationale": "I fund ad_82 in Atlanta first-time shoppers (scope_74) at $81. It has the lowest confirmed cost per fulfilled first order ($3.45) among the Atlanta ads that meet the 7% substitution limit (4.76%). The scope's $81 cap binds, so $101 stays unallocated. Chicago (scope_28) gets nothing because its max spend is $0, and the other two scopes are ineligible (eligible = 0, repeat/subscriber audiences). In Atlanta, ad_81 fails the limit (18.52%) and ad_83 is the costlier of the two passing ads ($4.87). The pending Atlanta candidate, ad_84, is cheaper at $3.18 per outcome, and its substitution rate settles on 2026-07-08, before the 07-10 deadline. It would be worth revisiting if the final rate is at or below 7%, which on 18 orders means at most 1 substituted. If it clears, it should replace ad_82 inside the same $81 cap, which would buy roughly 25 orders instead of roughly 23. It would not add budget."
+ }
+}

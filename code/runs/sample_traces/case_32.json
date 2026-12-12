@@ -1,0 +1,250 @@
+{
+ "case_id": "case_32",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_123"
+    },
+    "allocation_usd": 40
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope_id": "scope_123",
+    "allocation_usd": 40
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_32",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "product image: cup composition (arm A one Da Hong Pao cup, arm B two matcha cups side by side)",
+     "featured flavor shown (Da Hong Pao oolong vs matcha)"
+    ],
+    "held_fixed": [
+     "audience (adults in participating shops' pickup areas, Los Angeles)",
+     "Facebook feed placement",
+     "caption",
+     "no CTA",
+     "delivery date 2026-07-02",
+     "arm spend $36 each"
+    ],
+    "finding": "At equal spend of $36, arm A (ad_102, delivery_517) had 18 fulfilled paid featured-drink orders ($2.00 each) and arm B (ad_101, delivery_518) had 12 ($3.00 each). That is 6 more fulfilled pickups for arm A, or 50% more. Both arms had 6,000 impressions, 150 clicks and 100 orders placed, so the gap shows up only at fulfillment. Cancellation rates are 2/100 (2%) for arm A and 3/100 (3%) for arm B, both within the 8% limit. Nothing is pending. The test changed cup composition and featured flavor together, so it cannot credit the single-cup framing. The lift could come from the framing, from Da Hong Pao vs matcha, or from both. It is also one day in one market. It supports using ad_102 as the whole ad, but not the designer's causal claim."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "single cup",
+     "two cups"
+    ],
+    "varied": [
+     "cup composition only: one featured drink in frame vs two drinks side by side"
+    ],
+    "held_fixed": [
+     "featured flavor (same drink in both arms, e.g. Da Hong Pao)",
+     "caption",
+     "no CTA",
+     "Facebook feed Los Angeles audience with random split",
+     "equal spend",
+     "same delivery dates",
+     "same fulfilled-order and cancellation definitions"
+    ],
+    "decision_rule": "Run at equal spend with the flavor identical in both arms. Credit the single-cup framing only if the single-cup arm has a lower cost per fulfilled paid featured-drink order and its paid_pickup_cancellation_rate is at or below 8%. If the costs are about equal, the earlier lift came from the flavor, not the framing. Optionally repeat with matcha in both arms to check the result holds across flavors."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_32",
+    "detail": "Equal-spend comparison: 18 vs 12 fulfilled orders; image differs in both cup composition and flavor, so framing is confounded"
+   },
+   {
+    "source_id": "outcome-report_1034",
+    "detail": "ad_102: 18 fulfilled paid featured orders"
+   },
+   {
+    "source_id": "outcome-report_1036",
+    "detail": "ad_101: 12 fulfilled paid featured orders"
+   },
+   {
+    "source_id": "secondary-report_578",
+    "detail": "ad_102 cancellation 2/100, within the 8% limit"
+   },
+   {
+    "source_id": "secondary-report_579",
+    "detail": "ad_101 cancellation 3/100, within the 8% limit"
+   }
+  ],
+  "rationale": "Fund ad_102 with the full $40, which is the scope cap. It has the lowest confirmed cost per fulfilled order ($2.00 vs $3.00) and its 2% cancellation rate is within the 8% limit. ad_101 also passes the limit but costs more per outcome, so it gets nothing. The test shows 6 more fulfilled pickups for ad_102 at equal spend, but it changed both cup composition and flavor, so it cannot attribute the lift to single-cup framing. A same-flavor single-cup vs two-cup test could isolate the claim, and the plan would change only if that test showed the two-cup version was cheaper."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_32",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_123"
+    },
+    "allocation_usd": 40
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_123"
+    },
+    "spend_usd": 36.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 2.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_123"
+    },
+    "spend_usd": 36.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 3.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_32",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "product image: cup composition (arm A one Da Hong Pao cup, arm B two matcha cups side by side)",
+     "featured flavor shown (Da Hong Pao oolong vs matcha)"
+    ],
+    "held_fixed": [
+     "audience (adults in participating shops' pickup areas, Los Angeles)",
+     "Facebook feed placement",
+     "caption",
+     "no CTA",
+     "delivery date 2026-07-02",
+     "arm spend $36 each"
+    ],
+    "finding": "At equal spend of $36, arm A (ad_102, delivery_517) had 18 fulfilled paid featured-drink orders ($2.00 each) and arm B (ad_101, delivery_518) had 12 ($3.00 each). That is 6 more fulfilled pickups for arm A, or 50% more. Both arms had 6,000 impressions, 150 clicks and 100 orders placed, so the gap shows up only at fulfillment. Cancellation rates are 2/100 (2%) for arm A and 3/100 (3%) for arm B, both within the 8% limit. Nothing is pending. The test changed cup composition and featured flavor together, so it cannot credit the single-cup framing. The lift could come from the framing, from Da Hong Pao vs matcha, or from both. It is also one day in one market. It supports using ad_102 as the whole ad, but not the designer's causal claim."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "single cup",
+     "two cups"
+    ],
+    "varied": [
+     "cup composition only: one featured drink in frame vs two drinks side by side"
+    ],
+    "held_fixed": [
+     "featured flavor (same drink in both arms, e.g. Da Hong Pao)",
+     "caption",
+     "no CTA",
+     "Facebook feed Los Angeles audience with random split",
+     "equal spend",
+     "same delivery dates",
+     "same fulfilled-order and cancellation definitions"
+    ],
+    "decision_rule": "Run at equal spend with the flavor identical in both arms. Credit the single-cup framing only if the single-cup arm has a lower cost per fulfilled paid featured-drink order and its paid_pickup_cancellation_rate is at or below 8%. If the costs are about equal, the earlier lift came from the flavor, not the framing. Optionally repeat with matcha in both arms to check the result holds across flavors."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_32",
+    "detail": "Budget $40, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-12."
+   },
+   {
+    "source_id": "scope_123",
+    "detail": "Eligible placement in Los Angeles. Spend cap $40."
+   },
+   {
+    "source_id": "outcome-report_1034",
+    "detail": "ad_102 in scope_123: 18 qualifying outcomes on $36 spend."
+   },
+   {
+    "source_id": "secondary-report_578",
+    "detail": "ad_102 in scope_123: 2 of 100 over 3 days."
+   },
+   {
+    "source_id": "delivery_517",
+    "detail": "ad_102 ran on 2026-07-02: $36 spent, 6000 impressions, 150 clicks."
+   },
+   {
+    "source_id": "outcome-report_1036",
+    "detail": "ad_101 in scope_123: 12 qualifying outcomes on $36 spend."
+   },
+   {
+    "source_id": "secondary-report_579",
+    "detail": "ad_101 in scope_123: 3 of 100 over 3 days."
+   },
+   {
+    "source_id": "ab-test_32",
+    "detail": "Equal-spend comparison: 18 vs 12 fulfilled orders; image differs in both cup composition and flavor, so framing is confounded"
+   }
+  ],
+  "rationale": "Fund ad_102 with the full $40, which is the scope cap. It has the lowest confirmed cost per fulfilled order ($2.00 vs $3.00) and its 2% cancellation rate is within the 8% limit. ad_101 also passes the limit but costs more per outcome, so it gets nothing. The test shows 6 more fulfilled pickups for ad_102 at equal spend, but it changed both cup composition and flavor, so it cannot attribute the lift to single-cup framing. A same-flavor single-cup vs two-cup test could isolate the claim, and the plan would change only if that test showed the two-cup version was cheaper."
+ }
+}

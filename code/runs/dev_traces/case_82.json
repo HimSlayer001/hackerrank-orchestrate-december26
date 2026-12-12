@@ -1,0 +1,261 @@
+{
+ "case_id": "case_82",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "allocation_usd": 53
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_1381",
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_1382",
+    "allocation_usd": 38
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "opening before the demo preview",
+    "reference": "00:00-00:03 wide shot of the man at the desk with no on-screen text; the first on-screen text is 'CURSOR' at 00:24-00:26",
+    "proposed_change": "For the test variant only, add a 2-3 second passing-test result card (e.g. 'Tests passed: 12/12') in the opening seconds, before the demo preview. Keep the copy, CTA, audience and the rest of the video unchanged.",
+    "reason": "The ad copy tells people to check that the assigned change passes the tests, but the video never shows a passing result. The test would show whether leading with that result changes cost per outcome and the first-exercise failure rate.",
+    "source_id": "ad_136"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_136 current (demo first)",
+     "ad_136 variant (passing test result before demo)"
+    ],
+    "varied": [
+     "whether a passing test result is shown before the demo preview"
+    ],
+    "held_fixed": [
+     "scope (scope_1382, US West Coast, LinkedIn feed, desktop, macOS, en-US)",
+     "ad copy",
+     "CTA",
+     "rest of the video",
+     "audience",
+     "budget per arm",
+     "3-day secondary window"
+    ],
+    "decision_rule": "Switch to the variant only if its cost per first_submitted_review_of_passing_agent_change is lower than the current ad_136 ($8.15 in the pooled data) and its first_exercise_test_failure_rate is at or below 12%. Otherwise keep the current creative. The test is awaiting approval, and no test prices were given, so cost and deadline fit are not estimated."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_490",
+    "detail": "ad_135 / scope_1381 cap of $72 effective 2026-10-05"
+   },
+   {
+    "source_id": "ad-limit_491",
+    "detail": "ad_136 / scope_1382 cap of $53 effective 2026-10-05"
+   },
+   {
+    "source_id": "outcome-report_4988",
+    "detail": "ad_135: 80 confirmed qualifying outcomes on $407.45, $5.09 each"
+   },
+   {
+    "source_id": "outcome-report_4990",
+    "detail": "ad_136: 50 confirmed qualifying outcomes on $407.45, $8.15 each"
+   },
+   {
+    "source_id": "secondary-report_2387",
+    "detail": "ad_135 failure rate 60/660 = 9.09%, within the 12% limit"
+   },
+   {
+    "source_id": "secondary-report_2388",
+    "detail": "ad_136 failure rate 36/344 = 10.47%, within the 12% limit"
+   }
+  ],
+  "rationale": "The shared cap for ad_135 and ad_136 is $110, the amount published and effective 2026-10-05; it replaces the earlier $133 and is below the $125 budget. ad_135 has the lowest confirmed cost per outcome ($5.09 vs $8.15) and a failure rate within the 12% limit, so it gets its full $72 ad limit. ad_136 also meets the limit and gets the remaining $38 of the shared cap, below its own $53 limit. $15 stays unallocated because the shared cap binds. The proposed test of showing a passing result before the demo preview does not affect today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_82",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "allocation_usd": 38
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "spend_usd": 407.45,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "spend_usd": 407.45,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "opening before the demo preview",
+    "reference": "00:00-00:03 wide shot of the man at the desk with no on-screen text; the first on-screen text is 'CURSOR' at 00:24-00:26",
+    "proposed_change": "For the test variant only, add a 2-3 second passing-test result card (e.g. 'Tests passed: 12/12') in the opening seconds, before the demo preview. Keep the copy, CTA, audience and the rest of the video unchanged.",
+    "reason": "The ad copy tells people to check that the assigned change passes the tests, but the video never shows a passing result. The test would show whether leading with that result changes cost per outcome and the first-exercise failure rate.",
+    "source_id": "ad_136"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_136 current (demo first)",
+     "ad_136 variant (passing test result before demo)"
+    ],
+    "varied": [
+     "whether a passing test result is shown before the demo preview"
+    ],
+    "held_fixed": [
+     "scope (scope_1382, US West Coast, LinkedIn feed, desktop, macOS, en-US)",
+     "ad copy",
+     "CTA",
+     "rest of the video",
+     "audience",
+     "budget per arm",
+     "3-day secondary window"
+    ],
+    "decision_rule": "Switch to the variant only if its cost per first_submitted_review_of_passing_agent_change is lower than the current ad_136 ($8.15 in the pooled data) and its first_exercise_test_failure_rate is at or below 12%. Otherwise keep the current creative. The test is awaiting approval, and no test prices were given, so cost and deadline fit are not estimated."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_82",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06."
+   },
+   {
+    "source_id": "scope_1381",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1382",
+    "detail": "Eligible placement in West Coast. Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_4988",
+    "detail": "ad_135 in scope_1381: 80 qualifying outcomes on $407.45 spend."
+   },
+   {
+    "source_id": "secondary-report_2387",
+    "detail": "ad_135 in scope_1381: 60 of 660 over 3 days."
+   },
+   {
+    "source_id": "delivery_2376",
+    "detail": "ad_135 ran on 2026-09-09: $407.45 spent, 39662 impressions, 1125 clicks."
+   },
+   {
+    "source_id": "outcome-report_4990",
+    "detail": "ad_136 in scope_1382: 50 qualifying outcomes on $407.45 spend."
+   },
+   {
+    "source_id": "secondary-report_2388",
+    "detail": "ad_136 in scope_1382: 36 of 344 over 3 days."
+   },
+   {
+    "source_id": "delivery_2377",
+    "detail": "ad_136 ran on 2026-09-09: $407.45 spent, 21668 impressions, 632 clicks."
+   },
+   {
+    "source_id": "ad-limit_490",
+    "detail": "ad_135 in scope_1381: max $72. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_491",
+    "detail": "ad_136 in scope_1382: max $53. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "The shared cap for ad_135 and ad_136 is $110, the amount published and effective 2026-10-05; it replaces the earlier $133 and is below the $125 budget. ad_135 has the lowest confirmed cost per outcome ($5.09 vs $8.15) and a failure rate within the 12% limit, so it gets its full $72 ad limit. ad_136 also meets the limit and gets the remaining $38 of the shared cap, below its own $53 limit. $15 stays unallocated because the shared cap binds. The proposed test of showing a passing result before the demo preview does not affect today's allocation."
+ }
+}

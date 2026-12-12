@@ -1,0 +1,210 @@
+{
+ "case_id": "case_637",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_328"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 30.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_328",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current verification copy (ad_139)",
+     "Verification-message variant"
+    ],
+    "varied": [
+     "ad copy wording about checking the verified workflow output"
+    ],
+    "held_fixed": [
+     "video media",
+     "CTA Download",
+     "scope_328 Northeast Facebook feed iOS en-US",
+     "audience",
+     "6-day verification window"
+    ],
+    "decision_rule": "Switch to the variant only if its confirmed cost per first_verified_assigned_workflow_after_install is below ad_139's $4.21 and its workflow_verification_failure_rate is 6% or lower.",
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 30,
+    "fits_budget": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_70",
+    "detail": "Signed Northeast rollout cap of $120 for ad_139 in scope_328, effective 2026-11-22."
+   },
+   {
+    "source_id": "outcome-report_1624",
+    "detail": "ad_139: 19 confirmed first verified workflows on $80, $4.21 each."
+   },
+   {
+    "source_id": "secondary-report_881",
+    "detail": "ad_139 verification failure 1/20 = 5.0%, which meets the 6% limit."
+   },
+   {
+    "source_id": "outcome-report_1626",
+    "detail": "ad_142: 22 confirmed workflows on $80, $3.64 each."
+   },
+   {
+    "source_id": "secondary-report_882",
+    "detail": "ad_142 verification failure 2/24 = 8.33%, which fails the 6% limit."
+   }
+  ],
+  "rationale": "ad_139 is booked to its signed $120 cap in scope_328. It has 19 confirmed verified workflows at $4.21 each, with a 5.0% failure rate that meets the 6% limit. ad_142 is cheaper at $3.64 per outcome (22 outcomes on $80), but its 8.33% failure rate fails the limit, so it gets nothing. The remaining $30 is left unallocated, because $120 is the cap on ad_139 and ad_142 is not eligible for funding. For the copy test, the $30 balance gives $15 per arm against the $25 minimum, so the test needs $50 and is $20 short and does not fit. The test cost assumes no fees, as none were given. The test would change the plan only if the variant beats $4.21 per outcome and stays at or below 6% failure."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_637",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_328"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_328"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_142",
+    "scope": {
+     "scope_id": "scope_328"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current verification copy (ad_139)",
+     "Verification-message variant"
+    ],
+    "varied": [
+     "ad copy wording about checking the verified workflow output"
+    ],
+    "held_fixed": [
+     "video media",
+     "CTA Download",
+     "scope_328 Northeast Facebook feed iOS en-US",
+     "audience",
+     "6-day verification window"
+    ],
+    "decision_rule": "Switch to the variant only if its confirmed cost per first_verified_assigned_workflow_after_install is below ad_139's $4.21 and its workflow_verification_failure_rate is 6% or lower.",
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 30,
+    "fits_budget": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_637",
+    "detail": "Budget $150, objective cost_per_outcome, workflow_verification_failure_rate <= 6%, cutoff 2026-11-22."
+   },
+   {
+    "source_id": "scope_328",
+    "detail": "Eligible placement in Northeast. Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_1624",
+    "detail": "ad_139 in scope_328: 19 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_881",
+    "detail": "ad_139 in scope_328: 1 of 20 over 6 days."
+   },
+   {
+    "source_id": "delivery_812",
+    "detail": "ad_139 ran on 2026-11-13: $80 spent, 6200 impressions, 176 clicks."
+   },
+   {
+    "source_id": "outcome-report_1626",
+    "detail": "ad_142 in scope_328: 22 qualifying outcomes on $80 spend."
+   },
+   {
+    "source_id": "secondary-report_882",
+    "detail": "ad_142 in scope_328: 2 of 24 over 6 days."
+   },
+   {
+    "source_id": "ad-limit_70",
+    "detail": "ad_139 in scope_328: max $120. Signed Northeast rollout clearance for the workflow-led ad."
+   }
+  ],
+  "rationale": "ad_139 is booked to its signed $120 cap in scope_328. It has 19 confirmed verified workflows at $4.21 each, with a 5.0% failure rate that meets the 6% limit. ad_142 is cheaper at $3.64 per outcome (22 outcomes on $80), but its 8.33% failure rate fails the limit, so it gets nothing. The remaining $30 is left unallocated, because $120 is the cap on ad_139 and ad_142 is not eligible for funding. For the copy test, the $30 balance gives $15 per arm against the $25 minimum, so the test needs $50 and is $20 short and does not fit. The test cost assumes no fees, as none were given. The test would change the plan only if the variant beats $4.21 per outcome and stays at or below 6% failure."
+ }
+}

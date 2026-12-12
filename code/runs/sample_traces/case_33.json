@@ -1,0 +1,217 @@
+{
+ "case_id": "case_33",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_124",
+    "allocation_usd": 50
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "ad copy delivery line",
+    "reference": "Current copy: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\" The image (black Nike polo on white background) has no on-image text and no offer.",
+    "proposed_change": "For the test arm only, add one approved delivery sentence after the PIN-code line. Use only wording Flipkart has approved for the app offer. Do not copy Meesho's \"Free Delivery\" claim unless Flipkart confirms it applies to first orders in serviceable PIN codes. Keep the image and CTA \"Shop Now\" unchanged.",
+    "reason": "The current copy only hints at deliverability, and the image carries no offer. Meesho's ad_91 states delivery and the discount in its copy, so the angle is worth testing. The peer data cannot show that it works.",
+    "source_id": "ad_85"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_current_copy",
+     "approved_delivery_message"
+    ],
+    "varied": [
+     "one approved delivery-message sentence in the ad copy"
+    ],
+    "held_fixed": [
+     "image (media/flipkart/apparel-first-order-2747340085716616.jpg)",
+     "CTA Shop Now",
+     "scope_124 (Hyderabad, iOS, Facebook feed, en-IN, eligible first-time app shoppers)",
+     "first-order offer wording",
+     "outcome definition (first paid, delivered, eligible app order after an attributed click)",
+     "delivery days and budget split"
+    ],
+    "decision_rule": "Switch the plan to the delivery-message arm only if its confirmed cost per first_paid_delivered_eligible_app_order is below the control's (currently $4.00 on $40 and 10 outcomes) and its first_order_delivery_failure_rate stays at or below 10% (control is 2/50 = 4%). Otherwise keep the control. Treat pending outcomes as unconfirmed."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_91",
+    "detail": "Meesho first-order ad copy: \"up to 35% off on your first order\" bundled with Free Delivery, Cash-on-delivery and Easy returns. The image shows no offer text, only a catalog SKU, so the bundle is in the copy."
+   },
+   {
+    "source_id": "delivery_1984",
+    "detail": "Peer ad_91 in scope_1096: $1,387.82 spend and 154 outcomes, about $9.01 per outcome. The outcome is a Meesho campaign outcome and there is no delivery-failure secondary report."
+   },
+   {
+    "source_id": "delivery_2187",
+    "detail": "Peer ad_91 in scope_1242: $438.52 spend and 44 outcomes, about $9.97 per outcome. No delivery-failure secondary report."
+   },
+   {
+    "source_id": "delivery_736",
+    "detail": "Peer ad_91 in scope_273: $68 spend and 13 outcomes, about $5.23 per outcome, with order cancellation 3/21 over a 3-day window. This is a different secondary metric from first_order_delivery_failure_rate."
+   },
+   {
+    "source_id": "delivery_737",
+    "detail": "Peer ad_91 in scope_274: $913.95 spend and 45 outcomes, about $20.31 per outcome. Cost per outcome across the four ad_91 deliveries ranges from about $5 to $20, so there is no single peer benchmark."
+   },
+   {
+    "source_id": "delivery_519",
+    "detail": "ad_85 in scope_124: $40 spend and 10 confirmed outcomes ($4.00 each). 50 order starts are funnel only and not counted as outcomes."
+   },
+   {
+    "source_id": "secondary-report_580",
+    "detail": "ad_85 first-order delivery failure rate is 2/50 = 4%, within the 10% limit."
+   }
+  ],
+  "rationale": "The full $50 goes to ad_85 in scope_124, the only eligible scope and the only campaign ad with a confirmed outcome (10 orders at $4.00) and a passing failure rate (4% against a 10% limit). The $50 scope cap and request budget bind, and no ad limit was published. This matches the baseline. The peer free-delivery angle is not a fair benchmark. The bundled incentive in Meesho's ad_91 is \"up to 35% off on your first order\" together with free delivery, COD and easy returns, so any result cannot be credited to delivery alone. Its image also shows no offer. Its costs range from about $5 to $20 per outcome across scopes, the outcomes are Meesho's, and it has no delivery-failure metric (only order cancellation or none). The delivery-message A/B test on ad_85 is proposed and does not change today's allocation. No test prices were given, so cost and deadline fit are not estimated."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_33",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "spend_usd": 40.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "ad copy delivery line",
+    "reference": "Current copy: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\" The image (black Nike polo on white background) has no on-image text and no offer.",
+    "proposed_change": "For the test arm only, add one approved delivery sentence after the PIN-code line. Use only wording Flipkart has approved for the app offer. Do not copy Meesho's \"Free Delivery\" claim unless Flipkart confirms it applies to first orders in serviceable PIN codes. Keep the image and CTA \"Shop Now\" unchanged.",
+    "reason": "The current copy only hints at deliverability, and the image carries no offer. Meesho's ad_91 states delivery and the discount in its copy, so the angle is worth testing. The peer data cannot show that it works.",
+    "source_id": "ad_85"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_current_copy",
+     "approved_delivery_message"
+    ],
+    "varied": [
+     "one approved delivery-message sentence in the ad copy"
+    ],
+    "held_fixed": [
+     "image (media/flipkart/apparel-first-order-2747340085716616.jpg)",
+     "CTA Shop Now",
+     "scope_124 (Hyderabad, iOS, Facebook feed, en-IN, eligible first-time app shoppers)",
+     "first-order offer wording",
+     "outcome definition (first paid, delivered, eligible app order after an attributed click)",
+     "delivery days and budget split"
+    ],
+    "decision_rule": "Switch the plan to the delivery-message arm only if its confirmed cost per first_paid_delivered_eligible_app_order is below the control's (currently $4.00 on $40 and 10 outcomes) and its first_order_delivery_failure_rate stays at or below 10% (control is 2/50 = 4%). Otherwise keep the control. Treat pending outcomes as unconfirmed."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_33",
+    "detail": "Budget $50, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-18."
+   },
+   {
+    "source_id": "scope_124",
+    "detail": "Eligible placement in Hyderabad. Spend cap $50."
+   },
+   {
+    "source_id": "outcome-report_1038",
+    "detail": "ad_85 in scope_124: 10 qualifying outcomes on $40 spend."
+   },
+   {
+    "source_id": "secondary-report_580",
+    "detail": "ad_85 in scope_124: 2 of 50 over 4 days."
+   },
+   {
+    "source_id": "delivery_519",
+    "detail": "ad_85 ran on 2026-11-06: $40 spent, 6000 impressions, 150 clicks."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Meesho first-order ad copy: \"up to 35% off on your first order\" bundled with Free Delivery, Cash-on-delivery and Easy returns. The image shows no offer text, only a catalog SKU, so the bundle is in the copy."
+   },
+   {
+    "source_id": "delivery_1984",
+    "detail": "Peer ad_91 in scope_1096: $1,387.82 spend and 154 outcomes, about $9.01 per outcome. The outcome is a Meesho campaign outcome and there is no delivery-failure secondary report."
+   },
+   {
+    "source_id": "delivery_2187",
+    "detail": "Peer ad_91 in scope_1242: $438.52 spend and 44 outcomes, about $9.97 per outcome. No delivery-failure secondary report."
+   },
+   {
+    "source_id": "delivery_736",
+    "detail": "Peer ad_91 in scope_273: $68 spend and 13 outcomes, about $5.23 per outcome, with order cancellation 3/21 over a 3-day window. This is a different secondary metric from first_order_delivery_failure_rate."
+   },
+   {
+    "source_id": "delivery_737",
+    "detail": "Peer ad_91 in scope_274: $913.95 spend and 45 outcomes, about $20.31 per outcome. Cost per outcome across the four ad_91 deliveries ranges from about $5 to $20, so there is no single peer benchmark."
+   }
+  ],
+  "rationale": "The full $50 goes to ad_85 in scope_124, the only eligible scope and the only campaign ad with a confirmed outcome (10 orders at $4.00) and a passing failure rate (4% against a 10% limit). The $50 scope cap and request budget bind, and no ad limit was published. This matches the baseline. The peer free-delivery angle is not a fair benchmark. The bundled incentive in Meesho's ad_91 is \"up to 35% off on your first order\" together with free delivery, COD and easy returns, so any result cannot be credited to delivery alone. Its image also shows no offer. Its costs range from about $5 to $20 per outcome across scopes, the outcomes are Meesho's, and it has no delivery-failure metric (only order cancellation or none). The delivery-message A/B test on ad_85 is proposed and does not change today's allocation. No test prices were given, so cost and deadline fit are not estimated."
+ }
+}

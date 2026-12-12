@@ -1,0 +1,445 @@
+{
+ "case_id": "case_28",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "allocation_usd": 76
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated": 23.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_81",
+    "allocation_usd": 76
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope_id": "scope_22",
+    "allocation_usd": 78
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_507",
+    "detail": "ad_127 in scope_81: 1 substitution in 21 reviewed orders (4.76%). One more substitution would give 2/21 = 9.52%, above the 9% limit."
+   },
+   {
+    "source_id": "secondary-report_516",
+    "detail": "ad_128 in scope_22: 1 substitution in 21 reviewed orders (4.76%). One more substitution would give 2/21 = 9.52%, above the 9% limit."
+   },
+   {
+    "source_id": "secondary-report_515",
+    "detail": "ad_127 in scope_22 has 5/28 = 17.86% substitutions, which fails the limit despite the lowest cost per outcome there."
+   },
+   {
+    "source_id": "secondary-report_517",
+    "detail": "ad_130 in scope_22 has a pending substitution rate (settles 2026-05-19), so it cannot be funded now."
+   },
+   {
+    "source_id": "secondary-report_508",
+    "detail": "ad_130 in scope_81 has a pending substitution rate (settles 2026-05-19), so it cannot be funded now."
+   }
+  ],
+  "rationale": "I funded the cheapest ad that confirms a qualifying outcome and meets the 9% substitution limit in each eligible scope. In scope_81 that is ad_127 ($2.70 per outcome, 1/21 substitutions) at the $76 scope cap. In scope_22 it is ad_128 ($4.10 per outcome, 1/21 substitutions) at the $78 scope cap. Both bookings are thin on substitution margin: one more substitution in either reviewed sample would give 2/21 = 9.52%, which breaches the 9% limit, so neither cohort can absorb a second substitution. The alternatives are worse. ad_129 in scope_22 would go to 2/14 = 14.3%, and ad_127 in scope_22 and ad_128 in scope_81 already fail at 17.86% and 18.52%. I kept both placements because each currently passes the limit, but any further substitution would flip them, so they need monitoring. The ad_130 cells in scope_22 and scope_81 have no confirmed substitution rate until 2026-05-19. ad_130 in scope_81 ($3.00) could not beat the funded ad_127 ($2.70), and in scope_22 its $4.47 is worse than ad_128's $4.10. Scope_62 and scope_86 are ineligible (eligible = 0), so they get nothing even though their cells look cheap. $154 of the $177 budget is allocated, and $23 stays unallocated because both scope caps bind."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_28",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "allocation_usd": 76
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 23,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_129",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "spend_usd": 62.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "spend_usd": 64.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 17.86,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "spend_usd": 82.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_130",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "spend_usd": 67.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "spend_usd": 54.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "spend_usd": 82.0,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 18.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_130",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "spend_usd": 51.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_129",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "spend_usd": 69.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 9.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_28",
+    "detail": "Budget $177, objective cost_per_outcome, featured_bar_substitution_rate <= 9%, cutoff 2026-05-18."
+   },
+   {
+    "source_id": "scope_22",
+    "detail": "Eligible placement in Midwest. Spend cap $78."
+   },
+   {
+    "source_id": "scope_62",
+    "detail": "Midwest (eligible Creme Bar shoppers, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_81",
+    "detail": "Eligible placement in Northeast. Spend cap $76."
+   },
+   {
+    "source_id": "scope_86",
+    "detail": "Northeast (eligible Creme Bar shoppers, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_928",
+    "detail": "ad_129 in scope_22: 13 qualifying outcomes on $62 spend."
+   },
+   {
+    "source_id": "secondary-report_519",
+    "detail": "ad_129 in scope_22: 1 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_922",
+    "detail": "ad_127 in scope_22: 23 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_515",
+    "detail": "ad_127 in scope_22: 5 of 28 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_924",
+    "detail": "ad_128 in scope_22: 20 qualifying outcomes on $82 spend."
+   },
+   {
+    "source_id": "secondary-report_516",
+    "detail": "ad_128 in scope_22: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "delivery_462",
+    "detail": "ad_128 ran on 2026-05-06: $82 spent, 7499 impressions, 126 clicks."
+   },
+   {
+    "source_id": "outcome-report_926",
+    "detail": "ad_130 in scope_22: 15 qualifying outcomes on $67 spend."
+   },
+   {
+    "source_id": "secondary-report_517",
+    "detail": "ad_130 in scope_22: pending, expected 2026-05-19."
+   },
+   {
+    "source_id": "outcome-report_936",
+    "detail": "ad_127 in scope_62: 24 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_523",
+    "detail": "ad_127 in scope_62: 1 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_932",
+    "detail": "ad_129 in scope_62: 30 qualifying outcomes on $73 spend."
+   },
+   {
+    "source_id": "secondary-report_521",
+    "detail": "ad_129 in scope_62: 1 of 31 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_930",
+    "detail": "ad_128 in scope_62: 32 qualifying outcomes on $53 spend."
+   },
+   {
+    "source_id": "secondary-report_520",
+    "detail": "ad_128 in scope_62: 8 of 40 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_934",
+    "detail": "ad_130 in scope_62: 26 qualifying outcomes on $61 spend."
+   },
+   {
+    "source_id": "secondary-report_522",
+    "detail": "ad_130 in scope_62: 1 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_908",
+    "detail": "ad_127 in scope_81: 20 qualifying outcomes on $54 spend."
+   },
+   {
+    "source_id": "secondary-report_507",
+    "detail": "ad_127 in scope_81: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "delivery_454",
+    "detail": "ad_127 ran on 2026-05-05: $54 spent, 7743 impressions, 126 clicks."
+   },
+   {
+    "source_id": "outcome-report_906",
+    "detail": "ad_128 in scope_81: 22 qualifying outcomes on $82 spend."
+   },
+   {
+    "source_id": "secondary-report_506",
+    "detail": "ad_128 in scope_81: 5 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_910",
+    "detail": "ad_130 in scope_81: 17 qualifying outcomes on $51 spend."
+   },
+   {
+    "source_id": "secondary-report_508",
+    "detail": "ad_130 in scope_81: pending, expected 2026-05-19."
+   },
+   {
+    "source_id": "outcome-report_912",
+    "detail": "ad_129 in scope_81: 14 qualifying outcomes on $69 spend."
+   },
+   {
+    "source_id": "secondary-report_510",
+    "detail": "ad_129 in scope_81: 1 of 15 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_916",
+    "detail": "ad_127 in scope_86: 28 qualifying outcomes on $74 spend."
+   },
+   {
+    "source_id": "secondary-report_512",
+    "detail": "ad_127 in scope_86: 1 of 29 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_918",
+    "detail": "ad_130 in scope_86: 26 qualifying outcomes on $54 spend."
+   },
+   {
+    "source_id": "secondary-report_513",
+    "detail": "ad_130 in scope_86: 1 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_914",
+    "detail": "ad_129 in scope_86: 32 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_511",
+    "detail": "ad_129 in scope_86: 8 of 40 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_920",
+    "detail": "ad_128 in scope_86: 23 qualifying outcomes on $57 spend."
+   },
+   {
+    "source_id": "secondary-report_514",
+    "detail": "ad_128 in scope_86: 1 of 24 over 3 days."
+   }
+  ],
+  "rationale": "I funded the cheapest ad that confirms a qualifying outcome and meets the 9% substitution limit in each eligible scope. In scope_81 that is ad_127 ($2.70 per outcome, 1/21 substitutions) at the $76 scope cap. In scope_22 it is ad_128 ($4.10 per outcome, 1/21 substitutions) at the $78 scope cap. Both bookings are thin on substitution margin: one more substitution in either reviewed sample would give 2/21 = 9.52%, which breaches the 9% limit, so neither cohort can absorb a second substitution. The alternatives are worse. ad_129 in scope_22 would go to 2/14 = 14.3%, and ad_127 in scope_22 and ad_128 in scope_81 already fail at 17.86% and 18.52%. I kept both placements because each currently passes the limit, but any further substitution would flip them, so they need monitoring. The ad_130 cells in scope_22 and scope_81 have no confirmed substitution rate until 2026-05-19. ad_130 in scope_81 ($3.00) could not beat the funded ad_127 ($2.70), and in scope_22 its $4.47 is worse than ad_128's $4.10. Scope_62 and scope_86 are ineligible (eligible = 0), so they get nothing even though their cells look cheap. $154 of the $177 budget is allocated, and $23 stays unallocated because both scope caps bind."
+ }
+}

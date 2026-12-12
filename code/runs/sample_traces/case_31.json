@@ -1,0 +1,441 @@
+{
+ "case_id": "case_31",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "allocation_usd": 79
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_82",
+    "allocation_usd": 79
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_61",
+    "allocation_usd": 72
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1004",
+    "detail": "scope_82 ad_139: 17 first verified workflows on $52 spend, about $3.06 each. The 51 installs in outcome-report_1003 are funnel only."
+   },
+   {
+    "source_id": "outcome-report_1020",
+    "detail": "scope_61 ad_139: 16 first verified workflows on $60 spend, about $3.75 each. The 50 installs in outcome-report_1019 are funnel only."
+   },
+   {
+    "source_id": "secondary-report_561",
+    "detail": "scope_82 ad_139 verification failure 1/18 = 5.56%, within the 6% limit."
+   },
+   {
+    "source_id": "secondary-report_570",
+    "detail": "scope_61 ad_139 verification failure 1/17 = 5.88%, within the 6% limit."
+   }
+  ],
+  "rationale": "Fund ad_139 in the two eligible scopes, the only campaign ads with a confirmed primary result and a failure rate within the 6% limit in each. Scope_82 gets $79, its cap, at $3.06 per verified workflow (17 on $52). Scope_61 gets the remaining $72 of the $151 budget at $3.75 per verified workflow (16 on $60). Pooled, the two cohorts cost about $3.39 per verified workflow (33 on $112), and the install counts (51 and 50) are funnel events, not outcomes. If a small amount of new money arrives, only the scope_61 ad_139 booking can expand, by up to $7 before its $79 cap; scope_82 is already at its cap. Scope_100 is ineligible, and scope_75 is not an eligible scope for this campaign. The other ads fail the limit (ad_141, ad_142 in scope_61, ad_140 in scope_82) or are pending (ad_142 in scope_82, ad_140 in scope_61). The pending ads cost $4.33 and $5.31 per outcome, so even a pass would not beat ad_139 in those scopes."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_31",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "allocation_usd": 79
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_141",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "spend_usd": 74.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "spend_usd": 60.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "spend_usd": 69.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_142",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "spend_usd": 56.0,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "spend_usd": 52.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_142",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "spend_usd": 52.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_141",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "spend_usd": 79.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 17.39,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "spend_usd": 74.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_31",
+    "detail": "Budget $151, objective cost_per_outcome, workflow_verification_failure_rate <= 6%, cutoff 2026-11-26."
+   },
+   {
+    "source_id": "scope_100",
+    "detail": "West Coast (eligible new Copilot app users, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_61",
+    "detail": "Eligible placement in West Coast. Spend cap $79."
+   },
+   {
+    "source_id": "scope_75",
+    "detail": "Yokohama (open-source maintainers testing a first practice workflow, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_82",
+    "detail": "Eligible placement in Northeast. Spend cap $79."
+   },
+   {
+    "source_id": "outcome-report_1028",
+    "detail": "ad_141 in scope_100: 26 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_575",
+    "detail": "ad_141 in scope_100: 1 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1030",
+    "detail": "ad_139 in scope_100: 24 qualifying outcomes on $54 spend."
+   },
+   {
+    "source_id": "secondary-report_576",
+    "detail": "ad_139 in scope_100: 1 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1032",
+    "detail": "ad_142 in scope_100: 19 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_577",
+    "detail": "ad_142 in scope_100: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1026",
+    "detail": "ad_140 in scope_100: 30 qualifying outcomes on $51 spend."
+   },
+   {
+    "source_id": "secondary-report_574",
+    "detail": "ad_140 in scope_100: 7 of 37 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1018",
+    "detail": "ad_141 in scope_61: 20 qualifying outcomes on $74 spend."
+   },
+   {
+    "source_id": "secondary-report_569",
+    "detail": "ad_141 in scope_61: 5 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1020",
+    "detail": "ad_139 in scope_61: 16 qualifying outcomes on $60 spend."
+   },
+   {
+    "source_id": "secondary-report_570",
+    "detail": "ad_139 in scope_61: 1 of 17 over 3 days."
+   },
+   {
+    "source_id": "delivery_510",
+    "detail": "ad_139 ran on 2026-11-13: $60 spent, 4837 impressions, 152 clicks."
+   },
+   {
+    "source_id": "outcome-report_1022",
+    "detail": "ad_140 in scope_61: 13 qualifying outcomes on $69 spend."
+   },
+   {
+    "source_id": "secondary-report_571",
+    "detail": "ad_140 in scope_61: pending, expected 2026-11-27."
+   },
+   {
+    "source_id": "outcome-report_1024",
+    "detail": "ad_142 in scope_61: 9 qualifying outcomes on $56 spend."
+   },
+   {
+    "source_id": "secondary-report_573",
+    "detail": "ad_142 in scope_61: 1 of 10 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1010",
+    "detail": "ad_141 in scope_75: 30 qualifying outcomes on $72 spend."
+   },
+   {
+    "source_id": "secondary-report_565",
+    "detail": "ad_141 in scope_75: 7 of 37 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1014",
+    "detail": "ad_142 in scope_75: 24 qualifying outcomes on $74 spend."
+   },
+   {
+    "source_id": "secondary-report_567",
+    "detail": "ad_142 in scope_75: 1 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1016",
+    "detail": "ad_139 in scope_75: 21 qualifying outcomes on $57 spend."
+   },
+   {
+    "source_id": "secondary-report_568",
+    "detail": "ad_139 in scope_75: 1 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1012",
+    "detail": "ad_140 in scope_75: 27 qualifying outcomes on $64 spend."
+   },
+   {
+    "source_id": "secondary-report_566",
+    "detail": "ad_140 in scope_75: 1 of 28 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1004",
+    "detail": "ad_139 in scope_82: 17 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_561",
+    "detail": "ad_139 in scope_82: 1 of 18 over 3 days."
+   },
+   {
+    "source_id": "delivery_502",
+    "detail": "ad_139 ran on 2026-11-13: $52 spent, 9099 impressions, 73 clicks."
+   },
+   {
+    "source_id": "outcome-report_1006",
+    "detail": "ad_142 in scope_82: 12 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_562",
+    "detail": "ad_142 in scope_82: pending, expected 2026-11-27."
+   },
+   {
+    "source_id": "outcome-report_1002",
+    "detail": "ad_141 in scope_82: 19 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_560",
+    "detail": "ad_141 in scope_82: 4 of 23 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1008",
+    "detail": "ad_140 in scope_82: 10 qualifying outcomes on $74 spend."
+   },
+   {
+    "source_id": "secondary-report_564",
+    "detail": "ad_140 in scope_82: 1 of 11 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_139 in the two eligible scopes, the only campaign ads with a confirmed primary result and a failure rate within the 6% limit in each. Scope_82 gets $79, its cap, at $3.06 per verified workflow (17 on $52). Scope_61 gets the remaining $72 of the $151 budget at $3.75 per verified workflow (16 on $60). Pooled, the two cohorts cost about $3.39 per verified workflow (33 on $112), and the install counts (51 and 50) are funnel events, not outcomes. If a small amount of new money arrives, only the scope_61 ad_139 booking can expand, by up to $7 before its $79 cap; scope_82 is already at its cap. Scope_100 is ineligible, and scope_75 is not an eligible scope for this campaign. The other ads fail the limit (ad_141, ad_142 in scope_61, ad_140 in scope_82) or are pending (ad_142 in scope_82, ad_140 in scope_61). The pending ads cost $4.33 and $5.31 per outcome, so even a pass would not beat ad_139 in those scopes."
+ }
+}

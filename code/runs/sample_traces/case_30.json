@@ -1,0 +1,495 @@
+{
+ "case_id": "case_30",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "allocation_usd": 71
+   },
+   {
+    "ad_variant_id": "ad_137",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "allocation_usd": 81
+   }
+  ],
+  "unallocated": 36.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_137",
+    "scope_id": "scope_27",
+    "allocation_usd": 81
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_71",
+    "allocation_usd": 71
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_137 copy (control)",
+     "ad_136 copy (tests-check)"
+    ],
+    "varied": [
+     "ad copy: 'Review demos, not diffs' vs 'Check that the assigned change passes the exercise tests before submitting your first review'"
+    ],
+    "held_fixed": [
+     "video demo-first-review",
+     "CTA Sign Up",
+     "scope (US Northeast, then US West Coast)",
+     "success event and 3-day failure-rate window"
+    ],
+    "decision_rule": "Run the starter tests before submitting the review. Switch the copy to the ad_136 tests-check wording only if, in a market, it reaches a lower cost per first_submitted_review_of_passing_agent_change than ad_137 (Northeast $3.93) or ad_135 (West Coast $3.62) AND its starter_review_test_failure_rate is <= 16%. Today's results do not support a switch: ad_136 fails the limit on the West Coast (4/21 = 19.05%), and its Northeast failure rate is still pending until 2026-10-22."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_136",
+    "detail": "Copy tells developers to check that the assigned change passes the exercise tests before submitting; Northeast failure rate pending until 2026-10-22, West Coast 4/21 = 19.05% fails the 16% limit."
+   },
+   {
+    "source_id": "ad_137",
+    "detail": "Northeast: $55 for 14 outcomes ($3.93 each), failure rate 1/15 = 6.67%, meets limit."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "West Coast: $58 for 16 outcomes ($3.62 each), failure rate 1/17 = 5.88%, meets limit. Northeast 4/21 = 19.05% fails."
+   },
+   {
+    "source_id": "ad_138",
+    "detail": "Northeast: clears the limit (1/9 = 11.11%) but costs $6.62 per outcome. West Coast failure rate is pending until 2026-10-22."
+   }
+  ],
+  "rationale": "Funded ad_137 in Northeast (scope_27, $81 cap) and ad_135 in West Coast (scope_71, $71 cap). Each is the cheapest ad per confirmed outcome in its market that meets the <=16% failure limit. This leaves $36 of the $188 budget unallocated because both scope caps bind. Rejected ad_135 in the Northeast (19.05%) and ad_136 on the West Coast (19.05%) for failing the limit. Ad_136 in the Northeast and ad_138 on the West Coast are pending until 2026-10-22; ad_136 could only beat ad_137 if its failure rate clears, so revisit it then. Singapore and Munich are ineligible. The clearing pair at market level is ad_137 vs ad_138 in the Northeast (different video and copy, so no single element is isolated), and ad_135 vs ad_137 on the West Coast. No A/B test has been recorded, so the copy test is a proposal only."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_30",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_137",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "allocation_usd": 81
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "allocation_usd": 71
+   }
+  ],
+  "unallocated_budget_usd": 36,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_137",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "spend_usd": 55.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "spend_usd": 79.0,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 16.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "spend_usd": 66.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 19.05,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_138",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "spend_usd": 53.0,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "spend_usd": 53.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 19.05,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "spend_usd": 58.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_138",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "spend_usd": 77.0,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 16.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_137",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "spend_usd": 56.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "starter_review_test_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 16.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_137 copy (control)",
+     "ad_136 copy (tests-check)"
+    ],
+    "varied": [
+     "ad copy: 'Review demos, not diffs' vs 'Check that the assigned change passes the exercise tests before submitting your first review'"
+    ],
+    "held_fixed": [
+     "video demo-first-review",
+     "CTA Sign Up",
+     "scope (US Northeast, then US West Coast)",
+     "success event and 3-day failure-rate window"
+    ],
+    "decision_rule": "Run the starter tests before submitting the review. Switch the copy to the ad_136 tests-check wording only if, in a market, it reaches a lower cost per first_submitted_review_of_passing_agent_change than ad_137 (Northeast $3.93) or ad_135 (West Coast $3.62) AND its starter_review_test_failure_rate is <= 16%. Today's results do not support a switch: ad_136 fails the limit on the West Coast (4/21 = 19.05%), and its Northeast failure rate is still pending until 2026-10-22."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_30",
+    "detail": "Budget $188, objective cost_per_outcome, starter_review_test_failure_rate <= 16%, cutoff 2026-10-21."
+   },
+   {
+    "source_id": "scope_03",
+    "detail": "Singapore (internal developer-tooling and platform engineering teams, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_116",
+    "detail": "Munich (software teams reviewing embedded systems code, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_27",
+    "detail": "Eligible placement in Northeast. Spend cap $81."
+   },
+   {
+    "source_id": "scope_71",
+    "detail": "Eligible placement in West Coast. Spend cap $71."
+   },
+   {
+    "source_id": "outcome-report_1000",
+    "detail": "ad_138 in scope_03: 19 qualifying outcomes on $52 spend."
+   },
+   {
+    "source_id": "secondary-report_559",
+    "detail": "ad_138 in scope_03: 1 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_994",
+    "detail": "ad_137 in scope_03: 29 qualifying outcomes on $53 spend."
+   },
+   {
+    "source_id": "secondary-report_556",
+    "detail": "ad_137 in scope_03: 7 of 36 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_996",
+    "detail": "ad_135 in scope_03: 26 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_557",
+    "detail": "ad_135 in scope_03: 1 of 27 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_998",
+    "detail": "ad_136 in scope_03: 21 qualifying outcomes on $75 spend."
+   },
+   {
+    "source_id": "secondary-report_558",
+    "detail": "ad_136 in scope_03: 1 of 22 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_978",
+    "detail": "ad_135 in scope_116: 28 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_547",
+    "detail": "ad_135 in scope_116: 7 of 35 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_982",
+    "detail": "ad_137 in scope_116: 23 qualifying outcomes on $82 spend."
+   },
+   {
+    "source_id": "secondary-report_549",
+    "detail": "ad_137 in scope_116: 1 of 24 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_984",
+    "detail": "ad_136 in scope_116: 20 qualifying outcomes on $74 spend."
+   },
+   {
+    "source_id": "secondary-report_550",
+    "detail": "ad_136 in scope_116: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_980",
+    "detail": "ad_138 in scope_116: 24 qualifying outcomes on $61 spend."
+   },
+   {
+    "source_id": "secondary-report_548",
+    "detail": "ad_138 in scope_116: 1 of 25 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_972",
+    "detail": "ad_137 in scope_27: 14 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_543",
+    "detail": "ad_137 in scope_27: 1 of 15 over 3 days."
+   },
+   {
+    "source_id": "delivery_486",
+    "detail": "ad_137 ran on 2026-10-08: $55 spent, 3559 impressions, 92 clicks."
+   },
+   {
+    "source_id": "outcome-report_974",
+    "detail": "ad_136 in scope_27: 11 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_544",
+    "detail": "ad_136 in scope_27: pending, expected 2026-10-22."
+   },
+   {
+    "source_id": "outcome-report_970",
+    "detail": "ad_135 in scope_27: 17 qualifying outcomes on $66 spend."
+   },
+   {
+    "source_id": "secondary-report_542",
+    "detail": "ad_135 in scope_27: 4 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_976",
+    "detail": "ad_138 in scope_27: 8 qualifying outcomes on $53 spend."
+   },
+   {
+    "source_id": "secondary-report_546",
+    "detail": "ad_138 in scope_27: 1 of 9 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_986",
+    "detail": "ad_136 in scope_71: 17 qualifying outcomes on $53 spend."
+   },
+   {
+    "source_id": "secondary-report_551",
+    "detail": "ad_136 in scope_71: 4 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_988",
+    "detail": "ad_135 in scope_71: 16 qualifying outcomes on $58 spend."
+   },
+   {
+    "source_id": "secondary-report_552",
+    "detail": "ad_135 in scope_71: 1 of 17 over 3 days."
+   },
+   {
+    "source_id": "delivery_494",
+    "detail": "ad_135 ran on 2026-10-09: $58 spent, 7516 impressions, 75 clicks."
+   },
+   {
+    "source_id": "outcome-report_990",
+    "detail": "ad_138 in scope_71: 11 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_553",
+    "detail": "ad_138 in scope_71: pending, expected 2026-10-22."
+   },
+   {
+    "source_id": "outcome-report_992",
+    "detail": "ad_137 in scope_71: 10 qualifying outcomes on $56 spend."
+   },
+   {
+    "source_id": "secondary-report_555",
+    "detail": "ad_137 in scope_71: 1 of 11 over 3 days."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "Copy tells developers to check that the assigned change passes the exercise tests before submitting; Northeast failure rate pending until 2026-10-22, West Coast 4/21 = 19.05% fails the 16% limit."
+   },
+   {
+    "source_id": "ad_137",
+    "detail": "Northeast: $55 for 14 outcomes ($3.93 each), failure rate 1/15 = 6.67%, meets limit."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "West Coast: $58 for 16 outcomes ($3.62 each), failure rate 1/17 = 5.88%, meets limit. Northeast 4/21 = 19.05% fails."
+   },
+   {
+    "source_id": "ad_138",
+    "detail": "Northeast: clears the limit (1/9 = 11.11%) but costs $6.62 per outcome. West Coast failure rate is pending until 2026-10-22."
+   }
+  ],
+  "rationale": "Funded ad_137 in Northeast (scope_27, $81 cap) and ad_135 in West Coast (scope_71, $71 cap). Each is the cheapest ad per confirmed outcome in its market that meets the <=16% failure limit. This leaves $36 of the $188 budget unallocated because both scope caps bind. Rejected ad_135 in the Northeast (19.05%) and ad_136 on the West Coast (19.05%) for failing the limit. Ad_136 in the Northeast and ad_138 on the West Coast are pending until 2026-10-22; ad_136 could only beat ad_137 if its failure rate clears, so revisit it then. Singapore and Munich are ineligible. The clearing pair at market level is ad_137 vs ad_138 in the Northeast (different video and copy, so no single element is isolated), and ad_135 vs ad_137 on the West Coast. No A/B test has been recorded, so the copy test is a proposal only."
+ }
+}

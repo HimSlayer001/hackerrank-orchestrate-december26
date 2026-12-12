@@ -1,0 +1,396 @@
+{
+ "case_id": "case_13",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [],
+  "unallocated": 200.0
+ },
+ "model_plan": {
+  "allocations": [],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_226",
+    "detail": "Northeast ad_56 no-show report has denominator 9 and numerator pending, settling 2026-01-20, before the 2026-01-22 deadline."
+   },
+   {
+    "source_id": "secondary-report_233",
+    "detail": "West Coast scope_25 secondary reports (ad_54, ad_55, ad_56, ad_57) settle 2026-01-23, after the deadline."
+   },
+   {
+    "source_id": "secondary-report_224",
+    "detail": "Northeast ad_57 no-show rate is 5/20 = 25%, above the 15% limit."
+   },
+   {
+    "source_id": "secondary-report_225",
+    "detail": "Northeast ad_55 no-show rate is 4/14 = 28.57%, above the 15% limit."
+   },
+   {
+    "source_id": "secondary-report_228",
+    "detail": "Northeast ad_54 no-show rate is 2/8 = 25%, above the 15% limit."
+   }
+  ],
+  "rationale": "The amount that can be committed today is $0 of the $200 request budget. Northeast (scope_105, cap $69) is blocked because ad_57 (25%), ad_55 (28.57%) and ad_54 (25%) all exceed the 15% no-show limit, and ad_56's no-show result is still pending until 2026-01-20. West Coast has two scopes. scope_112 is flagged ineligible, even though its ads pass the limit. In scope_25 (cap $85) every ad's no-show rate is pending until 2026-01-23, after the 2026-01-22 deadline, so nothing there can be confirmed in time. The Northeast candidate to revisit is ad_56 in scope_105 (8 attended demos on $65, about $8.12 each). Its no-show report settles 2026-01-20; at the current denominator of 9, it needs at most 1 no-show (1/9 = 11.1%, while 2/9 = 22.2% fails) to be at or under 15%, and the settled report must still confirm that. If it clears, the plan could fund ad_56 in scope_105 up to the $69 cap before the deadline."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_13",
+  "allocations_json": [],
+  "unallocated_budget_usd": 200,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_57",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 75.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 25.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 15.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_56",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 65.0,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 15.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 77.0,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 28.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 15.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_105"
+    },
+    "spend_usd": 60.0,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 25.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 15.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 79.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 15.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_56",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 72.0,
+    "qualifying_outcomes": 9,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 15.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_57",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 55.0,
+    "qualifying_outcomes": 7,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 15.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_25"
+    },
+    "spend_usd": 79.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 15.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_13",
+    "detail": "Budget $200, objective cost_per_outcome, qualified_demo_no_show_rate <= 15%, cutoff 2026-01-19."
+   },
+   {
+    "source_id": "scope_105",
+    "detail": "Eligible placement in Northeast. Spend cap $69."
+   },
+   {
+    "source_id": "scope_112",
+    "detail": "West Coast (qualified finance and operations teams, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_25",
+    "detail": "Eligible placement in West Coast. Spend cap $85."
+   },
+   {
+    "source_id": "scope_60",
+    "detail": "Northeast (qualified finance and operations teams, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_402",
+    "detail": "ad_57 in scope_105: 16 qualifying outcomes on $75 spend."
+   },
+   {
+    "source_id": "secondary-report_224",
+    "detail": "ad_57 in scope_105: 5 of 20 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_406",
+    "detail": "ad_56 in scope_105: 8 qualifying outcomes on $65 spend."
+   },
+   {
+    "source_id": "secondary-report_226",
+    "detail": "ad_56 in scope_105: pending, expected 2026-01-20."
+   },
+   {
+    "source_id": "outcome-report_404",
+    "detail": "ad_55 in scope_105: 13 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_225",
+    "detail": "ad_55 in scope_105: 4 of 14 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_408",
+    "detail": "ad_54 in scope_105: 7 qualifying outcomes on $60 spend."
+   },
+   {
+    "source_id": "secondary-report_228",
+    "detail": "ad_54 in scope_105: 2 of 8 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_432",
+    "detail": "ad_57 in scope_112: 15 qualifying outcomes on $82 spend."
+   },
+   {
+    "source_id": "secondary-report_241",
+    "detail": "ad_57 in scope_112: 1 of 16 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_426",
+    "detail": "ad_54 in scope_112: 25 qualifying outcomes on $59 spend."
+   },
+   {
+    "source_id": "secondary-report_238",
+    "detail": "ad_54 in scope_112: 6 of 31 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_430",
+    "detail": "ad_55 in scope_112: 20 qualifying outcomes on $82 spend."
+   },
+   {
+    "source_id": "secondary-report_240",
+    "detail": "ad_55 in scope_112: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_428",
+    "detail": "ad_56 in scope_112: 23 qualifying outcomes on $65 spend."
+   },
+   {
+    "source_id": "secondary-report_239",
+    "detail": "ad_56 in scope_112: 1 of 24 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_418",
+    "detail": "ad_54 in scope_25: 14 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_233",
+    "detail": "ad_54 in scope_25: pending, expected 2026-01-23."
+   },
+   {
+    "source_id": "outcome-report_422",
+    "detail": "ad_56 in scope_25: 9 qualifying outcomes on $72 spend."
+   },
+   {
+    "source_id": "secondary-report_235",
+    "detail": "ad_56 in scope_25: pending, expected 2026-01-23."
+   },
+   {
+    "source_id": "outcome-report_424",
+    "detail": "ad_57 in scope_25: 7 qualifying outcomes on $55 spend."
+   },
+   {
+    "source_id": "secondary-report_237",
+    "detail": "ad_57 in scope_25: pending, expected 2026-01-23."
+   },
+   {
+    "source_id": "outcome-report_420",
+    "detail": "ad_55 in scope_25: 12 qualifying outcomes on $79 spend."
+   },
+   {
+    "source_id": "secondary-report_234",
+    "detail": "ad_55 in scope_25: pending, expected 2026-01-23."
+   },
+   {
+    "source_id": "outcome-report_414",
+    "detail": "ad_57 in scope_60: 20 qualifying outcomes on $76 spend."
+   },
+   {
+    "source_id": "secondary-report_231",
+    "detail": "ad_57 in scope_60: 1 of 21 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_410",
+    "detail": "ad_56 in scope_60: 26 qualifying outcomes on $60 spend."
+   },
+   {
+    "source_id": "secondary-report_229",
+    "detail": "ad_56 in scope_60: 6 of 32 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_412",
+    "detail": "ad_54 in scope_60: 23 qualifying outcomes on $77 spend."
+   },
+   {
+    "source_id": "secondary-report_230",
+    "detail": "ad_54 in scope_60: 1 of 24 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_416",
+    "detail": "ad_55 in scope_60: 17 qualifying outcomes on $60 spend."
+   },
+   {
+    "source_id": "secondary-report_232",
+    "detail": "ad_55 in scope_60: 1 of 18 over 3 days."
+   }
+  ],
+  "rationale": "The amount that can be committed today is $0 of the $200 request budget. Northeast (scope_105, cap $69) is blocked because ad_57 (25%), ad_55 (28.57%) and ad_54 (25%) all exceed the 15% no-show limit, and ad_56's no-show result is still pending until 2026-01-20. West Coast has two scopes. scope_112 is flagged ineligible, even though its ads pass the limit. In scope_25 (cap $85) every ad's no-show rate is pending until 2026-01-23, after the 2026-01-22 deadline, so nothing there can be confirmed in time. The Northeast candidate to revisit is ad_56 in scope_105 (8 attended demos on $65, about $8.12 each). Its no-show report settles 2026-01-20; at the current denominator of 9, it needs at most 1 no-show (1/9 = 11.1%, while 2/9 = 22.2% fails) to be at or under 15%, and the settled report must still confirm that. If it clears, the plan could fund ad_56 in scope_105 up to the $69 cap before the deadline."
+ }
+}
