@@ -1,0 +1,8 @@
+log.txt
+output.csv
+code.zip
+chat_transcript.zip
+agent-trace.zip
+submission-stage/
+__pycache__/
+code/runs_media.log
