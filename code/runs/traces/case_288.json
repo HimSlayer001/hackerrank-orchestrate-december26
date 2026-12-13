@@ -1,0 +1,180 @@
+{
+ "case_id": "case_288",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_1220",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2155",
+    "detail": "Reference extract (scope_1219, ad_28, 2026-02-11, $535 spend). It has only funnel reports (landing_engaged_session 145, landing_page_session 3710, with a partial final day) and no qualifying outcome or number-transfer failure rate. Scope_1219 is also ineligible, so it gives no benchmark."
+   },
+   {
+    "source_id": "outcome-report_4520",
+    "detail": "ad_28 in scope_1220: 105 confirmed households with four lines active and ports complete on $566.50 spend, about $5.40 each."
+   },
+   {
+    "source_id": "secondary-report_2194",
+    "detail": "ad_28 number-transfer failure rate is 15/225 = 6.67%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4522",
+    "detail": "ad_29 in scope_1220: 85 confirmed households on $566.50 spend, about $6.66 each, which is costlier than ad_28."
+   },
+   {
+    "source_id": "outcome-report_4524",
+    "detail": "ad_29 in scope_1221 looks stronger at $4.30 per household (155 outcomes on $667.20), but that scope is ineligible and the delivery is from February 4."
+   }
+  ],
+  "rationale": "The whole $145 budget goes to ad_28 in scope_1220, the only eligible scope, which is also its $145 cap. ad_28 costs about $5.40 per confirmed household with a 6.67% transfer failure rate, against a 10% limit. ad_29 in the same scope costs $6.66 and also passes the limit. The delivery_2155 extract is not a usable benchmark: it has only funnel metrics (engaged sessions, landing sessions), no confirmed four-line or port outcome, no secondary result, and it sits in ineligible scope_1219. The stronger-looking $4.30 result for ad_29 comes from ineligible scope_1221 (Houston Android) and an older February delivery, so it cannot receive money or serve as a like-for-like benchmark. Nothing is left unallocated, and the plan would only change if scope_1219 or scope_1221 became eligible with confirmed outcomes."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_288",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "spend_usd": 566.5,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "spend_usd": 566.5,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_288",
+    "detail": "Budget $145, objective cost_per_outcome, number_transfer_failure_rate <= 10%, cutoff 2026-03-15."
+   },
+   {
+    "source_id": "scope_1219",
+    "detail": "Dallas–Fort Worth (Family plan shoppers comparing four-line costs, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1220",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1221",
+    "detail": "Houston (Family plan shoppers comparing four-line costs, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4520",
+    "detail": "ad_28 in scope_1220: 105 qualifying outcomes on $566.5 spend."
+   },
+   {
+    "source_id": "secondary-report_2194",
+    "detail": "ad_28 in scope_1220: 15 of 225 over 3 days."
+   },
+   {
+    "source_id": "delivery_2152",
+    "detail": "ad_28 ran on 2026-03-04: $566.5 spent, 37375 impressions, 850 clicks."
+   },
+   {
+    "source_id": "outcome-report_4522",
+    "detail": "ad_29 in scope_1220: 85 qualifying outcomes on $566.5 spend."
+   },
+   {
+    "source_id": "secondary-report_2195",
+    "detail": "ad_29 in scope_1220: 20 of 300 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4524",
+    "detail": "ad_29 in scope_1221: 155 qualifying outcomes on $667.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2196",
+    "detail": "ad_29 in scope_1221: 18 of 224 over 3 days."
+   },
+   {
+    "source_id": "delivery_2155",
+    "detail": "Reference extract (scope_1219, ad_28, 2026-02-11, $535 spend). It has only funnel reports (landing_engaged_session 145, landing_page_session 3710, with a partial final day) and no qualifying outcome or number-transfer failure rate. Scope_1219 is also ineligible, so it gives no benchmark."
+   }
+  ],
+  "rationale": "The whole $145 budget goes to ad_28 in scope_1220, the only eligible scope, which is also its $145 cap. ad_28 costs about $5.40 per confirmed household with a 6.67% transfer failure rate, against a 10% limit. ad_29 in the same scope costs $6.66 and also passes the limit. The delivery_2155 extract is not a usable benchmark: it has only funnel metrics (engaged sessions, landing sessions), no confirmed four-line or port outcome, no secondary result, and it sits in ineligible scope_1219. The stronger-looking $4.30 result for ad_29 comes from ineligible scope_1221 (Houston Android) and an older February delivery, so it cannot receive money or serve as a like-for-like benchmark. Nothing is left unallocated, and the plan would only change if scope_1219 or scope_1221 became eligible with confirmed outcomes."
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "case_id": "case_277",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_1207",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2139",
+    "detail": "Reference extract for ad_139 in scope_1206 (2026-10-14). It has only outbound_click funnel data (outcome-report_4492, 1,764 clicks) and no verified-workflow outcome or failure-rate report, so it gives no cost per outcome to benchmark against."
+   },
+   {
+    "source_id": "outcome-report_4486",
+    "detail": "ad_139 in scope_1207: 96 first verified workflows on $432.90 spend, $4.51 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2182",
+    "detail": "ad_139 in scope_1207: verification failure rate 24/228 = 10.53%, within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_4488",
+    "detail": "ad_140 in scope_1207: 72 first verified workflows on $432.90 spend, $6.01 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2183",
+    "detail": "ad_140 in scope_1207: failure rate 36/384 = 9.38%, within the limit."
+   },
+   {
+    "source_id": "outcome-report_4490",
+    "detail": "ad_140 in scope_1208 shows a stronger $3.27 per outcome (156 outcomes on $509.94), but that scope is ineligible, so it is not a usable benchmark or a place to spend."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_139 in scope_1207, the only eligible scope. ad_139 has the lowest confirmed cost per verified workflow there ($4.51 vs $6.01 for ad_140) and its 10.53% failure rate meets the 12% limit; the $130 scope cap and the $130 request budget both bind, and no ad-level limits were published. The reference extract delivery_2139 is not a usable benchmark: it sits in ineligible scope_1206 and only reports outbound clicks, so its primary result is unavailable. The stronger-looking ad_140 result in scope_1208 ($3.27) comes from an ineligible West Coast Android scope with an earlier delivery date (2026-10-07), so it is not fundable and not comparable. Scope_1206 and scope_1208 get nothing because they are ineligible, and ad_140 in scope_1207 gets nothing because it costs more per outcome and the scope cap is used up by ad_139."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_277",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "spend_usd": 432.9,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "spend_usd": 432.9,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_277",
+    "detail": "Budget $130, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, cutoff 2026-11-15."
+   },
+   {
+    "source_id": "scope_1206",
+    "detail": "Northeast (Maintainers trying the assigned workflow in a practice organization, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1207",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1208",
+    "detail": "West Coast (Maintainers trying the assigned workflow in a practice organization, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4486",
+    "detail": "ad_139 in scope_1207: 96 qualifying outcomes on $432.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2182",
+    "detail": "ad_139 in scope_1207: 24 of 228 over 3 days."
+   },
+   {
+    "source_id": "delivery_2136",
+    "detail": "ad_139 ran on 2026-11-04: $432.9 spent, 32076 impressions, 804 clicks."
+   },
+   {
+    "source_id": "outcome-report_4488",
+    "detail": "ad_140 in scope_1207: 72 qualifying outcomes on $432.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2183",
+    "detail": "ad_140 in scope_1207: 36 of 384 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4490",
+    "detail": "ad_140 in scope_1208: 156 qualifying outcomes on $509.94 spend."
+   },
+   {
+    "source_id": "secondary-report_2184",
+    "detail": "ad_140 in scope_1208: 60 of 654 over 3 days."
+   },
+   {
+    "source_id": "delivery_2139",
+    "detail": "Reference extract for ad_139 in scope_1206 (2026-10-14). It has only outbound_click funnel data (outcome-report_4492, 1,764 clicks) and no verified-workflow outcome or failure-rate report, so it gives no cost per outcome to benchmark against."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_139 in scope_1207, the only eligible scope. ad_139 has the lowest confirmed cost per verified workflow there ($4.51 vs $6.01 for ad_140) and its 10.53% failure rate meets the 12% limit; the $130 scope cap and the $130 request budget both bind, and no ad-level limits were published. The reference extract delivery_2139 is not a usable benchmark: it sits in ineligible scope_1206 and only reports outbound clicks, so its primary result is unavailable. The stronger-looking ad_140 result in scope_1208 ($3.27) comes from an ineligible West Coast Android scope with an earlier delivery date (2026-10-07), so it is not fundable and not comparable. Scope_1206 and scope_1208 get nothing because they are ineligible, and ad_140 in scope_1207 gets nothing because it costs more per outcome and the scope cap is used up by ad_139."
+ }
+}

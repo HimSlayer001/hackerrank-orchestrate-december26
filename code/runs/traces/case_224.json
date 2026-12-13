@@ -1,0 +1,276 @@
+{
+ "case_id": "case_224",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "allocation_usd": 45
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1399"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated": 10.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1398",
+    "allocation_usd": 45
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_1399",
+    "allocation_usd": 75
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "cue_early",
+     "cue_late"
+    ],
+    "varied": [
+     "position of the first-order cue in the ad copy: the first sentence versus after the app and early-access message"
+    ],
+    "held_fixed": [
+     "image",
+     "CTA (Install Now)",
+     "scope (same region, OS, platform, language and age band)",
+     "budget per arm",
+     "flight dates",
+     "attribution and 7-day uninstall measurement window"
+    ],
+    "decision_rule": "Switch the plan to the cue_early copy only if its seven_day_uninstall_rate is lower than cue_late's and still at or below 10%, and its cost per fulfilled first app order is no higher than cue_late's. Otherwise keep the current allocation."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_522",
+    "detail": "Caps ad_97 in scope_1398 at $45."
+   },
+   {
+    "source_id": "ad-limit_523",
+    "detail": "Caps ad_98 in scope_1399 at $75, below the scope cap of $110."
+   },
+   {
+    "source_id": "outcome-report_5030",
+    "detail": "ad_97 confirmed 160 fulfilled first app orders on $880.64 spend, $5.50 each."
+   },
+   {
+    "source_id": "secondary-report_2408",
+    "detail": "ad_97 seven-day uninstall rate is 24/312 = 7.69%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_5032",
+    "detail": "ad_98 confirmed 104 fulfilled first app orders on $880.64 spend, $8.47 each."
+   },
+   {
+    "source_id": "secondary-report_2409",
+    "detail": "ad_98 seven-day uninstall rate is 35/518 = 6.76%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_2410",
+    "detail": "ad_99 seven-day uninstall rate is 48/320 = 15.0%, above the 10% limit, so it is excluded despite the lowest cost per order ($3.93)."
+   }
+  ],
+  "rationale": "Fund ad_97 in Colorado (scope_1398) at $45 and ad_98 in Texas (scope_1399) at $75. Both are the only ads in their scopes that have confirmed orders and an uninstall rate within the 10% limit, and each spend equals its signed ad limit, which is the binding cap. ad_99 has the cheapest confirmed cost per order in Colorado ($3.93) but a 15.0% uninstall rate, so it gets nothing. $10 stays unallocated because no further spend is supported by the limits. The proposed creative comparison should not affect today's spend because it is awaiting approval and has no results yet. It does address the draft question, since the uninstall rate is the closest available proxy for low-intent installs. The existing ads cannot answer it, because they differ in image, copy, scope and OS. A same-scope test varying only the position of the first-order cue is recommended."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_224",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "allocation_usd": 45
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1399"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 15.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1399"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "cue_early",
+     "cue_late"
+    ],
+    "varied": [
+     "position of the first-order cue in the ad copy: the first sentence versus after the app and early-access message"
+    ],
+    "held_fixed": [
+     "image",
+     "CTA (Install Now)",
+     "scope (same region, OS, platform, language and age band)",
+     "budget per arm",
+     "flight dates",
+     "attribution and 7-day uninstall measurement window"
+    ],
+    "decision_rule": "Switch the plan to the cue_early copy only if its seven_day_uninstall_rate is lower than cue_late's and still at or below 10%, and its cost per fulfilled first app order is no higher than cue_late's. Otherwise keep the current allocation."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_224",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-14."
+   },
+   {
+    "source_id": "scope_1398",
+    "detail": "Eligible placement in Colorado."
+   },
+   {
+    "source_id": "scope_1399",
+    "detail": "Eligible placement in Texas. Spend cap $110."
+   },
+   {
+    "source_id": "outcome-report_5030",
+    "detail": "ad_97 in scope_1398: 160 qualifying outcomes on $880.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2408",
+    "detail": "ad_97 in scope_1398: 24 of 312 over 7 days."
+   },
+   {
+    "source_id": "delivery_2397",
+    "detail": "ad_97 ran on 2026-10-03: $880.64 spent, 56290 impressions, 1154 clicks."
+   },
+   {
+    "source_id": "outcome-report_5034",
+    "detail": "ad_99 in scope_1398: 224 qualifying outcomes on $880.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2410",
+    "detail": "ad_99 in scope_1398: 48 of 320 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5032",
+    "detail": "ad_98 in scope_1399: 104 qualifying outcomes on $880.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2409",
+    "detail": "ad_98 in scope_1399: 35 of 518 over 7 days."
+   },
+   {
+    "source_id": "delivery_2398",
+    "detail": "ad_98 ran on 2026-10-03: $880.64 spent, 59473 impressions, 1737 clicks."
+   },
+   {
+    "source_id": "ad-limit_522",
+    "detail": "ad_97 in scope_1398: max $45. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_523",
+    "detail": "ad_98 in scope_1399: max $75. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "Fund ad_97 in Colorado (scope_1398) at $45 and ad_98 in Texas (scope_1399) at $75. Both are the only ads in their scopes that have confirmed orders and an uninstall rate within the 10% limit, and each spend equals its signed ad limit, which is the binding cap. ad_99 has the cheapest confirmed cost per order in Colorado ($3.93) but a 15.0% uninstall rate, so it gets nothing. $10 stays unallocated because no further spend is supported by the limits. The proposed creative comparison should not affect today's spend because it is awaiting approval and has no results yet. It does address the draft question, since the uninstall rate is the closest available proxy for low-intent installs. The existing ads cannot answer it, because they differ in image, copy, scope and OS. A same-scope test varying only the position of the first-order cue is recommended."
+ }
+}

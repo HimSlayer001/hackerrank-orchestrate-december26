@@ -1,0 +1,270 @@
+{
+ "case_id": "case_250",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope_id": "scope_175",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_250",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line 'See which team owns a charge before your next AI-spend review.' to the ad copy",
+     "CTA button changed from 'Learn More' to 'See Details'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "LinkedIn feed placement in Northeast",
+     "Delivery date 2025-10-03",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_54, delivery_596, control): $291.06 spend, 33 attended qualified demos, $8.82 per outcome. No-show rate 39/208 = 18.75%, which meets the 20% limit. Arm B (ad_161, delivery_597, treatment): $291.06 spend, 75 attended qualified demos, $3.88 per outcome. No-show rate 21/110 = 19.09%, which also meets the limit. Nothing is pending. Arm B clearly performed better as a whole ad. However, the test changed two things together, the opening line and the CTA, so the gain cannot be credited to a single creative edit. The claim supported is that the bundled change (new opening line plus 'See Details' CTA) was followed by more attended demos at lower cost in Northeast. This is one delivery on one date. It supports keeping ad_161 as the funded ad."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Opening line only",
+     "CTA only"
+    ],
+    "varied": [
+     "Arm 1: new opening line with the original 'Learn More' CTA",
+     "Arm 2: original copy with the 'See Details' CTA"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Media asset",
+     "Body copy",
+     "Offer",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "decision_rule": "Only worth running in an eligible scope. If the opening-line-only arm gets attended qualified demos at a cost per outcome close to ad_161's $3.88 with a no-show rate of 20% or lower, credit the opening line. If the CTA-only arm does that, credit the CTA. If neither does, the gain depends on both changes together."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_250",
+    "detail": "Treatment changed both the opening line and the CTA, so a single-edit claim is not supported."
+   },
+   {
+    "source_id": "outcome-report_1248",
+    "detail": "Control ad_54: 33 attended qualified demos."
+   },
+   {
+    "source_id": "outcome-report_1250",
+    "detail": "Treatment ad_161: 75 attended qualified demos."
+   },
+   {
+    "source_id": "secondary-report_688",
+    "detail": "Control no-show 39/208 = 18.75%."
+   },
+   {
+    "source_id": "secondary-report_689",
+    "detail": "Treatment no-show 21/110 = 19.09%."
+   },
+   {
+    "source_id": "scope_176",
+    "detail": "West Coast scope has eligible = 0, so the edit cannot be repeated there for funding."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_161 in scope_175 (Northeast). It has the lowest confirmed cost per attended qualified demo ($3.88 vs $8.82 for ad_54) and a no-show rate of 19.09%, within the 20% limit. The scope cap and request budget are both $130, so both bind. scope_176 (West Coast) gets nothing because it is flagged ineligible, even though ad_55 looks cheap there at $2.75 per outcome. The test changed the opening line and the CTA together, so the account team cannot credit a single edit; the claim is limited to the combined change in Northeast. Repeating the edit on the West Coast would need that scope to become eligible, and a split test would be needed to isolate the element."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_250",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 19.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_250",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line 'See which team owns a charge before your next AI-spend review.' to the ad copy",
+     "CTA button changed from 'Learn More' to 'See Details'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "LinkedIn feed placement in Northeast",
+     "Delivery date 2025-10-03",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_54, delivery_596, control): $291.06 spend, 33 attended qualified demos, $8.82 per outcome. No-show rate 39/208 = 18.75%, which meets the 20% limit. Arm B (ad_161, delivery_597, treatment): $291.06 spend, 75 attended qualified demos, $3.88 per outcome. No-show rate 21/110 = 19.09%, which also meets the limit. Nothing is pending. Arm B clearly performed better as a whole ad. However, the test changed two things together, the opening line and the CTA, so the gain cannot be credited to a single creative edit. The claim supported is that the bundled change (new opening line plus 'See Details' CTA) was followed by more attended demos at lower cost in Northeast. This is one delivery on one date. It supports keeping ad_161 as the funded ad."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Opening line only",
+     "CTA only"
+    ],
+    "varied": [
+     "Arm 1: new opening line with the original 'Learn More' CTA",
+     "Arm 2: original copy with the 'See Details' CTA"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Media asset",
+     "Body copy",
+     "Offer",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "decision_rule": "Only worth running in an eligible scope. If the opening-line-only arm gets attended qualified demos at a cost per outcome close to ad_161's $3.88 with a no-show rate of 20% or lower, credit the opening line. If the CTA-only arm does that, credit the CTA. If neither does, the gain depends on both changes together."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_250",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-16."
+   },
+   {
+    "source_id": "scope_175",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_176",
+    "detail": "West Coast (Finance leads trying to trace AI charges to teams, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1248",
+    "detail": "ad_54 in scope_175: 33 qualifying outcomes on $291.06 spend."
+   },
+   {
+    "source_id": "secondary-report_688",
+    "detail": "ad_54 in scope_175: 39 of 208 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1250",
+    "detail": "ad_161 in scope_175: 75 qualifying outcomes on $291.06 spend."
+   },
+   {
+    "source_id": "secondary-report_689",
+    "detail": "ad_161 in scope_175: 21 of 110 over 3 days."
+   },
+   {
+    "source_id": "delivery_597",
+    "detail": "ad_161 ran on 2025-10-03: $291.06 spent, 19584 impressions, 958 clicks."
+   },
+   {
+    "source_id": "outcome-report_1252",
+    "detail": "ad_55 in scope_176: 90 qualifying outcomes on $247.41 spend."
+   },
+   {
+    "source_id": "secondary-report_690",
+    "detail": "ad_55 in scope_176: 34 of 174 over 3 days."
+   },
+   {
+    "source_id": "ab-test_250",
+    "detail": "Treatment changed both the opening line and the CTA, so a single-edit claim is not supported."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_161 in scope_175 (Northeast). It has the lowest confirmed cost per attended qualified demo ($3.88 vs $8.82 for ad_54) and a no-show rate of 19.09%, within the 20% limit. The scope cap and request budget are both $130, so both bind. scope_176 (West Coast) gets nothing because it is flagged ineligible, even though ad_55 looks cheap there at $2.75 per outcome. The test changed the opening line and the CTA together, so the account team cannot credit a single edit; the claim is limited to the combined change in Northeast. Repeating the edit on the West Coast would need that scope to become eligible, and a split test would be needed to isolate the element."
+ }
+}

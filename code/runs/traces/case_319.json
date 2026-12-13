@@ -1,0 +1,270 @@
+{
+ "case_id": "case_319",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1405"
+    },
+    "allocation_usd": 92
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1406"
+    },
+    "allocation_usd": 63
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope_id": "scope_1405",
+    "allocation_usd": 92
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope_id": "scope_1406",
+    "allocation_usd": 63
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current copy (ad_37)",
+     "explicit model-check copy"
+    ],
+    "varied": [
+     "ad copy: add an explicit line asking people to confirm their model qualifies before starting an estimate"
+    ],
+    "held_fixed": [
+     "image",
+     "CTA 'Check trade-in value'",
+     "scope (California, Facebook feed, iOS, en-US, 18-24)",
+     "delivery dates",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch spend to the explicit-check arm only if its confirmed invalid_estimate_rate is 8% or lower and its cost per first completed eligible trade-in estimate is below ad_37's $8.15. If the rate is above 8%, keep ad_37."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_154",
+    "detail": "Its copy already adds 'Check whether your Android model qualifies before starting an estimate.' It had a cheaper cost per outcome ($5.74) but an invalid rate of 13.4% (91/679), which fails the 8% limit. The image and CTA match ad_37. This was not a controlled test: impressions and starts differ, and the delivery shows 784 starts against a secondary denominator of 679. It suggests the explicit check does not reduce invalid starts, but it is not conclusive."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "133 outcomes at $8.15 each, invalid rate 6.25% (28/448), which meets the limit. Ad limit ad-limit_534 caps it at $92."
+   },
+   {
+    "source_id": "ad_38",
+    "detail": "84 outcomes at $12.91 each, invalid rate 5.59% (63/1127), which meets the limit. Ad limit ad-limit_535 caps it at $88."
+   }
+  ],
+  "rationale": "California ad_37 is the cheapest confirmed ad that meets the 8% invalid-rate limit ($8.15 per outcome, 6.25%), so it gets its full $92 ad limit. The remaining $63 goes to New York ad_38 ($12.91, 5.59%), which is the only passing ad in that scope and is within its $88 limit. Ad_154 is cheaper ($5.74) but fails the limit at 13.4% invalid, so it gets nothing. The proposed explicit-model-check comparison is awaiting approval and should not change today's spend. It would only matter if the explicit-check arm met the 8% limit and beat ad_37's cost per outcome."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_319",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1405"
+    },
+    "allocation_usd": 92
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1406"
+    },
+    "allocation_usd": 63
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1405"
+    },
+    "spend_usd": 1084.09,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_1405"
+    },
+    "spend_usd": 1084.09,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 13.4,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1406"
+    },
+    "spend_usd": 1084.09,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current copy (ad_37)",
+     "explicit model-check copy"
+    ],
+    "varied": [
+     "ad copy: add an explicit line asking people to confirm their model qualifies before starting an estimate"
+    ],
+    "held_fixed": [
+     "image",
+     "CTA 'Check trade-in value'",
+     "scope (California, Facebook feed, iOS, en-US, 18-24)",
+     "delivery dates",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch spend to the explicit-check arm only if its confirmed invalid_estimate_rate is 8% or lower and its cost per first completed eligible trade-in estimate is below ad_37's $8.15. If the rate is above 8%, keep ad_37."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_319",
+    "detail": "Budget $155, objective cost_per_outcome, invalid_estimate_rate <= 8%, cutoff 2026-11-04."
+   },
+   {
+    "source_id": "scope_1405",
+    "detail": "Eligible placement in California. Spend cap $155."
+   },
+   {
+    "source_id": "scope_1406",
+    "detail": "Eligible placement in New York."
+   },
+   {
+    "source_id": "outcome-report_5050",
+    "detail": "ad_37 in scope_1405: 133 qualifying outcomes on $1084.09 spend."
+   },
+   {
+    "source_id": "secondary-report_2418",
+    "detail": "ad_37 in scope_1405: 28 of 448 over 3 days."
+   },
+   {
+    "source_id": "delivery_2407",
+    "detail": "ad_37 ran on 2026-10-24: $1084.09 spent, 62691 impressions, 2709 clicks."
+   },
+   {
+    "source_id": "outcome-report_5054",
+    "detail": "ad_154 in scope_1405: 189 qualifying outcomes on $1084.09 spend."
+   },
+   {
+    "source_id": "secondary-report_2420",
+    "detail": "ad_154 in scope_1405: 91 of 679 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5052",
+    "detail": "ad_38 in scope_1406: 84 qualifying outcomes on $1084.09 spend."
+   },
+   {
+    "source_id": "secondary-report_2419",
+    "detail": "ad_38 in scope_1406: 63 of 1127 over 3 days."
+   },
+   {
+    "source_id": "delivery_2408",
+    "detail": "ad_38 ran on 2026-10-24: $1084.09 spent, 71299 impressions, 4108 clicks."
+   },
+   {
+    "source_id": "ad-limit_534",
+    "detail": "ad_37 in scope_1405: max $92. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_535",
+    "detail": "ad_38 in scope_1406: max $88. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad_154",
+    "detail": "Its copy already adds 'Check whether your Android model qualifies before starting an estimate.' It had a cheaper cost per outcome ($5.74) but an invalid rate of 13.4% (91/679), which fails the 8% limit. The image and CTA match ad_37. This was not a controlled test: impressions and starts differ, and the delivery shows 784 starts against a secondary denominator of 679. It suggests the explicit check does not reduce invalid starts, but it is not conclusive."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "133 outcomes at $8.15 each, invalid rate 6.25% (28/448), which meets the limit. Ad limit ad-limit_534 caps it at $92."
+   },
+   {
+    "source_id": "ad_38",
+    "detail": "84 outcomes at $12.91 each, invalid rate 5.59% (63/1127), which meets the limit. Ad limit ad-limit_535 caps it at $88."
+   }
+  ],
+  "rationale": "California ad_37 is the cheapest confirmed ad that meets the 8% invalid-rate limit ($8.15 per outcome, 6.25%), so it gets its full $92 ad limit. The remaining $63 goes to New York ad_38 ($12.91, 5.59%), which is the only passing ad in that scope and is within its $88 limit. Ad_154 is cheaper ($5.74) but fails the limit at 13.4% invalid, so it gets nothing. The proposed explicit-model-check comparison is awaiting approval and should not change today's spend. It would only matter if the explicit-check arm met the 8% limit and beat ad_37's cost per outcome."
+ }
+}

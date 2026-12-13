@@ -1,0 +1,184 @@
+{
+ "case_id": "case_554",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_617"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_617",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2631",
+    "detail": "ad_114 in scope_617: 1,200 starter projects created. This is a funnel event, not the success outcome."
+   },
+   {
+    "source_id": "outcome-report_2632",
+    "detail": "ad_114 in scope_617: 144 verified first published working projects, about 12% of starters created."
+   },
+   {
+    "source_id": "outcome-report_2629",
+    "detail": "ad_113 in scope_617: 864 starter projects created (funnel only)."
+   },
+   {
+    "source_id": "outcome-report_2633",
+    "detail": "ad_113 in scope_617: 96 verified projects. A signed review replaced the cumulative snapshot and excluded drafts with no URL, duplicate projects and failed required workflows."
+   },
+   {
+    "source_id": "secondary-report_1324",
+    "detail": "ad_114: 84 of 1,200 post-publish verification failures (7.0%), within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1323",
+    "detail": "ad_113 in scope_617: 63 of 864 failures (7.29%), within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_114 in scope_617 with the full $145. It has the lowest confirmed cost per verified first published project among eligible options ($4.79, 144 outcomes), and its 7.0% failure rate meets the 10% limit; ad_113 in the same scope costs $7.18 per outcome and also passes. Starter projects created and the final result disagree because starters are a funnel event: only 144 of 1,200 (ad_114) and 96 of 864 (ad_113) became verified published projects, since drafts with no URL, duplicates and failed required workflows are excluded. scope_618 is not funded because it is flagged ineligible (eligible = 0), even though ad_113 shows $2.50 per outcome there. No scope or ad caps were published, so the budget is not constrained by any cap."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_554",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_617"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_617"
+    },
+    "spend_usd": 689.76,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_617"
+    },
+    "spend_usd": 689.76,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_554",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06."
+   },
+   {
+    "source_id": "scope_617",
+    "detail": "Eligible placement in Northeast."
+   },
+   {
+    "source_id": "scope_618",
+    "detail": "Singapore (New Lovable users with a draft they have yet to publish, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2633",
+    "detail": "ad_113 in scope_617: 96 qualifying outcomes on $689.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1323",
+    "detail": "ad_113 in scope_617: 63 of 864 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2632",
+    "detail": "ad_114 in scope_617: 144 qualifying outcomes on $689.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1324",
+    "detail": "ad_114 in scope_617: 84 of 1200 over 3 days."
+   },
+   {
+    "source_id": "delivery_1255",
+    "detail": "ad_114 ran on 2025-05-31: $689.76 spent, 71553 impressions, 2128 clicks."
+   },
+   {
+    "source_id": "outcome-report_2635",
+    "detail": "ad_113 in scope_618: 276 qualifying outcomes on $689.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1325",
+    "detail": "ad_113 in scope_618: 120 of 1584 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2631",
+    "detail": "ad_114 in scope_617: 1,200 starter projects created. This is a funnel event, not the success outcome."
+   },
+   {
+    "source_id": "outcome-report_2629",
+    "detail": "ad_113 in scope_617: 864 starter projects created (funnel only)."
+   }
+  ],
+  "rationale": "Fund ad_114 in scope_617 with the full $145. It has the lowest confirmed cost per verified first published project among eligible options ($4.79, 144 outcomes), and its 7.0% failure rate meets the 10% limit; ad_113 in the same scope costs $7.18 per outcome and also passes. Starter projects created and the final result disagree because starters are a funnel event: only 144 of 1,200 (ad_114) and 96 of 864 (ad_113) became verified published projects, since drafts with no URL, duplicates and failed required workflows are excluded. scope_618 is not funded because it is flagged ineligible (eligible = 0), even though ad_113 shows $2.50 per outcome there. No scope or ad caps were published, so the budget is not constrained by any cap."
+ }
+}

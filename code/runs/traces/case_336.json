@@ -1,0 +1,180 @@
+{
+ "case_id": "case_336",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1246"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_1246",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2191",
+    "detail": "Reference extract is in ineligible scope_1245 (ad_63, 2026-08-18). It only has funnel reports (landing_engaged_session 450, landing_page_session 8703, partial final day). It has no eligible_attributed_first_app_open count and no rejection-rate report, so it gives no cost per outcome and is not a usable benchmark."
+   },
+   {
+    "source_id": "outcome-report_4597",
+    "detail": "ad_63 in scope_1246: 171 confirmed eligible attributed first app opens on $741.60 spend, or $4.34 each."
+   },
+   {
+    "source_id": "secondary-report_2224",
+    "detail": "ad_63 in scope_1246: rejection rate 9/351 = 2.56%, within the 5% limit."
+   },
+   {
+    "source_id": "outcome-report_4599",
+    "detail": "ad_64 in scope_1246: 135 confirmed first app opens on $741.60 spend, or $5.49 each. Its rejection rate is 9/432 = 2.08%, which also passes (secondary-report_2225)."
+   },
+   {
+    "source_id": "outcome-report_4601",
+    "detail": "ad_64 in scope_1247: 261 first app opens on $873.45, or $3.35 each, with a 2.88% rejection rate. This is the lowest cost, but scope_1247 has eligible = 0, so it gets no funding."
+   }
+  ],
+  "rationale": "The reference extract delivery_2191 is not a usable benchmark. It sits in scope_1245, which is flagged ineligible, and covers a different window (2026-08-12 to 08-18). It reports only landing-page engagement (450 engaged sessions of 8,703, with an incomplete final day) and has no first-app-open count or rejection rate, so it cannot be compared with the confirmed install-to-open results. The full $140 goes to ad_63 in scope_1246, the only eligible scope. ad_63 has the lowest confirmed cost per eligible first app open there ($4.34 vs $5.49 for ad_64) and a 2.56% rejection rate against the 5% limit. The scope cap and the request budget are both $140, so the allocation is at both caps. scope_1245 and scope_1247 get nothing because both are ineligible, even though ad_64 in scope_1247 was cheaper at $3.35; the plan would change only if that scope became eligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_336",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1246"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1246"
+    },
+    "spend_usd": 741.6,
+    "qualifying_outcomes": 171,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1246"
+    },
+    "spend_usd": 741.6,
+    "qualifying_outcomes": 135,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.49,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_336",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-19."
+   },
+   {
+    "source_id": "scope_1245",
+    "detail": "designated area A (Adult football fans checking the fantasy contest format, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1246",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1247",
+    "detail": "designated area B (Adult football fans checking the fantasy contest format, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4597",
+    "detail": "ad_63 in scope_1246: 171 qualifying outcomes on $741.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2224",
+    "detail": "ad_63 in scope_1246: 9 of 351 over 3 days."
+   },
+   {
+    "source_id": "delivery_2188",
+    "detail": "ad_63 ran on 2026-09-08: $741.6 spent, 63027 impressions, 1494 clicks."
+   },
+   {
+    "source_id": "outcome-report_4599",
+    "detail": "ad_64 in scope_1246: 135 qualifying outcomes on $741.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2225",
+    "detail": "ad_64 in scope_1246: 9 of 432 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4601",
+    "detail": "ad_64 in scope_1247: 261 qualifying outcomes on $873.45 spend."
+   },
+   {
+    "source_id": "secondary-report_2226",
+    "detail": "ad_64 in scope_1247: 36 of 1251 over 3 days."
+   },
+   {
+    "source_id": "delivery_2191",
+    "detail": "Reference extract is in ineligible scope_1245 (ad_63, 2026-08-18). It only has funnel reports (landing_engaged_session 450, landing_page_session 8703, partial final day). It has no eligible_attributed_first_app_open count and no rejection-rate report, so it gives no cost per outcome and is not a usable benchmark."
+   }
+  ],
+  "rationale": "The reference extract delivery_2191 is not a usable benchmark. It sits in scope_1245, which is flagged ineligible, and covers a different window (2026-08-12 to 08-18). It reports only landing-page engagement (450 engaged sessions of 8,703, with an incomplete final day) and has no first-app-open count or rejection rate, so it cannot be compared with the confirmed install-to-open results. The full $140 goes to ad_63 in scope_1246, the only eligible scope. ad_63 has the lowest confirmed cost per eligible first app open there ($4.34 vs $5.49 for ad_64) and a 2.56% rejection rate against the 5% limit. The scope cap and the request budget are both $140, so the allocation is at both caps. scope_1245 and scope_1247 get nothing because both are ineligible, even though ad_64 in scope_1247 was cheaper at $3.35; the plan would change only if that scope became eligible."
+ }
+}

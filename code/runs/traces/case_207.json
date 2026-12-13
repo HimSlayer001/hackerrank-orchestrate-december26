@@ -1,0 +1,243 @@
+{
+ "case_id": "case_207",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1394"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1395"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_1394",
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope_id": "scope_1395",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Benefit first",
+     "Draft-to-publish first"
+    ],
+    "varied": [
+     "Order of the opening copy: high-level benefit first versus the draft-to-publish step first"
+    ],
+    "held_fixed": [
+     "Image",
+     "CTA",
+     "Audience",
+     "Scope (state, channel, device, language)",
+     "Budget per arm",
+     "Delivery window",
+     "Success event: verified first sandbox campaign published, counted once per eligible organization"
+    ],
+    "decision_rule": "Switch to the draft-to-publish-first copy only if its cost per verified first sandbox campaign published is lower than the benefit-first arm's and its first_sandbox_publish_failure_rate is at or below 10%. Otherwise keep the current copy. The test is awaiting approval, and no test prices are given, so cost and deadline fit are not estimated."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_514",
+    "detail": "ad_131 in scope_1394 is capped at $70, effective 2026-08-24."
+   },
+   {
+    "source_id": "ad-limit_515",
+    "detail": "ad_132 in scope_1395 is capped at $50, effective 2026-08-24."
+   },
+   {
+    "source_id": "outcome-report_5022",
+    "detail": "ad_131 had 126 verified first sandbox campaigns on $733.80, a cost per outcome of $5.82."
+   },
+   {
+    "source_id": "outcome-report_5024",
+    "detail": "ad_132 had 90 verified first sandbox campaigns on $733.80, a cost per outcome of $8.15."
+   },
+   {
+    "source_id": "secondary-report_2404",
+    "detail": "ad_131 failure rate was 30/360 = 8.33%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_2405",
+    "detail": "ad_132 failure rate was 30/432 = 6.94%, within the 10% limit."
+   }
+  ],
+  "rationale": "Both ads are campaign ads in eligible scopes, with confirmed results and failure rates under 10% (8.33% and 6.94%). ad_131 has the lower cost per verified outcome ($5.82 vs $8.15), so it gets its full $70 limit first. The shared cap for ad_131 and ad_132 is $105 as of 2026-08-24, which replaces the earlier $128. That leaves $35 for ad_132, below its own $50 limit, so the baseline's $120 is reduced. $15 stays unallocated because the shared cap binds. The A/B test is only proposed and does not affect today's allocation. ad_131 and ad_132 differ in image, copy, CTA and state, so they cannot answer the draft-to-publish-order question."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_207",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1394"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1395"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1394"
+    },
+    "spend_usd": 733.8,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1395"
+    },
+    "spend_usd": 733.8,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 6.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Benefit first",
+     "Draft-to-publish first"
+    ],
+    "varied": [
+     "Order of the opening copy: high-level benefit first versus the draft-to-publish step first"
+    ],
+    "held_fixed": [
+     "Image",
+     "CTA",
+     "Audience",
+     "Scope (state, channel, device, language)",
+     "Budget per arm",
+     "Delivery window",
+     "Success event: verified first sandbox campaign published, counted once per eligible organization"
+    ],
+    "decision_rule": "Switch to the draft-to-publish-first copy only if its cost per verified first sandbox campaign published is lower than the benefit-first arm's and its first_sandbox_publish_failure_rate is at or below 10%. Otherwise keep the current copy. The test is awaiting approval, and no test prices are given, so cost and deadline fit are not estimated."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_207",
+    "detail": "Budget $120, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-25."
+   },
+   {
+    "source_id": "scope_1394",
+    "detail": "Eligible placement in Texas. Spend cap $105."
+   },
+   {
+    "source_id": "scope_1395",
+    "detail": "Eligible placement in New York. Spend cap $85."
+   },
+   {
+    "source_id": "outcome-report_5022",
+    "detail": "ad_131 in scope_1394: 126 qualifying outcomes on $733.8 spend."
+   },
+   {
+    "source_id": "secondary-report_2404",
+    "detail": "ad_131 in scope_1394: 30 of 360 over 3 days."
+   },
+   {
+    "source_id": "delivery_2393",
+    "detail": "ad_131 ran on 2026-01-22: $733.8 spent, 38708 impressions, 1106 clicks."
+   },
+   {
+    "source_id": "outcome-report_5024",
+    "detail": "ad_132 in scope_1395: 90 qualifying outcomes on $733.8 spend."
+   },
+   {
+    "source_id": "secondary-report_2405",
+    "detail": "ad_132 in scope_1395: 30 of 432 over 3 days."
+   },
+   {
+    "source_id": "delivery_2394",
+    "detail": "ad_132 ran on 2026-01-22: $733.8 spent, 59586 impressions, 1833 clicks."
+   },
+   {
+    "source_id": "ad-limit_514",
+    "detail": "ad_131 in scope_1394: max $70. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_515",
+    "detail": "ad_132 in scope_1395: max $50. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "Both ads are campaign ads in eligible scopes, with confirmed results and failure rates under 10% (8.33% and 6.94%). ad_131 has the lower cost per verified outcome ($5.82 vs $8.15), so it gets its full $70 limit first. The shared cap for ad_131 and ad_132 is $105 as of 2026-08-24, which replaces the earlier $128. That leaves $35 for ad_132, below its own $50 limit, so the baseline's $120 is reduced. $15 stays unallocated because the shared cap binds. The A/B test is only proposed and does not affect today's allocation. ad_131 and ad_132 differ in image, copy, CTA and state, so they cannot answer the draft-to-publish-order question."
+ }
+}

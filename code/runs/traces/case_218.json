@@ -1,0 +1,151 @@
+{
+ "case_id": "case_218",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_429",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "The full $160 goes to ad_81 in scope_429, the only eligible scope (scope_429 cap $160). ad_81 has the lowest confirmed cost per fulfilled first grocery order there ($5.08 on 136 outcomes versus $7.20 on 96 for ad_82), and its substitution rate of 10.0% (73/730) meets the <=10% limit because equality passes. ad_82 also passes the limit at 8.0% but costs more per outcome. scope_430 gets nothing because it is flagged ineligible (eligible = 0), even though ad_81 shows $4.70 per outcome there. No ad limits are published and no reports are pending, so the plan would change only if scope_430 becomes eligible or new substitution data pushes ad_81 above 10%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_218",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "spend_usd": 691.2,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "spend_usd": 691.2,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_218",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-05."
+   },
+   {
+    "source_id": "scope_429",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "scope_430",
+    "detail": "Chicago (First-order shoppers comparing evening delivery slots, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1981",
+    "detail": "ad_81 in scope_429: 136 qualifying outcomes on $691.2 spend."
+   },
+   {
+    "source_id": "secondary-report_1036",
+    "detail": "ad_81 in scope_429: 73 of 730 over 3 days."
+   },
+   {
+    "source_id": "delivery_967",
+    "detail": "ad_81 ran on 2026-06-16: $691.2 spent, 62768 impressions, 2149 clicks."
+   },
+   {
+    "source_id": "outcome-report_1983",
+    "detail": "ad_82 in scope_429: 96 qualifying outcomes on $691.2 spend."
+   },
+   {
+    "source_id": "secondary-report_1037",
+    "detail": "ad_82 in scope_429: 64 of 800 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1985",
+    "detail": "ad_81 in scope_430: 184 qualifying outcomes on $863.92 spend."
+   },
+   {
+    "source_id": "secondary-report_1038",
+    "detail": "ad_81 in scope_430: 72 of 800 over 3 days."
+   }
+  ],
+  "rationale": "The full $160 goes to ad_81 in scope_429, the only eligible scope (scope_429 cap $160). ad_81 has the lowest confirmed cost per fulfilled first grocery order there ($5.08 on 136 outcomes versus $7.20 on 96 for ad_82), and its substitution rate of 10.0% (73/730) meets the <=10% limit because equality passes. ad_82 also passes the limit at 8.0% but costs more per outcome. scope_430 gets nothing because it is flagged ineligible (eligible = 0), even though ad_81 shows $4.70 per outcome there. No ad limits are published and no reports are pending, so the plan would change only if scope_430 becomes eligible or new substitution data pushes ad_81 above 10%."
+ }
+}

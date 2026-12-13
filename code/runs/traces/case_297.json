@@ -1,0 +1,242 @@
+{
+ "case_id": "case_297",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_831",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3349",
+    "detail": "ad_127 in scope_831: 238 retained orders with a featured Creme Bar on $1,494.22, or $6.28 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3351",
+    "detail": "ad_128 in scope_831: 126 retained orders on $1,494.22, or $11.86 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3355",
+    "detail": "ad_128 in scope_832: 294 retained orders at $5.08 per outcome, the lowest cost overall, but scope_832 has a $0 cap."
+   },
+   {
+    "source_id": "secondary-report_1661",
+    "detail": "ad_127 in scope_831: substitution rate 154/1876 = 8.21%, within the 10% limit."
+   }
+  ],
+  "rationale": "The full $160 goes to ad_127 in scope_831 (Northeast, iOS mobile Facebook feed). It is the cheapest confirmed option in the only scope that is both eligible and has a non-zero cap, at $6.28 per retained order, versus $11.86 for ad_128 there. Its substitution rate is 8.21%, under the 10% limit. The device/OS breakdown matters because the ad ranking flips by scope: ad_128 is cheapest on desktop (scope_832, $5.08 vs $13.34 for ad_127) but that scope has a $0 cap, and scope_833 (Midwest Android) is ineligible, so neither gets funds. Order-placed counts were ignored because they are funnel events. Money would only move if scope_832 received a cap, in which case ad_128 would be the better ad there."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_297",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "spend_usd": 1494.22,
+    "qualifying_outcomes": 238,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.21,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "spend_usd": 1494.22,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_832"
+    },
+    "spend_usd": 1494.22,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_832"
+    },
+    "spend_usd": 1494.22,
+    "qualifying_outcomes": 294,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_297",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-08."
+   },
+   {
+    "source_id": "scope_831",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "scope_832",
+    "detail": "Eligible placement in Northeast. Spend cap $0."
+   },
+   {
+    "source_id": "scope_833",
+    "detail": "Midwest (Chocolate shoppers who used the Creme Bars store finder, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3349",
+    "detail": "ad_127 in scope_831: 238 qualifying outcomes on $1494.22 spend."
+   },
+   {
+    "source_id": "secondary-report_1661",
+    "detail": "ad_127 in scope_831: 154 of 1876 over 3 days."
+   },
+   {
+    "source_id": "delivery_1592",
+    "detail": "ad_127 ran on 2026-04-20: $1494.22 spent, 97849 impressions, 6299 clicks."
+   },
+   {
+    "source_id": "outcome-report_3351",
+    "detail": "ad_128 in scope_831: 126 qualifying outcomes on $1494.22 spend."
+   },
+   {
+    "source_id": "secondary-report_1662",
+    "detail": "ad_128 in scope_831: 84 of 1176 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3353",
+    "detail": "ad_127 in scope_832: 112 qualifying outcomes on $1494.22 spend."
+   },
+   {
+    "source_id": "secondary-report_1663",
+    "detail": "ad_127 in scope_832: 70 of 1008 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3355",
+    "detail": "ad_128 in scope_832: 294 qualifying outcomes on $1494.22 spend."
+   },
+   {
+    "source_id": "secondary-report_1664",
+    "detail": "ad_128 in scope_832: 98 of 1176 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3357",
+    "detail": "ad_127 in scope_833: 280 qualifying outcomes on $3984.82 spend."
+   },
+   {
+    "source_id": "secondary-report_1665",
+    "detail": "ad_127 in scope_833: 98 of 1316 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3359",
+    "detail": "ad_128 in scope_833: 406 qualifying outcomes on $2822.68 spend."
+   },
+   {
+    "source_id": "secondary-report_1666",
+    "detail": "ad_128 in scope_833: 28 of 518 over 3 days."
+   }
+  ],
+  "rationale": "The full $160 goes to ad_127 in scope_831 (Northeast, iOS mobile Facebook feed). It is the cheapest confirmed option in the only scope that is both eligible and has a non-zero cap, at $6.28 per retained order, versus $11.86 for ad_128 there. Its substitution rate is 8.21%, under the 10% limit. The device/OS breakdown matters because the ad ranking flips by scope: ad_128 is cheapest on desktop (scope_832, $5.08 vs $13.34 for ad_127) but that scope has a $0 cap, and scope_833 (Midwest Android) is ineligible, so neither gets funds. Order-placed counts were ignored because they are funnel events. Money would only move if scope_832 received a cap, in which case ad_128 would be the better ad there."
+ }
+}

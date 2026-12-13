@@ -1,0 +1,254 @@
+{
+ "case_id": "case_638",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope_id": "scope_1453",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "image placement crop (address line)",
+    "reference": "On-image text \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\" in the bottom royal-blue panel of media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "proposed_change": "Go live only with the signed placement crop that shows the top 76% of the image. Keep the Marathi Panchvati copy and the \"Learn more\" CTA unchanged. Make no other asset changes. Before launch, confirm on the cropped file that no part of the Waluj/Sambhajinagar address remains visible. The pack gives no pixel position for that line.",
+    "reason": "The uncropped asset shows a Sambhajinagar address, not Panchvati, Nashik. That breaks the account's production rule that a rollout creative must show the correct location or no other store address. The address sits in the bottom panel, so the crop is the only approved way to remove it.",
+    "source_id": "ad_188"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_638",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language: English (arm_01, ad_71) vs Marathi (arm_02, ad_188)"
+    ],
+    "held_fixed": [
+     "Audience eligibility (Marathi-preferring shoppers near participating parlours)",
+     "Facebook feed placement in Nashik",
+     "Delivery date 2026-05-11",
+     "Same media asset",
+     "Offer and destination",
+     "CTA label \"Learn more\"",
+     "Total arm spend"
+    ],
+    "finding": "Arm_01 (ad_71, delivery_2468, English copy) spent $115.62 for 16 verified eligible in-store purchases, $7.23 each. Its invalid campaign code rate was 10/109 = 9.17%, within the 10% limit. Arm_02 (ad_188, deliveries 2469 and 2470, Marathi copy) spent $69.37 + $46.25 = $115.62 for 8 + 19 = 27 purchases, $4.28 each. Its invalid code rate was 4+5 = 9/107 = 8.41%, also within the limit. Nothing is pending. The test isolated copy language only, and the audience language was the same in both arms. Marathi copy was cheaper per confirmed purchase, which supports ad_188 over ad_71. Both arms used the same uncropped image with the Waluj/Sambhajinagar address. The test therefore says nothing about the address or the 76% crop, and the cropped creative has no results yet."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_638",
+    "detail": "Copy-language-only test; Marathi arm $4.28 per purchase vs English $7.23, both meeting the invalid-code limit."
+   },
+   {
+    "source_id": "ad_188",
+    "detail": "Media description shows the Waluj/Sambhajinagar address in the bottom panel, so only the signed top-76% crop can go live in Nashik."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "English-copy control with the same wrong-address image; costlier per purchase, so not funded."
+   },
+   {
+    "source_id": "scope_1454",
+    "detail": "Parbhani scope has eligible = 0, so ad_72 gets nothing despite $3.07 per purchase."
+   }
+  ],
+  "rationale": "Fund ad_188 (Marathi Panchvati copy) in Nashik scope_1453 at $150, which is the scope cap and the full request budget. It has the lowest confirmed cost per verified purchase ($4.28 vs $7.23 for ad_71) and meets the 10% invalid-code limit at 8.41%. It may go live only with the signed top-76% crop, because the uncropped image shows a Waluj/Sambhajinagar address that the production rule does not allow in Nashik. Confirm the crop removes that address line before launch. Ad_72 is not funded because Parbhani scope_1454 is ineligible, and ad_71 is costlier. If the cropped asset cannot be verified or shipped before the 2026-05-24 deadline, hold the spend."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_638",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "image placement crop (address line)",
+    "reference": "On-image text \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\" in the bottom royal-blue panel of media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "proposed_change": "Go live only with the signed placement crop that shows the top 76% of the image. Keep the Marathi Panchvati copy and the \"Learn more\" CTA unchanged. Make no other asset changes. Before launch, confirm on the cropped file that no part of the Waluj/Sambhajinagar address remains visible. The pack gives no pixel position for that line.",
+    "reason": "The uncropped asset shows a Sambhajinagar address, not Panchvati, Nashik. That breaks the account's production rule that a rollout creative must show the correct location or no other store address. The address sits in the bottom panel, so the crop is the only approved way to remove it.",
+    "source_id": "ad_188"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_638",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language: English (arm_01, ad_71) vs Marathi (arm_02, ad_188)"
+    ],
+    "held_fixed": [
+     "Audience eligibility (Marathi-preferring shoppers near participating parlours)",
+     "Facebook feed placement in Nashik",
+     "Delivery date 2026-05-11",
+     "Same media asset",
+     "Offer and destination",
+     "CTA label \"Learn more\"",
+     "Total arm spend"
+    ],
+    "finding": "Arm_01 (ad_71, delivery_2468, English copy) spent $115.62 for 16 verified eligible in-store purchases, $7.23 each. Its invalid campaign code rate was 10/109 = 9.17%, within the 10% limit. Arm_02 (ad_188, deliveries 2469 and 2470, Marathi copy) spent $69.37 + $46.25 = $115.62 for 8 + 19 = 27 purchases, $4.28 each. Its invalid code rate was 4+5 = 9/107 = 8.41%, also within the limit. Nothing is pending. The test isolated copy language only, and the audience language was the same in both arms. Marathi copy was cheaper per confirmed purchase, which supports ad_188 over ad_71. Both arms used the same uncropped image with the Waluj/Sambhajinagar address. The test therefore says nothing about the address or the 76% crop, and the cropped creative has no results yet."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_638",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22."
+   },
+   {
+    "source_id": "scope_1453",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "scope_1454",
+    "detail": "Parbhani (shoppers near participating parlours, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5172",
+    "detail": "ad_71 in scope_1453: 16 qualifying outcomes on $115.62 spend."
+   },
+   {
+    "source_id": "secondary-report_2479",
+    "detail": "ad_71 in scope_1453: 10 of 109 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5174",
+    "detail": "ad_188 in scope_1453: 8 qualifying outcomes on $69.37 spend."
+   },
+   {
+    "source_id": "secondary-report_2480",
+    "detail": "ad_188 in scope_1453: 5 of 60 over 3 days."
+   },
+   {
+    "source_id": "delivery_2469",
+    "detail": "ad_188 ran on 2026-05-11: $69.37 spent, 8874 impressions, 488 clicks."
+   },
+   {
+    "source_id": "outcome-report_5176",
+    "detail": "ad_188 in scope_1453: 19 qualifying outcomes on $46.25 spend."
+   },
+   {
+    "source_id": "secondary-report_2481",
+    "detail": "ad_188 in scope_1453: 4 of 47 over 3 days."
+   },
+   {
+    "source_id": "delivery_2470",
+    "detail": "ad_188 ran on 2026-05-11: $46.25 spent, 5916 impressions, 407 clicks."
+   },
+   {
+    "source_id": "outcome-report_5178",
+    "detail": "ad_72 in scope_1454: 32 qualifying outcomes on $98.27 spend."
+   },
+   {
+    "source_id": "secondary-report_2482",
+    "detail": "ad_72 in scope_1454: 11 of 124 over 3 days."
+   },
+   {
+    "source_id": "ab-test_638",
+    "detail": "Copy-language-only test; Marathi arm $4.28 per purchase vs English $7.23, both meeting the invalid-code limit."
+   },
+   {
+    "source_id": "ad_188",
+    "detail": "Media description shows the Waluj/Sambhajinagar address in the bottom panel, so only the signed top-76% crop can go live in Nashik."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "English-copy control with the same wrong-address image; costlier per purchase, so not funded."
+   }
+  ],
+  "rationale": "Fund ad_188 (Marathi Panchvati copy) in Nashik scope_1453 at $150, which is the scope cap and the full request budget. It has the lowest confirmed cost per verified purchase ($4.28 vs $7.23 for ad_71) and meets the 10% invalid-code limit at 8.41%. It may go live only with the signed top-76% crop, because the uncropped image shows a Waluj/Sambhajinagar address that the production rule does not allow in Nashik. Confirm the crop removes that address line before launch. Ad_72 is not funded because Parbhani scope_1454 is ineligible, and ad_71 is costlier. If the cropped asset cannot be verified or shipped before the 2026-05-24 deadline, hold the spend."
+ }
+}

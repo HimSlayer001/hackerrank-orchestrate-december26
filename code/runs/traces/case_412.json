@@ -1,0 +1,268 @@
+{
+ "case_id": "case_412",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope_id": "scope_135",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_412",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption: arm_02 (ad_146) adds 'Choose a pickup time in the Starbucks app before you leave.' before the original first sentence; arm_01 (ad_13) keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Install Now)",
+     "Same video (the media description is identical in both ads, so the video opening did not change)",
+     "Original body copy",
+     "Seattle, Facebook feed, same delivery date",
+     "Mutually exclusive assignment roster",
+     "Matched audit window"
+    ],
+    "finding": "Arm_01 (ad_13, delivery_535) spent $880.16 for 104 first fulfilled attributed app orders, or $8.46 per order, with a 7-day uninstall rate of 88/1008 = 8.73% against the 10% limit (passes). Arm_02 (ad_146, deliveries 536 and 537) spent $528.08 + $352.08 = $880.16 for 48 + 144 = 192 orders, or $4.58 per order, with uninstalls of 32/400 + 32/320 = 64/720 = 8.89% (passes). Spend is identical, so the arms are directly comparable, and the roster reconciliation recorded one eligible assignment per subject with disjoint subjects. Nothing is pending. The lift is credited to the added caption sentence, not to a new video opening, because the video was not varied. The two treatment batches differ sharply: delivery_536 had 48 orders for $11.00 per order, worse than control, and delivery_537 had 144 orders for $2.45 per order. The pooled result is therefore driven by the second batch. The assignment records do not show a flaw, so the plan stays on ad_146, but the batch gap should be replicated before the result is treated as settled."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_13 original caption",
+     "ad_146 caption with pickup-time sentence"
+    ],
+    "varied": [
+     "Caption first sentence only"
+    ],
+    "held_fixed": [
+     "Same video",
+     "CTA",
+     "Seattle Facebook feed",
+     "Same dates",
+     "Single randomized roster with equal, disjoint splits per batch"
+    ],
+    "decision_rule": "Switch back to ad_13 if ad_146's cost per first fulfilled attributed app order is not lower than ad_13's in each batch, or if ad_146's 7-day uninstall rate exceeds 10%. Otherwise keep ad_146 as the single Seattle version."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_412",
+    "detail": "Arm_02 (ad_146) vs arm_01 (ad_13): the caption sentence is the only varied element, and the assignment records show disjoint subjects."
+   },
+   {
+    "source_id": "delivery_536",
+    "detail": "First treatment batch: 48 orders on $528.08 ($11.00 per order), worse than control."
+   },
+   {
+    "source_id": "delivery_537",
+    "detail": "Second treatment batch: 144 orders on $352.08 ($2.45 per order), which drives the pooled lift."
+   },
+   {
+    "source_id": "delivery_535",
+    "detail": "Control: 104 orders on $880.16 ($8.46 per order), uninstall rate 88/1008."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_146 in scope_135 (Seattle). It has the lowest confirmed cost per order ($4.58 vs $8.46 for ad_13) and its 8.89% uninstall rate is within the 10% limit; the $130 scope cap and the request budget bind together, and no ad limits were published. Scope_136 (Boston) gets nothing because it is flagged ineligible, so ad_12 is not funded there. The recorded assignment does not need to change, but the lift comes from the caption sentence, not a new opening, and it rests on one strong batch (delivery_537) beside one weak batch (delivery_536). A replication with equal per-batch splits would confirm or reverse the result."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_412",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_412",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption: arm_02 (ad_146) adds 'Choose a pickup time in the Starbucks app before you leave.' before the original first sentence; arm_01 (ad_13) keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Install Now)",
+     "Same video (the media description is identical in both ads, so the video opening did not change)",
+     "Original body copy",
+     "Seattle, Facebook feed, same delivery date",
+     "Mutually exclusive assignment roster",
+     "Matched audit window"
+    ],
+    "finding": "Arm_01 (ad_13, delivery_535) spent $880.16 for 104 first fulfilled attributed app orders, or $8.46 per order, with a 7-day uninstall rate of 88/1008 = 8.73% against the 10% limit (passes). Arm_02 (ad_146, deliveries 536 and 537) spent $528.08 + $352.08 = $880.16 for 48 + 144 = 192 orders, or $4.58 per order, with uninstalls of 32/400 + 32/320 = 64/720 = 8.89% (passes). Spend is identical, so the arms are directly comparable, and the roster reconciliation recorded one eligible assignment per subject with disjoint subjects. Nothing is pending. The lift is credited to the added caption sentence, not to a new video opening, because the video was not varied. The two treatment batches differ sharply: delivery_536 had 48 orders for $11.00 per order, worse than control, and delivery_537 had 144 orders for $2.45 per order. The pooled result is therefore driven by the second batch. The assignment records do not show a flaw, so the plan stays on ad_146, but the batch gap should be replicated before the result is treated as settled."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_13 original caption",
+     "ad_146 caption with pickup-time sentence"
+    ],
+    "varied": [
+     "Caption first sentence only"
+    ],
+    "held_fixed": [
+     "Same video",
+     "CTA",
+     "Seattle Facebook feed",
+     "Same dates",
+     "Single randomized roster with equal, disjoint splits per batch"
+    ],
+    "decision_rule": "Switch back to ad_13 if ad_146's cost per first fulfilled attributed app order is not lower than ad_13's in each batch, or if ad_146's 7-day uninstall rate exceeds 10%. Otherwise keep ad_146 as the single Seattle version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_412",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-05."
+   },
+   {
+    "source_id": "scope_135",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "scope_136",
+    "detail": "Boston (iPhone users browsing pickup at nearby Starbucks stores, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1126",
+    "detail": "ad_13 in scope_135: 104 qualifying outcomes on $880.16 spend."
+   },
+   {
+    "source_id": "secondary-report_625",
+    "detail": "ad_13 in scope_135: 88 of 1008 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1128",
+    "detail": "ad_146 in scope_135: 48 qualifying outcomes on $528.08 spend."
+   },
+   {
+    "source_id": "secondary-report_626",
+    "detail": "ad_146 in scope_135: 32 of 400 over 7 days."
+   },
+   {
+    "source_id": "delivery_536",
+    "detail": "ad_146 ran on 2025-11-24: $528.08 spent, 39023 impressions, 2222 clicks."
+   },
+   {
+    "source_id": "outcome-report_1130",
+    "detail": "ad_146 in scope_135: 144 qualifying outcomes on $352.08 spend."
+   },
+   {
+    "source_id": "secondary-report_627",
+    "detail": "ad_146 in scope_135: 32 of 320 over 7 days."
+   },
+   {
+    "source_id": "delivery_537",
+    "detail": "ad_146 ran on 2025-11-24: $352.08 spent, 26018 impressions, 1935 clicks."
+   },
+   {
+    "source_id": "outcome-report_1132",
+    "detail": "ad_12 in scope_136: 232 qualifying outcomes on $792.56 spend."
+   },
+   {
+    "source_id": "secondary-report_628",
+    "detail": "ad_12 in scope_136: 88 of 960 over 7 days."
+   },
+   {
+    "source_id": "ab-test_412",
+    "detail": "Arm_02 (ad_146) vs arm_01 (ad_13): the caption sentence is the only varied element, and the assignment records show disjoint subjects."
+   },
+   {
+    "source_id": "delivery_535",
+    "detail": "Control: 104 orders on $880.16 ($8.46 per order), uninstall rate 88/1008."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_146 in scope_135 (Seattle). It has the lowest confirmed cost per order ($4.58 vs $8.46 for ad_13) and its 8.89% uninstall rate is within the 10% limit; the $130 scope cap and the request budget bind together, and no ad limits were published. Scope_136 (Boston) gets nothing because it is flagged ineligible, so ad_12 is not funded there. The recorded assignment does not need to change, but the lift comes from the caption sentence, not a new opening, and it rests on one strong batch (delivery_537) beside one weak batch (delivery_536). A replication with equal per-batch splits would confirm or reverse the result."
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "case_id": "case_514",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated": 63.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope_id": "scope_983",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_403",
+    "detail": "Latest limit for ad_93 in scope_983: max $62, effective 2026-09-23, caps the allocation."
+   },
+   {
+    "source_id": "ad-limit_401",
+    "detail": "Latest limit for ad_92 in scope_982: max $0 (local availability cannot be transferred), so nothing can be funded there."
+   },
+   {
+    "source_id": "outcome-report_3809",
+    "detail": "ad_93 in scope_983: 132 confirmed retained eligible orders on $811.25 spend, $6.15 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1882",
+    "detail": "ad_93 return rate 72/942 = 7.64%, within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_93 in scope_983 (New York) with $62. It has a confirmed cost of $6.15 per retained eligible order and a 7.64% return rate, which meets the 10% limit. The $62 equals the latest published ad limit (ad-limit_403), which is below the $80 scope cap and the $125 request budget. ad_92 in scope_982 has a better cost per outcome ($4.10) and a passing return rate (7.41%), but its latest limit (ad-limit_401, effective 2026-09-23) is $0 because local availability cannot be transferred, so it gets nothing. The remaining $63 stays unallocated because no other eligible campaign ad is supported. The peer ad_95 records are New Balance in-store sales, a different outcome and not campaign ads, so they were not used. Plan changes if a new limit raises capacity for ad_92 or ad_93."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_514",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_982"
+    },
+    "spend_usd": 811.25,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "spend_usd": 811.25,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.64,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_514",
+    "detail": "Budget $125, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-24."
+   },
+   {
+    "source_id": "scope_982",
+    "detail": "Eligible placement in California."
+   },
+   {
+    "source_id": "scope_983",
+    "detail": "Eligible placement in New York. Spend cap $80."
+   },
+   {
+    "source_id": "outcome-report_3807",
+    "detail": "ad_92 in scope_982: 198 qualifying outcomes on $811.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1881",
+    "detail": "ad_92 in scope_982: 66 of 891 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3809",
+    "detail": "ad_93 in scope_983: 132 qualifying outcomes on $811.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1882",
+    "detail": "ad_93 in scope_983: 72 of 942 over 7 days."
+   },
+   {
+    "source_id": "delivery_1813",
+    "detail": "ad_93 ran on 2025-10-18: $811.25 spent, 54308 impressions, 4082 clicks."
+   },
+   {
+    "source_id": "ad-limit_403",
+    "detail": "ad_93 in scope_983: max $62. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_401",
+    "detail": "Latest limit for ad_92 in scope_982: max $0 (local availability cannot be transferred), so nothing can be funded there."
+   }
+  ],
+  "rationale": "Fund ad_93 in scope_983 (New York) with $62. It has a confirmed cost of $6.15 per retained eligible order and a 7.64% return rate, which meets the 10% limit. The $62 equals the latest published ad limit (ad-limit_403), which is below the $80 scope cap and the $125 request budget. ad_92 in scope_982 has a better cost per outcome ($4.10) and a passing return rate (7.41%), but its latest limit (ad-limit_401, effective 2026-09-23) is $0 because local availability cannot be transferred, so it gets nothing. The remaining $63 stays unallocated because no other eligible campaign ad is supported. The peer ad_95 records are New Balance in-store sales, a different outcome and not campaign ads, so they were not used. Plan changes if a new limit raises capacity for ad_92 or ad_93."
+ }
+}

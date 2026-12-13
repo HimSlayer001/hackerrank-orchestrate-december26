@@ -1,0 +1,160 @@
+{
+ "case_id": "case_385",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated": 65.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_891",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_315",
+    "detail": "Latest limit for ad_97 in scope_890 is $0 max spend and 0 remaining capacity, effective 2026-10-14, so nothing can be funded there."
+   },
+   {
+    "source_id": "ad-limit_317",
+    "detail": "Latest limit for ad_98 in scope_891 caps spend at $65, effective 2026-10-14."
+   }
+  ],
+  "rationale": "Fund ad_98 in scope_891 (Texas) with $65: it has a confirmed 180 fulfilled first app orders at $7.98 each, a 6.45% seven-day uninstall rate (within the 10% limit), and the latest ad limit caps it at $65, which is below the scope cap of $115. ad_97 in scope_890 is cheaper ($5.70 per outcome, 6.12% uninstall) but its latest ad limit (ad-limit_315) is $0 with 0 remaining capacity, and the stated availability is local and cannot be transferred, so it gets nothing. The remaining $65 of the $130 budget stays unallocated because no other eligible ad has capacity; this would change if operations publish new capacity for ad_97 in Colorado or raise the ad_98 limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_385",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_890"
+    },
+    "spend_usd": 1435.56,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "spend_usd": 1435.56,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_385",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-15."
+   },
+   {
+    "source_id": "scope_890",
+    "detail": "Eligible placement in Colorado."
+   },
+   {
+    "source_id": "scope_891",
+    "detail": "Eligible placement in Texas. Spend cap $115."
+   },
+   {
+    "source_id": "outcome-report_3530",
+    "detail": "ad_97 in scope_890: 252 qualifying outcomes on $1435.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1748",
+    "detail": "ad_97 in scope_890: 36 of 588 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3532",
+    "detail": "ad_98 in scope_891: 180 qualifying outcomes on $1435.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1749",
+    "detail": "ad_98 in scope_891: 48 of 744 over 7 days."
+   },
+   {
+    "source_id": "delivery_1680",
+    "detail": "ad_98 ran on 2026-07-22: $1435.56 spent, 124828 impressions, 3119 clicks."
+   },
+   {
+    "source_id": "ad-limit_317",
+    "detail": "ad_98 in scope_891: max $65. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_315",
+    "detail": "Latest limit for ad_97 in scope_890 is $0 max spend and 0 remaining capacity, effective 2026-10-14, so nothing can be funded there."
+   }
+  ],
+  "rationale": "Fund ad_98 in scope_891 (Texas) with $65: it has a confirmed 180 fulfilled first app orders at $7.98 each, a 6.45% seven-day uninstall rate (within the 10% limit), and the latest ad limit caps it at $65, which is below the scope cap of $115. ad_97 in scope_890 is cheaper ($5.70 per outcome, 6.12% uninstall) but its latest ad limit (ad-limit_315) is $0 with 0 remaining capacity, and the stated availability is local and cannot be transferred, so it gets nothing. The remaining $65 of the $130 budget stays unallocated because no other eligible ad has capacity; this would change if operations publish new capacity for ad_97 in Colorado or raise the ad_98 limit."
+ }
+}

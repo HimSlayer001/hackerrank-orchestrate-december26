@@ -1,0 +1,222 @@
+{
+ "case_id": "case_196",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope_id": "scope_198",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_196",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the caption: arm B adds 'Check grocery delivery for your ZIP code before building a basket.' ahead of the original copy"
+    ],
+    "held_fixed": [
+     "Audience eligibility (new Amazon Grocery customers checking ZIP-code delivery)",
+     "Instagram feed, Atlanta",
+     "Delivery date 2026-06-19",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label 'Shop Now'",
+     "Total arm spend ($673.50 each)"
+    ],
+    "finding": "Arm A (control, ad_81, delivery_631) spent $673.50 for 78 fulfilled eligible first grocery orders, a cost of $8.63 per order. Arm B (treatment, ad_170, delivery_632) spent $673.50 for 132 orders, a cost of $5.10 per order. Substitution rate (limit <= 10%): arm A 60/678 = 8.85%, arm B 48/528 = 9.09%. Both pass, though B is slightly higher. Nothing is pending and no reports fall after the cutoff, so the results are final. The test isolated one element, the added opening line, so the improvement can be credited to that edit. The edit can be applied in Atlanta before the next flight. The substitution result is a 3-day window and B is only 0.24 points above A, so it should be monitored."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_196",
+    "detail": "Randomized A/B in Atlanta that varied only the added opening caption line; the treatment is ad_170"
+   },
+   {
+    "source_id": "outcome-report_1318",
+    "detail": "Arm A: 78 fulfilled eligible first grocery orders"
+   },
+   {
+    "source_id": "outcome-report_1320",
+    "detail": "Arm B: 132 fulfilled eligible first grocery orders"
+   },
+   {
+    "source_id": "secondary-report_724",
+    "detail": "Arm A substitution rate 60/678 = 8.85%, within the 10% limit"
+   },
+   {
+    "source_id": "secondary-report_725",
+    "detail": "Arm B substitution rate 48/528 = 9.09%, within the 10% limit"
+   }
+  ],
+  "rationale": "Yes, the proposed edit can be applied in Atlanta. In the randomized test the arm with the added opening line (ad_170) delivered 132 fulfilled first orders at $5.10 each, against 78 at $8.63 for the control (ad_81). Both arms stayed under the 10% substitution limit (9.09% vs 8.85%), and nothing is pending. The full $160 goes to ad_170 in scope_198, which equals the scope cap and the request budget. Chicago (scope_199) gets $0 because it is flagged ineligible, even though ad_82 shows $3.53 per order there. The plan would change only if later substitution data pushed ad_170 above 10%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_196",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "spend_usd": 673.5,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "spend_usd": 673.5,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_196",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the caption: arm B adds 'Check grocery delivery for your ZIP code before building a basket.' ahead of the original copy"
+    ],
+    "held_fixed": [
+     "Audience eligibility (new Amazon Grocery customers checking ZIP-code delivery)",
+     "Instagram feed, Atlanta",
+     "Delivery date 2026-06-19",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label 'Shop Now'",
+     "Total arm spend ($673.50 each)"
+    ],
+    "finding": "Arm A (control, ad_81, delivery_631) spent $673.50 for 78 fulfilled eligible first grocery orders, a cost of $8.63 per order. Arm B (treatment, ad_170, delivery_632) spent $673.50 for 132 orders, a cost of $5.10 per order. Substitution rate (limit <= 10%): arm A 60/678 = 8.85%, arm B 48/528 = 9.09%. Both pass, though B is slightly higher. Nothing is pending and no reports fall after the cutoff, so the results are final. The test isolated one element, the added opening line, so the improvement can be credited to that edit. The edit can be applied in Atlanta before the next flight. The substitution result is a 3-day window and B is only 0.24 points above A, so it should be monitored."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_196",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-04."
+   },
+   {
+    "source_id": "scope_198",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "scope_199",
+    "detail": "Chicago (New Amazon Grocery customers checking ZIP-code delivery, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1318",
+    "detail": "ad_81 in scope_198: 78 qualifying outcomes on $673.5 spend."
+   },
+   {
+    "source_id": "secondary-report_724",
+    "detail": "ad_81 in scope_198: 60 of 678 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1320",
+    "detail": "ad_170 in scope_198: 132 qualifying outcomes on $673.5 spend."
+   },
+   {
+    "source_id": "secondary-report_725",
+    "detail": "ad_170 in scope_198: 48 of 528 over 3 days."
+   },
+   {
+    "source_id": "delivery_632",
+    "detail": "ad_170 ran on 2026-06-19: $673.5 spent, 45088 impressions, 1769 clicks."
+   },
+   {
+    "source_id": "outcome-report_1322",
+    "detail": "ad_82 in scope_199: 162 qualifying outcomes on $572.52 spend."
+   },
+   {
+    "source_id": "secondary-report_726",
+    "detail": "ad_82 in scope_199: 66 of 720 over 3 days."
+   },
+   {
+    "source_id": "ab-test_196",
+    "detail": "Randomized A/B in Atlanta that varied only the added opening caption line; the treatment is ad_170"
+   }
+  ],
+  "rationale": "Yes, the proposed edit can be applied in Atlanta. In the randomized test the arm with the added opening line (ad_170) delivered 132 fulfilled first orders at $5.10 each, against 78 at $8.63 for the control (ad_81). Both arms stayed under the 10% substitution limit (9.09% vs 8.85%), and nothing is pending. The full $160 goes to ad_170 in scope_198, which equals the scope cap and the request budget. Chicago (scope_199) gets $0 because it is flagged ineligible, even though ad_82 shows $3.53 per order there. The plan would change only if later substitution data pushed ad_170 above 10%."
+ }
+}

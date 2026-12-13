@@ -1,0 +1,176 @@
+{
+ "case_id": "case_155",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_398",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1871",
+    "detail": "488 coastal_order_placed for ad_123 in scope_398 is a funnel event, not the qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_1872",
+    "detail": "160 retained_eligible_coastal_collection_order for ad_123 in scope_398 is the confirmed outcome, reported 2026-06-16."
+   },
+   {
+    "source_id": "secondary-report_989",
+    "detail": "28 returns on 488 orders is a 5.74% return rate, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1873",
+    "detail": "190 orders placed for ad_124, against 112 retained in outcome-report_1874."
+   }
+  ],
+  "rationale": "Orders placed is a funnel count and the final result is retained, eligible orders, so the two differ. For ad_123 in scope_398 there were 488 orders placed but 160 retained. Returns account for only 28 of the 328-order gap (5.74% return rate); the pack does not say why the rest fell out, so that remainder is unexplained. The $155 goes to ad_123 in scope_398, the only eligible scope, at $5.36 per outcome with a 5.74% return rate (limit 8%). That is about $7.84 of value per dollar at $42 per outcome with no incentive, and it is better than ad_124 at $7.65 per outcome, so ad_124 gets nothing. The $155 scope cap binds, so the whole budget is allocated. Scope_399 gets nothing because it is flagged ineligible, even though ad_123 looks cheaper there. A further ad_123 outcome report dated 2026-06-20 is after the cutoff and was not used; it could change the retained count when it is reviewed."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_155",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "value": 5863.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 3847.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_155",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-19."
+   },
+   {
+    "source_id": "scope_398",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "scope_399",
+    "detail": "Osaka (Audio shoppers comparing available Coastal Collection colors, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1872",
+    "detail": "ad_123 in scope_398: 160 qualifying outcomes on $856.88 spend."
+   },
+   {
+    "source_id": "secondary-report_989",
+    "detail": "ad_123 in scope_398: 28 of 488 over 7 days."
+   },
+   {
+    "source_id": "delivery_920",
+    "detail": "ad_123 ran on 2026-06-05: $856.88 spent, 74486 impressions, 2071 clicks."
+   },
+   {
+    "source_id": "outcome-report_1874",
+    "detail": "ad_124 in scope_398: 112 qualifying outcomes on $856.88 spend."
+   },
+   {
+    "source_id": "secondary-report_990",
+    "detail": "ad_124 in scope_398: 12 of 190 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1877",
+    "detail": "ad_123 in scope_399: 200 qualifying outcomes on $856.88 spend."
+   },
+   {
+    "source_id": "secondary-report_991",
+    "detail": "ad_123 in scope_399: 21 of 384 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1871",
+    "detail": "488 coastal_order_placed for ad_123 in scope_398 is a funnel event, not the qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_1873",
+    "detail": "190 orders placed for ad_124, against 112 retained in outcome-report_1874."
+   }
+  ],
+  "rationale": "Orders placed is a funnel count and the final result is retained, eligible orders, so the two differ. For ad_123 in scope_398 there were 488 orders placed but 160 retained. Returns account for only 28 of the 328-order gap (5.74% return rate); the pack does not say why the rest fell out, so that remainder is unexplained. The $155 goes to ad_123 in scope_398, the only eligible scope, at $5.36 per outcome with a 5.74% return rate (limit 8%). That is about $7.84 of value per dollar at $42 per outcome with no incentive, and it is better than ad_124 at $7.65 per outcome, so ad_124 gets nothing. The $155 scope cap binds, so the whole budget is allocated. Scope_399 gets nothing because it is flagged ineligible, even though ad_123 looks cheaper there. A further ad_123 outcome report dated 2026-06-20 is after the cutoff and was not used; it could change the retained count when it is reviewed."
+ }
+}

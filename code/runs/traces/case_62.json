@@ -1,0 +1,168 @@
+{
+ "case_id": "case_62",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated": 63.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_675",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_138",
+    "detail": "Latest limit for ad_135 in scope_674 is $0 max spend and 0 remaining capacity (worker slots local, not transferable), so nothing can be funded there."
+   },
+   {
+    "source_id": "ad-limit_140",
+    "detail": "Latest limit for ad_136 in scope_675 caps spend at $62, below the $75 scope cap."
+   },
+   {
+    "source_id": "secondary-report_1415",
+    "detail": "ad_136 first_exercise_test_failure_rate 60/580 = 10.34%, within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_2835",
+    "detail": "80 confirmed qualifying outcomes for ad_136 on $447.55 spend, $5.59 per outcome."
+   }
+  ],
+  "rationale": "Fund ad_136 in scope_675 at $62: it has a confirmed 80 qualifying reviews at $5.59 each and a 10.34% test failure rate, within the 12% limit. The ad limit of $62 (below the $75 scope cap) binds, leaving $63 of the $125 budget unallocated. ad_135 in scope_674 has the lower cost per outcome ($4.07) and passes the limit (9.72%), but its latest limit (ad-limit_138, effective 2026-10-06) is $0 with no remaining capacity, so it gets nothing. Funding would change only if new capacity is published for scope_674 or the scope_675 limit is raised."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_62",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_674"
+    },
+    "spend_usd": 447.55,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.72,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_675"
+    },
+    "spend_usd": 447.55,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_62",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-07."
+   },
+   {
+    "source_id": "scope_674",
+    "detail": "Eligible placement in Northeast. Spend cap $20."
+   },
+   {
+    "source_id": "scope_675",
+    "detail": "Eligible placement in West Coast. Spend cap $75."
+   },
+   {
+    "source_id": "outcome-report_2833",
+    "detail": "ad_135 in scope_674: 110 qualifying outcomes on $447.55 spend."
+   },
+   {
+    "source_id": "secondary-report_1414",
+    "detail": "ad_135 in scope_674: 70 of 720 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2835",
+    "detail": "ad_136 in scope_675: 80 qualifying outcomes on $447.55 spend."
+   },
+   {
+    "source_id": "secondary-report_1415",
+    "detail": "ad_136 in scope_675: 60 of 580 over 3 days."
+   },
+   {
+    "source_id": "delivery_1346",
+    "detail": "ad_136 ran on 2026-09-19: $447.55 spent, 43160 impressions, 1328 clicks."
+   },
+   {
+    "source_id": "ad-limit_140",
+    "detail": "ad_136 in scope_675: max $62. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_138",
+    "detail": "Latest limit for ad_135 in scope_674 is $0 max spend and 0 remaining capacity (worker slots local, not transferable), so nothing can be funded there."
+   }
+  ],
+  "rationale": "Fund ad_136 in scope_675 at $62: it has a confirmed 80 qualifying reviews at $5.59 each and a 10.34% test failure rate, within the 12% limit. The ad limit of $62 (below the $75 scope cap) binds, leaving $63 of the $125 budget unallocated. ad_135 in scope_674 has the lower cost per outcome ($4.07) and passes the limit (9.72%), but its latest limit (ad-limit_138, effective 2026-10-06) is $0 with no remaining capacity, so it gets nothing. Funding would change only if new capacity is published for scope_674 or the scope_675 limit is raised."
+ }
+}

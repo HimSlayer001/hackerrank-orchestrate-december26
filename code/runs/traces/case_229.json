@@ -1,0 +1,202 @@
+{
+ "case_id": "case_229",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_1177",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "closing frame / end card",
+    "reference": "ad_21 00:05-00:06 (shutter closes on the Cadbury Secret Santa logo) inspired by the Lindt ad_20 on-image headline 'Chocolate Gifts Delivered to your Door'",
+    "proposed_change": "Replace the logo-only closing shutter with a short delivery-promise line such as 'Scan the poster QR. Your free bar is sent in secret.' Keep it large and on a plain purple field, since Lindt's cream-gold headline loses legibility over the busy ribbon. Keep the 'Learn More' CTA.",
+    "reason": "Lindt's headline states the delivery outcome directly. ad_21 currently ends on a logo with no claim or delivery prompt. Peer ideas are inspiration only, not performance evidence.",
+    "source_id": "ad_20"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2096",
+    "detail": "Lindt reference extract: 1,710 interactions on 59,260 impressions, with a 2026-11-19 to 12-02 reporting window. The outcome is fulfilled paid orders, not free gift claims."
+   },
+   {
+    "source_id": "outcome-report_4403",
+    "detail": "Its engagement_interaction definition counts clicks and reactions over 14 days. Cadbury's outbound-click report covers 7 days, so the two are not comparable."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Lindt peer creative: headline 'Chocolate Gifts Delivered to your Door' and 'Shop Now' CTA. Source of the creative idea."
+   },
+   {
+    "source_id": "outcome-report_4397",
+    "detail": "ad_21 in scope_1177: 126 confirmed claims on $1,011.24 spend, $8.03 each."
+   },
+   {
+    "source_id": "secondary-report_2143",
+    "detail": "ad_21 rejected-eligible-area rate is 16/400 = 4.0%, within the 8% limit."
+   }
+  ],
+  "rationale": "The full $135 goes to ad_21 in scope_1177, the only eligible scope, and this matches the baseline plan. ad_21 has the lowest confirmed cost per claim ($8.03 vs $11.24 for ad_23), and its 4.0% rejection rate is within the 8% limit; the $135 scope cap equals the request budget, so nothing is left over. scope_1178 gets $0 because it is flagged ineligible, even though ad_23 looks cheaper there at $5.51. Lindt should not set an engagement target: its extract measures paid-order fulfilment over a 14-day interaction window and Cadbury measures free-gift claims over 7 days, so the two are not comparable. Set the next test's target from Cadbury's own data instead."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_229",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "spend_usd": 1011.24,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "spend_usd": 1011.24,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "closing frame / end card",
+    "reference": "ad_21 00:05-00:06 (shutter closes on the Cadbury Secret Santa logo) inspired by the Lindt ad_20 on-image headline 'Chocolate Gifts Delivered to your Door'",
+    "proposed_change": "Replace the logo-only closing shutter with a short delivery-promise line such as 'Scan the poster QR. Your free bar is sent in secret.' Keep it large and on a plain purple field, since Lindt's cream-gold headline loses legibility over the busy ribbon. Keep the 'Learn More' CTA.",
+    "reason": "Lindt's headline states the delivery outcome directly. ad_21 currently ends on a logo with no claim or delivery prompt. Peer ideas are inspiration only, not performance evidence.",
+    "source_id": "ad_20"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_229",
+    "detail": "Budget $135, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-13."
+   },
+   {
+    "source_id": "scope_1177",
+    "detail": "Eligible placement in Greater London. Spend cap $135."
+   },
+   {
+    "source_id": "scope_1178",
+    "detail": "West Midlands (Christmas gift shoppers checking how to claim a bar, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4397",
+    "detail": "ad_21 in scope_1177: 126 qualifying outcomes on $1011.24 spend."
+   },
+   {
+    "source_id": "secondary-report_2143",
+    "detail": "ad_21 in scope_1177: 16 of 400 over 3 days."
+   },
+   {
+    "source_id": "delivery_2093",
+    "detail": "ad_21 ran on 2026-12-02: $1011.24 spent, 52236 impressions, 810 clicks."
+   },
+   {
+    "source_id": "outcome-report_4399",
+    "detail": "ad_23 in scope_1177: 90 qualifying outcomes on $1011.24 spend."
+   },
+   {
+    "source_id": "secondary-report_2144",
+    "detail": "ad_23 in scope_1177: 27 of 468 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4401",
+    "detail": "ad_23 in scope_1178: 216 qualifying outcomes on $1190.97 spend."
+   },
+   {
+    "source_id": "secondary-report_2145",
+    "detail": "ad_23 in scope_1178: 54 of 1026 over 3 days."
+   },
+   {
+    "source_id": "delivery_2096",
+    "detail": "Lindt reference extract: 1,710 interactions on 59,260 impressions, with a 2026-11-19 to 12-02 reporting window. The outcome is fulfilled paid orders, not free gift claims."
+   },
+   {
+    "source_id": "outcome-report_4403",
+    "detail": "Its engagement_interaction definition counts clicks and reactions over 14 days. Cadbury's outbound-click report covers 7 days, so the two are not comparable."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Lindt peer creative: headline 'Chocolate Gifts Delivered to your Door' and 'Shop Now' CTA. Source of the creative idea."
+   }
+  ],
+  "rationale": "The full $135 goes to ad_21 in scope_1177, the only eligible scope, and this matches the baseline plan. ad_21 has the lowest confirmed cost per claim ($8.03 vs $11.24 for ad_23), and its 4.0% rejection rate is within the 8% limit; the $135 scope cap equals the request budget, so nothing is left over. scope_1178 gets $0 because it is flagged ineligible, even though ad_23 looks cheaper there at $5.51. Lindt should not set an engagement target: its extract measures paid-order fulfilment over a 14-day interaction window and Cadbury measures free-gift claims over 7 days, so the two are not comparable. Set the next test's target from Cadbury's own data instead."
+ }
+}

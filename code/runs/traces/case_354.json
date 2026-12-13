@@ -1,0 +1,192 @@
+{
+ "case_id": "case_354",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_1252",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2199",
+    "detail": "Reference extract is ad_54 in scope_1251 (ineligible). It has spend of $372.48 and 536 outbound clicks, but no attended-demo count and no no-show rate, so it is not a usable benchmark."
+   },
+   {
+    "source_id": "outcome-report_4620",
+    "detail": "Only report for delivery_2199. It counts paid outbound clicks (a funnel event, window 2025-12-10 to 2025-12-16), not attended qualified demos."
+   },
+   {
+    "source_id": "outcome-report_4614",
+    "detail": "ad_54 in scope_1252: 80 attended qualified demos on $394.40 spend, $4.93 each."
+   },
+   {
+    "source_id": "secondary-report_2230",
+    "detail": "ad_54 in scope_1252: no-show rate 28/152 = 18.42%, within the 20% limit."
+   },
+   {
+    "source_id": "outcome-report_4616",
+    "detail": "ad_55 in scope_1252: 64 attended qualified demos on $394.40 spend, $6.16 each, which is costlier than ad_54."
+   },
+   {
+    "source_id": "secondary-report_2231",
+    "detail": "ad_55 in scope_1252: no-show rate 32/204 = 15.69%, meets the limit."
+   },
+   {
+    "source_id": "outcome-report_4618",
+    "detail": "ad_55 in scope_1253: 120 attended demos at $3.87 each, but the scope is ineligible so it cannot be funded."
+   }
+  ],
+  "rationale": "The whole $130 goes to ad_54 in scope_1252, the only eligible scope with a $130 cap. ad_54 has the lowest confirmed cost per attended qualified demo there ($4.93 vs $6.16 for ad_55), and its no-show rate of 18.42% is within the 20% limit. The past report (delivery_2199) is not a usable benchmark: it sits in ineligible scope_1251, was measured on a different date window, and counts only outbound clicks, with no attended demos and no no-show data. The apparently stronger ad_55 result in scope_1253 ($3.87) cannot be funded because that scope is ineligible, and scope_1251 is ineligible too. No ad limits are published and no pending reports could change this, so the baseline plan stands."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_354",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "spend_usd": 394.4,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "spend_usd": 394.4,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 15.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_354",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-17."
+   },
+   {
+    "source_id": "scope_1251",
+    "detail": "Northeast (Operations teams reviewing bills from supported AI providers, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1252",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1253",
+    "detail": "West Coast (Operations teams reviewing bills from supported AI providers, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4614",
+    "detail": "ad_54 in scope_1252: 80 qualifying outcomes on $394.4 spend."
+   },
+   {
+    "source_id": "secondary-report_2230",
+    "detail": "ad_54 in scope_1252: 28 of 152 over 3 days."
+   },
+   {
+    "source_id": "delivery_2196",
+    "detail": "ad_54 ran on 2026-01-06: $394.4 spent, 24364 impressions, 328 clicks."
+   },
+   {
+    "source_id": "outcome-report_4616",
+    "detail": "ad_55 in scope_1252: 64 qualifying outcomes on $394.4 spend."
+   },
+   {
+    "source_id": "secondary-report_2231",
+    "detail": "ad_55 in scope_1252: 32 of 204 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4618",
+    "detail": "ad_55 in scope_1253: 120 qualifying outcomes on $464.52 spend."
+   },
+   {
+    "source_id": "secondary-report_2232",
+    "detail": "ad_55 in scope_1253: 34 of 190 over 3 days."
+   },
+   {
+    "source_id": "delivery_2199",
+    "detail": "Reference extract is ad_54 in scope_1251 (ineligible). It has spend of $372.48 and 536 outbound clicks, but no attended-demo count and no no-show rate, so it is not a usable benchmark."
+   },
+   {
+    "source_id": "outcome-report_4620",
+    "detail": "Only report for delivery_2199. It counts paid outbound clicks (a funnel event, window 2025-12-10 to 2025-12-16), not attended qualified demos."
+   }
+  ],
+  "rationale": "The whole $130 goes to ad_54 in scope_1252, the only eligible scope with a $130 cap. ad_54 has the lowest confirmed cost per attended qualified demo there ($4.93 vs $6.16 for ad_55), and its no-show rate of 18.42% is within the 20% limit. The past report (delivery_2199) is not a usable benchmark: it sits in ineligible scope_1251, was measured on a different date window, and counts only outbound clicks, with no attended demos and no no-show data. The apparently stronger ad_55 result in scope_1253 ($3.87) cannot be funded because that scope is ineligible, and scope_1251 is ineligible too. No ad limits are published and no pending reports could change this, so the baseline plan stands."
+ }
+}

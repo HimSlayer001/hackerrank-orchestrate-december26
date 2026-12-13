@@ -55,4 +55,4 @@ def parse_json(text):
     m = re.search(r"```(?:json)?\s*(.*?)```", text, re.S)
     s = m.group(1) if m else text
     start = min([i for i in (s.find("{"), s.find("[")) if i >= 0], default=0)
-    return json.JSONDecoder().raw_decode(s[start:])[0]
+    return json.JSONDecoder(strict=False).raw_decode(s[start:])[0]

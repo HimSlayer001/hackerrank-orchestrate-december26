@@ -1,0 +1,278 @@
+{
+ "case_id": "case_91",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "allocation_usd": 83
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "allocation_usd": 64
+   }
+  ],
+  "unallocated": 27.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_313",
+    "allocation_usd": 83
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope_id": "scope_314",
+    "allocation_usd": 64
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control: ad_58 prompt copy",
+     "challenger: text-only prompt copy that names both channels"
+    ],
+    "varied": [
+     "prompt copy text only, with the challenger copy stating that the first announcement publishes to both assigned channels"
+    ],
+    "held_fixed": [
+     "scope_313 US Eastern",
+     "eligible small marketing workspaces",
+     "desktop web, en-US, 18+",
+     "CTA 'Schedule a test post'",
+     "no media",
+     "same delivery dates and equal spend per arm",
+     "outcome definition: first announcement confirmed live on both assigned channels"
+    ],
+    "decision_rule": "Switch Eastern to the challenger only if, with at least $24 of media per arm, it has a lower cost per first_confirmed_two_channel_cross_post than ad_58 and its two_channel_publication_failure_rate is at or below 12%. Otherwise keep ad_58. Do not switch on a challenger result that is still pending.",
+    "estimated_cost_usd": 48,
+    "available_for_test_usd": 27,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_49",
+    "detail": "Signed limit of $83 for ad_58 in scope_313, effective 2026-04-06, which binds below the $101 scope cap."
+   },
+   {
+    "source_id": "outcome-report_1577",
+    "detail": "ad_58 in US Eastern: 26 confirmed outcomes on $109, $4.19 per outcome."
+   },
+   {
+    "source_id": "secondary-report_858",
+    "detail": "ad_58 failure rate is 5/53 = 9.43%, which meets the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_860",
+    "detail": "ad_61 in US Eastern has a failure rate of 9/61 = 14.75%, which fails the limit despite a cheaper $3.30 per outcome."
+   },
+   {
+    "source_id": "outcome-report_1579",
+    "detail": "ad_61 in US Pacific: 20 confirmed outcomes on $109, $5.45 per outcome."
+   },
+   {
+    "source_id": "secondary-report_859",
+    "detail": "ad_61 in US Pacific has a failure rate of 5/50 = 10.0%, which meets the limit."
+   }
+  ],
+  "rationale": "In US Eastern, ad_58 is the only ad that meets the 12% failure limit (9.43%; ad_61 is at 14.75%), so it gets $83, the signed ad limit that is below the $101 scope cap. In US Pacific, ad_61 is the only ad with evidence and meets the limit (10.0%), so it gets the full $64 scope cap. That leaves $27 of the $174 budget, which cannot fund two arms at the $24-per-arm minimum ($48 needed), so the Eastern test slot is not supported. Past reports settled about three days after delivery, so a test started after the 2026-04-07 cutoff would likely not report by the 2026-04-10 review date either. The test needs more budget and a later review date before it can run."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_91",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "allocation_usd": 83
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "allocation_usd": 64
+   }
+  ],
+  "unallocated_budget_usd": 27,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.43,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 14.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control: ad_58 prompt copy",
+     "challenger: text-only prompt copy that names both channels"
+    ],
+    "varied": [
+     "prompt copy text only, with the challenger copy stating that the first announcement publishes to both assigned channels"
+    ],
+    "held_fixed": [
+     "scope_313 US Eastern",
+     "eligible small marketing workspaces",
+     "desktop web, en-US, 18+",
+     "CTA 'Schedule a test post'",
+     "no media",
+     "same delivery dates and equal spend per arm",
+     "outcome definition: first announcement confirmed live on both assigned channels"
+    ],
+    "decision_rule": "Switch Eastern to the challenger only if, with at least $24 of media per arm, it has a lower cost per first_confirmed_two_channel_cross_post than ad_58 and its two_channel_publication_failure_rate is at or below 12%. Otherwise keep ad_58. Do not switch on a challenger result that is still pending.",
+    "estimated_cost_usd": 48,
+    "available_for_test_usd": 27,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_91",
+    "detail": "Budget $174, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-07."
+   },
+   {
+    "source_id": "scope_313",
+    "detail": "Eligible placement in US Eastern. Spend cap $101."
+   },
+   {
+    "source_id": "scope_314",
+    "detail": "Eligible placement in US Pacific. Spend cap $64."
+   },
+   {
+    "source_id": "outcome-report_1577",
+    "detail": "ad_58 in scope_313: 26 qualifying outcomes on $109 spend."
+   },
+   {
+    "source_id": "secondary-report_858",
+    "detail": "ad_58 in scope_313: 5 of 53 over 3 days."
+   },
+   {
+    "source_id": "delivery_789",
+    "detail": "ad_58 ran on 2026-03-27: $109 spent, 7945 impressions, 222 clicks."
+   },
+   {
+    "source_id": "outcome-report_1581",
+    "detail": "ad_61 in scope_313: 33 qualifying outcomes on $109 spend."
+   },
+   {
+    "source_id": "secondary-report_860",
+    "detail": "ad_61 in scope_313: 9 of 61 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1579",
+    "detail": "ad_61 in scope_314: 20 qualifying outcomes on $109 spend."
+   },
+   {
+    "source_id": "secondary-report_859",
+    "detail": "ad_61 in scope_314: 5 of 50 over 3 days."
+   },
+   {
+    "source_id": "delivery_790",
+    "detail": "ad_61 ran on 2026-03-27: $109 spent, 8355 impressions, 261 clicks."
+   },
+   {
+    "source_id": "ad-limit_49",
+    "detail": "ad_58 in scope_313: max $83. Signed placement clearance for the current rollout."
+   }
+  ],
+  "rationale": "In US Eastern, ad_58 is the only ad that meets the 12% failure limit (9.43%; ad_61 is at 14.75%), so it gets $83, the signed ad limit that is below the $101 scope cap. In US Pacific, ad_61 is the only ad with evidence and meets the limit (10.0%), so it gets the full $64 scope cap. That leaves $27 of the $174 budget, which cannot fund two arms at the $24-per-arm minimum ($48 needed), so the Eastern test slot is not supported. Past reports settled about three days after delivery, so a test started after the 2026-04-07 cutoff would likely not report by the 2026-04-10 review date either. The test needs more budget and a later review date before it can run."
+ }
+}

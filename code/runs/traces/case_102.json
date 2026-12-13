@@ -1,0 +1,152 @@
+{
+ "case_id": "case_102",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_361",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1744",
+    "detail": "ad_13 has 22 final unique first fulfilled attributed app orders on $73.99 spend ($3.36 per outcome), above the 11-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_932",
+    "detail": "ad_13 seven-day uninstall rate is 9/122 = 7.38%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1742",
+    "detail": "ad_12 has 13 orders on $73.99 spend ($5.69 per outcome), a higher cost than ad_13."
+   }
+  ],
+  "rationale": "Yes, commit the full $130 to ad_13 in scope_361. It has the lowest confirmed cost per first fulfilled order ($3.36 vs $5.69 for ad_12), 22 confirmed outcomes (above the 11 minimum) and a 7.38% seven-day uninstall rate (within the 10% limit). The $130 scope cap binds, and no ad limit has been published for ad_13, so the whole budget fits. ad_12 also passes the uninstall limit (7.84%) and has a $65 ceiling, but it costs more per order, so it gets nothing. The Dunkin' peer ad deliveries are other brands' results in other scopes, not fundable here, and are not comparable evidence."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_102",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "spend_usd": 73.99,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "spend_usd": 73.99,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_102",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-02."
+   },
+   {
+    "source_id": "scope_361",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_1744",
+    "detail": "ad_13 in scope_361: 22 qualifying outcomes on $73.99 spend."
+   },
+   {
+    "source_id": "secondary-report_932",
+    "detail": "ad_13 in scope_361: 9 of 122 over 7 days."
+   },
+   {
+    "source_id": "delivery_863",
+    "detail": "ad_13 ran on 2026-05-22: $73.99 spent, 5241 impressions, 164 clicks."
+   },
+   {
+    "source_id": "outcome-report_1742",
+    "detail": "ad_12 in scope_361: 13 qualifying outcomes on $73.99 spend."
+   },
+   {
+    "source_id": "secondary-report_933",
+    "detail": "ad_12 in scope_361: 4 of 51 over 7 days."
+   }
+  ],
+  "rationale": "Yes, commit the full $130 to ad_13 in scope_361. It has the lowest confirmed cost per first fulfilled order ($3.36 vs $5.69 for ad_12), 22 confirmed outcomes (above the 11 minimum) and a 7.38% seven-day uninstall rate (within the 10% limit). The $130 scope cap binds, and no ad limit has been published for ad_13, so the whole budget fits. ad_12 also passes the uninstall limit (7.84%) and has a $65 ceiling, but it costs more per order, so it gets nothing. The Dunkin' peer ad deliveries are other brands' results in other scopes, not fundable here, and are not comparable evidence."
+ }
+}

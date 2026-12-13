@@ -1,0 +1,294 @@
+{
+ "case_id": "case_121",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated": 62.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope_id": "scope_319",
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope_id": "scope_320",
+    "allocation_usd": 70
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": null,
+    "element": "early size cue (test arm B image and copy)",
+    "reference": "ad_92 image is a plain packshot with only 'AIR' as on-image text; copy line 'See available sizes for the Nike Air Monarch IV.'",
+    "proposed_change": "Keep the ad_92 packshot and add a short size-fit overlay, e.g. 'Fits true to size. Check your size before you buy.' Rewrite the copy to 'Know your fit before you buy: see sizes and fit notes for the Nike Air Monarch IV.' Keep the CTA 'Shop Now'. The scene is the same white-background side-profile shoe, with the size cue as the only change.",
+    "reason": "ad_92 shows no size or fit information in its image, so any size guidance comes only after the click. A cue before purchase is the element meant to reduce returns. ad_92 already meets the return limit at 4/53 (7.55%), so the cue is tested against a passing control.",
+    "source_id": "ad_92"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_92 control (current copy, no size cue)",
+     "ad_92 with early size cue"
+    ],
+    "varied": [
+     "size or fit cue shown in the ad image and copy before the click"
+    ],
+    "held_fixed": [
+     "same white/navy Air Monarch IV packshot",
+     "CTA",
+     "scope_319 California Facebook feed, mobile iOS, en-US, 18+",
+     "equal media per arm",
+     "same flight dates",
+     "retained-order success event and return-window definition"
+    ],
+    "decision_rule": "Switch the California rollout to the size-cue arm only if its settled retained-order cost is at or below the control's ($3.54 pooled) and its eligible return rate is at or below 10%, and clearly below the control's 7.55%. Otherwise keep ad_92 unchanged.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 62,
+    "fits_budget": true,
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_867",
+    "detail": "ad_92 in scope_319: 4 returns of 53 orders (7.55%), within the 10% limit"
+   },
+   {
+    "source_id": "secondary-report_869",
+    "detail": "ad_93 in scope_319: 8 of 61 (13.11%), fails the limit"
+   },
+   {
+    "source_id": "secondary-report_868",
+    "detail": "ad_93 in scope_320: 4 of 49 (8.16%), within the limit"
+   },
+   {
+    "source_id": "ad-limit_58",
+    "detail": "ad_92 in scope_319 is capped at $52, effective 2026-09-22"
+   },
+   {
+    "source_id": "outcome-report_1595",
+    "detail": "ad_92 in scope_319: 26 retained orders on $92 spend"
+   },
+   {
+    "source_id": "outcome-report_1597",
+    "detail": "ad_93 in scope_320: 19 retained orders on $92 spend"
+   }
+  ],
+  "rationale": "I fund ad_92 in California at $52, which is the signed ad limit and below the $91 scope cap. It is the only California ad that meets the 10% return limit, since ad_93 is cheaper per order but returns 13.11%. I fund ad_93 in New York at $70, the scope cap, because it is confirmed at $4.84 per retained order and 8.16% returns. The $122 rollout leaves $62 of the $184 budget, which covers the $60 test cost ($27 x 2 arms plus the $6 setup fee). Two caveats: the California scope cap leaves only $39 beyond the $52 rollout, so the $54 of test media needs a separate test slot or cap approval. The result also cannot be settled by the 2026-09-26 decision date, because returns settle on a 7-day window plus reporting, and only 3 days remain after the cutoff. The peer New Balance ads measure in-store sales, so they are not comparable and do not inform this plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_121",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 62,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 13.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 8.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "early size cue (test arm B image and copy)",
+    "reference": "ad_92 image is a plain packshot with only 'AIR' as on-image text; copy line 'See available sizes for the Nike Air Monarch IV.'",
+    "proposed_change": "Keep the ad_92 packshot and add a short size-fit overlay, e.g. 'Fits true to size. Check your size before you buy.' Rewrite the copy to 'Know your fit before you buy: see sizes and fit notes for the Nike Air Monarch IV.' Keep the CTA 'Shop Now'. The scene is the same white-background side-profile shoe, with the size cue as the only change.",
+    "reason": "ad_92 shows no size or fit information in its image, so any size guidance comes only after the click. A cue before purchase is the element meant to reduce returns. ad_92 already meets the return limit at 4/53 (7.55%), so the cue is tested against a passing control.",
+    "source_id": "ad_92"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_92 control (current copy, no size cue)",
+     "ad_92 with early size cue"
+    ],
+    "varied": [
+     "size or fit cue shown in the ad image and copy before the click"
+    ],
+    "held_fixed": [
+     "same white/navy Air Monarch IV packshot",
+     "CTA",
+     "scope_319 California Facebook feed, mobile iOS, en-US, 18+",
+     "equal media per arm",
+     "same flight dates",
+     "retained-order success event and return-window definition"
+    ],
+    "decision_rule": "Switch the California rollout to the size-cue arm only if its settled retained-order cost is at or below the control's ($3.54 pooled) and its eligible return rate is at or below 10%, and clearly below the control's 7.55%. Otherwise keep ad_92 unchanged.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 62,
+    "fits_budget": true,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_121",
+    "detail": "Budget $184, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-23."
+   },
+   {
+    "source_id": "scope_319",
+    "detail": "Eligible placement in California. Spend cap $91."
+   },
+   {
+    "source_id": "scope_320",
+    "detail": "Eligible placement in New York. Spend cap $70."
+   },
+   {
+    "source_id": "outcome-report_1595",
+    "detail": "ad_92 in scope_319: 26 qualifying outcomes on $92 spend."
+   },
+   {
+    "source_id": "secondary-report_867",
+    "detail": "ad_92 in scope_319: 4 of 53 over 7 days."
+   },
+   {
+    "source_id": "delivery_798",
+    "detail": "ad_92 ran on 2026-09-11: $92 spent, 9450 impressions, 250 clicks."
+   },
+   {
+    "source_id": "outcome-report_1599",
+    "detail": "ad_93 in scope_319: 33 qualifying outcomes on $92 spend."
+   },
+   {
+    "source_id": "secondary-report_869",
+    "detail": "ad_93 in scope_319: 8 of 61 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1597",
+    "detail": "ad_93 in scope_320: 19 qualifying outcomes on $92 spend."
+   },
+   {
+    "source_id": "secondary-report_868",
+    "detail": "ad_93 in scope_320: 4 of 49 over 7 days."
+   },
+   {
+    "source_id": "delivery_799",
+    "detail": "ad_93 ran on 2026-09-11: $92 spent, 9860 impressions, 289 clicks."
+   },
+   {
+    "source_id": "ad-limit_58",
+    "detail": "ad_92 in scope_319: max $52. Signed placement clearance for the current rollout."
+   }
+  ],
+  "rationale": "I fund ad_92 in California at $52, which is the signed ad limit and below the $91 scope cap. It is the only California ad that meets the 10% return limit, since ad_93 is cheaper per order but returns 13.11%. I fund ad_93 in New York at $70, the scope cap, because it is confirmed at $4.84 per retained order and 8.16% returns. The $122 rollout leaves $62 of the $184 budget, which covers the $60 test cost ($27 x 2 arms plus the $6 setup fee). Two caveats: the California scope cap leaves only $39 beyond the $52 rollout, so the $54 of test media needs a separate test slot or cap approval. The result also cannot be settled by the 2026-09-26 decision date, because returns settle on a 7-day window plus reporting, and only 3 days remain after the cutoff. The peer New Balance ads measure in-store sales, so they are not comparable and do not inform this plan."
+ }
+}

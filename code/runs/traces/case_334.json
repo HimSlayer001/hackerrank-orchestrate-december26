@@ -1,0 +1,222 @@
+{
+ "case_id": "case_334",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_850"
+    },
+    "allocation_usd": 67
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_851"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 33.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_850",
+    "allocation_usd": 67
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_851",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3404",
+    "detail": "The planning deck's 182 credited outcomes for ad_21 is a planning attribution, not a confirmed count for ad_21."
+   },
+   {
+    "source_id": "outcome-report_3401",
+    "detail": "The 182 confirmed eligible gift claims were delivered by ad_23 in scope_850 (delivery_1617)."
+   },
+   {
+    "source_id": "outcome-report_3399",
+    "detail": "ad_21 has 104 confirmed claims in scope_850 on the same $1,119.43 spend, a cost per claim of $10.76."
+   },
+   {
+    "source_id": "ad-limit_281",
+    "detail": "ad_23 in scope_850 is approved up to $67 as of 2026-12-09."
+   }
+  ],
+  "rationale": "Fund ad_23, not ad_21. The deck's 182 credited outcomes for ad_21 is a planning attribution; the confirmed reports show those 182 claims came from ad_23, and ad_21 has 104 confirmed claims. In scope_850 ad_23 costs $6.15 per claim versus $10.76 for ad_21, with a rejected-area rate of 5.26% against the 8% limit, so it gets the full $67 scope and ad limit. In scope_851 ad_23 is the only ad with results. Its cost is $18.30 per claim and its 6.12% rejected rate meets the limit, so it gets the $35 scope cap, using the available room as the account note asks. $102 is allocated and $33 stays unallocated, because both scope caps are binding and no other ad in an eligible scope has confirmed results. Ad_20 is a peer ad for a different brand and outcome, so it was not considered for funding."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_334",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_850"
+    },
+    "allocation_usd": 67
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_851"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 33,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_850"
+    },
+    "spend_usd": 1119.43,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_850"
+    },
+    "spend_usd": 1119.43,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_851"
+    },
+    "spend_usd": 1189.5,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 18.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_334",
+    "detail": "Budget $135, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-10."
+   },
+   {
+    "source_id": "scope_850",
+    "detail": "Eligible placement in Greater London. Spend cap $67."
+   },
+   {
+    "source_id": "scope_851",
+    "detail": "Eligible placement in West Midlands. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3399",
+    "detail": "ad_21 in scope_850: 104 qualifying outcomes on $1119.43 spend."
+   },
+   {
+    "source_id": "secondary-report_1685",
+    "detail": "ad_21 in scope_850: 26 of 637 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3401",
+    "detail": "ad_23 in scope_850: 182 qualifying outcomes on $1119.43 spend."
+   },
+   {
+    "source_id": "secondary-report_1686",
+    "detail": "ad_23 in scope_850: 52 of 988 over 3 days."
+   },
+   {
+    "source_id": "delivery_1617",
+    "detail": "ad_23 ran on 2026-11-23: $1119.43 spent, 114725 impressions, 2548 clicks."
+   },
+   {
+    "source_id": "outcome-report_3403",
+    "detail": "ad_23 in scope_851: 65 qualifying outcomes on $1189.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1687",
+    "detail": "ad_23 in scope_851: 39 of 637 over 3 days."
+   },
+   {
+    "source_id": "delivery_1618",
+    "detail": "ad_23 ran on 2026-11-23: $1189.5 spent, 78446 impressions, 1993 clicks."
+   },
+   {
+    "source_id": "ad-limit_281",
+    "detail": "ad_23 in scope_850: max $67. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3404",
+    "detail": "The planning deck's 182 credited outcomes for ad_21 is a planning attribution, not a confirmed count for ad_21."
+   }
+  ],
+  "rationale": "Fund ad_23, not ad_21. The deck's 182 credited outcomes for ad_21 is a planning attribution; the confirmed reports show those 182 claims came from ad_23, and ad_21 has 104 confirmed claims. In scope_850 ad_23 costs $6.15 per claim versus $10.76 for ad_21, with a rejected-area rate of 5.26% against the 8% limit, so it gets the full $67 scope and ad limit. In scope_851 ad_23 is the only ad with results. Its cost is $18.30 per claim and its 6.12% rejected rate meets the limit, so it gets the $35 scope cap, using the available room as the account note asks. $102 is allocated and $33 stays unallocated, because both scope caps are binding and no other ad in an eligible scope has confirmed results. Ad_20 is a peer ad for a different brand and outcome, so it was not considered for funding."
+ }
+}

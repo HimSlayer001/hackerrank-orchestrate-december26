@@ -1,0 +1,194 @@
+{
+ "case_id": "case_237",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1181"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_1181",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_23",
+    "element": "first-second headline (silent placement)",
+    "reference": "00:00-00:01 shows only the logo, 'Search Cadbury Secret Santa' and legal text; the headline 'Send a free gift secretly to someone special.' first appears at 00:01-00:02",
+    "proposed_change": "Show the headline 'Send a free gift secretly to someone special.' from 00:00 together with the 'Search Cadbury Secret Santa' line, so the gift promise and search line are both visible in the first second. Keep the 'UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar p/mobile number' legal wording unchanged.",
+    "reason": "The signed note requires the gift promise and the search line in the first second. The ad_23 timeline has the search line at 00:00 but the gift promise only from 00:01. The cut is still the graphic version with no live performer, so it is the closer match. Confirm the 00:00-00:01 timing with the placement owner before booking.",
+    "source_id": "ad_23"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_674",
+    "detail": "ad_23 in scope_1181: max $135, effective 2026-12-10. Requires the silent graphic cut, with the gift promise and Cadbury Secret Santa search line in the first second, and excludes a live performer opening."
+   },
+   {
+    "source_id": "ad-limit_677",
+    "detail": "ad_21 carries the same sign-off wording, but its first second (00:00-00:01) is a closed shutter with only the logo and legal text. The waving postal worker and 'Send a free gift secretly' sign appear at 00:01-00:02, so it is a live-performer cut and does not fit the booking."
+   },
+   {
+    "source_id": "video-segment_455",
+    "detail": "ad_23 0-1200 ms: 9,186 playbacks at start, 7,936 at end, 118 CTA clicks. The opening holds viewers and draws CTA clicks."
+   }
+  ],
+  "rationale": "Fund ad_23 in scope_1181 (Greater London, eligible) with $135, which is the scope cap and the ad limit. ad_23 and ad_21 tie on confirmed cost per claim ($5.14, 108 claims each on $554.64) and both pass the 8% rejected-claim limit (ad_23 4.55%, ad_21 5.0%). The baseline's ad_21 pick is changed because the signed limit requires the silent graphic cut with no live performer opening, and ad_21 is the live postal-worker video. The ad_23 graphic cut is bookable, with one gap: its headline starts at 00:01, so the gift promise is not visible in the first second unless it is moved to 00:00. Retain on-screen: 'Send a free gift secretly to someone special.', 'Search Cadbury Secret Santa', and the legal line (UK 18+, ends 20/12/2026, daily redemption cap, scan QR code, max 1 bar per mobile number, T&Cs link). scope_1182 (West Midlands) gets $0 because it is ineligible (eligible = 0). Its ad_18 shows the lowest cost per claim ($4.25) but cannot be funded there. The Lindt peer ad_20 is a different brand, goal and outcome and is not used."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_237",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1181"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1181"
+    },
+    "spend_usd": 554.64,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1181"
+    },
+    "spend_usd": 554.64,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "element": "first-second headline (silent placement)",
+    "reference": "00:00-00:01 shows only the logo, 'Search Cadbury Secret Santa' and legal text; the headline 'Send a free gift secretly to someone special.' first appears at 00:01-00:02",
+    "proposed_change": "Show the headline 'Send a free gift secretly to someone special.' from 00:00 together with the 'Search Cadbury Secret Santa' line, so the gift promise and search line are both visible in the first second. Keep the 'UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar p/mobile number' legal wording unchanged.",
+    "reason": "The signed note requires the gift promise and the search line in the first second. The ad_23 timeline has the search line at 00:00 but the gift promise only from 00:01. The cut is still the graphic version with no live performer, so it is the closer match. Confirm the 00:00-00:01 timing with the placement owner before booking.",
+    "source_id": "ad_23"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_237",
+    "detail": "Budget $135, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-11."
+   },
+   {
+    "source_id": "scope_1181",
+    "detail": "Eligible placement in Greater London. Spend cap $135."
+   },
+   {
+    "source_id": "scope_1182",
+    "detail": "West Midlands (People looking for a participating Secret Santa poster, instagram_reels) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4412",
+    "detail": "ad_21 in scope_1181: 108 qualifying outcomes on $554.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2149",
+    "detail": "ad_21 in scope_1181: 18 of 360 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4414",
+    "detail": "ad_23 in scope_1181: 108 qualifying outcomes on $554.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2150",
+    "detail": "ad_23 in scope_1181: 12 of 264 over 3 days."
+   },
+   {
+    "source_id": "delivery_2101",
+    "detail": "ad_23 ran on 2026-11-29: $554.64 spent, 65256 impressions, 1820 clicks."
+   },
+   {
+    "source_id": "outcome-report_4416",
+    "detail": "ad_18 in scope_1182: 144 qualifying outcomes on $612.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2151",
+    "detail": "ad_18 in scope_1182: 48 of 816 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_674",
+    "detail": "ad_23 in scope_1181: max $135. Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking."
+   },
+   {
+    "source_id": "ad-limit_677",
+    "detail": "ad_21 carries the same sign-off wording, but its first second (00:00-00:01) is a closed shutter with only the logo and legal text. The waving postal worker and 'Send a free gift secretly' sign appear at 00:01-00:02, so it is a live-performer cut and does not fit the booking."
+   },
+   {
+    "source_id": "video-segment_455",
+    "detail": "ad_23 0-1200 ms: 9,186 playbacks at start, 7,936 at end, 118 CTA clicks. The opening holds viewers and draws CTA clicks."
+   }
+  ],
+  "rationale": "Fund ad_23 in scope_1181 (Greater London, eligible) with $135, which is the scope cap and the ad limit. ad_23 and ad_21 tie on confirmed cost per claim ($5.14, 108 claims each on $554.64) and both pass the 8% rejected-claim limit (ad_23 4.55%, ad_21 5.0%). The baseline's ad_21 pick is changed because the signed limit requires the silent graphic cut with no live performer opening, and ad_21 is the live postal-worker video. The ad_23 graphic cut is bookable, with one gap: its headline starts at 00:01, so the gift promise is not visible in the first second unless it is moved to 00:00. Retain on-screen: 'Send a free gift secretly to someone special.', 'Search Cadbury Secret Santa', and the legal line (UK 18+, ends 20/12/2026, daily redemption cap, scan QR code, max 1 bar per mobile number, T&Cs link). scope_1182 (West Midlands) gets $0 because it is ineligible (eligible = 0). Its ad_18 shows the lowest cost per claim ($4.25) but cannot be funded there. The Lindt peer ad_20 is a different brand, goal and outcome and is not used."
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "case_id": "case_267",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_1194",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "ad copy (cost and capacity sizing message)",
+    "reference": "Ad copy line: \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\" CTA: Download",
+    "proposed_change": "Keep the phrase \"cost and capacity considerations\", the sizing framing and the Download CTA exactly as shipped, because placement approval depends on them. The audience is only implied by \"your infrastructure team\", so name it more directly without removing those words. For example: \"Sizing your next AI deployment? Infrastructure architects and engineering leaders: download the NVIDIA DGX guide to explore cost and capacity considerations.\"",
+    "reason": "The scope audience is engineering teams comparing enterprise AI infrastructure. The image has no on-image text and no visible logo, so the copy is the only place the sizing message and audience appear. Adding the audience would be a copy-only edit and is untested, so it should not delay or change today's funding.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_47",
+    "detail": "Copy uses the required cost and capacity sizing message. Pooled result: 45 confirmed downloads on $174.39 ($3.88 each), failed delivery 9/147 = 6.12%, within the 8% limit."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Same cost per outcome ($3.88) and passes the limit (5.0%), but its copy is a general overview of systems and infrastructure choices with no cost and capacity message, so it fails the placement requirement."
+   },
+   {
+    "source_id": "ad_49",
+    "detail": "Cheapest at $3.13 and passes the limit, but it runs in scope_1195, which is ineligible (eligible = 0, no spend cap). Its copy also lacks the cost and capacity message."
+   }
+  ],
+  "rationale": "Fund ad_47 in scope_1194 with $120, the scope cap and also the full request budget. It is the only existing ad whose copy carries the required cost and capacity sizing message. It has 45 confirmed downloads at $3.88 each and a 6.12% failed delivery rate, which meets the 8% limit. This replaces the baseline's ad_46 because ad_46 ties on cost but lacks the required message. ad_49 is cheaper but sits in ineligible scope_1195 and also lacks the message, so it gets nothing. Keep the copy line \"cost and capacity considerations\" and the Download CTA visible. Naming the audience more explicitly is a reasonable copy edit, but no test has isolated its effect on cost per download or delivery failures."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_267",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "spend_usd": 174.39,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "spend_usd": 174.39,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "ad copy (cost and capacity sizing message)",
+    "reference": "Ad copy line: \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\" CTA: Download",
+    "proposed_change": "Keep the phrase \"cost and capacity considerations\", the sizing framing and the Download CTA exactly as shipped, because placement approval depends on them. The audience is only implied by \"your infrastructure team\", so name it more directly without removing those words. For example: \"Sizing your next AI deployment? Infrastructure architects and engineering leaders: download the NVIDIA DGX guide to explore cost and capacity considerations.\"",
+    "reason": "The scope audience is engineering teams comparing enterprise AI infrastructure. The image has no on-image text and no visible logo, so the copy is the only place the sizing message and audience appear. Adding the audience would be a copy-only edit and is untested, so it should not delay or change today's funding.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_267",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-21."
+   },
+   {
+    "source_id": "scope_1194",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1195",
+    "detail": "West Coast (Engineering teams comparing enterprise AI infrastructure, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4451",
+    "detail": "ad_46 in scope_1194: 45 qualifying outcomes on $174.39 spend."
+   },
+   {
+    "source_id": "secondary-report_2167",
+    "detail": "ad_46 in scope_1194: 9 of 180 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4453",
+    "detail": "ad_47 in scope_1194: 45 qualifying outcomes on $174.39 spend."
+   },
+   {
+    "source_id": "secondary-report_2168",
+    "detail": "ad_47 in scope_1194: 9 of 147 over 3 days."
+   },
+   {
+    "source_id": "delivery_2120",
+    "detail": "ad_47 ran on 2026-03-25: $174.39 spent, 14369 impressions, 356 clicks."
+   },
+   {
+    "source_id": "outcome-report_4455",
+    "detail": "ad_49 in scope_1195: 63 qualifying outcomes on $197.22 spend."
+   },
+   {
+    "source_id": "secondary-report_2169",
+    "detail": "ad_49 in scope_1195: 13 of 221 over 3 days."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "Copy uses the required cost and capacity sizing message. Pooled result: 45 confirmed downloads on $174.39 ($3.88 each), failed delivery 9/147 = 6.12%, within the 8% limit."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Same cost per outcome ($3.88) and passes the limit (5.0%), but its copy is a general overview of systems and infrastructure choices with no cost and capacity message, so it fails the placement requirement."
+   },
+   {
+    "source_id": "ad_49",
+    "detail": "Cheapest at $3.13 and passes the limit, but it runs in scope_1195, which is ineligible (eligible = 0, no spend cap). Its copy also lacks the cost and capacity message."
+   }
+  ],
+  "rationale": "Fund ad_47 in scope_1194 with $120, the scope cap and also the full request budget. It is the only existing ad whose copy carries the required cost and capacity sizing message. It has 45 confirmed downloads at $3.88 each and a 6.12% failed delivery rate, which meets the 8% limit. This replaces the baseline's ad_46 because ad_46 ties on cost but lacks the required message. ad_49 is cheaper but sits in ineligible scope_1195 and also lacks the message, so it gets nothing. Keep the copy line \"cost and capacity considerations\" and the Download CTA visible. Naming the audience more explicitly is a reasonable copy edit, but no test has isolated its effect on cost per download or delivery failures."
+ }
+}

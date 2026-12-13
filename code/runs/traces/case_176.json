@@ -1,0 +1,198 @@
+{
+ "case_id": "case_176",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_1154",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "product shot and end-of-video call to action",
+    "reference": "ad_41 at 00:13-00:14 shows only the product line 'The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging', with no explicit purchase CTA or offer. The peer ad_44 image overlays a green chat bubble reading \"You're glowing\" with a 10:01 AM timestamp and blue double check marks across the bottom edge of the device.",
+    "proposed_change": "At 00:13, overlay a native-looking group-chat bubble on the Fold8 screen, such as 'Photos came through in full quality' with a timestamp and double check marks. Keep the product line and add a clear CTA such as 'See how switching works'. This is one idea to test, not a benchmark.",
+    "reason": "The peer's chat bubble ties the message to the product visually and reads as familiar. ad_41's current end frame shows the product without showing the group-chat continuity the campaign promises.",
+    "source_id": "ad_44"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2064",
+    "detail": "Pixel reference extract: 6,210 interactions and 120 completed_messaging_feature_demo outcomes on $1,531.20. Interactions combine clicks and reactions over a 2026-03-04 to 03-17 window. Its outcome is a feature demo, not a retained Fold8 order. It is a peer ad in a different scope (scope_1153), so it is not a valid engagement target."
+   },
+   {
+    "source_id": "outcome-report_4331",
+    "detail": "ad_41 in scope_1154 has 195 retained eligible Fold8 switcher orders on $1,205.36, a cost per outcome of $6.18."
+   },
+   {
+    "source_id": "secondary-report_2116",
+    "detail": "ad_41 return rate is 39/507 = 7.69%, which meets the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_2117",
+    "detail": "ad_42 in scope_1154 has a 7.94% return rate (55/693), which meets the limit, but its cost per outcome is $8.43."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Peer creative: the chat-bubble detail 'You're glowing' with timestamp and double ticks inspired the creative idea."
+   }
+  ],
+  "rationale": "Fund ad_41 in scope_1154 with the full $160. It has the lowest confirmed cost per retained eligible order ($6.18, versus $8.43 for ad_42) and its 7.69% return rate meets the 10% limit. The $160 scope cap and the $160 request budget both bind, and no ad-level limits were published. scope_1155 gets nothing because it is flagged ineligible, even though ad_42's $4.37 cost per outcome there looks cheaper. The Pixel extract should not set the engagement target: its outcome is a messaging demo rather than a retained Fold8 order, it ran in a different scope with a different 14-day interaction window, and interactions mix clicks and reactions. Use it only for creative ideas, and set the next test target from ad_41's own retained-order results instead."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_176",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "spend_usd": 1205.36,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "spend_usd": 1205.36,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "product shot and end-of-video call to action",
+    "reference": "ad_41 at 00:13-00:14 shows only the product line 'The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging', with no explicit purchase CTA or offer. The peer ad_44 image overlays a green chat bubble reading \"You're glowing\" with a 10:01 AM timestamp and blue double check marks across the bottom edge of the device.",
+    "proposed_change": "At 00:13, overlay a native-looking group-chat bubble on the Fold8 screen, such as 'Photos came through in full quality' with a timestamp and double check marks. Keep the product line and add a clear CTA such as 'See how switching works'. This is one idea to test, not a benchmark.",
+    "reason": "The peer's chat bubble ties the message to the product visually and reads as familiar. ad_41's current end frame shows the product without showing the group-chat continuity the campaign promises.",
+    "source_id": "ad_44"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_176",
+    "detail": "Budget $160, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, cutoff 2026-03-28."
+   },
+   {
+    "source_id": "scope_1154",
+    "detail": "Eligible placement in California. Spend cap $160."
+   },
+   {
+    "source_id": "scope_1155",
+    "detail": "Texas (Fold8 shoppers checking how to move photos and files, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4331",
+    "detail": "ad_41 in scope_1154: 195 qualifying outcomes on $1205.36 spend."
+   },
+   {
+    "source_id": "secondary-report_2116",
+    "detail": "ad_41 in scope_1154: 39 of 507 over 7 days."
+   },
+   {
+    "source_id": "delivery_2061",
+    "detail": "ad_41 ran on 2026-03-17: $1205.36 spent, 91429 impressions, 2574 clicks."
+   },
+   {
+    "source_id": "outcome-report_4333",
+    "detail": "ad_42 in scope_1154: 143 qualifying outcomes on $1205.36 spend."
+   },
+   {
+    "source_id": "secondary-report_2117",
+    "detail": "ad_42 in scope_1154: 55 of 693 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4335",
+    "detail": "ad_42 in scope_1155: 325 qualifying outcomes on $1419.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2118",
+    "detail": "ad_42 in scope_1155: 48 of 624 over 7 days."
+   },
+   {
+    "source_id": "delivery_2064",
+    "detail": "Pixel reference extract: 6,210 interactions and 120 completed_messaging_feature_demo outcomes on $1,531.20. Interactions combine clicks and reactions over a 2026-03-04 to 03-17 window. Its outcome is a feature demo, not a retained Fold8 order. It is a peer ad in a different scope (scope_1153), so it is not a valid engagement target."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Peer creative: the chat-bubble detail 'You're glowing' with timestamp and double ticks inspired the creative idea."
+   }
+  ],
+  "rationale": "Fund ad_41 in scope_1154 with the full $160. It has the lowest confirmed cost per retained eligible order ($6.18, versus $8.43 for ad_42) and its 7.69% return rate meets the 10% limit. The $160 scope cap and the $160 request budget both bind, and no ad-level limits were published. scope_1155 gets nothing because it is flagged ineligible, even though ad_42's $4.37 cost per outcome there looks cheaper. The Pixel extract should not set the engagement target: its outcome is a messaging demo rather than a retained Fold8 order, it ran in a different scope with a different 14-day interaction window, and interactions mix clicks and reactions. Use it only for creative ideas, and set the next test target from ad_41's own retained-order results instead."
+ }
+}

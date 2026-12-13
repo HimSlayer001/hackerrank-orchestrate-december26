@@ -1,0 +1,151 @@
+{
+ "case_id": "case_322",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope_id": "scope_488",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "The full $135 goes to ad_102 in scope_488 (Los Angeles), the only eligible scope, which has a $135 cap. ad_102 has the lowest confirmed cost per fulfilled paid featured-drink order ($1,002.10 for 231 orders, $4.34 each), and its cancellation rate of 70/875 = 8.0% meets the <=8% limit, since equality passes. ad_101 is confirmed and passes at 6.0%, but its cost is higher at $5.69 per order. scope_489 (Orange County) is flagged ineligible, so ad_102's good results there ($4.22) get no money. No ad limits were published, so the scope cap is the binding constraint. The peer ad_105 data uses a different event, market and language, so it was not used."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_322",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "spend_usd": 1002.1,
+    "qualifying_outcomes": 231,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "spend_usd": 1002.1,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_322",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-26."
+   },
+   {
+    "source_id": "scope_488",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "scope_489",
+    "detail": "Orange County (Customers who viewed tiramisu tea at a participating shop, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2191",
+    "detail": "ad_102 in scope_488: 231 qualifying outcomes on $1002.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1127",
+    "detail": "ad_102 in scope_488: 70 of 875 over 3 days."
+   },
+   {
+    "source_id": "delivery_1058",
+    "detail": "ad_102 ran on 2026-07-12: $1002.1 spent, 60707 impressions, 1728 clicks."
+   },
+   {
+    "source_id": "outcome-report_2193",
+    "detail": "ad_101 in scope_488: 176 qualifying outcomes on $1002.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1128",
+    "detail": "ad_101 in scope_488: 54 of 900 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2195",
+    "detail": "ad_102 in scope_489: 297 qualifying outcomes on $1252.68 spend."
+   },
+   {
+    "source_id": "secondary-report_1129",
+    "detail": "ad_102 in scope_489: 77 of 1100 over 3 days."
+   }
+  ],
+  "rationale": "The full $135 goes to ad_102 in scope_488 (Los Angeles), the only eligible scope, which has a $135 cap. ad_102 has the lowest confirmed cost per fulfilled paid featured-drink order ($1,002.10 for 231 orders, $4.34 each), and its cancellation rate of 70/875 = 8.0% meets the <=8% limit, since equality passes. ad_101 is confirmed and passes at 6.0%, but its cost is higher at $5.69 per order. scope_489 (Orange County) is flagged ineligible, so ad_102's good results there ($4.22) get no money. No ad limits were published, so the scope cap is the binding constraint. The peer ad_105 data uses a different event, market and language, so it was not used."
+ }
+}

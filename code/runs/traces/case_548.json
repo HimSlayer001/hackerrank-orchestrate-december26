@@ -1,0 +1,184 @@
+{
+ "case_id": "case_548",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_609",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2603",
+    "detail": "ad_113 in scope_609: 480 starter_project_created, a funnel event that is not the success outcome."
+   },
+   {
+    "source_id": "outcome-report_2604",
+    "detail": "ad_113 in scope_609: 180 verified first published working projects on $638.80 spend, or $3.55 each."
+   },
+   {
+    "source_id": "outcome-report_2605",
+    "detail": "ad_114 in scope_609: 1,000 starter projects created, which is more than ad_113's 480."
+   },
+   {
+    "source_id": "outcome-report_2606",
+    "detail": "ad_114 in scope_609: only 120 verified published projects on $638.80 spend, or $5.32 each."
+   },
+   {
+    "source_id": "secondary-report_1311",
+    "detail": "ad_113 post-publish verification failure rate is 35/480 = 7.29%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1312",
+    "detail": "ad_114 post-publish verification failure rate is 70/1000 = 7.0%, within the 10% limit."
+   }
+  ],
+  "rationale": "Put the full $145 on ad_113 in scope_609, the only eligible scope. It has the lowest confirmed cost per verified first published project ($3.55 vs $5.32 for ad_114), and its 7.29% failure rate is within the 10% limit. The starter-created count and the final result disagree because starter creation is a funnel event: ad_114 produced 1,000 starter projects but only 120 verified published projects (12%), while ad_113 produced 480 and 180 (37.5%). Both ads use the same video and differ only in copy, and no A/B test isolated the cause, so I do not attribute the gap to a specific element. scope_610 gets nothing because it is flagged ineligible, even though ad_113 shows $2.78 per outcome there. No scope or ad caps bind, so the whole budget is allocated. A pending ad_113 outcome report dated 2026-02-07 is after the cutoff and was not used; it could be revisited once it is in scope."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_548",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "spend_usd": 638.8,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_609"
+    },
+    "spend_usd": 638.8,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_548",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06."
+   },
+   {
+    "source_id": "scope_609",
+    "detail": "Eligible placement in Northeast."
+   },
+   {
+    "source_id": "scope_610",
+    "detail": "Singapore (New Lovable users with a draft they have yet to publish, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2604",
+    "detail": "ad_113 in scope_609: 180 qualifying outcomes on $638.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1311",
+    "detail": "ad_113 in scope_609: 35 of 480 over 3 days."
+   },
+   {
+    "source_id": "delivery_1242",
+    "detail": "ad_113 ran on 2026-01-26: $638.8 spent, 37995 impressions, 1149 clicks."
+   },
+   {
+    "source_id": "outcome-report_2606",
+    "detail": "ad_114 in scope_609: 120 qualifying outcomes on $638.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1312",
+    "detail": "ad_114 in scope_609: 70 of 1000 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2609",
+    "detail": "ad_113 in scope_610: 230 qualifying outcomes on $638.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1313",
+    "detail": "ad_113 in scope_610: 90 of 1188 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2603",
+    "detail": "ad_113 in scope_609: 480 starter_project_created, a funnel event that is not the success outcome."
+   },
+   {
+    "source_id": "outcome-report_2605",
+    "detail": "ad_114 in scope_609: 1,000 starter projects created, which is more than ad_113's 480."
+   }
+  ],
+  "rationale": "Put the full $145 on ad_113 in scope_609, the only eligible scope. It has the lowest confirmed cost per verified first published project ($3.55 vs $5.32 for ad_114), and its 7.29% failure rate is within the 10% limit. The starter-created count and the final result disagree because starter creation is a funnel event: ad_114 produced 1,000 starter projects but only 120 verified published projects (12%), while ad_113 produced 480 and 180 (37.5%). Both ads use the same video and differ only in copy, and no A/B test isolated the cause, so I do not attribute the gap to a specific element. scope_610 gets nothing because it is flagged ineligible, even though ad_113 shows $2.78 per outcome there. No scope or ad caps bind, so the whole budget is allocated. A pending ad_113 outcome report dated 2026-02-07 is after the cutoff and was not used; it could be revisited once it is in scope."
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "case_id": "case_300",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1223"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope_id": "scope_1223",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_107",
+    "element": "video opening captions and first message",
+    "reference": "ad_107 00:00-00:06 on-screen text \"I WAS / COUNTLESS / FOR MY / BUSINESS, / FOUND / ACTUALLY / WORK.\" Peer ad_110 headline \"Easy to set up. Ready to sell.\" in large black text on a white panel, with the note that its short headline speaks to ease and speed of setup.",
+    "proposed_change": "Replace the fragmented opening captions with one short, high-contrast line, such as \"Easy to set up. Ready to test.\" Keep the presenter. Then show the Payment Link test checkout at 00:07. Add the \"complete your first test checkout\" prompt on screen before the 00:46 end card.",
+    "reason": "The current opening captions are hard to parse, and the product only appears at 00:07. The peer's one-line ease-of-setup headline is a clear message to borrow. This is an idea only: the peer ads ran on a different outcome (verified first merchant payment) and a different measurement window, so their results are not a benchmark.",
+    "source_id": "ad_110",
+    "extra_evidence_refs": [
+     "ad_107"
+    ]
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2159",
+    "detail": "Reference extract: 2,354 engagement_interaction events (clicks and reactions, window 2026-10-01 to 2026-10-14) on peer ad_110 in scope_1222. It is a funnel count, not a qualifying outcome. Its outcome is verified_first_merchant_payment, not our test-mode checkout."
+   },
+   {
+    "source_id": "outcome-report_4529",
+    "detail": "ad_107 in scope_1223: 108 confirmed first completed assigned test-mode checkouts on $470.28 spend, $4.35 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2197",
+    "detail": "ad_107 live-mode misrouting 0/210, which meets the <=2% limit."
+   }
+  ],
+  "rationale": "Fund ad_107 in scope_1223 at $140, the scope cap and the request budget. It has the lowest confirmed cost per completed test checkout ($4.35, vs $5.60 for ad_108) and 0 of 210 live-mode misroutes, within the 2% limit. scope_1224 gets nothing because it is flagged ineligible, even though ad_108 shows $3.30 there. ad_108 gets nothing in scope_1223 because it costs more per outcome. Square's delivery_2159 should not set an engagement target for the next creative test. Its interactions are a funnel metric, over a different window (Oct 1-14), for a different outcome (first merchant payment), and the peer ad ran in a scope outside this campaign. Set the target from Stripe's own confirmed test-checkout results instead."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_300",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1223"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1223"
+    },
+    "spend_usd": 470.28,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_1223"
+    },
+    "spend_usd": 470.28,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "element": "video opening captions and first message",
+    "reference": "ad_107 00:00-00:06 on-screen text \"I WAS / COUNTLESS / FOR MY / BUSINESS, / FOUND / ACTUALLY / WORK.\" Peer ad_110 headline \"Easy to set up. Ready to sell.\" in large black text on a white panel, with the note that its short headline speaks to ease and speed of setup.",
+    "proposed_change": "Replace the fragmented opening captions with one short, high-contrast line, such as \"Easy to set up. Ready to test.\" Keep the presenter. Then show the Payment Link test checkout at 00:07. Add the \"complete your first test checkout\" prompt on screen before the 00:46 end card.",
+    "reason": "The current opening captions are hard to parse, and the product only appears at 00:07. The peer's one-line ease-of-setup headline is a clear message to borrow. This is an idea only: the peer ads ran on a different outcome (verified first merchant payment) and a different measurement window, so their results are not a benchmark.",
+    "source_id": "ad_110",
+    "extra_evidence_refs": [
+     "ad_107"
+    ]
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_300",
+    "detail": "Budget $140, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, cutoff 2026-10-25."
+   },
+   {
+    "source_id": "scope_1223",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1224",
+    "detail": "US Pacific (Merchants setting up a first test checkout, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4529",
+    "detail": "ad_107 in scope_1223: 108 qualifying outcomes on $470.28 spend."
+   },
+   {
+    "source_id": "secondary-report_2197",
+    "detail": "ad_107 in scope_1223: 0 of 210 over 3 days."
+   },
+   {
+    "source_id": "delivery_2156",
+    "detail": "ad_107 ran on 2026-10-14: $470.28 spent, 31212 impressions, 636 clicks."
+   },
+   {
+    "source_id": "outcome-report_4531",
+    "detail": "ad_108 in scope_1223: 84 qualifying outcomes on $470.28 spend."
+   },
+   {
+    "source_id": "secondary-report_2198",
+    "detail": "ad_108 in scope_1223: 0 of 276 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4533",
+    "detail": "ad_108 in scope_1224: 168 qualifying outcomes on $553.92 spend."
+   },
+   {
+    "source_id": "secondary-report_2199",
+    "detail": "ad_108 in scope_1224: 0 of 579 over 3 days."
+   },
+   {
+    "source_id": "delivery_2159",
+    "detail": "Reference extract: 2,354 engagement_interaction events (clicks and reactions, window 2026-10-01 to 2026-10-14) on peer ad_110 in scope_1222. It is a funnel count, not a qualifying outcome. Its outcome is verified_first_merchant_payment, not our test-mode checkout."
+   }
+  ],
+  "rationale": "Fund ad_107 in scope_1223 at $140, the scope cap and the request budget. It has the lowest confirmed cost per completed test checkout ($4.35, vs $5.60 for ad_108) and 0 of 210 live-mode misroutes, within the 2% limit. scope_1224 gets nothing because it is flagged ineligible, even though ad_108 shows $3.30 there. ad_108 gets nothing in scope_1223 because it costs more per outcome. Square's delivery_2159 should not set an engagement target for the next creative test. Its interactions are a funnel metric, over a different window (Oct 1-14), for a different outcome (first merchant payment), and the peer ad ran in a scope outside this campaign. Set the target from Stripe's own confirmed test-checkout results instead."
+ }
+}

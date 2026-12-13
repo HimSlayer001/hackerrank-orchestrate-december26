@@ -1,0 +1,276 @@
+{
+ "case_id": "case_122",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "allocation_usd": 68
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_326"
+    },
+    "allocation_usd": 71
+   }
+  ],
+  "unallocated": 37.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope_id": "scope_325",
+    "allocation_usd": 68
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_326",
+    "allocation_usd": 71
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_crop",
+     "larger_product_crop"
+    ],
+    "varied": [
+     "product crop size in the image (current polaroid layout vs a tighter, larger crop of the tiramisu cup)"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "Da Hong Pao/matcha product choice",
+     "Los Angeles scope_325 (Facebook feed, mobile, iOS, en-US, 18+)",
+     "same pickup flight and flight dates",
+     "budget per arm",
+     "outcome definition: fulfilled paid featured tiramisu order, deduplicated by order ID"
+    ],
+    "decision_rule": "Switch to the larger crop only if its cost per fulfilled paid featured-drink order is lower than the current crop's and its paid pickup cancellation rate is <= 8%. Otherwise keep the current crop. Each arm needs at least $27 of media.",
+    "estimated_cost_usd": 54,
+    "available_for_test_usd": 37,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_67",
+    "detail": "Caps ad_102 in scope_325 at $68, effective 2026-07-21."
+   },
+   {
+    "source_id": "secondary-report_876",
+    "detail": "ad_102 in Los Angeles: cancellation 2/48 = 4.17%, meets the <=8% limit."
+   },
+   {
+    "source_id": "secondary-report_878",
+    "detail": "ad_101 in Los Angeles: cancellation 6/56 = 10.71%, fails the limit."
+   },
+   {
+    "source_id": "secondary-report_877",
+    "detail": "ad_101 in Orange County: cancellation 3/45 = 6.67%, meets the limit."
+   },
+   {
+    "source_id": "outcome-report_1613",
+    "detail": "ad_102 in Los Angeles: 21 fulfilled orders on $106, $5.05 each."
+   },
+   {
+    "source_id": "outcome-report_1615",
+    "detail": "ad_101 in Orange County: 15 fulfilled orders on $106, $7.07 each."
+   }
+  ],
+  "rationale": "Los Angeles gets ad_102 at $68, held to the signed ad limit (below the $86 scope cap). ad_101 has the lower cost per order there ($3.79) but fails the cancellation limit at 10.71%, so it gets nothing in that scope. Orange County gets ad_101 at the full $71 scope cap, as its only ad: $7.07 per order with 6.67% cancellations. That leaves $37 of the $176 budget, which cannot fund a two-arm Los Angeles test at $27 minimum per arm ($54 needed), so the test does not fit the budget and the $37 stays unallocated. Past deliveries took about 3 days to report fulfilled outcomes and cancellations, so a result could not arrive by the 2026-07-24 review date. The test is not supported as stated and needs more budget and a later review date. The rollout allocations do not depend on it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_122",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "allocation_usd": 68
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_326"
+    },
+    "allocation_usd": 71
+   }
+  ],
+  "unallocated_budget_usd": 37,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 10.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_326"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_crop",
+     "larger_product_crop"
+    ],
+    "varied": [
+     "product crop size in the image (current polaroid layout vs a tighter, larger crop of the tiramisu cup)"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "Da Hong Pao/matcha product choice",
+     "Los Angeles scope_325 (Facebook feed, mobile, iOS, en-US, 18+)",
+     "same pickup flight and flight dates",
+     "budget per arm",
+     "outcome definition: fulfilled paid featured tiramisu order, deduplicated by order ID"
+    ],
+    "decision_rule": "Switch to the larger crop only if its cost per fulfilled paid featured-drink order is lower than the current crop's and its paid pickup cancellation rate is <= 8%. Otherwise keep the current crop. Each arm needs at least $27 of media.",
+    "estimated_cost_usd": 54,
+    "available_for_test_usd": 37,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_122",
+    "detail": "Budget $176, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-22."
+   },
+   {
+    "source_id": "scope_325",
+    "detail": "Eligible placement in Los Angeles. Spend cap $86."
+   },
+   {
+    "source_id": "scope_326",
+    "detail": "Eligible placement in Orange County. Spend cap $71."
+   },
+   {
+    "source_id": "outcome-report_1613",
+    "detail": "ad_102 in scope_325: 21 qualifying outcomes on $106 spend."
+   },
+   {
+    "source_id": "secondary-report_876",
+    "detail": "ad_102 in scope_325: 2 of 48 over 3 days."
+   },
+   {
+    "source_id": "delivery_807",
+    "detail": "ad_102 ran on 2026-07-11: $106 spent, 9880 impressions, 258 clicks."
+   },
+   {
+    "source_id": "outcome-report_1617",
+    "detail": "ad_101 in scope_325: 28 qualifying outcomes on $106 spend."
+   },
+   {
+    "source_id": "secondary-report_878",
+    "detail": "ad_101 in scope_325: 6 of 56 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1615",
+    "detail": "ad_101 in scope_326: 15 qualifying outcomes on $106 spend."
+   },
+   {
+    "source_id": "secondary-report_877",
+    "detail": "ad_101 in scope_326: 3 of 45 over 3 days."
+   },
+   {
+    "source_id": "delivery_808",
+    "detail": "ad_101 ran on 2026-07-11: $106 spent, 10290 impressions, 297 clicks."
+   },
+   {
+    "source_id": "ad-limit_67",
+    "detail": "ad_102 in scope_325: max $68. Signed placement clearance for the current rollout."
+   }
+  ],
+  "rationale": "Los Angeles gets ad_102 at $68, held to the signed ad limit (below the $86 scope cap). ad_101 has the lower cost per order there ($3.79) but fails the cancellation limit at 10.71%, so it gets nothing in that scope. Orange County gets ad_101 at the full $71 scope cap, as its only ad: $7.07 per order with 6.67% cancellations. That leaves $37 of the $176 budget, which cannot fund a two-arm Los Angeles test at $27 minimum per arm ($54 needed), so the test does not fit the budget and the $37 stays unallocated. Past deliveries took about 3 days to report fulfilled outcomes and cancellations, so a result could not arrive by the 2026-07-24 review date. The test is not supported as stated and needs more budget and a later review date. The rollout allocations do not depend on it."
+ }
+}

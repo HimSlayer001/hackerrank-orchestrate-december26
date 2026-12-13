@@ -1,0 +1,168 @@
+{
+ "case_id": "case_629",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1078"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 78.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_1078",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_486",
+    "detail": "Latest ad limit for ad_76 in scope_1078: max $77, effective 2026-04-22 (approved local backup capacity)."
+   },
+   {
+    "source_id": "ad-limit_484",
+    "detail": "Latest ad limit for ad_75 in scope_1077: max $0, remaining capacity 0, effective 2026-04-22; availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "outcome-report_4111",
+    "detail": "ad_76 had 64 confirmed attended eligible Kangoo E-Tech test drives on $290.96 spend, about $4.55 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2025",
+    "detail": "ad_76 dealer no-show rate was 44/292 = 15.07%, within the 18% limit."
+   }
+  ],
+  "rationale": "Only $77 of additional spend is usable: ad_76 in scope_1078 has confirmed results (64 attended drives, about $4.55 each) and a no-show rate of 15.07%, which meets the 18% limit. It is capped by the latest ad limit (ad-limit_486, $77), so the remaining $78 of the $155 budget stays unallocated. ad_75 in scope_1077 is the cheaper ad ($3.31 per outcome, 15.62% no-show), but ad-limit_484 set its cap to $0 and says appointment availability is local and cannot be moved, so it gets nothing. Peer Ford ads are not Kangoo outcomes and are not used. The plan would change if operations raise the scope_1077 cap or the scope_1078 limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_629",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1078"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1077"
+    },
+    "spend_usd": 290.96,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1078"
+    },
+    "spend_usd": 290.96,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.07,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_629",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-23."
+   },
+   {
+    "source_id": "scope_1077",
+    "detail": "Eligible placement in Greater London. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1078",
+    "detail": "Eligible placement in West Midlands. Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_4109",
+    "detail": "ad_75 in scope_1077: 88 qualifying outcomes on $290.96 spend."
+   },
+   {
+    "source_id": "secondary-report_2024",
+    "detail": "ad_75 in scope_1077: 60 of 384 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4111",
+    "detail": "ad_76 in scope_1078: 64 qualifying outcomes on $290.96 spend."
+   },
+   {
+    "source_id": "secondary-report_2025",
+    "detail": "ad_76 in scope_1078: 44 of 292 over 3 days."
+   },
+   {
+    "source_id": "delivery_1956",
+    "detail": "ad_76 ran on 2026-04-09: $290.96 spent, 29809 impressions, 1027 clicks."
+   },
+   {
+    "source_id": "ad-limit_486",
+    "detail": "ad_76 in scope_1078: max $77. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_484",
+    "detail": "Latest ad limit for ad_75 in scope_1077: max $0, remaining capacity 0, effective 2026-04-22; availability is local and cannot be transferred."
+   }
+  ],
+  "rationale": "Only $77 of additional spend is usable: ad_76 in scope_1078 has confirmed results (64 attended drives, about $4.55 each) and a no-show rate of 15.07%, which meets the 18% limit. It is capped by the latest ad limit (ad-limit_486, $77), so the remaining $78 of the $155 budget stays unallocated. ad_75 in scope_1077 is the cheaper ad ($3.31 per outcome, 15.62% no-show), but ad-limit_484 set its cap to $0 and says appointment availability is local and cannot be moved, so it gets nothing. Peer Ford ads are not Kangoo outcomes and are not used. The plan would change if operations raise the scope_1077 cap or the scope_1078 limit."
+ }
+}

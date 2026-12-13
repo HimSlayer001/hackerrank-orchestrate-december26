@@ -1,0 +1,164 @@
+{
+ "case_id": "case_225",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated": 75.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_432",
+    "allocation_usd": 75
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1988",
+    "detail": "ad_71 in scope_432 has 10 confirmed verified_eligible_in_store_purchase outcomes on $67.94 spend, about $6.79 each, which clears the 8-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_1040",
+    "detail": "invalid_campaign_code_rate for ad_71 is 9/113 = 7.96%, within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_91",
+    "detail": "The ad_71 ceiling of $75, effective 2026-05-18, caps the allocation."
+   },
+   {
+    "source_id": "outcome-report_1989",
+    "detail": "The ad_72 purchase outcome is still pending, with the qualification review open until 2026-05-22."
+   }
+  ],
+  "rationale": "Only $75 of the $150 is committed, all to ad_71 in scope_432 (Nashik). It is the only ad with a confirmed primary result (10 verified purchases, about $6.79 each, above the 8-outcome minimum) and a confirmed invalid-code rate of 7.96%, which is within the 10% limit. The $75 ad limit binds, so the other $75 stays unallocated. ad_72 in scope_431 (Parbhani) gets nothing because its verified-purchase count is pending until 2026-05-22, after the 2026-05-21 decision deadline. Its 7.56% invalid-code rate passes, but it has no confirmed outcomes. If the ad_72 review confirms at least 8 outcomes at a cost per outcome below ad_71's, or ad_71's ceiling is raised, the remaining $75 could be placed later."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_225",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_431"
+    },
+    "spend_usd": 67.94,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "spend_usd": 67.94,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_225",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-19."
+   },
+   {
+    "source_id": "scope_431",
+    "detail": "Eligible placement in Parbhani. Spend cap $150."
+   },
+   {
+    "source_id": "scope_432",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_1989",
+    "detail": "ad_72 in scope_431: outcome count pending until 2026-05-22."
+   },
+   {
+    "source_id": "secondary-report_1039",
+    "detail": "ad_72 in scope_431: 9 of 119 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1988",
+    "detail": "ad_71 in scope_432: 10 qualifying outcomes on $67.94 spend."
+   },
+   {
+    "source_id": "secondary-report_1040",
+    "detail": "ad_71 in scope_432: 9 of 113 over 3 days."
+   },
+   {
+    "source_id": "delivery_971",
+    "detail": "ad_71 ran on 2026-05-08: $67.94 spent, 19667 impressions, 612 clicks."
+   },
+   {
+    "source_id": "ad-limit_91",
+    "detail": "ad_71 in scope_432: max $75. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Only $75 of the $150 is committed, all to ad_71 in scope_432 (Nashik). It is the only ad with a confirmed primary result (10 verified purchases, about $6.79 each, above the 8-outcome minimum) and a confirmed invalid-code rate of 7.96%, which is within the 10% limit. The $75 ad limit binds, so the other $75 stays unallocated. ad_72 in scope_431 (Parbhani) gets nothing because its verified-purchase count is pending until 2026-05-22, after the 2026-05-21 decision deadline. Its 7.56% invalid-code rate passes, but it has no confirmed outcomes. If the ad_72 review confirms at least 8 outcomes at a cost per outcome below ad_71's, or ad_71's ceiling is raised, the remaining $75 could be placed later."
+ }
+}

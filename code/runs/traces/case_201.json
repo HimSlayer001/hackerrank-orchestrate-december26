@@ -1,0 +1,234 @@
+{
+ "case_id": "case_201",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 45.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_760",
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_761",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3110",
+    "detail": "The planning deck credits 224 outcomes to ad_42 across two delivery records. This is a planning attribution only, not a confirmed count."
+   },
+   {
+    "source_id": "outcome-report_3105",
+    "detail": "Confirms 224 retained eligible Fold8 switcher orders for ad_41 in scope_760 (delivery_1476). This is the count the deck credited to ad_42."
+   },
+   {
+    "source_id": "outcome-report_3107",
+    "detail": "Confirms 128 retained orders for ad_42 in scope_760."
+   },
+   {
+    "source_id": "outcome-report_3109",
+    "detail": "Confirms 80 retained orders for ad_42 in scope_761."
+   },
+   {
+    "source_id": "ad-limit_208",
+    "detail": "ad_41 in scope_760 is limited to $80, effective 2026-03-24."
+   },
+   {
+    "source_id": "ad-limit_209",
+    "detail": "ad_42 in scope_760 is limited to $80, effective 2026-03-24."
+   }
+  ],
+  "rationale": "Fund ad_41 (the group-chat switchers skit) at $80 in scope_760, and ad_42 (Quick Share) at $35 in scope_761. The deck's 224 outcomes belong to ad_41 in scope_760 (delivery_1476, report 3105). They are not ad_42's: its confirmed outcomes are 128 in scope_760 and 80 in scope_761, so ad_41 is the version to fund. In scope_760, ad_41 costs $5.55 per confirmed outcome with a 7.06% return rate, against $9.71 for ad_42, and both meet the 10% limit. The scope_760 cap and the ad_41 limit of $80 are both binding, so ad_42 gets nothing there. ad_42 is the only ad with data in scope_761, where it costs $16.50 per outcome with a 7.25% return rate, so it gets that scope's $35 cap. $115 of the $160 budget is allocated and $45 stays unallocated, because both scopes are at their caps and no other ad has confirmed results."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_201",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 45,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "spend_usd": 1242.56,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_760"
+    },
+    "spend_usd": 1242.56,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_761"
+    },
+    "spend_usd": 1320.16,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 16.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_201",
+    "detail": "Budget $160, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, cutoff 2026-03-25."
+   },
+   {
+    "source_id": "scope_760",
+    "detail": "Eligible placement in California. Spend cap $80."
+   },
+   {
+    "source_id": "scope_761",
+    "detail": "Eligible placement in Texas. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3105",
+    "detail": "ad_41 in scope_760: 224 qualifying outcomes on $1242.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1545",
+    "detail": "ad_41 in scope_760: 84 of 1190 over 7 days."
+   },
+   {
+    "source_id": "delivery_1476",
+    "detail": "ad_41 ran on 2026-03-11: $1242.56 spent, 82882 impressions, 4467 clicks."
+   },
+   {
+    "source_id": "outcome-report_3107",
+    "detail": "ad_42 in scope_760: 128 qualifying outcomes on $1242.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1546",
+    "detail": "ad_42 in scope_760: 64 of 1024 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3109",
+    "detail": "ad_42 in scope_761: 80 qualifying outcomes on $1320.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1547",
+    "detail": "ad_42 in scope_761: 75 of 1035 over 7 days."
+   },
+   {
+    "source_id": "delivery_1478",
+    "detail": "ad_42 ran on 2026-03-11: $1320.16 spent, 89092 impressions, 3432 clicks."
+   },
+   {
+    "source_id": "ad-limit_208",
+    "detail": "ad_41 in scope_760: max $80. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3110",
+    "detail": "The planning deck credits 224 outcomes to ad_42 across two delivery records. This is a planning attribution only, not a confirmed count."
+   },
+   {
+    "source_id": "ad-limit_209",
+    "detail": "ad_42 in scope_760 is limited to $80, effective 2026-03-24."
+   }
+  ],
+  "rationale": "Fund ad_41 (the group-chat switchers skit) at $80 in scope_760, and ad_42 (Quick Share) at $35 in scope_761. The deck's 224 outcomes belong to ad_41 in scope_760 (delivery_1476, report 3105). They are not ad_42's: its confirmed outcomes are 128 in scope_760 and 80 in scope_761, so ad_41 is the version to fund. In scope_760, ad_41 costs $5.55 per confirmed outcome with a 7.06% return rate, against $9.71 for ad_42, and both meet the 10% limit. The scope_760 cap and the ad_41 limit of $80 are both binding, so ad_42 gets nothing there. ad_42 is the only ad with data in scope_761, where it costs $16.50 per outcome with a 7.25% return rate, so it gets that scope's $35 cap. $115 of the $160 budget is allocated and $45 stays unallocated, because both scopes are at their caps and no other ad has confirmed results."
+ }
+}

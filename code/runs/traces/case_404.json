@@ -1,0 +1,288 @@
+{
+ "case_id": "case_404",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1427"
+    },
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1428"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_1427",
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope_id": "scope_1428",
+    "allocation_usd": 58
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "end card / retailer availability message",
+    "reference": "00:05-00:06 end card shows only the tagline 'Red Bull gives you wiiings.' with no retailer or availability cue; the video opens at 00:00-00:02 with the festive party scene",
+    "proposed_change": "In the proposed test variant, put a retailer-availability frame (for example 'Featured multipack now at participating retailers') at 00:00-00:01, before the festive scene. Keep the rest of the video, the copy and the CTA the same.",
+    "reason": "In the current video, availability appears only in the ad copy, never in the video. The proposed test would show whether moving it ahead of the montage changes fulfilled orders without raising stock-related cancellations.",
+    "source_id": "ad_67"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "availability_first",
+     "montage_first"
+    ],
+    "varied": [
+     "Order of the opening: retailer-availability frame before the festive montage vs the festive montage first"
+    ],
+    "held_fixed": [
+     "Ad copy",
+     "CTA 'Learn more'",
+     "Scope, audience, device, OS and language",
+     "Spend level and flight dates",
+     "Success event and 3-day stock-cancellation window"
+    ],
+    "decision_rule": "Switch the plan to availability_first only if its cost per fulfilled featured multipack order is lower than montage_first and its stock_related_cancellation_rate is 8% or below. Otherwise keep the current plan."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_67",
+    "detail": "The video has no retailer-availability message. Availability is in the copy only, and the 00:05 end card is tagline only."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "ad_68 and ad_70 use the same video and differ only in copy, so the existing results do not isolate the opening order."
+   },
+   {
+    "source_id": "ad-limit_578",
+    "detail": "Caps ad_67 in scope_1427 at $87."
+   },
+   {
+    "source_id": "ad-limit_579",
+    "detail": "Caps ad_68 in scope_1428 at $83."
+   }
+  ],
+  "rationale": "The full $145 is funded: $87 to ad_67 in scope_1427 and $58 to ad_68 in scope_1428. ad_67 has the lowest confirmed cost per fulfilled order that meets the limit ($6.77, 5.33% cancellations vs the 8% limit), so it goes first and is held to its $87 ad limit. The remaining $58 goes to ad_68 ($10.16 per order, 4.88% cancellations), which is under its $83 cap. ad_70 is cheaper at $4.90 but is rejected because its 13.04% stock-related cancellation rate exceeds the 8% limit. The proposed availability-first comparison is awaiting approval and does not change today's allocation. It is worth running because no existing arm isolates the opening order, and it would change the plan only if it lowers cost per order while staying within the cancellation limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_404",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1427"
+    },
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1428"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1427"
+    },
+    "spend_usd": 1137.92,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_1427"
+    },
+    "spend_usd": 1137.92,
+    "qualifying_outcomes": 232,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 13.04,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1428"
+    },
+    "spend_usd": 1137.92,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "end card / retailer availability message",
+    "reference": "00:05-00:06 end card shows only the tagline 'Red Bull gives you wiiings.' with no retailer or availability cue; the video opens at 00:00-00:02 with the festive party scene",
+    "proposed_change": "In the proposed test variant, put a retailer-availability frame (for example 'Featured multipack now at participating retailers') at 00:00-00:01, before the festive scene. Keep the rest of the video, the copy and the CTA the same.",
+    "reason": "In the current video, availability appears only in the ad copy, never in the video. The proposed test would show whether moving it ahead of the montage changes fulfilled orders without raising stock-related cancellations.",
+    "source_id": "ad_67"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "availability_first",
+     "montage_first"
+    ],
+    "varied": [
+     "Order of the opening: retailer-availability frame before the festive montage vs the festive montage first"
+    ],
+    "held_fixed": [
+     "Ad copy",
+     "CTA 'Learn more'",
+     "Scope, audience, device, OS and language",
+     "Spend level and flight dates",
+     "Success event and 3-day stock-cancellation window"
+    ],
+    "decision_rule": "Switch the plan to availability_first only if its cost per fulfilled featured multipack order is lower than montage_first and its stock_related_cancellation_rate is 8% or below. Otherwise keep the current plan."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_404",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_1427",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1428",
+    "detail": "Eligible placement in West Midlands. Spend cap $145."
+   },
+   {
+    "source_id": "outcome-report_5102",
+    "detail": "ad_67 in scope_1427: 168 qualifying outcomes on $1137.92 spend."
+   },
+   {
+    "source_id": "secondary-report_2444",
+    "detail": "ad_67 in scope_1427: 32 of 600 over 3 days."
+   },
+   {
+    "source_id": "delivery_2433",
+    "detail": "ad_67 ran on 2026-12-05: $1137.92 spent, 99401 impressions, 2173 clicks."
+   },
+   {
+    "source_id": "outcome-report_5106",
+    "detail": "ad_70 in scope_1427: 232 qualifying outcomes on $1137.92 spend."
+   },
+   {
+    "source_id": "secondary-report_2446",
+    "detail": "ad_70 in scope_1427: 120 of 920 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5104",
+    "detail": "ad_68 in scope_1428: 112 qualifying outcomes on $1137.92 spend."
+   },
+   {
+    "source_id": "secondary-report_2445",
+    "detail": "ad_68 in scope_1428: 32 of 656 over 3 days."
+   },
+   {
+    "source_id": "delivery_2434",
+    "detail": "ad_68 ran on 2026-12-05: $1137.92 spent, 115273 impressions, 1920 clicks."
+   },
+   {
+    "source_id": "ad-limit_578",
+    "detail": "ad_67 in scope_1427: max $87. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_579",
+    "detail": "ad_68 in scope_1428: max $83. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "The video has no retailer-availability message. Availability is in the copy only, and the 00:05 end card is tagline only."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "ad_68 and ad_70 use the same video and differ only in copy, so the existing results do not isolate the opening order."
+   }
+  ],
+  "rationale": "The full $145 is funded: $87 to ad_67 in scope_1427 and $58 to ad_68 in scope_1428. ad_67 has the lowest confirmed cost per fulfilled order that meets the limit ($6.77, 5.33% cancellations vs the 8% limit), so it goes first and is held to its $87 ad limit. The remaining $58 goes to ad_68 ($10.16 per order, 4.88% cancellations), which is under its $83 cap. ad_70 is cheaper at $4.90 but is rejected because its 13.04% stock-related cancellation rate exceeds the 8% limit. The proposed availability-first comparison is awaiting approval and does not change today's allocation. It is worth running because no existing arm isolates the opening order, and it would change the plan only if it lowers cost per order while staying within the cancellation limit."
+ }
+}

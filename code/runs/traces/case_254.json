@@ -1,0 +1,160 @@
+{
+ "case_id": "case_254",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_454"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated": 80.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope_id": "scope_454",
+    "allocation_usd": 80
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_97",
+    "detail": "Latest ad limit effective 2026-05-04 caps ad_128 in scope_454 at $80."
+   },
+   {
+    "source_id": "outcome-report_2069",
+    "detail": "13 confirmed retained orders with a featured Creme Bar for ad_128, giving $6.29 per outcome on $81.74 spend."
+   },
+   {
+    "source_id": "secondary-report_1075",
+    "detail": "ad_128 substitution rate is 6/74 = 8.11%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2070",
+    "detail": "ad_127 qualification review is still open and settles on 2026-05-10, so it has no confirmed primary result."
+   }
+  ],
+  "rationale": "Only $80 of the $160 can be committed today: ad_128 in scope_454 is the only ad with a confirmed primary result (13 outcomes at $6.29 each, above the 11-outcome minimum) and a substitution rate of 8.11% that meets the 10% limit. Its latest limit (ad-limit_97) caps it at $80, so the other $80 stays unallocated. ad_127 gets nothing because its retained-order result is pending until 2026-05-10, after the 2026-05-09 decision deadline, and scope_454 is the only scope. Revisit ad_127 only if its result confirms and the cap is raised."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_254",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_454"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_454"
+    },
+    "spend_usd": 81.74,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_454"
+    },
+    "spend_usd": 81.74,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_254",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-05."
+   },
+   {
+    "source_id": "scope_454",
+    "detail": "Eligible placement in Northeast."
+   },
+   {
+    "source_id": "outcome-report_2070",
+    "detail": "ad_127 in scope_454: outcome count pending until 2026-05-10."
+   },
+   {
+    "source_id": "secondary-report_1074",
+    "detail": "ad_127 in scope_454: 4 of 55 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2069",
+    "detail": "ad_128 in scope_454: 13 qualifying outcomes on $81.74 spend."
+   },
+   {
+    "source_id": "secondary-report_1075",
+    "detail": "ad_128 in scope_454: 6 of 74 over 3 days."
+   },
+   {
+    "source_id": "delivery_1006",
+    "detail": "ad_128 ran on 2026-04-24: $81.74 spent, 5237 impressions, 147 clicks."
+   },
+   {
+    "source_id": "ad-limit_97",
+    "detail": "ad_128 in scope_454: max $80. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Only $80 of the $160 can be committed today: ad_128 in scope_454 is the only ad with a confirmed primary result (13 outcomes at $6.29 each, above the 11-outcome minimum) and a substitution rate of 8.11% that meets the 10% limit. Its latest limit (ad-limit_97) caps it at $80, so the other $80 stays unallocated. ad_127 gets nothing because its retained-order result is pending until 2026-05-10, after the 2026-05-09 decision deadline, and scope_454 is the only scope. Revisit ad_127 only if its result confirms and the cap is raised."
+ }
+}

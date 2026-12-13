@@ -1,0 +1,250 @@
+{
+ "case_id": "case_538",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_999"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_999",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_23",
+    "detail": "In scope_999 (Greater London, desktop/web), ad_23 had $533.84 spend and 168 confirmed eligible gift claims, $3.18 per claim. Its rejected-eligible-area rate was 16/456 = 3.51%, within the 8% limit."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "In scope_999, ad_21 had $533.84 spend and 64 claims, $8.34 per claim. In scope_998 it had 136 claims at $3.93, but that scope's cap is $0."
+   },
+   {
+    "source_id": "scope_998",
+    "detail": "Eligible, but max_spend_usd is 0, so nothing can be placed there even though ad_21 performs well in it."
+   },
+   {
+    "source_id": "scope_1000",
+    "detail": "ad_23 had 232 claims at $4.35 there, but the scope has eligible = 0."
+   }
+  ],
+  "rationale": "The full $135 request budget goes to ad_23 in scope_999 (Greater London, desktop). It has the lowest confirmed cost per claim among fundable cells at $3.18, and its rejected-area rate of 3.51% is under the 8% limit. The scope's $135 cap and the request budget both bind, so nothing is left unallocated. The breakdown that matters is scope, meaning device/OS within Greater London, because the better ad flips between scopes: ad_23 wins on desktop ($3.18 vs $8.34) and ad_21 wins on iOS mobile ($3.93 vs $7.41). The iOS scope, scope_998, has a $0 cap, and scope_1000 is ineligible, so neither gets money. The Lindt peer records use a different outcome (paid orders), so they are not comparable and were not used."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_538",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_999"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_998"
+    },
+    "spend_usd": 533.84,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_998"
+    },
+    "spend_usd": 533.84,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_999"
+    },
+    "spend_usd": 533.84,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_999"
+    },
+    "spend_usd": 533.84,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_538",
+    "detail": "Budget $135, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12."
+   },
+   {
+    "source_id": "scope_1000",
+    "detail": "West Midlands (Gift shoppers who opened the Secret Santa poster map, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_998",
+    "detail": "Eligible placement in Greater London. Spend cap $0."
+   },
+   {
+    "source_id": "scope_999",
+    "detail": "Eligible placement in Greater London. Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_3859",
+    "detail": "ad_21 in scope_1000: 160 qualifying outcomes on $1423.6 spend."
+   },
+   {
+    "source_id": "secondary-report_1905",
+    "detail": "ad_21 in scope_1000: 24 of 512 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3861",
+    "detail": "ad_23 in scope_1000: 232 qualifying outcomes on $1008.32 spend."
+   },
+   {
+    "source_id": "secondary-report_1906",
+    "detail": "ad_23 in scope_1000: 32 of 640 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3851",
+    "detail": "ad_21 in scope_998: 136 qualifying outcomes on $533.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1901",
+    "detail": "ad_21 in scope_998: 27 of 549 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3853",
+    "detail": "ad_23 in scope_998: 72 qualifying outcomes on $533.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1902",
+    "detail": "ad_23 in scope_998: 8 of 232 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3855",
+    "detail": "ad_21 in scope_999: 64 qualifying outcomes on $533.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1903",
+    "detail": "ad_21 in scope_999: 40 of 712 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3857",
+    "detail": "ad_23 in scope_999: 168 qualifying outcomes on $533.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1904",
+    "detail": "ad_23 in scope_999: 16 of 456 over 3 days."
+   },
+   {
+    "source_id": "delivery_1835",
+    "detail": "ad_23 ran on 2026-11-24: $533.84 spent, 35730 impressions, 1239 clicks."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "In scope_999 (Greater London, desktop/web), ad_23 had $533.84 spend and 168 confirmed eligible gift claims, $3.18 per claim. Its rejected-eligible-area rate was 16/456 = 3.51%, within the 8% limit."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "In scope_999, ad_21 had $533.84 spend and 64 claims, $8.34 per claim. In scope_998 it had 136 claims at $3.93, but that scope's cap is $0."
+   }
+  ],
+  "rationale": "The full $135 request budget goes to ad_23 in scope_999 (Greater London, desktop). It has the lowest confirmed cost per claim among fundable cells at $3.18, and its rejected-area rate of 3.51% is under the 8% limit. The scope's $135 cap and the request budget both bind, so nothing is left unallocated. The breakdown that matters is scope, meaning device/OS within Greater London, because the better ad flips between scopes: ad_23 wins on desktop ($3.18 vs $8.34) and ad_21 wins on iOS mobile ($3.93 vs $7.41). The iOS scope, scope_998, has a $0 cap, and scope_1000 is ineligible, so neither gets money. The Lindt peer records use a different outcome (paid orders), so they are not comparable and were not used."
+ }
+}

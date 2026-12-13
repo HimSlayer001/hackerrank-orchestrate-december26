@@ -1,0 +1,308 @@
+{
+ "case_id": "case_268",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1196"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_202",
+    "scope_id": "scope_1196",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_202",
+    "element": "automation setup dialog (trigger fields) in the served cut",
+    "reference": "00:04-00:06: 'New automation' dialog with Name: Changelog Draft, Trigger Weekly at 10:00 AM on Friday, the prompt text, and the cursor ending on 'Create'",
+    "proposed_change": "Keep the dialog screen. Make one edit: zoom in on the Name, Trigger (Weekly, Friday 10:00 AM) and Prompt fields during 00:04-00:06 so the trigger fields are legible on mobile. Do not change the copy, CTA 'Download', audience, placement, offer or destination.",
+    "reason": "The signed trafficking handoff (ad-limit_831/832) requires the actual automation setup dialog and its trigger fields, and says generated notes alone cannot fill the slot. ad_202's played window (2.7-6.2s) contains the dialog. The 3.8-5.2s sub-window had the most CTA clicks in ad_202's cut (44 clicks on 5,260 playbacks at start).",
+    "source_id": "video-segment_571"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_268",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Presentation: the footage window that played from the same source video. arm_02 (ad_202, delivery_2122) played 2.7-6.2s, which covers the setup dialog at 00:04-00:06. arm_01 (ad_203, delivery_2123) played 8.7-11.6s, which covers the generated release-notes result at 00:07-00:11."
+    ],
+    "held_fixed": [
+     "Same randomized audience, placement (scope_1196), delivery date 2026-10-27, offer and destination",
+     "Identical ad copy, 'Download' CTA and media_path",
+     "Same qualifying outcome rule"
+    ],
+    "finding": "Both arms spent $419.46. arm_02 (ad_202) had 47 confirmed first verified workflows, or $8.92 per outcome. arm_01 (ad_203) had 64, or $6.55 per outcome. Workflow verification failure was 25/305 = 8.2% for arm_02 and 24/294 = 8.16% for arm_01, both within the 12% limit. Nothing is pending, as outcome reports were final on 2026-11-13. The only recorded difference is which part of the shared video played, so the test supports only a comparison of the two played cuts, not any single on-screen element. arm_01 is cheaper per outcome, but its played footage shows generated notes rather than the setup dialog, which the signed handoff says cannot fill the onboarding slot. The result therefore does not change the plan: ad_202 goes live and ad_203 does not."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_202 cut",
+     "ad_202 cut with zoomed trigger fields"
+    ],
+    "varied": [
+     "Zoom/highlight on the Name, Trigger and Prompt fields during 00:04-00:06"
+    ],
+    "held_fixed": [
+     "Setup dialog screen retained",
+     "Copy",
+     "'Download' CTA",
+     "Audience",
+     "Northeast YouTube in-feed mobile iOS placement",
+     "Offer",
+     "Destination",
+     "Delivery window",
+     "Qualifying outcome rule"
+    ],
+    "decision_rule": "Switch to the zoomed version if its cost per first verified assigned workflow is lower than the current cut's and its workflow verification failure rate stays at or below 12%. Otherwise keep the current cut."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_268",
+    "detail": "Completed comparison of ad_202 and ad_203, with the changed element recorded only as presentation"
+   },
+   {
+    "source_id": "ad-limit_831",
+    "detail": "Signed handoff: the slot needs the actual setup dialog and trigger fields, and the limit applies to the footage that played ($130 cap for ad_202)"
+   },
+   {
+    "source_id": "ad-limit_832",
+    "detail": "Same handoff for ad_203 ($130 cap), which applies to its played footage"
+   },
+   {
+    "source_id": "video-segment_567",
+    "detail": "ad_203 played 8.7-9.6s (generated-notes portion), not the dialog"
+   },
+   {
+    "source_id": "video-segment_570",
+    "detail": "ad_202 played 2.7-3.8s, leading into the dialog at 00:04"
+   },
+   {
+    "source_id": "video-segment_572",
+    "detail": "ad_202 played 5.2-6.2s, covering the end of the dialog at 00:06 with the cursor on 'Create'"
+   },
+   {
+    "source_id": "outcome-report_5238",
+    "detail": "Final ad_202 outcome: 47 first verified workflows"
+   },
+   {
+    "source_id": "outcome-report_5239",
+    "detail": "Final ad_203 outcome: 64 first verified workflows"
+   }
+  ],
+  "rationale": "Fund ad_202 in scope_1196 for $130, the scope and ad cap. Both arms meet the 12% failure limit (8.2% and 8.16%), and ad_203 is cheaper ($6.55 vs $8.92 per outcome), but the signed handoff requires the actual setup dialog and its trigger fields. ad_202's played window (2.7-6.2s) includes the dialog at 00:04-00:06, while ad_203 played 8.7-11.6s, the generated-notes portion, so ad_203 gets nothing. scope_1197 is ineligible (eligible = 0), so ad_141 gets nothing despite $4.76 per outcome. The plan would change if the placement requirement were relaxed, since ad_203 would then be the baseline winner, or if the follow-up zoom test beats the current cut."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_268",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_202",
+    "scope": {
+     "scope_id": "scope_1196"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_202",
+    "scope": {
+     "scope_id": "scope_1196"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 47,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1196"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_202",
+    "element": "automation setup dialog (trigger fields) in the served cut",
+    "reference": "00:04-00:06: 'New automation' dialog with Name: Changelog Draft, Trigger Weekly at 10:00 AM on Friday, the prompt text, and the cursor ending on 'Create'",
+    "proposed_change": "Keep the dialog screen. Make one edit: zoom in on the Name, Trigger (Weekly, Friday 10:00 AM) and Prompt fields during 00:04-00:06 so the trigger fields are legible on mobile. Do not change the copy, CTA 'Download', audience, placement, offer or destination.",
+    "reason": "The signed trafficking handoff (ad-limit_831/832) requires the actual automation setup dialog and its trigger fields, and says generated notes alone cannot fill the slot. ad_202's played window (2.7-6.2s) contains the dialog. The 3.8-5.2s sub-window had the most CTA clicks in ad_202's cut (44 clicks on 5,260 playbacks at start).",
+    "source_id": "video-segment_571"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_268",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Presentation: the footage window that played from the same source video. arm_02 (ad_202, delivery_2122) played 2.7-6.2s, which covers the setup dialog at 00:04-00:06. arm_01 (ad_203, delivery_2123) played 8.7-11.6s, which covers the generated release-notes result at 00:07-00:11."
+    ],
+    "held_fixed": [
+     "Same randomized audience, placement (scope_1196), delivery date 2026-10-27, offer and destination",
+     "Identical ad copy, 'Download' CTA and media_path",
+     "Same qualifying outcome rule"
+    ],
+    "finding": "Both arms spent $419.46. arm_02 (ad_202) had 47 confirmed first verified workflows, or $8.92 per outcome. arm_01 (ad_203) had 64, or $6.55 per outcome. Workflow verification failure was 25/305 = 8.2% for arm_02 and 24/294 = 8.16% for arm_01, both within the 12% limit. Nothing is pending, as outcome reports were final on 2026-11-13. The only recorded difference is which part of the shared video played, so the test supports only a comparison of the two played cuts, not any single on-screen element. arm_01 is cheaper per outcome, but its played footage shows generated notes rather than the setup dialog, which the signed handoff says cannot fill the onboarding slot. The result therefore does not change the plan: ad_202 goes live and ad_203 does not."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_202 cut",
+     "ad_202 cut with zoomed trigger fields"
+    ],
+    "varied": [
+     "Zoom/highlight on the Name, Trigger and Prompt fields during 00:04-00:06"
+    ],
+    "held_fixed": [
+     "Setup dialog screen retained",
+     "Copy",
+     "'Download' CTA",
+     "Audience",
+     "Northeast YouTube in-feed mobile iOS placement",
+     "Offer",
+     "Destination",
+     "Delivery window",
+     "Qualifying outcome rule"
+    ],
+    "decision_rule": "Switch to the zoomed version if its cost per first verified assigned workflow is lower than the current cut's and its workflow verification failure rate stays at or below 12%. Otherwise keep the current cut."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_268",
+    "detail": "Budget $130, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, cutoff 2026-11-13."
+   },
+   {
+    "source_id": "scope_1196",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1197",
+    "detail": "West Coast (New Copilot app users checking their first workflow result, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5238",
+    "detail": "ad_202 in scope_1196: 47 qualifying outcomes on $419.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2170",
+    "detail": "ad_202 in scope_1196: 25 of 305 over 3 days."
+   },
+   {
+    "source_id": "delivery_2122",
+    "detail": "ad_202 ran on 2026-10-27: $419.46 spent, 28952 impressions, 897 clicks."
+   },
+   {
+    "source_id": "outcome-report_5239",
+    "detail": "ad_203 in scope_1196: 64 qualifying outcomes on $419.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2171",
+    "detail": "ad_203 in scope_1196: 24 of 294 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4461",
+    "detail": "ad_141 in scope_1197: 102 qualifying outcomes on $485.94 spend."
+   },
+   {
+    "source_id": "secondary-report_2172",
+    "detail": "ad_141 in scope_1197: 55 of 545 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_831",
+    "detail": "ad_202 in scope_1196: max $130. Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ab-test_268",
+    "detail": "Completed comparison of ad_202 and ad_203, with the changed element recorded only as presentation"
+   },
+   {
+    "source_id": "ad-limit_832",
+    "detail": "Same handoff for ad_203 ($130 cap), which applies to its played footage"
+   },
+   {
+    "source_id": "video-segment_567",
+    "detail": "ad_203 played 8.7-9.6s (generated-notes portion), not the dialog"
+   },
+   {
+    "source_id": "video-segment_570",
+    "detail": "ad_202 played 2.7-3.8s, leading into the dialog at 00:04"
+   },
+   {
+    "source_id": "video-segment_572",
+    "detail": "ad_202 played 5.2-6.2s, covering the end of the dialog at 00:06 with the cursor on 'Create'"
+   }
+  ],
+  "rationale": "Fund ad_202 in scope_1196 for $130, the scope and ad cap. Both arms meet the 12% failure limit (8.2% and 8.16%), and ad_203 is cheaper ($6.55 vs $8.92 per outcome), but the signed handoff requires the actual setup dialog and its trigger fields. ad_202's played window (2.7-6.2s) includes the dialog at 00:04-00:06, while ad_203 played 8.7-11.6s, the generated-notes portion, so ad_203 gets nothing. scope_1197 is ineligible (eligible = 0), so ad_141 gets nothing despite $4.76 per outcome. The plan would change if the placement requirement were relaxed, since ad_203 would then be the baseline winner, or if the follow-up zoom test beats the current cut."
+ }
+}

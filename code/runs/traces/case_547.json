@@ -1,0 +1,246 @@
+{
+ "case_id": "case_547",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope_id": "scope_1011",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3899",
+    "detail": "ad_124 in scope_1011: 208 retained eligible Coastal orders on $673.28 spend, about $3.24 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1924",
+    "detail": "ad_124 in scope_1011: return rate 16/320 = 5.0%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3897",
+    "detail": "ad_123 in scope_1011: 104 outcomes at $6.47 each, so ad_124 is cheaper in the same scope."
+   },
+   {
+    "source_id": "scope_1010",
+    "detail": "Eligible, but max_spend_usd is 0, so nothing can be funded there even though ad_123 is cheap there ($3.83)."
+   },
+   {
+    "source_id": "scope_1012",
+    "detail": "eligible = 0, so it cannot be funded despite ad_124 confirming at $4.68."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_124 in scope_1011 (New York, Facebook feed, desktop/web). It has the lowest cost per retained outcome among fundable cells ($3.24). It also has a confirmed 5.0% return rate against the 8% limit. At $42 per outcome and no incentive cost, that is about $12.96 of contribution per dollar, and the $155 scope cap equals the request budget. The breakdown that matters is scope, meaning device and OS, because the better ad flips between them: ad_123 is cheaper on iOS mobile (scope_1010, $3.83 vs $6.01), but that scope has a $0 cap, and scope_1012 (Massachusetts Android) is ineligible. No ad limits were published, no results are pending, and nothing is left unallocated. The plan would change if scope_1010 were given spend capacity, since ad_123 there would be a close second."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_547",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1010"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "value": 6718.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1010"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 4030.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "net_value",
+     "value": 3694.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "spend_usd": 673.28,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "net_value",
+     "value": 8062.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_547",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-20."
+   },
+   {
+    "source_id": "scope_1010",
+    "detail": "Eligible placement in New York. Spend cap $0."
+   },
+   {
+    "source_id": "scope_1011",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "scope_1012",
+    "detail": "Massachusetts (Bose shoppers who saved a Coastal Collection color, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3893",
+    "detail": "ad_123 in scope_1010: 176 qualifying outcomes on $673.28 spend."
+   },
+   {
+    "source_id": "secondary-report_1921",
+    "detail": "ad_123 in scope_1010: 51 of 884 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3895",
+    "detail": "ad_124 in scope_1010: 112 qualifying outcomes on $673.28 spend."
+   },
+   {
+    "source_id": "secondary-report_1922",
+    "detail": "ad_124 in scope_1010: 24 of 544 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3897",
+    "detail": "ad_123 in scope_1011: 104 qualifying outcomes on $673.28 spend."
+   },
+   {
+    "source_id": "secondary-report_1923",
+    "detail": "ad_123 in scope_1011: 40 of 695 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3899",
+    "detail": "ad_124 in scope_1011: 208 qualifying outcomes on $673.28 spend."
+   },
+   {
+    "source_id": "secondary-report_1924",
+    "detail": "ad_124 in scope_1011: 16 of 320 over 7 days."
+   },
+   {
+    "source_id": "delivery_1855",
+    "detail": "ad_124 ran on 2026-06-02: $673.28 spent, 50209 impressions, 1402 clicks."
+   },
+   {
+    "source_id": "outcome-report_3901",
+    "detail": "ad_123 in scope_1012: 200 qualifying outcomes on $1795.52 spend."
+   },
+   {
+    "source_id": "secondary-report_1925",
+    "detail": "ad_123 in scope_1012: 48 of 800 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3903",
+    "detail": "ad_124 in scope_1012: 272 qualifying outcomes on $1271.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1926",
+    "detail": "ad_124 in scope_1012: 24 of 416 over 7 days."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_124 in scope_1011 (New York, Facebook feed, desktop/web). It has the lowest cost per retained outcome among fundable cells ($3.24). It also has a confirmed 5.0% return rate against the 8% limit. At $42 per outcome and no incentive cost, that is about $12.96 of contribution per dollar, and the $155 scope cap equals the request budget. The breakdown that matters is scope, meaning device and OS, because the better ad flips between them: ad_123 is cheaper on iOS mobile (scope_1010, $3.83 vs $6.01), but that scope has a $0 cap, and scope_1012 (Massachusetts Android) is ineligible. No ad limits were published, no results are pending, and nothing is left unallocated. The plan would change if scope_1010 were given spend capacity, since ad_123 there would be a close second."
+ }
+}

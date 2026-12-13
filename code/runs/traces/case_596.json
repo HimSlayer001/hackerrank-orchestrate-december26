@@ -1,0 +1,266 @@
+{
+ "case_id": "case_596",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_162",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_596",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening sentence: arm_02 (ad_156) adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Learn More)",
+     "Same video media and original body copy",
+     "Market, channel and delivery dates"
+    ],
+    "finding": "In eligible scope_162, control arm_01 (ad_41, delivery_577) spent $582.48 for 80 retained eligible switcher orders ($7.28 each), with a 7-day return rate of 48/552 = 8.7%, which meets the <=10% limit. Treatment arm_02 (ad_156, delivery_578) spent $349.44 for 40 orders ($8.74 each), with returns of 48/600 = 8.0%, which also meets the limit. On the eligible delivery alone, the control is cheaper per confirmed outcome. The headline gain for arm_02 comes from delivery_579 in scope_164 ('Open prospecting outside the assigned eligibility cohort', eligible = 0): $233.04 for 128 orders ($1.82 each), returns 32/336 = 9.52%. I did not pool it, and the gain cannot be carried forward, for three reasons. First, scope_164 is ineligible and cannot be funded. Second, the audit says the refill block used legacy CRM household mapping, already-exposed households got an additional device assignment, and household overlap cannot be cleared. That breaks the once-per-eligible-household count. Third, the earlier treatment delivery holds only households that responded to the opt-in reminder, so it is a self-selected group, not a randomized one. Nothing is pending. The test does not change the plan, and the caption sentence is not shown to be the cause of any gain. The scope_162 gap (40 vs 80 orders, $8.74 vs $7.28) is also not clean evidence of a difference, because of the same assignment problems."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control ad_41",
+     "caption-sentence ad_156"
+    ],
+    "varied": [
+     "Added opening caption sentence 'See what happens to your group chats when you switch to the Fold8.'"
+    ],
+    "held_fixed": [
+     "Same video, body copy, offer and CTA",
+     "California eligible scope_162 only",
+     "Concurrent delivery dates",
+     "Deduplicated household-level random assignment, with each household in exactly one arm",
+     "Same retained eligible order definition and 7-day return window"
+    ],
+    "decision_rule": "Rerun only with households deduplicated against the current CRM, already-exposed households excluded or assigned once, and no opt-in-only delivery. Switch the next booking to ad_156 only if its cost per retained eligible Fold8 switcher order is below ad_41's, and its eligible_fold8_return_rate is <=10%, both confirmed after the return window."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_596",
+    "detail": "Assignment notes show legacy CRM household mapping, unresolved household overlap, and an opt-in-only earlier treatment delivery. The scope_164 gain is therefore not carried forward."
+   },
+   {
+    "source_id": "delivery_577",
+    "detail": "ad_41 in scope_162: $582.48, 80 retained orders ($7.28 each), returns 48/552 = 8.7%."
+   },
+   {
+    "source_id": "delivery_578",
+    "detail": "ad_156 in scope_162: $349.44, 40 retained orders ($8.74 each), returns 48/600 = 8.0%."
+   },
+   {
+    "source_id": "delivery_579",
+    "detail": "ad_156 in ineligible scope_164: $1.82 per order and 9.52% returns. Not fundable and not comparable, so it is excluded from the decision."
+   }
+  ],
+  "rationale": "The full $160 goes to ad_41 in California scope_162, the only eligible scope. It has the lowest confirmed cost per retained eligible order there ($7.28 vs $8.74 for ad_156), and its 8.7% return rate meets the <=10% limit. The $160 scope cap and the request budget are the same amount, so both bind. Scope_163 and scope_164 get $0 because they are flagged ineligible, even though their cost per order looks lower ($2.38 and $1.82). The ad_156 gain in scope_164 is not carried forward because household overlap is uncleared and the earlier treatment delivery was opt-in only. A rerun with deduplicated, randomized household assignment in scope_162 could change the plan if ad_156 beats ad_41 on cost and stays within the return limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_596",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "spend_usd": 349.44,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_596",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening sentence: arm_02 (ad_156) adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Learn More)",
+     "Same video media and original body copy",
+     "Market, channel and delivery dates"
+    ],
+    "finding": "In eligible scope_162, control arm_01 (ad_41, delivery_577) spent $582.48 for 80 retained eligible switcher orders ($7.28 each), with a 7-day return rate of 48/552 = 8.7%, which meets the <=10% limit. Treatment arm_02 (ad_156, delivery_578) spent $349.44 for 40 orders ($8.74 each), with returns of 48/600 = 8.0%, which also meets the limit. On the eligible delivery alone, the control is cheaper per confirmed outcome. The headline gain for arm_02 comes from delivery_579 in scope_164 ('Open prospecting outside the assigned eligibility cohort', eligible = 0): $233.04 for 128 orders ($1.82 each), returns 32/336 = 9.52%. I did not pool it, and the gain cannot be carried forward, for three reasons. First, scope_164 is ineligible and cannot be funded. Second, the audit says the refill block used legacy CRM household mapping, already-exposed households got an additional device assignment, and household overlap cannot be cleared. That breaks the once-per-eligible-household count. Third, the earlier treatment delivery holds only households that responded to the opt-in reminder, so it is a self-selected group, not a randomized one. Nothing is pending. The test does not change the plan, and the caption sentence is not shown to be the cause of any gain. The scope_162 gap (40 vs 80 orders, $8.74 vs $7.28) is also not clean evidence of a difference, because of the same assignment problems."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control ad_41",
+     "caption-sentence ad_156"
+    ],
+    "varied": [
+     "Added opening caption sentence 'See what happens to your group chats when you switch to the Fold8.'"
+    ],
+    "held_fixed": [
+     "Same video, body copy, offer and CTA",
+     "California eligible scope_162 only",
+     "Concurrent delivery dates",
+     "Deduplicated household-level random assignment, with each household in exactly one arm",
+     "Same retained eligible order definition and 7-day return window"
+    ],
+    "decision_rule": "Rerun only with households deduplicated against the current CRM, already-exposed households excluded or assigned once, and no opt-in-only delivery. Switch the next booking to ad_156 only if its cost per retained eligible Fold8 switcher order is below ad_41's, and its eligible_fold8_return_rate is <=10%, both confirmed after the return window."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_596",
+    "detail": "Budget $160, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, cutoff 2026-03-27."
+   },
+   {
+    "source_id": "scope_162",
+    "detail": "Eligible placement in California. Spend cap $160."
+   },
+   {
+    "source_id": "scope_163",
+    "detail": "Texas (People switching to Fold8 who want to keep their chats, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_164",
+    "detail": "California (Open prospecting outside the assigned eligibility cohort, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1210",
+    "detail": "ad_41 in scope_162: 80 qualifying outcomes on $582.48 spend."
+   },
+   {
+    "source_id": "secondary-report_668",
+    "detail": "ad_41 in scope_162: 48 of 552 over 7 days."
+   },
+   {
+    "source_id": "delivery_577",
+    "detail": "ad_41 ran on 2026-03-06: $582.48 spent, 42497 impressions, 1642 clicks."
+   },
+   {
+    "source_id": "outcome-report_1212",
+    "detail": "ad_156 in scope_162: 40 qualifying outcomes on $349.44 spend."
+   },
+   {
+    "source_id": "secondary-report_669",
+    "detail": "ad_156 in scope_162: 48 of 600 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1216",
+    "detail": "ad_42 in scope_163: 208 qualifying outcomes on $495.12 spend."
+   },
+   {
+    "source_id": "secondary-report_671",
+    "detail": "ad_42 in scope_163: 64 of 744 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1214",
+    "detail": "ad_156 in scope_164: 128 qualifying outcomes on $233.04 spend."
+   },
+   {
+    "source_id": "secondary-report_670",
+    "detail": "ad_156 in scope_164: 32 of 336 over 7 days."
+   },
+   {
+    "source_id": "ab-test_596",
+    "detail": "Assignment notes show legacy CRM household mapping, unresolved household overlap, and an opt-in-only earlier treatment delivery. The scope_164 gain is therefore not carried forward."
+   },
+   {
+    "source_id": "delivery_578",
+    "detail": "ad_156 in scope_162: $349.44, 40 retained orders ($8.74 each), returns 48/600 = 8.0%."
+   },
+   {
+    "source_id": "delivery_579",
+    "detail": "ad_156 in ineligible scope_164: $1.82 per order and 9.52% returns. Not fundable and not comparable, so it is excluded from the decision."
+   }
+  ],
+  "rationale": "The full $160 goes to ad_41 in California scope_162, the only eligible scope. It has the lowest confirmed cost per retained eligible order there ($7.28 vs $8.74 for ad_156), and its 8.7% return rate meets the <=10% limit. The $160 scope cap and the request budget are the same amount, so both bind. Scope_163 and scope_164 get $0 because they are flagged ineligible, even though their cost per order looks lower ($2.38 and $1.82). The ad_156 gain in scope_164 is not carried forward because household overlap is uncleared and the earlier treatment delivery was opt-in only. A rerun with deduplicated, randomized household assignment in scope_162 could change the plan if ad_156 beats ad_41 on cost and stays within the return limit."
+ }
+}

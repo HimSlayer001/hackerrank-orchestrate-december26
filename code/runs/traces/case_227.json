@@ -1,0 +1,160 @@
+{
+ "case_id": "case_227",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 78.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope_id": "scope_435",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1999",
+    "detail": "12 confirmed retained eligible Coastal Collection orders for ad_124, which meets the 10-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_1045",
+    "detail": "ad_124 return rate is 6/103 = 5.83%, within the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_92",
+    "detail": "Latest ad limit for ad_124 in scope_435 is $77, effective 2026-06-16."
+   },
+   {
+    "source_id": "outcome-report_2000",
+    "detail": "ad_123's retained-order result is still pending; the qualification review settles 2026-06-21."
+   }
+  ],
+  "rationale": "Fund ad_124 in scope_435 with $77. It has 12 confirmed retained orders (above the 10 minimum) at $7.85 per outcome, a 5.83% return rate (within the 8% limit), and a positive net value against the $42 outcome value. The $77 ad limit (ad-limit_92) binds, so the other $78 of the $155 stays unallocated; scope_435 is eligible and its $155 cap is not the constraint. ad_123 gets nothing because its retained-order result is pending until 2026-06-21, after the 2026-06-20 decision deadline, and it has no confirmed outcomes and so doesn't meet the 10-outcome minimum for an unproven option. The plan would change if a higher ad_124 limit were published or ad_123 confirmed at least 10 retained orders at a better cost per outcome."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_227",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "spend_usd": 94.21,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "net_value",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "spend_usd": 94.21,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "value": 409.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_227",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-17."
+   },
+   {
+    "source_id": "scope_435",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "outcome-report_2000",
+    "detail": "ad_123 in scope_435: outcome count pending until 2026-06-21."
+   },
+   {
+    "source_id": "secondary-report_1044",
+    "detail": "ad_123 in scope_435: 6 of 108 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1999",
+    "detail": "ad_124 in scope_435: 12 qualifying outcomes on $94.21 spend."
+   },
+   {
+    "source_id": "secondary-report_1045",
+    "detail": "ad_124 in scope_435: 6 of 103 over 7 days."
+   },
+   {
+    "source_id": "delivery_976",
+    "detail": "ad_124 ran on 2026-06-06: $94.21 spent, 7759 impressions, 234 clicks."
+   },
+   {
+    "source_id": "ad-limit_92",
+    "detail": "ad_124 in scope_435: max $77. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Fund ad_124 in scope_435 with $77. It has 12 confirmed retained orders (above the 10 minimum) at $7.85 per outcome, a 5.83% return rate (within the 8% limit), and a positive net value against the $42 outcome value. The $77 ad limit (ad-limit_92) binds, so the other $78 of the $155 stays unallocated; scope_435 is eligible and its $155 cap is not the constraint. ad_123 gets nothing because its retained-order result is pending until 2026-06-21, after the 2026-06-20 decision deadline, and it has no confirmed outcomes and so doesn't meet the 10-outcome minimum for an unproven option. The plan would change if a higher ad_124 limit were published or ad_123 confirmed at least 10 retained orders at a better cost per outcome."
+ }
+}

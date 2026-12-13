@@ -1,0 +1,258 @@
+{
+ "case_id": "case_281",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated": 63.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_469",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "ad copy and CTA",
+    "reference": "ad_copy: \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\"; CTA: \"Open the starter exercise\"",
+    "proposed_change": "Rewrite the copy to name the qualifying action, as ad_136 does: use the starter repository, check that the assigned change passes the exercise tests, then submit your first review. Keep the CTA tied to submitting the review, not just opening the exercise.",
+    "reason": "The ad_135 copy never mentions the starter repo, the passing tests or submitting a review. Its cohort in scope_469 produced 512 review-opened events and 0 settled first submitted reviews. ad_136 states the tests and review steps and produced 44 outcomes in the same scope and delivery date. The two ads also differ in video cut, so the copy is a hypothesis, not an isolated cause.",
+    "source_id": "ad_135"
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "element": "product visibility in video",
+    "reference": "00:00-00:24 talking head with a closed laptop and no on-screen text; product and logo first shown at 00:25",
+    "proposed_change": "Add an on-screen text line early (before 00:08), such as \"Run the tests, then submit your first review\". Show the agent change or the test result in the product before the end card.",
+    "reason": "For about 24 of 27.9 seconds the ad shows no product and no on-screen text, and the cta_or_offer_shown field is null. Viewers never see what the review task involves.",
+    "source_id": "ad_135"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_135 current",
+     "ad_135 revised copy and early on-screen text"
+    ],
+    "varied": [
+     "ad copy and CTA wording",
+     "on-screen text and product shown before 00:08"
+    ],
+    "held_fixed": [
+     "talking-head video footage",
+     "scope (US Northeast, YouTube in-feed, desktop, Windows, en-US, 18-24)",
+     "audience (developers who cloned the starter repo and opened setup)",
+     "success event and measurement window"
+    ],
+    "decision_rule": "Switch spend toward the revised ad_135 only if it has confirmed first_submitted_review_of_passing_agent_change outcomes at a cost per outcome below ad_136's 11.88 USD, and a confirmed first_exercise_test_failure_rate of 12% or less. Otherwise keep ad_136."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2125",
+    "detail": "Final reconciled count of 0 qualifying outcomes for ad_135 in scope_469 (reported 2026-10-06). This is settled, so the follow-up test condition is met."
+   },
+   {
+    "source_id": "outcome-report_2128",
+    "detail": "Dashboard placeholder of 0. The signed qualifying outcome report controls the decision, and this report is not used as an outcome."
+   },
+   {
+    "source_id": "outcome-report_2123",
+    "detail": "ad_136 has 44 qualifying outcomes in scope_469 at 522.84 USD spend, which is 11.88 USD per outcome."
+   },
+   {
+    "source_id": "secondary-report_1098",
+    "detail": "ad_136 test failure rate is 36/344 = 10.47%, which meets the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_1097",
+    "detail": "ad_135 failure rate in scope_469 is 52/512 = 10.16%, which meets the limit. It has no qualifying outcomes, so it is not fundable."
+   },
+   {
+    "source_id": "ad-limit_100",
+    "detail": "Ceiling of 62 USD for ad_136 in scope_469, effective 2026-10-05."
+   }
+  ],
+  "rationale": "We can commit 62 USD to ad_136 in scope_469. It has 44 confirmed outcomes at 11.88 USD each and a 10.47% test failure rate, within the 12% limit, and the 62 USD ad limit binds. The other 63 USD of the 125 USD budget stays unallocated. ad_135 gets nothing: its scope_469 cohort settled at zero qualifying outcomes, so the settled-zero condition for a follow-up test is met. Its scope_470 result is not fundable because scope_470 is flagged ineligible. A revised-creative test of ad_135 should go ahead as a separate proposal, with no test prices given and today's allocation not depending on it; it should change spend only if the revised ad beats 11.88 USD per outcome with a failure rate of 12% or less."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_281",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 440.28,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 522.84,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "ad copy and CTA",
+    "reference": "ad_copy: \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\"; CTA: \"Open the starter exercise\"",
+    "proposed_change": "Rewrite the copy to name the qualifying action, as ad_136 does: use the starter repository, check that the assigned change passes the exercise tests, then submit your first review. Keep the CTA tied to submitting the review, not just opening the exercise.",
+    "reason": "The ad_135 copy never mentions the starter repo, the passing tests or submitting a review. Its cohort in scope_469 produced 512 review-opened events and 0 settled first submitted reviews. ad_136 states the tests and review steps and produced 44 outcomes in the same scope and delivery date. The two ads also differ in video cut, so the copy is a hypothesis, not an isolated cause.",
+    "source_id": "ad_135"
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "element": "product visibility in video",
+    "reference": "00:00-00:24 talking head with a closed laptop and no on-screen text; product and logo first shown at 00:25",
+    "proposed_change": "Add an on-screen text line early (before 00:08), such as \"Run the tests, then submit your first review\". Show the agent change or the test result in the product before the end card.",
+    "reason": "For about 24 of 27.9 seconds the ad shows no product and no on-screen text, and the cta_or_offer_shown field is null. Viewers never see what the review task involves.",
+    "source_id": "ad_135"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_135 current",
+     "ad_135 revised copy and early on-screen text"
+    ],
+    "varied": [
+     "ad copy and CTA wording",
+     "on-screen text and product shown before 00:08"
+    ],
+    "held_fixed": [
+     "talking-head video footage",
+     "scope (US Northeast, YouTube in-feed, desktop, Windows, en-US, 18-24)",
+     "audience (developers who cloned the starter repo and opened setup)",
+     "success event and measurement window"
+    ],
+    "decision_rule": "Switch spend toward the revised ad_135 only if it has confirmed first_submitted_review_of_passing_agent_change outcomes at a cost per outcome below ad_136's 11.88 USD, and a confirmed first_exercise_test_failure_rate of 12% or less. Otherwise keep ad_136."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_281",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06."
+   },
+   {
+    "source_id": "scope_469",
+    "detail": "Eligible placement in Northeast."
+   },
+   {
+    "source_id": "scope_470",
+    "detail": "West Coast (Developers who cloned the starter repo and opened setup, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2125",
+    "detail": "ad_135 in scope_469: 0 qualifying outcomes on $440.28 spend."
+   },
+   {
+    "source_id": "secondary-report_1097",
+    "detail": "ad_135 in scope_469: 52 of 512 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2123",
+    "detail": "ad_136 in scope_469: 44 qualifying outcomes on $522.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1098",
+    "detail": "ad_136 in scope_469: 36 of 344 over 3 days."
+   },
+   {
+    "source_id": "delivery_1029",
+    "detail": "ad_136 ran on 2026-09-22: $522.84 spent, 30261 impressions, 1105 clicks."
+   },
+   {
+    "source_id": "outcome-report_2127",
+    "detail": "ad_135 in scope_470: 8 qualifying outcomes on $220.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1099",
+    "detail": "ad_135 in scope_470: 20 of 236 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_100",
+    "detail": "ad_136 in scope_469: max $62. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_2128",
+    "detail": "Dashboard placeholder of 0. The signed qualifying outcome report controls the decision, and this report is not used as an outcome."
+   }
+  ],
+  "rationale": "We can commit 62 USD to ad_136 in scope_469. It has 44 confirmed outcomes at 11.88 USD each and a 10.47% test failure rate, within the 12% limit, and the 62 USD ad limit binds. The other 63 USD of the 125 USD budget stays unallocated. ad_135 gets nothing: its scope_469 cohort settled at zero qualifying outcomes, so the settled-zero condition for a follow-up test is met. Its scope_470 result is not fundable because scope_470 is flagged ineligible. A revised-creative test of ad_135 should go ahead as a separate proposal, with no test prices given and today's allocation not depending on it; it should change spend only if the revised ad beats 11.88 USD per outcome with a failure rate of 12% or less."
+ }
+}

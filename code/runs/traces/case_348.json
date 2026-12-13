@@ -1,0 +1,156 @@
+{
+ "case_id": "case_348",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_506",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2254",
+    "detail": "ad_33 has 22 final reconciled retained eligible Stack case orders, above the 11-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_1153",
+    "detail": "ad_33 return rate is 8/108 = 7.41%, within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_105",
+    "detail": "ad_34 is capped at $75, so it could not take the full $150 even if it were preferred."
+   }
+  ],
+  "rationale": "The full $150 goes to ad_33 in scope_506. It has the lowest confirmed cost per retained eligible order ($6.16 on 22 outcomes, against $10.43 on 13 for ad_34), clears the 11-outcome minimum, and its 7.41% return rate meets the 10% limit. Scope_506 is eligible, has no scope cap, and no ad limit is published for ad_33, so the $150 budget is the only binding cap. ad_34 also passes both checks but costs more per outcome and is capped at $75, so it gets nothing. Nothing pending changes this decision."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_348",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "spend_usd": 135.61,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "spend_usd": 135.61,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_348",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-13."
+   },
+   {
+    "source_id": "scope_506",
+    "detail": "Eligible placement in Mumbai."
+   },
+   {
+    "source_id": "outcome-report_2254",
+    "detail": "ad_33 in scope_506: 22 qualifying outcomes on $135.61 spend."
+   },
+   {
+    "source_id": "secondary-report_1153",
+    "detail": "ad_33 in scope_506: 8 of 108 over 7 days."
+   },
+   {
+    "source_id": "delivery_1084",
+    "detail": "ad_33 ran on 2026-05-02: $135.61 spent, 25413 impressions, 727 clicks."
+   },
+   {
+    "source_id": "outcome-report_2252",
+    "detail": "ad_34 in scope_506: 13 qualifying outcomes on $135.61 spend."
+   },
+   {
+    "source_id": "secondary-report_1154",
+    "detail": "ad_34 in scope_506: 8 of 100 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_105",
+    "detail": "ad_34 is capped at $75, so it could not take the full $150 even if it were preferred."
+   }
+  ],
+  "rationale": "The full $150 goes to ad_33 in scope_506. It has the lowest confirmed cost per retained eligible order ($6.16 on 22 outcomes, against $10.43 on 13 for ad_34), clears the 11-outcome minimum, and its 7.41% return rate meets the 10% limit. Scope_506 is eligible, has no scope cap, and no ad limit is published for ad_33, so the $150 budget is the only binding cap. ad_34 also passes both checks but costs more per outcome and is capped at $75, so it gets nothing. Nothing pending changes this decision."
+ }
+}

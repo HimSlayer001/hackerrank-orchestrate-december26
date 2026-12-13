@@ -1,0 +1,194 @@
+{
+ "case_id": "case_131",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_1125",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "headline / offer treatment",
+    "reference": "Peer ad_10 headline \"Save $250\": bold white sans-serif at top left, on a yellow price-tag shape with strong contrast against the blue background",
+    "proposed_change": "Test a bold, high-contrast offer headline on ad_09, such as \"Save 5% with Target Circle Card\" in a price-tag-style badge. This would replace the current layout, where the only offer is in the ad copy and the image has a performance claim plus tiny, low-contrast fine print and no price or urgency. Keep the Apple Watch Series 12 product shot, and keep a gift or date-by-pickup cue consistent with the campaign brief.",
+    "reason": "The peer ad leads with a single, readable savings message, while ad_09's image shows no offer and puts its only link in unreadable fine print. This is an idea only, not a benchmark. The peer is a Garmin ad with a different product, outcome and unknown offer terms.",
+    "source_id": "ad_10"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2024",
+    "detail": "Best Buy Garmin reference delivery: 39,837 impressions, 1,792 outbound clicks and 2,331 interactions (about 4.5% click rate and 5.9% interaction rate). It reports fulfilled_garmin_unit (63), not Apple units, and has no secondary metric, so it is not a comparable engagement benchmark."
+   },
+   {
+    "source_id": "ad_10",
+    "detail": "Peer creative with the 'Save $250' price-tag headline that inspired the offer-headline idea."
+   },
+   {
+    "source_id": "outcome-report_4246",
+    "detail": "ad_09 in scope_1125: 200 confirmed net fulfilled units on $815.20 spend, which is $4.08 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2083",
+    "detail": "ad_09 late gift fulfillment 10/370 = 2.7%, within the 6% limit."
+   }
+  ],
+  "rationale": "Fund ad_09 in scope_1125 with the full $125 budget, which equals the scope cap. It has the lowest confirmed cost per net fulfilled unit ($4.08 vs $5.10 for ad_11 there) and its 2.7% late rate meets the <=6% limit. Scope_1126 gets nothing because it is flagged ineligible, even though ad_11 looks cheap there ($3.20). No ad limits were published, so the scope cap and request budget are the binding constraints. The Best Buy reference (delivery_2024) cannot set an engagement target: it is a Garmin ad with a different outcome, no secondary metric and a different scope. Treat it as a creative idea source only, and base any engagement target on our own Target ads (ad_09 about 3.7% and ad_11 about 4.4% interactions per impression)."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_131",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "spend_usd": 815.2,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 200,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "spend_usd": 815.2,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 160,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "headline / offer treatment",
+    "reference": "Peer ad_10 headline \"Save $250\": bold white sans-serif at top left, on a yellow price-tag shape with strong contrast against the blue background",
+    "proposed_change": "Test a bold, high-contrast offer headline on ad_09, such as \"Save 5% with Target Circle Card\" in a price-tag-style badge. This would replace the current layout, where the only offer is in the ad copy and the image has a performance claim plus tiny, low-contrast fine print and no price or urgency. Keep the Apple Watch Series 12 product shot, and keep a gift or date-by-pickup cue consistent with the campaign brief.",
+    "reason": "The peer ad leads with a single, readable savings message, while ad_09's image shows no offer and puts its only link in unreadable fine print. This is an idea only, not a benchmark. The peer is a Garmin ad with a different product, outcome and unknown offer terms.",
+    "source_id": "ad_10"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_131",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_1125",
+    "detail": "Eligible placement in Twin Cities. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1126",
+    "detail": "Chicago (Gift buyers checking local pickup dates for Apple products, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4246",
+    "detail": "ad_09 in scope_1125: 200 qualifying outcomes on $815.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2083",
+    "detail": "ad_09 in scope_1125: 10 of 370 over 3 days."
+   },
+   {
+    "source_id": "delivery_2021",
+    "detail": "ad_09 ran on 2026-12-09: $815.2 spent, 63340 impressions, 1870 clicks."
+   },
+   {
+    "source_id": "outcome-report_4248",
+    "detail": "ad_11 in scope_1125: 160 qualifying outcomes on $815.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2084",
+    "detail": "ad_11 in scope_1125: 20 of 500 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4250",
+    "detail": "ad_11 in scope_1126: 300 qualifying outcomes on $960.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2085",
+    "detail": "ad_11 in scope_1126: 30 of 900 over 3 days."
+   },
+   {
+    "source_id": "delivery_2024",
+    "detail": "Best Buy Garmin reference delivery: 39,837 impressions, 1,792 outbound clicks and 2,331 interactions (about 4.5% click rate and 5.9% interaction rate). It reports fulfilled_garmin_unit (63), not Apple units, and has no secondary metric, so it is not a comparable engagement benchmark."
+   },
+   {
+    "source_id": "ad_10",
+    "detail": "Peer creative with the 'Save $250' price-tag headline that inspired the offer-headline idea."
+   }
+  ],
+  "rationale": "Fund ad_09 in scope_1125 with the full $125 budget, which equals the scope cap. It has the lowest confirmed cost per net fulfilled unit ($4.08 vs $5.10 for ad_11 there) and its 2.7% late rate meets the <=6% limit. Scope_1126 gets nothing because it is flagged ineligible, even though ad_11 looks cheap there ($3.20). No ad limits were published, so the scope cap and request budget are the binding constraints. The Best Buy reference (delivery_2024) cannot set an engagement target: it is a Garmin ad with a different outcome, no secondary metric and a different scope. Treat it as a creative idea source only, and base any engagement target on our own Target ads (ad_09 about 3.7% and ad_11 about 4.4% interactions per impression)."
+ }
+}

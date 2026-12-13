@@ -1,0 +1,179 @@
+{
+ "case_id": "case_351",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_865"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope_id": "scope_865",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "All $155 goes to ad_38 in scope_865 (California, Facebook feed, desktop web): it has the lowest confirmed cost per qualified outcome at $3.91 (190 outcomes on $743.30), and its invalid estimate rate of 6.06% (28/462) is within the 8% limit. The scope cap of $155 binds and equals the request budget. scope_864 and scope_866 are ineligible (eligible = 0), so they get nothing despite ad_38 showing $5.20 in scope_866 and ad_37 $4.96 in scope_864. The breakdown that matters is the ad-by-scope combination, especially device/OS: ad_37 costs $12.39 per outcome in scope_865 while ad_38 costs $3.91 there, and ad_37's best result came in an ineligible mobile scope. Eligibility or caps changing would alter the plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_351",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_865"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_865"
+    },
+    "spend_usd": 743.3,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.39,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.3,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_865"
+    },
+    "spend_usd": 743.3,
+    "qualifying_outcomes": 190,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_351",
+    "detail": "Budget $155, objective cost_per_outcome, invalid_estimate_rate <= 8%, cutoff 2026-11-07."
+   },
+   {
+    "source_id": "scope_864",
+    "detail": "California (iPhone shoppers who opened a trade-in quote, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_865",
+    "detail": "Eligible placement in California. Spend cap $155."
+   },
+   {
+    "source_id": "scope_866",
+    "detail": "New York (iPhone shoppers who opened a trade-in quote, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3448",
+    "detail": "ad_37 in scope_864: 150 qualifying outcomes on $743.3 spend."
+   },
+   {
+    "source_id": "secondary-report_1708",
+    "detail": "ad_37 in scope_864: 40 of 705 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3450",
+    "detail": "ad_38 in scope_864: 70 qualifying outcomes on $743.3 spend."
+   },
+   {
+    "source_id": "secondary-report_1709",
+    "detail": "ad_38 in scope_864: 40 of 780 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3452",
+    "detail": "ad_37 in scope_865: 60 qualifying outcomes on $743.3 spend."
+   },
+   {
+    "source_id": "secondary-report_1710",
+    "detail": "ad_37 in scope_865: 49 of 924 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3454",
+    "detail": "ad_38 in scope_865: 190 qualifying outcomes on $743.3 spend."
+   },
+   {
+    "source_id": "secondary-report_1711",
+    "detail": "ad_38 in scope_865: 28 of 462 over 3 days."
+   },
+   {
+    "source_id": "delivery_1642",
+    "detail": "ad_38 ran on 2026-10-19: $743.3 spent, 67811 impressions, 1516 clicks."
+   },
+   {
+    "source_id": "outcome-report_3456",
+    "detail": "ad_37 in scope_866: 180 qualifying outcomes on $1982.2 spend."
+   },
+   {
+    "source_id": "secondary-report_1712",
+    "detail": "ad_37 in scope_866: 10 of 270 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3458",
+    "detail": "ad_38 in scope_866: 270 qualifying outcomes on $1404.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1713",
+    "detail": "ad_38 in scope_866: 45 of 756 over 3 days."
+   }
+  ],
+  "rationale": "All $155 goes to ad_38 in scope_865 (California, Facebook feed, desktop web): it has the lowest confirmed cost per qualified outcome at $3.91 (190 outcomes on $743.30), and its invalid estimate rate of 6.06% (28/462) is within the 8% limit. The scope cap of $155 binds and equals the request budget. scope_864 and scope_866 are ineligible (eligible = 0), so they get nothing despite ad_38 showing $5.20 in scope_866 and ad_37 $4.96 in scope_864. The breakdown that matters is the ad-by-scope combination, especially device/OS: ad_37 costs $12.39 per outcome in scope_865 while ad_38 costs $3.91 there, and ad_37's best result came in an ineligible mobile scope. Eligibility or caps changing would alter the plan."
+ }
+}

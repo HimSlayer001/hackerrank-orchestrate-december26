@@ -1,0 +1,188 @@
+{
+ "case_id": "case_46",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_1082",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_1963",
+    "detail": "Reference extract (scope_1081, ad_58, 2026-03-10): $292.90 spend, but the only report is outbound clicks (outcome-report_4126, 1,415 clicks, funnel stage). There is no confirmed cross-post count and no failure-rate report, so it gives no cost per outcome and cannot serve as a benchmark. scope_1081 is also ineligible."
+   },
+   {
+    "source_id": "outcome-report_4120",
+    "detail": "ad_58 in scope_1082: 75 confirmed first two-channel cross-posts on $310.15 spend, about $4.14 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2029",
+    "detail": "ad_58 in scope_1082: failure rate 25/240 = 10.42%, within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_4122",
+    "detail": "ad_61 in scope_1082: 55 outcomes on $310.15, about $5.64 per outcome, so costlier than ad_58 in the same scope."
+   },
+   {
+    "source_id": "secondary-report_2030",
+    "detail": "ad_61 in scope_1082: failure rate 25/255 = 9.80%, within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_4124",
+    "detail": "ad_61 in scope_1083: 125 outcomes on $365.25, about $2.92 per outcome, the strongest past result. It was delivered 2026-03-03 in a different region (US Pacific), and scope_1083 is ineligible, so it is neither fundable nor a like-for-like benchmark."
+   },
+   {
+    "source_id": "secondary-report_2031",
+    "detail": "ad_61 in scope_1083: failure rate 24/254 = 9.45%, within the 12% limit."
+   }
+  ],
+  "rationale": "The delivery_1963 extract is not a usable benchmark. It is from ineligible scope_1081, and it has only outbound-click funnel data, with no confirmed cross-post outcomes and no failure rate. The stronger-looking past result (ad_61 at about $2.92 per outcome) is from US Pacific scope_1083, which is also ineligible and was delivered in a different period (2026-03-03), so it is not comparable to current spend. The full $135 goes to ad_58 in scope_1082, the only eligible scope. There ad_58 has the lowest confirmed cost per outcome (about $4.14 vs about $5.64 for ad_61), and both ads meet the 12% failure limit (ad_58 at 10.42%). The $135 scope cap and the $135 request budget are both fully used, and no ad limits were published. The plan would change only if scope_1081 or scope_1083 became eligible with confirmed outcomes and failure-rate results."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_46",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "spend_usd": 310.15,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "spend_usd": 310.15,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_46",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-11."
+   },
+   {
+    "source_id": "scope_1081",
+    "detail": "US Eastern (New workspaces preparing a first announcement for two channels, workspace_prompt) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1082",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "scope_1083",
+    "detail": "US Pacific (New workspaces preparing a first announcement for two channels, workspace_prompt) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4120",
+    "detail": "ad_58 in scope_1082: 75 qualifying outcomes on $310.15 spend."
+   },
+   {
+    "source_id": "secondary-report_2029",
+    "detail": "ad_58 in scope_1082: 25 of 240 over 3 days."
+   },
+   {
+    "source_id": "delivery_1960",
+    "detail": "ad_58 ran on 2026-03-31: $310.15 spent, 27235 impressions, 835 clicks."
+   },
+   {
+    "source_id": "outcome-report_4122",
+    "detail": "ad_61 in scope_1082: 55 qualifying outcomes on $310.15 spend."
+   },
+   {
+    "source_id": "secondary-report_2030",
+    "detail": "ad_61 in scope_1082: 25 of 255 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4124",
+    "detail": "ad_61 in scope_1083: 125 qualifying outcomes on $365.25 spend."
+   },
+   {
+    "source_id": "secondary-report_2031",
+    "detail": "ad_61 in scope_1083: 24 of 254 over 3 days."
+   },
+   {
+    "source_id": "delivery_1963",
+    "detail": "Reference extract (scope_1081, ad_58, 2026-03-10): $292.90 spend, but the only report is outbound clicks (outcome-report_4126, 1,415 clicks, funnel stage). There is no confirmed cross-post count and no failure-rate report, so it gives no cost per outcome and cannot serve as a benchmark. scope_1081 is also ineligible."
+   }
+  ],
+  "rationale": "The delivery_1963 extract is not a usable benchmark. It is from ineligible scope_1081, and it has only outbound-click funnel data, with no confirmed cross-post outcomes and no failure rate. The stronger-looking past result (ad_61 at about $2.92 per outcome) is from US Pacific scope_1083, which is also ineligible and was delivered in a different period (2026-03-03), so it is not comparable to current spend. The full $135 goes to ad_58 in scope_1082, the only eligible scope. There ad_58 has the lowest confirmed cost per outcome (about $4.14 vs about $5.64 for ad_61), and both ads meet the 12% failure limit (ad_58 at 10.42%). The $135 scope cap and the $135 request budget are both fully used, and no ad limits were published. The plan would change only if scope_1081 or scope_1083 became eligible with confirmed outcomes and failure-rate results."
+ }
+}

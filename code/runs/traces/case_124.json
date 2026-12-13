@@ -1,0 +1,246 @@
+{
+ "case_id": "case_124",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_381"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated": 73.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_381",
+    "allocation_usd": 72
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "end card CTA and ad copy",
+    "reference": "00:13 'Build what you need with Lovable' tagline end card, no explicit button or offer; ad copy 'Verify that the required workflow works, then publish it and check the URL.'",
+    "proposed_change": "Add an explicit end-card CTA such as 'Publish your first project from the starter brief'. Rewrite the copy to lead with the publish step and the starter brief, in the way ad_114's copy does.",
+    "reason": "ad_113 produced 648 starter projects in scope_381 but a settled count of 0 verified published projects. The video shows no publish step and the end card has no action prompt, so the path from creating a project to publishing it is not prompted.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_113 current",
+     "ad_113 revised CTA/copy"
+    ],
+    "varied": [
+     "end-card CTA",
+     "ad copy emphasis on the publish step and starter brief"
+    ],
+    "held_fixed": [
+     "video media",
+     "scope_381 audience",
+     "platform and channel",
+     "placement",
+     "language",
+     "measurement window"
+    ],
+    "decision_rule": "Switch spend toward the revised ad_113 only if it reaches a lower cost per verified first published working project than ad_114 ($9.10) and its post_publish_verification_failure_rate is 10% or lower. Otherwise keep ad_114."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1813",
+    "detail": "Final reconciled count of 0 verified first published working projects for ad_113 in scope_381 as of 2026-02-04. This meets the account-note condition for recommending a follow-up test."
+   },
+   {
+    "source_id": "outcome-report_1816",
+    "detail": "Dashboard placeholder of 0. The signed qualifying outcome report controls the decision, so this is not used as evidence."
+   },
+   {
+    "source_id": "outcome-report_1811",
+    "detail": "ad_114 has 50 confirmed qualifying outcomes on $454.85 spend, a cost per outcome of $9.10."
+   },
+   {
+    "source_id": "secondary-report_963",
+    "detail": "ad_114 failure rate is 40/535 = 7.48%, within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_83",
+    "detail": "The latest ad limit caps ad_114 in scope_381 at $72, effective 2026-02-03."
+   },
+   {
+    "source_id": "secondary-report_962",
+    "detail": "ad_113 failure rate is 48/648 = 7.41%, within the limit, but the primary result is zero."
+   }
+  ],
+  "rationale": "We can commit $72 to ad_114 in scope_381. It has 50 confirmed outcomes at $9.10 each and a 7.48% failure rate, within the 10% limit, and the $72 ad limit (ad-limit_83) binds well below the $145 budget. The remaining $73 is left unallocated because no other ad has support. ad_113 in scope_381 has a settled count of 0 outcomes on $383.05 spend, so it gets nothing. Its 10 outcomes in scope_382 cannot be funded because that scope is ineligible. Because the settled count is zero, the account-note condition is met and a follow-up creative test for ad_113 is proposed, with the end-card CTA and copy as the changes. No test prices were given, so no cost or deadline fit is estimated. Today's allocation does not depend on the test."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_124",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_381"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_381"
+    },
+    "spend_usd": 383.05,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_381"
+    },
+    "spend_usd": 454.85,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.48,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "end card CTA and ad copy",
+    "reference": "00:13 'Build what you need with Lovable' tagline end card, no explicit button or offer; ad copy 'Verify that the required workflow works, then publish it and check the URL.'",
+    "proposed_change": "Add an explicit end-card CTA such as 'Publish your first project from the starter brief'. Rewrite the copy to lead with the publish step and the starter brief, in the way ad_114's copy does.",
+    "reason": "ad_113 produced 648 starter projects in scope_381 but a settled count of 0 verified published projects. The video shows no publish step and the end card has no action prompt, so the path from creating a project to publishing it is not prompted.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_113 current",
+     "ad_113 revised CTA/copy"
+    ],
+    "varied": [
+     "end-card CTA",
+     "ad copy emphasis on the publish step and starter brief"
+    ],
+    "held_fixed": [
+     "video media",
+     "scope_381 audience",
+     "platform and channel",
+     "placement",
+     "language",
+     "measurement window"
+    ],
+    "decision_rule": "Switch spend toward the revised ad_113 only if it reaches a lower cost per verified first published working project than ad_114 ($9.10) and its post_publish_verification_failure_rate is 10% or lower. Otherwise keep ad_114."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_124",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04."
+   },
+   {
+    "source_id": "scope_381",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "scope_382",
+    "detail": "West Coast (New builders who opened the starter project, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1813",
+    "detail": "ad_113 in scope_381: 0 qualifying outcomes on $383.05 spend."
+   },
+   {
+    "source_id": "secondary-report_962",
+    "detail": "ad_113 in scope_381: 48 of 648 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1811",
+    "detail": "ad_114 in scope_381: 50 qualifying outcomes on $454.85 spend."
+   },
+   {
+    "source_id": "secondary-report_963",
+    "detail": "ad_114 in scope_381: 40 of 535 over 3 days."
+   },
+   {
+    "source_id": "delivery_894",
+    "detail": "ad_114 ran on 2026-01-20: $454.85 spent, 28955 impressions, 914 clicks."
+   },
+   {
+    "source_id": "outcome-report_1815",
+    "detail": "ad_113 in scope_382: 10 qualifying outcomes on $191.55 spend."
+   },
+   {
+    "source_id": "secondary-report_964",
+    "detail": "ad_113 in scope_382: 16 of 220 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_83",
+    "detail": "ad_114 in scope_381: max $72. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_1816",
+    "detail": "Dashboard placeholder of 0. The signed qualifying outcome report controls the decision, so this is not used as evidence."
+   }
+  ],
+  "rationale": "We can commit $72 to ad_114 in scope_381. It has 50 confirmed outcomes at $9.10 each and a 7.48% failure rate, within the 10% limit, and the $72 ad limit (ad-limit_83) binds well below the $145 budget. The remaining $73 is left unallocated because no other ad has support. ad_113 in scope_381 has a settled count of 0 outcomes on $383.05 spend, so it gets nothing. Its 10 outcomes in scope_382 cannot be funded because that scope is ineligible. Because the settled count is zero, the account-note condition is met and a follow-up creative test for ad_113 is proposed, with the end-card CTA and copy as the changes. No test prices were given, so no cost or deadline fit is estimated. Today's allocation does not depend on the test."
+ }
+}

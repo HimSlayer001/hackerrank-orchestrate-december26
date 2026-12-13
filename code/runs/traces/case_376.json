@@ -1,0 +1,294 @@
+{
+ "case_id": "case_376",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope_id": "scope_1263",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_205",
+    "element": "example checkout price and currency screen",
+    "reference": "00:12-00:17: 'You've created your first test link' page for 'Consulting Session - 60 Minutes' at $299.00 AUD, plus the A$299 buy-button preview",
+    "proposed_change": "For the follow-up test only, change the price and currency on this screen to USD for the US Eastern audience. Keep the 00:21-00:25 payment-method list, the 'Sign Up' CTA, the ad copy and the destination unchanged.",
+    "reason": "The 00:12-00:17 example checkout, its A$ price and the 00:21-00:25 list (Card, AU BECS Direct Debit, WeChat, Alipay) are shown in Australian dollars to a US Eastern audience. Changing the currency is one isolated edit. The payment-method list is what satisfies the account clearance, so it stays untouched.",
+    "source_id": "ad_205"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_376",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Whole presentation: ad_205 is a 46.3s creator talking-head video with dashboard screen recordings, and ad_204 is a 25.9s purple motion-graphics video built around Lora.app at $15 USD",
+     "CTA: 'Sign Up' on ad_205 versus 'Learn More' on ad_204, reported in the traffic handoff"
+    ],
+    "held_fixed": [
+     "Ad copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.')",
+     "Randomized eligible audience, placement (US Eastern LinkedIn feed, desktop), delivery date (2026-10-09), qualifying cohort, offer and destination"
+    ],
+    "finding": "arm_02 (ad_205, delivery_2212) spent $362.20 for 46 first completed assigned test-mode checkouts, or $7.87 each. arm_01 (ad_204, delivery_2213) spent $362.20 for 34, or $10.65 each. Live-mode misrouting was 0/220 for ad_205 and 0/275 for ad_204, so both pass the <=2% limit. Nothing is pending. Spend was equal, so ad_205 produced 12 more qualifying outcomes. The test changed the whole video and the CTA together, so no single element (video, CTA or any scene) can be credited for the gap; this is a whole-ad result. Viewers received: ad_205 had 6,520 video starts and 3,586 playbacks left at 25.8s, and ad_204 had 5,434 starts and 2,988 left at 24.5s (about 55% each). Against the clearance, which requires a readable example checkout and a visible payment-method list, ad_205 shows both: the test-link and checkout screens at 00:12-00:19 and the Card/AU BECS Direct Debit/WeChat/Alipay list at 00:21-00:25. ad_204 shows an example checkout card at 00:14-00:15 with card-brand logos only, and no payment-method list. ad_205 is therefore both cheaper and the clearer fit, and it keeps the plan."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_ad_205_AUD",
+     "variant_ad_205_USD_example"
+    ],
+    "varied": [
+     "Currency and price on the 00:12-00:17 example-checkout screen: $299.00 AUD changed to a USD price"
+    ],
+    "held_fixed": [
+     "ad_205 video otherwise identical, including the 00:21-00:25 payment-method list",
+     "'Sign Up' CTA",
+     "Ad copy",
+     "US Eastern LinkedIn feed desktop audience and placement",
+     "Offer and test-mode Payment Link destination",
+     "Delivery dates"
+    ],
+    "decision_rule": "Switch to the USD variant only if its cost per first_completed_assigned_test_mode_checkout is lower than the control's on settled test-mode events and its live_mode_misrouting_rate stays <=2%. Otherwise keep ad_205 as is."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_376",
+    "detail": "Completed pilot; the arms differ in whole video and CTA, so no single element is isolated."
+   },
+   {
+    "source_id": "outcome-report_5242",
+    "detail": "ad_205: 46 qualifying outcomes, final attributed."
+   },
+   {
+    "source_id": "outcome-report_5243",
+    "detail": "ad_204: 34 qualifying outcomes, final attributed."
+   },
+   {
+    "source_id": "secondary-report_2242",
+    "detail": "ad_205 misrouting 0/220."
+   },
+   {
+    "source_id": "secondary-report_2243",
+    "detail": "ad_204 misrouting 0/275."
+   },
+   {
+    "source_id": "ad-limit_843",
+    "detail": "ad_205 capped at $140 with the readable-checkout and payment-method-list requirement."
+   },
+   {
+    "source_id": "ad-limit_844",
+    "detail": "ad_204 capped at $140 with the same requirement."
+   },
+   {
+    "source_id": "video-segment_583",
+    "detail": "ad_205 22.5-24.4s, which covers the payment-method list: 5,150 to 4,042 playbacks and 26 CTA clicks."
+   }
+  ],
+  "rationale": "Fund ad_205 in scope_1263 (US Eastern) at $140, which equals both the scope cap and the ad limit. It has the lowest confirmed cost per first completed test checkout ($7.87 vs $10.65 for ad_204), 0/220 misrouting against the 2% limit, and it shows the readable example checkout and the payment-method list (00:21-00:25) that the signed handoff requires; ad_204 shows no payment-method list. ad_204 gets nothing because it costs more and does not show the list, and scope_1264 gets nothing because it is flagged ineligible (ad_178's $4.66 cost there cannot be used). The A/B pilot changed the whole video and the CTA together, so it supports choosing ad_205 as a whole ad but does not credit any single element. The USD-currency follow-up could change the creative later but does not affect today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_376",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 46,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_204",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 34,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_205",
+    "element": "example checkout price and currency screen",
+    "reference": "00:12-00:17: 'You've created your first test link' page for 'Consulting Session - 60 Minutes' at $299.00 AUD, plus the A$299 buy-button preview",
+    "proposed_change": "For the follow-up test only, change the price and currency on this screen to USD for the US Eastern audience. Keep the 00:21-00:25 payment-method list, the 'Sign Up' CTA, the ad copy and the destination unchanged.",
+    "reason": "The 00:12-00:17 example checkout, its A$ price and the 00:21-00:25 list (Card, AU BECS Direct Debit, WeChat, Alipay) are shown in Australian dollars to a US Eastern audience. Changing the currency is one isolated edit. The payment-method list is what satisfies the account clearance, so it stays untouched.",
+    "source_id": "ad_205"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_376",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Whole presentation: ad_205 is a 46.3s creator talking-head video with dashboard screen recordings, and ad_204 is a 25.9s purple motion-graphics video built around Lora.app at $15 USD",
+     "CTA: 'Sign Up' on ad_205 versus 'Learn More' on ad_204, reported in the traffic handoff"
+    ],
+    "held_fixed": [
+     "Ad copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.')",
+     "Randomized eligible audience, placement (US Eastern LinkedIn feed, desktop), delivery date (2026-10-09), qualifying cohort, offer and destination"
+    ],
+    "finding": "arm_02 (ad_205, delivery_2212) spent $362.20 for 46 first completed assigned test-mode checkouts, or $7.87 each. arm_01 (ad_204, delivery_2213) spent $362.20 for 34, or $10.65 each. Live-mode misrouting was 0/220 for ad_205 and 0/275 for ad_204, so both pass the <=2% limit. Nothing is pending. Spend was equal, so ad_205 produced 12 more qualifying outcomes. The test changed the whole video and the CTA together, so no single element (video, CTA or any scene) can be credited for the gap; this is a whole-ad result. Viewers received: ad_205 had 6,520 video starts and 3,586 playbacks left at 25.8s, and ad_204 had 5,434 starts and 2,988 left at 24.5s (about 55% each). Against the clearance, which requires a readable example checkout and a visible payment-method list, ad_205 shows both: the test-link and checkout screens at 00:12-00:19 and the Card/AU BECS Direct Debit/WeChat/Alipay list at 00:21-00:25. ad_204 shows an example checkout card at 00:14-00:15 with card-brand logos only, and no payment-method list. ad_205 is therefore both cheaper and the clearer fit, and it keeps the plan."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_ad_205_AUD",
+     "variant_ad_205_USD_example"
+    ],
+    "varied": [
+     "Currency and price on the 00:12-00:17 example-checkout screen: $299.00 AUD changed to a USD price"
+    ],
+    "held_fixed": [
+     "ad_205 video otherwise identical, including the 00:21-00:25 payment-method list",
+     "'Sign Up' CTA",
+     "Ad copy",
+     "US Eastern LinkedIn feed desktop audience and placement",
+     "Offer and test-mode Payment Link destination",
+     "Delivery dates"
+    ],
+    "decision_rule": "Switch to the USD variant only if its cost per first_completed_assigned_test_mode_checkout is lower than the control's on settled test-mode events and its live_mode_misrouting_rate stays <=2%. Otherwise keep ad_205 as is."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_376",
+    "detail": "Budget $140, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, cutoff 2026-10-23."
+   },
+   {
+    "source_id": "scope_1263",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1264",
+    "detail": "US Pacific (Small merchants trying Payment Links with a test customer, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5242",
+    "detail": "ad_205 in scope_1263: 46 qualifying outcomes on $362.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2242",
+    "detail": "ad_205 in scope_1263: 0 of 220 over 3 days."
+   },
+   {
+    "source_id": "delivery_2212",
+    "detail": "ad_205 ran on 2026-10-09: $362.2 spent, 28350 impressions, 525 clicks."
+   },
+   {
+    "source_id": "outcome-report_5243",
+    "detail": "ad_204 in scope_1263: 34 qualifying outcomes on $362.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2243",
+    "detail": "ad_204 in scope_1263: 0 of 275 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4653",
+    "detail": "ad_178 in scope_1264: 90 qualifying outcomes on $419.7 spend."
+   },
+   {
+    "source_id": "secondary-report_2244",
+    "detail": "ad_178 in scope_1264: 0 of 475 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_843",
+    "detail": "ad_205 in scope_1263: max $140. Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ab-test_376",
+    "detail": "Completed pilot; the arms differ in whole video and CTA, so no single element is isolated."
+   },
+   {
+    "source_id": "ad-limit_844",
+    "detail": "ad_204 capped at $140 with the same requirement."
+   },
+   {
+    "source_id": "video-segment_583",
+    "detail": "ad_205 22.5-24.4s, which covers the payment-method list: 5,150 to 4,042 playbacks and 26 CTA clicks."
+   }
+  ],
+  "rationale": "Fund ad_205 in scope_1263 (US Eastern) at $140, which equals both the scope cap and the ad limit. It has the lowest confirmed cost per first completed test checkout ($7.87 vs $10.65 for ad_204), 0/220 misrouting against the 2% limit, and it shows the readable example checkout and the payment-method list (00:21-00:25) that the signed handoff requires; ad_204 shows no payment-method list. ad_204 gets nothing because it costs more and does not show the list, and scope_1264 gets nothing because it is flagged ineligible (ad_178's $4.66 cost there cannot be used). The A/B pilot changed the whole video and the CTA together, so it supports choosing ad_205 as a whole ad but does not credit any single element. The USD-currency follow-up could change the creative later but does not affect today's allocation."
+ }
+}

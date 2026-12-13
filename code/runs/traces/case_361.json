@@ -1,0 +1,168 @@
+{
+ "case_id": "case_361",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_513",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_1164",
+    "detail": "ad_85 in scope_513: 87 failures of 870 first orders = 10.0%, which meets the <=10% limit (equality passes)."
+   },
+   {
+    "source_id": "outcome-report_2276",
+    "detail": "ad_85 in scope_513: 187 confirmed first paid delivered eligible app orders on $708.62 spend, cost per outcome $3.79."
+   },
+   {
+    "source_id": "outcome-report_2278",
+    "detail": "ad_86 in scope_513: 132 confirmed outcomes on $708.62, cost per outcome $5.37, higher than ad_85."
+   },
+   {
+    "source_id": "secondary-report_1165",
+    "detail": "ad_86 in scope_513 failure rate 88/1100 = 8.0%, meets the limit but is costlier per outcome."
+   }
+  ],
+  "rationale": "The $120 goes to ad_85 in scope_513 (Hyderabad iOS), which has the lowest confirmed cost per outcome there ($3.79 vs $5.37 for ad_86) and a failure rate of exactly 10.0% (87/870), which meets the <=10% limit. The $120 scope cap and the request budget are both fully used by this allocation. scope_514 (Pune) gets nothing because it is flagged ineligible (eligible = 0), even though ad_85 looks cheaper there at $3.50. Peer ads (ad_88, ad_91) are not fundable, and their records measure different outcomes or audiences, so they are not benchmarks. ad_85 passes only at the limit, so if later failure data pushes it above 10%, ad_86 would take the money."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_361",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "spend_usd": 708.62,
+    "qualifying_outcomes": 187,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_513"
+    },
+    "spend_usd": 708.62,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_361",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-21."
+   },
+   {
+    "source_id": "scope_513",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "scope_514",
+    "detail": "Pune (First-time Flipkart customers checking the offer against their postcode, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2276",
+    "detail": "ad_85 in scope_513: 187 qualifying outcomes on $708.62 spend."
+   },
+   {
+    "source_id": "secondary-report_1164",
+    "detail": "ad_85 in scope_513: 87 of 870 over 3 days."
+   },
+   {
+    "source_id": "delivery_1095",
+    "detail": "ad_85 ran on 2026-09-29: $708.62 spent, 141602 impressions, 3061 clicks."
+   },
+   {
+    "source_id": "outcome-report_2278",
+    "detail": "ad_86 in scope_513: 132 qualifying outcomes on $708.62 spend."
+   },
+   {
+    "source_id": "secondary-report_1165",
+    "detail": "ad_86 in scope_513: 88 of 1100 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2280",
+    "detail": "ad_85 in scope_514: 253 qualifying outcomes on $885.72 spend."
+   },
+   {
+    "source_id": "secondary-report_1166",
+    "detail": "ad_85 in scope_514: 90 of 1000 over 3 days."
+   }
+  ],
+  "rationale": "The $120 goes to ad_85 in scope_513 (Hyderabad iOS), which has the lowest confirmed cost per outcome there ($3.79 vs $5.37 for ad_86) and a failure rate of exactly 10.0% (87/870), which meets the <=10% limit. The $120 scope cap and the request budget are both fully used by this allocation. scope_514 (Pune) gets nothing because it is flagged ineligible (eligible = 0), even though ad_85 looks cheaper there at $3.50. Peer ads (ad_88, ad_91) are not fundable, and their records measure different outcomes or audiences, so they are not benchmarks. ad_85 passes only at the limit, so if later failure data pushes it above 10%, ad_86 would take the money."
+ }
+}

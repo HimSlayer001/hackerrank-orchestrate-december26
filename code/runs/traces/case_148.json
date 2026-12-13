@@ -1,0 +1,168 @@
+{
+ "case_id": "case_148",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated": 60.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_722",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_183",
+    "detail": "Latest limit for ad_47 in scope_722 effective 2026-08-19: max $60, approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_181",
+    "detail": "Latest limit for ad_46 in scope_721 effective 2026-08-19: max $0, so no additional spend despite the lower cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_2975",
+    "detail": "ad_47 confirmed 60 unique confirmed guide downloads on $496.85 spend (about $8.28 each)."
+   },
+   {
+    "source_id": "secondary-report_1482",
+    "detail": "ad_47 failed guide delivery rate 22/384 = 5.73%, within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_47 in scope_722 at $60: it has a confirmed primary result (60 downloads, about $8.28 each) and a failed delivery rate of 5.73%, which meets the 8% limit, and the scope is eligible with a $95 cap. The ad-level limit of $60 (ad-limit_183) is the binding cap, so the remaining $60 of the $120 budget is left unallocated. ad_46 in scope_721 is cheaper ($5.52 per download, 5.56% failure) but gets $0 because its latest limit (ad-limit_181, effective 2026-08-19) sets max spend to $0 and says the capacity cannot be transferred. The plan would change only if a new limit raises ad_47's cap or reopens ad_46 in scope_721."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_148",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_721"
+    },
+    "spend_usd": 496.85,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "spend_usd": 496.85,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_148",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-20."
+   },
+   {
+    "source_id": "scope_721",
+    "detail": "Eligible placement in Northeast. Spend cap $80."
+   },
+   {
+    "source_id": "scope_722",
+    "detail": "Eligible placement in West Coast. Spend cap $95."
+   },
+   {
+    "source_id": "outcome-report_2973",
+    "detail": "ad_46 in scope_721: 90 qualifying outcomes on $496.85 spend."
+   },
+   {
+    "source_id": "secondary-report_1481",
+    "detail": "ad_46 in scope_721: 18 of 324 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2975",
+    "detail": "ad_47 in scope_722: 60 qualifying outcomes on $496.85 spend."
+   },
+   {
+    "source_id": "secondary-report_1482",
+    "detail": "ad_47 in scope_722: 22 of 384 over 3 days."
+   },
+   {
+    "source_id": "delivery_1413",
+    "detail": "ad_47 ran on 2025-12-08: $496.85 spent, 32390 impressions, 1045 clicks."
+   },
+   {
+    "source_id": "ad-limit_183",
+    "detail": "ad_47 in scope_722: max $60. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_181",
+    "detail": "Latest limit for ad_46 in scope_721 effective 2026-08-19: max $0, so no additional spend despite the lower cost per outcome."
+   }
+  ],
+  "rationale": "Fund ad_47 in scope_722 at $60: it has a confirmed primary result (60 downloads, about $8.28 each) and a failed delivery rate of 5.73%, which meets the 8% limit, and the scope is eligible with a $95 cap. The ad-level limit of $60 (ad-limit_183) is the binding cap, so the remaining $60 of the $120 budget is left unallocated. ad_46 in scope_721 is cheaper ($5.52 per download, 5.56% failure) but gets $0 because its latest limit (ad-limit_181, effective 2026-08-19) sets max spend to $0 and says the capacity cannot be transferred. The plan would change only if a new limit raises ad_47's cap or reopens ad_46 in scope_721."
+ }
+}

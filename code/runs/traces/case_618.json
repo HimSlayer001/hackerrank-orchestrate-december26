@@ -1,0 +1,286 @@
+{
+ "case_id": "case_618",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_1447",
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_1448",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_42",
+    "element": "workflow demo placement",
+    "reference": "The Quick Share screen demo runs 00:08-00:12, after about 8 seconds of couch conversation. The disclaimer sits at the bottom of the frame from 00:08.",
+    "proposed_change": "For the test variant only, move the unfolded-phone Quick Share demo (photo pop-up and send) to 00:00-00:04. Keep the couch scenes, the 00:13 product card, the copy and the CTA unchanged.",
+    "reason": "The draft question asks whether showing the exact workflow earlier changes qualified orders. In the current cut the workflow appears only in the last third of the video.",
+    "source_id": "ad_42"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_cut",
+     "workflow_first"
+    ],
+    "varied": [
+     "timing of the Quick Share workflow demo (00:08-00:12 vs 00:00-00:04)"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA (Learn More)",
+     "scope_1448 audience, placement, OS and language",
+     "budget per arm",
+     "flight dates",
+     "retained-order and return-window measurement"
+    ],
+    "decision_rule": "Switch the Texas rollout to workflow_first only if its cost per retained eligible Fold8 switcher order is lower than current_cut and its eligible_fold8_return_rate stays at or below 10%. Otherwise keep the current cut."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_614",
+    "detail": "ad_41 in scope_1447 is capped at $95 as of 2026-03-23."
+   },
+   {
+    "source_id": "ad-limit_615",
+    "detail": "ad_42 in scope_1448 is capped at $90 as of 2026-03-23. The $65 allocation is the remaining budget and is within that cap."
+   },
+   {
+    "source_id": "secondary-report_2472",
+    "detail": "ad_45 has a 15.0% return rate (168 of 1120), above the 10% limit, so it is excluded despite its $3.98 cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_5154",
+    "detail": "ad_41 has 308 retained orders on $1,671.74, or $5.43 each. Its return rate is 5.56%."
+   },
+   {
+    "source_id": "outcome-report_5156",
+    "detail": "ad_42 has 210 retained orders on $1,671.74, or $7.96 each. Its return rate is 6.67%."
+   }
+  ],
+  "rationale": "The $160 goes to ad_41 in California ($95, its signed cap) and ad_42 in Texas ($65), which uses the whole budget. ad_41 has the lower cost per retained order ($5.43 vs $7.96) and passes the return limit, so it is funded first and its cap is the binding limit. ad_45 is cheaper at $3.98 but its 15% return rate fails the 10% limit, so it gets nothing. The workflow-first comparison is still awaiting approval, so it does not change today's spend. The pack has no test prices or delivery dates, so I did not check cost or deadline fit. A result showing lower cost per retained order with returns at or below 10% would justify moving Texas spend."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_618",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 308,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 420,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 15.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.96,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "element": "workflow demo placement",
+    "reference": "The Quick Share screen demo runs 00:08-00:12, after about 8 seconds of couch conversation. The disclaimer sits at the bottom of the frame from 00:08.",
+    "proposed_change": "For the test variant only, move the unfolded-phone Quick Share demo (photo pop-up and send) to 00:00-00:04. Keep the couch scenes, the 00:13 product card, the copy and the CTA unchanged.",
+    "reason": "The draft question asks whether showing the exact workflow earlier changes qualified orders. In the current cut the workflow appears only in the last third of the video.",
+    "source_id": "ad_42"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_cut",
+     "workflow_first"
+    ],
+    "varied": [
+     "timing of the Quick Share workflow demo (00:08-00:12 vs 00:00-00:04)"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA (Learn More)",
+     "scope_1448 audience, placement, OS and language",
+     "budget per arm",
+     "flight dates",
+     "retained-order and return-window measurement"
+    ],
+    "decision_rule": "Switch the Texas rollout to workflow_first only if its cost per retained eligible Fold8 switcher order is lower than current_cut and its eligible_fold8_return_rate stays at or below 10%. Otherwise keep the current cut."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_618",
+    "detail": "Budget $160, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, cutoff 2026-03-24."
+   },
+   {
+    "source_id": "scope_1447",
+    "detail": "Eligible placement in California."
+   },
+   {
+    "source_id": "scope_1448",
+    "detail": "Eligible placement in Texas. Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_5154",
+    "detail": "ad_41 in scope_1447: 308 qualifying outcomes on $1671.74 spend."
+   },
+   {
+    "source_id": "secondary-report_2470",
+    "detail": "ad_41 in scope_1447: 28 of 504 over 7 days."
+   },
+   {
+    "source_id": "delivery_2459",
+    "detail": "ad_41 ran on 2026-03-13: $1671.74 spent, 111826 impressions, 2141 clicks."
+   },
+   {
+    "source_id": "outcome-report_5158",
+    "detail": "ad_45 in scope_1447: 420 qualifying outcomes on $1671.74 spend."
+   },
+   {
+    "source_id": "secondary-report_2472",
+    "detail": "ad_45 in scope_1447: 168 of 1120 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5156",
+    "detail": "ad_42 in scope_1448: 210 qualifying outcomes on $1671.74 spend."
+   },
+   {
+    "source_id": "secondary-report_2471",
+    "detail": "ad_42 in scope_1448: 70 of 1050 over 7 days."
+   },
+   {
+    "source_id": "delivery_2460",
+    "detail": "ad_42 ran on 2026-03-13: $1671.74 spent, 144197 impressions, 3011 clicks."
+   },
+   {
+    "source_id": "ad-limit_614",
+    "detail": "ad_41 in scope_1447: max $95. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_615",
+    "detail": "ad_42 in scope_1448: max $90. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "The $160 goes to ad_41 in California ($95, its signed cap) and ad_42 in Texas ($65), which uses the whole budget. ad_41 has the lower cost per retained order ($5.43 vs $7.96) and passes the return limit, so it is funded first and its cap is the binding limit. ad_45 is cheaper at $3.98 but its 15% return rate fails the 10% limit, so it gets nothing. The workflow-first comparison is still awaiting approval, so it does not change today's spend. The pack has no test prices or delivery dates, so I did not check cost or deadline fit. A result showing lower cost per retained order with returns at or below 10% would justify moving Texas spend."
+ }
+}

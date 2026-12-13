@@ -1,0 +1,222 @@
+{
+ "case_id": "case_550",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_145",
+    "scope_id": "scope_131",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_550",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: control (ad_09) has no added opener, treatment (ad_145) opens with \"Check holiday pickup availability for this Apple Watch before you order.\""
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Facebook feed placement in Twin Cities",
+     "Delivery date 2026-12-07",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (Shop Now)",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_09, delivery_529) spent $864.64 for 91 net fulfilled featured Apple units, or $9.50 per unit. Its late gift fulfillment rate was 35/637 = 5.49%, which meets the limit of 6% or less. Arm B (ad_145, delivery_530) spent $864.64 for 154 units, or $5.61 per unit. Its late fulfillment rate was 42/784 = 5.36%, which also meets the limit. Both arms have confirmed primary and secondary results, and nothing is pending. The test isolated the opening line, so the added pickup-availability line is the credited element: it produced 63 more units at the same spend and a slightly lower late rate. The team can apply the edit in Twin Cities, and the plan already funds ad_145. Caveat: this is one delivery day (2026-12-07) with a 3-day late-fulfillment window, and the test covers Apple Watch copy only."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_550",
+    "detail": "Randomized control vs treatment in Twin Cities; only the opening copy line differed."
+   },
+   {
+    "source_id": "outcome-report_1114",
+    "detail": "ad_09 confirmed 91 net fulfilled featured Apple units."
+   },
+   {
+    "source_id": "outcome-report_1116",
+    "detail": "ad_145 confirmed 154 net fulfilled featured Apple units."
+   },
+   {
+    "source_id": "secondary-report_618",
+    "detail": "ad_09 late rate 35/637 = 5.49%, meets the 6% limit."
+   },
+   {
+    "source_id": "secondary-report_619",
+    "detail": "ad_145 late rate 42/784 = 5.36%, meets the 6% limit."
+   }
+  ],
+  "rationale": "Yes, the pickup-availability edit can be applied in Twin Cities. In the randomized test, ad_145 delivered 154 net fulfilled units at $5.61 each versus 91 at $9.50 for the control, with a late rate of 5.36% versus 5.49% (both within the 6% limit). The full $125 goes to ad_145 in scope_131, which is the scope cap and also the request budget. Chicago (scope_132) gets $0 because it is flagged ineligible, even though ad_11 looks cheaper there. The plan would change if later settled reports show returns or late rates moving ad_145 past 6%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_550",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "spend_usd": 864.64,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 91,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 5.49,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "spend_usd": 864.64,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 154,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 5.36,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_550",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: control (ad_09) has no added opener, treatment (ad_145) opens with \"Check holiday pickup availability for this Apple Watch before you order.\""
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Facebook feed placement in Twin Cities",
+     "Delivery date 2026-12-07",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (Shop Now)",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_09, delivery_529) spent $864.64 for 91 net fulfilled featured Apple units, or $9.50 per unit. Its late gift fulfillment rate was 35/637 = 5.49%, which meets the limit of 6% or less. Arm B (ad_145, delivery_530) spent $864.64 for 154 units, or $5.61 per unit. Its late fulfillment rate was 42/784 = 5.36%, which also meets the limit. Both arms have confirmed primary and secondary results, and nothing is pending. The test isolated the opening line, so the added pickup-availability line is the credited element: it produced 63 more units at the same spend and a slightly lower late rate. The team can apply the edit in Twin Cities, and the plan already funds ad_145. Caveat: this is one delivery day (2026-12-07) with a 3-day late-fulfillment window, and the test covers Apple Watch copy only."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_550",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_131",
+    "detail": "Eligible placement in Twin Cities. Spend cap $125."
+   },
+   {
+    "source_id": "scope_132",
+    "detail": "Chicago (Holiday shoppers browsing Apple gifts at Target, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1114",
+    "detail": "ad_09 in scope_131: 91 qualifying outcomes on $864.64 spend."
+   },
+   {
+    "source_id": "secondary-report_618",
+    "detail": "ad_09 in scope_131: 35 of 637 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1116",
+    "detail": "ad_145 in scope_131: 154 qualifying outcomes on $864.64 spend."
+   },
+   {
+    "source_id": "secondary-report_619",
+    "detail": "ad_145 in scope_131: 42 of 784 over 3 days."
+   },
+   {
+    "source_id": "delivery_530",
+    "detail": "ad_145 ran on 2026-12-07: $864.64 spent, 57641 impressions, 2013 clicks."
+   },
+   {
+    "source_id": "outcome-report_1118",
+    "detail": "ad_11 in scope_132: 189 qualifying outcomes on $735 spend."
+   },
+   {
+    "source_id": "secondary-report_620",
+    "detail": "ad_11 in scope_132: 39 of 806 over 3 days."
+   },
+   {
+    "source_id": "ab-test_550",
+    "detail": "Randomized control vs treatment in Twin Cities; only the opening copy line differed."
+   }
+  ],
+  "rationale": "Yes, the pickup-availability edit can be applied in Twin Cities. In the randomized test, ad_145 delivered 154 net fulfilled units at $5.61 each versus 91 at $9.50 for the control, with a late rate of 5.36% versus 5.49% (both within the 6% limit). The full $125 goes to ad_145 in scope_131, which is the scope cap and also the request budget. Chicago (scope_132) gets $0 because it is flagged ineligible, even though ad_11 looks cheaper there. The plan would change if later settled reports show returns or late rates moving ad_145 past 6%."
+ }
+}

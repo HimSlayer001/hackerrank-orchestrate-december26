@@ -1,0 +1,286 @@
+{
+ "case_id": "case_533",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1443"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated": 10.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_1442",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_1443",
+    "allocation_usd": 90
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "workflow demonstration timing",
+    "reference": "Timeline 00:00-00:12 is a skit with a phone held in the background and no on-screen workflow. The only product line is at 00:13: 'The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging'. The ad has no explicit purchase CTA.",
+    "proposed_change": "For the test arm only, move a close-up of the group-chat or file-share flow on the unfolded Fold8 to 00:02-00:05. Add on-screen text such as 'Keep your group chats when you switch'. Keep the skit, the legal disclaimer and the 00:13 end card unchanged.",
+    "reason": "The question asks whether showing the exact workflow earlier changes qualified orders. In ad_41 the product is visible from 00:02, but the chat-continuity benefit is only named at 00:13. This is a hypothesis to test, not a proven fix.",
+    "source_id": "ad_41"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_ad_41",
+     "ad_41_workflow_early"
+    ],
+    "varied": [
+     "timing of the on-screen group-chat workflow demonstration (current ~00:13 vs 00:02-00:05)"
+    ],
+    "held_fixed": [
+     "scope_1442 audience, placement, device, OS and language",
+     "ad copy and 'Learn More' CTA",
+     "skit footage, legal disclaimer and end card",
+     "budget per arm",
+     "flight dates",
+     "success event (retained eligible Fold8 switcher order) and return-rate window"
+    ],
+    "decision_rule": "Switch scope_1442 spend to the early-workflow arm only if it has a lower confirmed cost per retained eligible Fold8 switcher order than the current ad_41 ($4.63 pooled) and its eligible_fold8_return_rate is at or below 10%. Otherwise keep the current ad_41."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_606",
+    "detail": "Caps ad_41 in scope_1442 at $60, effective 2026-03-23."
+   },
+   {
+    "source_id": "ad-limit_607",
+    "detail": "Caps ad_42 in scope_1443 at $90, effective 2026-03-23 (below the scope max of $135)."
+   },
+   {
+    "source_id": "secondary-report_2464",
+    "detail": "ad_45 return rate is 105/700 = 15.0%, which fails the 10% limit even though its cost per outcome of $3.40 is the lowest."
+   },
+   {
+    "source_id": "outcome-report_5138",
+    "detail": "ad_41 has 242 confirmed retained orders on $1,121.01 spend, i.e. $4.63 per outcome, with return rate 20/360 = 5.56%."
+   },
+   {
+    "source_id": "outcome-report_5140",
+    "detail": "ad_42 has 165 confirmed retained orders on $1,121.01 spend, i.e. $6.79 per outcome, with return rate 39/585 = 6.67%."
+   }
+  ],
+  "rationale": "Fund ad_41 in scope_1442 at $60 and ad_42 in scope_1443 at $90, which are the latest signed ad limits and total $150 of the $160. The remaining $10 stays unallocated because no further spend is supported by the caps. ad_45 has the lowest cost per outcome in scope_1442 ($3.40) but its 15.0% return rate fails the 10% limit, so ad_41 ($4.63, 5.56% return rate) is the funded ad there. The proposed workflow-timing comparison is awaiting approval and does not change today's allocation. It does address the draft question, so it is worth running on ad_41 if approved. No test prices were supplied, so no cost or deadline fit is estimated."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_533",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1443"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 242,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 330,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 15.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1443"
+    },
+    "spend_usd": 1121.01,
+    "qualifying_outcomes": 165,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "workflow demonstration timing",
+    "reference": "Timeline 00:00-00:12 is a skit with a phone held in the background and no on-screen workflow. The only product line is at 00:13: 'The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging'. The ad has no explicit purchase CTA.",
+    "proposed_change": "For the test arm only, move a close-up of the group-chat or file-share flow on the unfolded Fold8 to 00:02-00:05. Add on-screen text such as 'Keep your group chats when you switch'. Keep the skit, the legal disclaimer and the 00:13 end card unchanged.",
+    "reason": "The question asks whether showing the exact workflow earlier changes qualified orders. In ad_41 the product is visible from 00:02, but the chat-continuity benefit is only named at 00:13. This is a hypothesis to test, not a proven fix.",
+    "source_id": "ad_41"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_ad_41",
+     "ad_41_workflow_early"
+    ],
+    "varied": [
+     "timing of the on-screen group-chat workflow demonstration (current ~00:13 vs 00:02-00:05)"
+    ],
+    "held_fixed": [
+     "scope_1442 audience, placement, device, OS and language",
+     "ad copy and 'Learn More' CTA",
+     "skit footage, legal disclaimer and end card",
+     "budget per arm",
+     "flight dates",
+     "success event (retained eligible Fold8 switcher order) and return-rate window"
+    ],
+    "decision_rule": "Switch scope_1442 spend to the early-workflow arm only if it has a lower confirmed cost per retained eligible Fold8 switcher order than the current ad_41 ($4.63 pooled) and its eligible_fold8_return_rate is at or below 10%. Otherwise keep the current ad_41."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_533",
+    "detail": "Budget $160, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, cutoff 2026-03-24."
+   },
+   {
+    "source_id": "scope_1442",
+    "detail": "Eligible placement in California."
+   },
+   {
+    "source_id": "scope_1443",
+    "detail": "Eligible placement in Texas. Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_5138",
+    "detail": "ad_41 in scope_1442: 242 qualifying outcomes on $1121.01 spend."
+   },
+   {
+    "source_id": "secondary-report_2462",
+    "detail": "ad_41 in scope_1442: 20 of 360 over 7 days."
+   },
+   {
+    "source_id": "delivery_2451",
+    "detail": "ad_41 ran on 2026-03-13: $1121.01 spent, 68633 impressions, 1185 clicks."
+   },
+   {
+    "source_id": "outcome-report_5142",
+    "detail": "ad_45 in scope_1442: 330 qualifying outcomes on $1121.01 spend."
+   },
+   {
+    "source_id": "secondary-report_2464",
+    "detail": "ad_45 in scope_1442: 105 of 700 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5140",
+    "detail": "ad_42 in scope_1443: 165 qualifying outcomes on $1121.01 spend."
+   },
+   {
+    "source_id": "secondary-report_2463",
+    "detail": "ad_42 in scope_1443: 39 of 585 over 7 days."
+   },
+   {
+    "source_id": "delivery_2452",
+    "detail": "ad_42 ran on 2026-03-13: $1121.01 spent, 77714 impressions, 1950 clicks."
+   },
+   {
+    "source_id": "ad-limit_606",
+    "detail": "ad_41 in scope_1442: max $60. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_607",
+    "detail": "ad_42 in scope_1443: max $90. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "Fund ad_41 in scope_1442 at $60 and ad_42 in scope_1443 at $90, which are the latest signed ad limits and total $150 of the $160. The remaining $10 stays unallocated because no further spend is supported by the caps. ad_45 has the lowest cost per outcome in scope_1442 ($3.40) but its 15.0% return rate fails the 10% limit, so ad_41 ($4.63, 5.56% return rate) is the funded ad there. The proposed workflow-timing comparison is awaiting approval and does not change today's allocation. It does address the draft question, so it is worth running on ad_41 if approved. No test prices were supplied, so no cost or deadline fit is estimated."
+ }
+}

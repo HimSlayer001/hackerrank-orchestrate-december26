@@ -1,0 +1,184 @@
+{
+ "case_id": "case_517",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_1328",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2304",
+    "detail": "Reference extract is in ineligible scope_1327. It has only funnel reports (landing_engaged_session 324 and landing_page_session 12,258, partial final day, window 2026-04-09 to 04-15). It has no retained_eligible_stack_case_order outcome and no return-rate report, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4833",
+    "detail": "ad_33 in scope_1328: 180 retained eligible orders on $658.62 spend, $3.66 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2320",
+    "detail": "ad_33 in scope_1328: return rate 18/297 = 6.06%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4835",
+    "detail": "ad_34 in scope_1328: 144 retained eligible orders on $658.62 spend, $4.57 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2321",
+    "detail": "ad_34 in scope_1328: return rate 27/396 = 6.82%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4837",
+    "detail": "ad_34 in scope_1329: $2.87 per outcome looks stronger, but that scope is ineligible and the delivery was on 2026-04-08, a different period."
+   }
+  ],
+  "rationale": "The whole $150 goes to ad_33 in scope_1328, the only eligible scope. ad_33 has the lowest confirmed cost per retained eligible order ($3.66 vs $4.57 for ad_34) and a 6.06% return rate against the 10% limit. The $150 scope cap and the $150 request budget both bind, and no ad limits were published. delivery_2304 is not a usable benchmark: it sits in ineligible scope_1327, carries only funnel session reports from a partial export, and has no retained-order outcome or return-rate result. The stronger-looking $2.87 past result (ad_34, scope_1329) is also in an ineligible scope and a different April period, so it gets no money and is not comparable. scope_1327 and scope_1329 get $0 because both are flagged ineligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_517",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "spend_usd": 658.62,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "spend_usd": 658.62,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_517",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-17."
+   },
+   {
+    "source_id": "scope_1327",
+    "detail": "Mumbai (Compatible iPhone owners checking delivery by PIN code, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1328",
+    "detail": "Eligible placement in Mumbai. Spend cap $150."
+   },
+   {
+    "source_id": "scope_1329",
+    "detail": "Delhi NCR (Compatible iPhone owners checking delivery by PIN code, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4833",
+    "detail": "ad_33 in scope_1328: 180 qualifying outcomes on $658.62 spend."
+   },
+   {
+    "source_id": "secondary-report_2320",
+    "detail": "ad_33 in scope_1328: 18 of 297 over 7 days."
+   },
+   {
+    "source_id": "delivery_2301",
+    "detail": "ad_33 ran on 2026-05-06: $658.62 spent, 137574 impressions, 2088 clicks."
+   },
+   {
+    "source_id": "outcome-report_4835",
+    "detail": "ad_34 in scope_1328: 144 qualifying outcomes on $658.62 spend."
+   },
+   {
+    "source_id": "secondary-report_2321",
+    "detail": "ad_34 in scope_1328: 27 of 396 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4837",
+    "detail": "ad_34 in scope_1329: 270 qualifying outcomes on $775.71 spend."
+   },
+   {
+    "source_id": "secondary-report_2322",
+    "detail": "ad_34 in scope_1329: 72 of 963 over 7 days."
+   },
+   {
+    "source_id": "delivery_2304",
+    "detail": "Reference extract is in ineligible scope_1327. It has only funnel reports (landing_engaged_session 324 and landing_page_session 12,258, partial final day, window 2026-04-09 to 04-15). It has no retained_eligible_stack_case_order outcome and no return-rate report, so it cannot serve as a benchmark."
+   }
+  ],
+  "rationale": "The whole $150 goes to ad_33 in scope_1328, the only eligible scope. ad_33 has the lowest confirmed cost per retained eligible order ($3.66 vs $4.57 for ad_34) and a 6.06% return rate against the 10% limit. The $150 scope cap and the $150 request budget both bind, and no ad limits were published. delivery_2304 is not a usable benchmark: it sits in ineligible scope_1327, carries only funnel session reports from a partial export, and has no retained-order outcome or return-rate result. The stronger-looking $2.87 past result (ad_34, scope_1329) is also in an ineligible scope and a different April period, so it gets no money and is not comparable. scope_1327 and scope_1329 get $0 because both are flagged ineligible."
+ }
+}

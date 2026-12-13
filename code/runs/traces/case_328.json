@@ -1,0 +1,282 @@
+{
+ "case_id": "case_328",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_1409",
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope_id": "scope_1410",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_118",
+    "element": "first shot / video opening",
+    "reference": "00:00-00:05 opens on a selfie walk with no product visible; product_first_shown is 00:48 and the earbud is only adjusted at 00:29-00:31",
+    "proposed_change": "For the test variant, open on a close-up of a Soundgear Clip being clipped onto the ear, showing the fit. Keep the same everyday walk/workout use case and the same copy and CTA as the control.",
+    "reason": "The draft question asks whether the first shot can show the ear fit. In ad_118 the product does not appear until 00:48, so the ear fit is not shown at the start. The test would isolate this one change.",
+    "source_id": "ad_118"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Ear-fit first shot",
+     "Current opening"
+    ],
+    "varied": [
+     "first shot shows the clip on the ear (ear fit) versus the existing opening"
+    ],
+    "held_fixed": [
+     "use case (everyday walk/workout)",
+     "ad copy",
+     "CTA (Shop now)",
+     "scope and audience",
+     "language (en-US)",
+     "budget split"
+    ],
+    "decision_rule": "Switch the plan toward the ear-fit arm only if it has a lower cost per retained eligible Soundgear Clips order than the current opening AND its eligible_soundgear_clips_return_rate is at or below 10%. Otherwise keep the current plan."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_117",
+    "detail": "Product first shown at 00:07 and the ear touched at 00:10. This is the closest existing example of early product and ear visibility, but it differs from ad_118 in many ways, so it cannot isolate the first-shot element."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "Product first shown at 00:48, so the ear fit is not visible in the opening."
+   }
+  ],
+  "rationale": "Fund ad_117 in scope_1409 at $90 (cost per retained order $3.80, return rate 6.45% against the 10% limit), which is its latest ad limit. The remaining $60 goes to ad_118 in scope_1410 ($5.57 per retained order, return rate 6.67%), within the $85 ad limit and the $130 scope cap. ad_121 is cheaper at $2.78 per order but gets nothing because its return rate is 14.94%, above the 10% limit. The proposed ear-fit test is still awaiting approval and has no results, so it should not change today's spend. The pack gives no test prices, so I did not estimate cost or budget fit. The peer Anker ads are not comparable (different brand, outcome and window) and were not used as benchmarks."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_328",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_121",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 14.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 135,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_118",
+    "element": "first shot / video opening",
+    "reference": "00:00-00:05 opens on a selfie walk with no product visible; product_first_shown is 00:48 and the earbud is only adjusted at 00:29-00:31",
+    "proposed_change": "For the test variant, open on a close-up of a Soundgear Clip being clipped onto the ear, showing the fit. Keep the same everyday walk/workout use case and the same copy and CTA as the control.",
+    "reason": "The draft question asks whether the first shot can show the ear fit. In ad_118 the product does not appear until 00:48, so the ear fit is not shown at the start. The test would isolate this one change.",
+    "source_id": "ad_118"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Ear-fit first shot",
+     "Current opening"
+    ],
+    "varied": [
+     "first shot shows the clip on the ear (ear fit) versus the existing opening"
+    ],
+    "held_fixed": [
+     "use case (everyday walk/workout)",
+     "ad copy",
+     "CTA (Shop now)",
+     "scope and audience",
+     "language (en-US)",
+     "budget split"
+    ],
+    "decision_rule": "Switch the plan toward the ear-fit arm only if it has a lower cost per retained eligible Soundgear Clips order than the current opening AND its eligible_soundgear_clips_return_rate is at or below 10%. Otherwise keep the current plan."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_328",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-14."
+   },
+   {
+    "source_id": "scope_1409",
+    "detail": "Eligible placement in California."
+   },
+   {
+    "source_id": "scope_1410",
+    "detail": "Eligible placement in Florida. Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_5062",
+    "detail": "ad_117 in scope_1409: 198 qualifying outcomes on $751.77 spend."
+   },
+   {
+    "source_id": "secondary-report_2424",
+    "detail": "ad_117 in scope_1409: 18 of 279 over 7 days."
+   },
+   {
+    "source_id": "delivery_2413",
+    "detail": "ad_117 ran on 2026-07-03: $751.77 spent, 57157 impressions, 1630 clicks."
+   },
+   {
+    "source_id": "outcome-report_5066",
+    "detail": "ad_121 in scope_1409: 270 qualifying outcomes on $751.77 spend."
+   },
+   {
+    "source_id": "secondary-report_2426",
+    "detail": "ad_121 in scope_1409: 91 of 609 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5064",
+    "detail": "ad_118 in scope_1410: 135 qualifying outcomes on $751.77 spend."
+   },
+   {
+    "source_id": "secondary-report_2425",
+    "detail": "ad_118 in scope_1410: 27 of 405 over 7 days."
+   },
+   {
+    "source_id": "delivery_2414",
+    "detail": "ad_118 ran on 2026-07-03: $751.77 spent, 44472 impressions, 2154 clicks."
+   },
+   {
+    "source_id": "ad-limit_542",
+    "detail": "ad_117 in scope_1409: max $90. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_543",
+    "detail": "ad_118 in scope_1410: max $85. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Product first shown at 00:07 and the ear touched at 00:10. This is the closest existing example of early product and ear visibility, but it differs from ad_118 in many ways, so it cannot isolate the first-shot element."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "Product first shown at 00:48, so the ear fit is not visible in the opening."
+   }
+  ],
+  "rationale": "Fund ad_117 in scope_1409 at $90 (cost per retained order $3.80, return rate 6.45% against the 10% limit), which is its latest ad limit. The remaining $60 goes to ad_118 in scope_1410 ($5.57 per retained order, return rate 6.67%), within the $85 ad limit and the $130 scope cap. ad_121 is cheaper at $2.78 per order but gets nothing because its return rate is 14.94%, above the 10% limit. The proposed ear-fit test is still awaiting approval and has no results, so it should not change today's spend. The pack gives no test prices, so I did not estimate cost or budget fit. The peer Anker ads are not comparable (different brand, outcome and window) and were not used as benchmarks."
+ }
+}

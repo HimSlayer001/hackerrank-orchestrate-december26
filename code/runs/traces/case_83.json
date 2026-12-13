@@ -1,0 +1,172 @@
+{
+ "case_id": "case_83",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 78.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_356",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1724",
+    "detail": "ad_75 attended-test-drive count in scope_356 is null and still pending (settles 2026-04-27, qualification review open), so the cohort has no settled count of zero."
+   },
+   {
+    "source_id": "outcome-report_1728",
+    "detail": "The dashboard display count of 0 is a placeholder; the signed qualifying outcome report controls the decision, so it does not trigger the follow-up test."
+   },
+   {
+    "source_id": "ad-limit_76",
+    "detail": "Latest ad limit for ad_76 in scope_356 is $77, effective 2026-04-21. This caps the allocation."
+   }
+  ],
+  "rationale": "Commit $77 to ad_76 in scope_356. It has 66 confirmed attended eligible test drives at $11.59 each, and its no-show rate of 15.93% is within the 18% limit. The $77 ad limit binds, so the remaining $78 stays unallocated. ad_75 in scope_356 is pending until 2026-04-27 and has no confirmed primary result. Scope_357 is ineligible, so its confirmed ad_75 result (12 outcomes at $26.83) gets no money. The account note allows a follow-up creative test for ad_75 only if the settled count is zero. The cohort is unsettled and the dashboard 0 is only a placeholder, so no test is proposed now and the creative stays as is. Revisit after the 2026-04-27 settlement: if ad_75's settled count is zero, propose the test then."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_83",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "spend_usd": 643.86,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "spend_usd": 764.64,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.93,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_83",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-22."
+   },
+   {
+    "source_id": "scope_356",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "scope_357",
+    "detail": "West Midlands (Local tradespeople browsing electric vans for their next lease, instagram_stories) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1724",
+    "detail": "ad_75 in scope_356: outcome count pending until 2026-04-27."
+   },
+   {
+    "source_id": "secondary-report_924",
+    "detail": "ad_75 in scope_356: 19 of 122 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1723",
+    "detail": "ad_76 in scope_356: 66 qualifying outcomes on $764.64 spend."
+   },
+   {
+    "source_id": "secondary-report_925",
+    "detail": "ad_76 in scope_356: 72 of 452 over 3 days."
+   },
+   {
+    "source_id": "delivery_856",
+    "detail": "ad_76 ran on 2026-04-09: $764.64 spent, 55160 impressions, 1860 clicks."
+   },
+   {
+    "source_id": "outcome-report_1727",
+    "detail": "ad_75 in scope_357: 12 qualifying outcomes on $321.96 spend."
+   },
+   {
+    "source_id": "secondary-report_926",
+    "detail": "ad_75 in scope_357: 20 of 125 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_76",
+    "detail": "ad_76 in scope_356: max $77. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_1728",
+    "detail": "The dashboard display count of 0 is a placeholder; the signed qualifying outcome report controls the decision, so it does not trigger the follow-up test."
+   }
+  ],
+  "rationale": "Commit $77 to ad_76 in scope_356. It has 66 confirmed attended eligible test drives at $11.59 each, and its no-show rate of 15.93% is within the 18% limit. The $77 ad limit binds, so the remaining $78 stays unallocated. ad_75 in scope_356 is pending until 2026-04-27 and has no confirmed primary result. Scope_357 is ineligible, so its confirmed ad_75 result (12 outcomes at $26.83) gets no money. The account note allows a follow-up creative test for ad_75 only if the settled count is zero. The cohort is unsettled and the dashboard 0 is only a placeholder, so no test is proposed now and the creative stays as is. Revisit after the 2026-04-27 settlement: if ad_75's settled count is zero, propose the test then."
+ }
+}

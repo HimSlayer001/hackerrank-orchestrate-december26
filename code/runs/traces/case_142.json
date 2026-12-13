@@ -1,0 +1,196 @@
+{
+ "case_id": "case_142",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_1136",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2039",
+    "detail": "The reference extract (scope_1135, ad_127, $1,476.60 spend) has only an outbound_click funnel report (outcome-report_4285, 3,345 clicks). It has no retained-order outcome and no substitution-rate report, so it gives no cost per retained order and no check against the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4285",
+    "detail": "Outbound clicks are a funnel event, not the qualifying outcome retained_order_with_featured_creme_bar."
+   },
+   {
+    "source_id": "scope_1135",
+    "detail": "This scope has eligible = 0 and no spend cap, so it cannot be funded."
+   },
+   {
+    "source_id": "outcome-report_4279",
+    "detail": "ad_127 in scope_1136: 330 retained orders on $1,563.30 spend, or $4.74 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2095",
+    "detail": "ad_127 in scope_1136: substitution rate 45/555 = 8.11%, which meets the <=10% limit."
+   },
+   {
+    "source_id": "outcome-report_4281",
+    "detail": "ad_128 in scope_1136: 270 retained orders on $1,563.30 spend, or $5.79 per outcome. It is more expensive than ad_127 in the same scope."
+   },
+   {
+    "source_id": "secondary-report_2096",
+    "detail": "ad_128 in scope_1136: substitution rate 75/960 = 7.81%, which meets the limit."
+   },
+   {
+    "source_id": "outcome-report_4283",
+    "detail": "ad_128 in scope_1137 shows $3.84 per outcome, the strongest number in the pack. The scope is ineligible, so it is not a usable benchmark or a funding option."
+   }
+  ],
+  "rationale": "The full $160 goes to ad_127 in scope_1136, the only eligible scope. ad_127 has the lowest confirmed cost per retained featured-Creme-Bar order there ($4.74 vs $5.79 for ad_128), and its 8.11% substitution rate meets the 10% limit. The $160 scope cap is the binding limit; no ad-level limits were published, and the request budget is not binding. scope_1135 and scope_1137 get nothing because both have eligible = 0. The delivery_2039 reference extract is not a usable benchmark: it is in ineligible scope_1135, and it reports only outbound clicks, which are a funnel event, with no retained-order outcome and no substitution result. The apparently stronger $3.84 result for ad_128 comes from ineligible scope_1137 (Midwest, Android, delivered 2026-03-31), so it is not comparable to the eligible Northeast iOS scope and is not used. Proper retained-order and substitution reports for an eligible scope would be needed to change this plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_142",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "spend_usd": 1563.3,
+    "qualifying_outcomes": 330,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "spend_usd": 1563.3,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_142",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-09."
+   },
+   {
+    "source_id": "scope_1135",
+    "detail": "Northeast (Chocolate shoppers comparing Salted Caramel and Affogato, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1136",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "scope_1137",
+    "detail": "Midwest (Chocolate shoppers comparing Salted Caramel and Affogato, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4279",
+    "detail": "ad_127 in scope_1136: 330 qualifying outcomes on $1563.3 spend."
+   },
+   {
+    "source_id": "secondary-report_2095",
+    "detail": "ad_127 in scope_1136: 45 of 555 over 3 days."
+   },
+   {
+    "source_id": "delivery_2036",
+    "detail": "ad_127 ran on 2026-04-28: $1563.3 spent, 117615 impressions, 2385 clicks."
+   },
+   {
+    "source_id": "outcome-report_4281",
+    "detail": "ad_128 in scope_1136: 270 qualifying outcomes on $1563.3 spend."
+   },
+   {
+    "source_id": "secondary-report_2096",
+    "detail": "ad_128 in scope_1136: 75 of 960 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4283",
+    "detail": "ad_128 in scope_1137: 480 qualifying outcomes on $1841.25 spend."
+   },
+   {
+    "source_id": "secondary-report_2097",
+    "detail": "ad_128 in scope_1137: 105 of 1365 over 3 days."
+   },
+   {
+    "source_id": "delivery_2039",
+    "detail": "The reference extract (scope_1135, ad_127, $1,476.60 spend) has only an outbound_click funnel report (outcome-report_4285, 3,345 clicks). It has no retained-order outcome and no substitution-rate report, so it gives no cost per retained order and no check against the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4285",
+    "detail": "Outbound clicks are a funnel event, not the qualifying outcome retained_order_with_featured_creme_bar."
+   }
+  ],
+  "rationale": "The full $160 goes to ad_127 in scope_1136, the only eligible scope. ad_127 has the lowest confirmed cost per retained featured-Creme-Bar order there ($4.74 vs $5.79 for ad_128), and its 8.11% substitution rate meets the 10% limit. The $160 scope cap is the binding limit; no ad-level limits were published, and the request budget is not binding. scope_1135 and scope_1137 get nothing because both have eligible = 0. The delivery_2039 reference extract is not a usable benchmark: it is in ineligible scope_1135, and it reports only outbound clicks, which are a funnel event, with no retained-order outcome and no substitution result. The apparently stronger $3.84 result for ad_128 comes from ineligible scope_1137 (Midwest, Android, delivered 2026-03-31), so it is not comparable to the eligible Northeast iOS scope and is not used. Proper retained-order and substitution reports for an eligible scope would be needed to change this plan."
+ }
+}

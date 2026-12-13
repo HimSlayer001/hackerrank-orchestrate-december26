@@ -1,0 +1,160 @@
+{
+ "case_id": "case_189",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_415",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_2516",
+    "detail": "ad_139 in Northeast: 50 of 60 audited first workflow starts were in the correct practice organization (83.33%). This meets the 82% minimum, and the report is published and settled."
+   },
+   {
+    "source_id": "outcome-report_1934",
+    "detail": "ad_139 has 84 confirmed first verified workflows in a signed review that replaced the cumulative snapshot, so cost per outcome is $6.66."
+   },
+   {
+    "source_id": "secondary-report_2517",
+    "detail": "ad_140's practice-org audit is pending until 2026-11-18 (numerator null, denominator 98), so it cannot be funded yet."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_139 in the Northeast scope (scope_415). It has 84 confirmed verified workflows at $6.66 each, and its audit shows 50 of 60 starts (83.33%) in the correct practice organization, which clears the 82% minimum. The $130 equals both the scope cap and the request budget, and no ad-level limits were published. ad_140 is cheaper at $5.18 per outcome, but its audit is pending until 2026-11-18, after the 2026-11-16 decision deadline, so it is deferred and gets nothing. Revisit it once the audit settles, since it could beat ad_139 if it reaches 82%. scope_416 (Warsaw) is ineligible (eligible = 0) and ad_139's audit there is unavailable, so it gets nothing."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_189",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "spend_usd": 559.38,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "value": 83.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 82.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "spend_usd": 559.38,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": ">=",
+     "limit": 82.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_189",
+    "detail": "Budget $130, objective cost_per_outcome, correct_practice_org_share_of_workflow_starts >= 82%, cutoff 2026-11-13."
+   },
+   {
+    "source_id": "scope_415",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_416",
+    "detail": "Warsaw (Maintainers trying the assigned workflow in a practice organization, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1934",
+    "detail": "ad_139 in scope_415: 84 qualifying outcomes on $559.38 spend."
+   },
+   {
+    "source_id": "secondary-report_2516",
+    "detail": "ad_139 in scope_415: 50 of 60 over 7 days."
+   },
+   {
+    "source_id": "delivery_946",
+    "detail": "ad_139 ran on 2026-10-30: $559.38 spent, 68719 impressions, 2056 clicks."
+   },
+   {
+    "source_id": "outcome-report_1933",
+    "detail": "ad_140 in scope_415: 108 qualifying outcomes on $559.38 spend."
+   },
+   {
+    "source_id": "secondary-report_2517",
+    "detail": "ad_140 in scope_415: pending, expected 2026-11-18."
+   },
+   {
+    "source_id": "outcome-report_1936",
+    "detail": "ad_139 in scope_416: 174 qualifying outcomes on $559.38 spend."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_139 in the Northeast scope (scope_415). It has 84 confirmed verified workflows at $6.66 each, and its audit shows 50 of 60 starts (83.33%) in the correct practice organization, which clears the 82% minimum. The $130 equals both the scope cap and the request budget, and no ad-level limits were published. ad_140 is cheaper at $5.18 per outcome, but its audit is pending until 2026-11-18, after the 2026-11-16 decision deadline, so it is deferred and gets nothing. Revisit it once the audit settles, since it could beat ad_139 if it reaches 82%. scope_416 (Warsaw) is ineligible (eligible = 0) and ad_139's audit there is unavailable, so it gets nothing."
+ }
+}

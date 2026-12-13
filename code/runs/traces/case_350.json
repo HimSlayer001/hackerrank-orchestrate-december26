@@ -1,0 +1,184 @@
+{
+ "case_id": "case_350",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_1249",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2195",
+    "detail": "Reference extract is ad_81 in ineligible scope_1248 and carries only outbound-click funnel data (outcome-report_4612). It has no fulfilled-order count and no substitution rate, so it gives no cost per outcome and is not a usable benchmark."
+   },
+   {
+    "source_id": "outcome-report_4606",
+    "detail": "ad_81 in scope_1249: 273 fulfilled eligible first grocery orders on $960.57 spend, a cost per outcome of $3.52."
+   },
+   {
+    "source_id": "secondary-report_2227",
+    "detail": "ad_81 substitution rate is 26/416 = 6.25%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4608",
+    "detail": "ad_82 in scope_1249: 221 fulfilled orders on $960.57 spend, a cost per outcome of $4.35."
+   },
+   {
+    "source_id": "secondary-report_2228",
+    "detail": "ad_82 substitution rate in scope_1249 is 65/819 = 7.94%, within the limit but at a higher cost per outcome than ad_81."
+   },
+   {
+    "source_id": "outcome-report_4610",
+    "detail": "ad_82 in scope_1250 shows $2.81 per outcome, but that scope has eligible = 0, so it cannot be funded or used as a benchmark."
+   }
+  ],
+  "rationale": "The full $160 goes to ad_81 in scope_1249, the only eligible scope. There ad_81 has the lowest confirmed cost per fulfilled first order ($3.52 against $4.35 for ad_82) and a 6.25% substitution rate, inside the 10% limit; the $160 scope cap binds and equals the request budget. The reference extract delivery_2195 is not a usable benchmark: it is in ineligible scope_1248, reports only outbound clicks (a funnel event) and has no orders or substitution data. The stronger-looking $2.81 for ad_82 in scope_1250 is also unusable, because that scope is ineligible and its delivery dates from May 27. Scopes 1248 and 1250 get nothing because they are ineligible, and ad_82 in scope_1249 is left unfunded because it is costlier; the plan would change only if eligible scopes with confirmed order and substitution data appear."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_350",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "spend_usd": 960.57,
+    "qualifying_outcomes": 273,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "spend_usd": 960.57,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_350",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-05."
+   },
+   {
+    "source_id": "scope_1248",
+    "detail": "Atlanta (First-time shoppers pricing their weekly grocery basket, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1249",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "scope_1250",
+    "detail": "Chicago (First-time shoppers pricing their weekly grocery basket, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4606",
+    "detail": "ad_81 in scope_1249: 273 qualifying outcomes on $960.57 spend."
+   },
+   {
+    "source_id": "secondary-report_2227",
+    "detail": "ad_81 in scope_1249: 26 of 416 over 3 days."
+   },
+   {
+    "source_id": "delivery_2192",
+    "detail": "ad_81 ran on 2026-06-24: $960.57 spent, 88153 impressions, 2093 clicks."
+   },
+   {
+    "source_id": "outcome-report_4608",
+    "detail": "ad_82 in scope_1249: 221 qualifying outcomes on $960.57 spend."
+   },
+   {
+    "source_id": "secondary-report_2228",
+    "detail": "ad_82 in scope_1249: 65 of 819 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4610",
+    "detail": "ad_82 in scope_1250: 403 qualifying outcomes on $1131.26 spend."
+   },
+   {
+    "source_id": "secondary-report_2229",
+    "detail": "ad_82 in scope_1250: 117 of 1547 over 3 days."
+   },
+   {
+    "source_id": "delivery_2195",
+    "detail": "Reference extract is ad_81 in ineligible scope_1248 and carries only outbound-click funnel data (outcome-report_4612). It has no fulfilled-order count and no substitution rate, so it gives no cost per outcome and is not a usable benchmark."
+   }
+  ],
+  "rationale": "The full $160 goes to ad_81 in scope_1249, the only eligible scope. There ad_81 has the lowest confirmed cost per fulfilled first order ($3.52 against $4.35 for ad_82) and a 6.25% substitution rate, inside the 10% limit; the $160 scope cap binds and equals the request budget. The reference extract delivery_2195 is not a usable benchmark: it is in ineligible scope_1248, reports only outbound clicks (a funnel event) and has no orders or substitution data. The stronger-looking $2.81 for ad_82 in scope_1250 is also unusable, because that scope is ineligible and its delivery dates from May 27. Scopes 1248 and 1250 get nothing because they are ineligible, and ad_82 in scope_1249 is left unfunded because it is costlier; the plan would change only if eligible scopes with confirmed order and substitution data appear."
+ }
+}

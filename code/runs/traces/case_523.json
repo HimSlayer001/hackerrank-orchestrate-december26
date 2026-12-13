@@ -1,0 +1,245 @@
+{
+ "case_id": "case_523",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1439"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1440"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_1439",
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_1440",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_86 current copy",
+     "ad_86 explicit PIN-code eligibility"
+    ],
+    "varied": [
+     "Copy and image state explicitly that the offer applies only in serviceable PIN codes, with a PIN-code check prompt, versus the current wording 'Check delivery to your PIN code'"
+    ],
+    "held_fixed": [
+     "scope_1440 (Pune, Facebook feed, Android, en-IN, 18+)",
+     "audience",
+     "CTA Shop Now",
+     "product image",
+     "budget split",
+     "run dates",
+     "success event",
+     "3-day delivery-failure window"
+    ],
+    "decision_rule": "Switch the plan to the explicit-PIN arm only if its cost per first_paid_delivered_eligible_app_order is lower than the current arm's and its first_order_delivery_failure_rate stays at or below 10%. Mismatched clicks are read as the gap between clicks and first_app_order_started, plus the delivery failure rate. Keep the current copy if the explicit arm has a higher cost per outcome or a failure rate above 10%. The test is awaiting approval, and no test prices or fees were given, so cost and budget fit are not estimated."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_602",
+    "detail": "ad_85 in scope_1439 is capped at $70 as of 2026-11-16."
+   },
+   {
+    "source_id": "ad-limit_603",
+    "detail": "ad_86 in scope_1440 is capped at $50 as of 2026-11-16."
+   },
+   {
+    "source_id": "outcome-report_5130",
+    "detail": "ad_85 had 270 confirmed qualifying outcomes on $591.40 spend, a cost per outcome of $2.19."
+   },
+   {
+    "source_id": "outcome-report_5132",
+    "detail": "ad_86 had 210 confirmed qualifying outcomes on $591.40 spend, a cost per outcome of $2.82."
+   },
+   {
+    "source_id": "secondary-report_2458",
+    "detail": "ad_85 delivery failure rate was 140/1757 = 7.97%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_2459",
+    "detail": "ad_86 delivery failure rate was 60/770 = 7.79%, within the 10% limit."
+   }
+  ],
+  "rationale": "Both campaign ads are confirmed and meet the 10% delivery-failure limit, and both scopes are eligible. The shared cap effective 2026-11-16 is $105 (it replaces the earlier $128), so it binds below the $120 request budget and the $120 sum of the individual ad limits. ad_85 has the lower cost per outcome ($2.19 vs $2.82), so it gets its full $70 limit first and ad_86 gets the remaining $35 of the shared cap. The other $15 is left unallocated because the shared cap does not support it. This changes the baseline plan, which allocated $70 and $50 and so exceeded the shared cap by $15. The PIN-code test is only proposed. Both live ads already mention PIN-code delivery, so only a test on ad_86 can show whether more explicit eligibility wording reduces mismatched clicks, and today's allocation does not depend on it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_523",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1439"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1440"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1439"
+    },
+    "spend_usd": 591.4,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1440"
+    },
+    "spend_usd": 591.4,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.79,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_86 current copy",
+     "ad_86 explicit PIN-code eligibility"
+    ],
+    "varied": [
+     "Copy and image state explicitly that the offer applies only in serviceable PIN codes, with a PIN-code check prompt, versus the current wording 'Check delivery to your PIN code'"
+    ],
+    "held_fixed": [
+     "scope_1440 (Pune, Facebook feed, Android, en-IN, 18+)",
+     "audience",
+     "CTA Shop Now",
+     "product image",
+     "budget split",
+     "run dates",
+     "success event",
+     "3-day delivery-failure window"
+    ],
+    "decision_rule": "Switch the plan to the explicit-PIN arm only if its cost per first_paid_delivered_eligible_app_order is lower than the current arm's and its first_order_delivery_failure_rate stays at or below 10%. Mismatched clicks are read as the gap between clicks and first_app_order_started, plus the delivery failure rate. Keep the current copy if the explicit arm has a higher cost per outcome or a failure rate above 10%. The test is awaiting approval, and no test prices or fees were given, so cost and budget fit are not estimated."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_523",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-17."
+   },
+   {
+    "source_id": "scope_1439",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1440",
+    "detail": "Eligible placement in Pune. Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_5130",
+    "detail": "ad_85 in scope_1439: 270 qualifying outcomes on $591.4 spend."
+   },
+   {
+    "source_id": "secondary-report_2458",
+    "detail": "ad_85 in scope_1439: 140 of 1757 over 3 days."
+   },
+   {
+    "source_id": "delivery_2447",
+    "detail": "ad_85 ran on 2026-03-26: $591.4 spent, 169257 impressions, 6849 clicks."
+   },
+   {
+    "source_id": "outcome-report_5132",
+    "detail": "ad_86 in scope_1440: 210 qualifying outcomes on $591.4 spend."
+   },
+   {
+    "source_id": "secondary-report_2459",
+    "detail": "ad_86 in scope_1440: 60 of 770 over 3 days."
+   },
+   {
+    "source_id": "delivery_2448",
+    "detail": "ad_86 ran on 2026-03-26: $591.4 spent, 117791 impressions, 4771 clicks."
+   },
+   {
+    "source_id": "ad-limit_602",
+    "detail": "ad_85 in scope_1439: max $70. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_603",
+    "detail": "ad_86 in scope_1440: max $50. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "Both campaign ads are confirmed and meet the 10% delivery-failure limit, and both scopes are eligible. The shared cap effective 2026-11-16 is $105 (it replaces the earlier $128), so it binds below the $120 request budget and the $120 sum of the individual ad limits. ad_85 has the lower cost per outcome ($2.19 vs $2.82), so it gets its full $70 limit first and ad_86 gets the remaining $35 of the shared cap. The other $15 is left unallocated because the shared cap does not support it. This changes the baseline plan, which allocated $70 and $50 and so exceeded the shared cap by $15. The PIN-code test is only proposed. Both live ads already mention PIN-code delivery, so only a test on ad_86 can show whether more explicit eligibility wording reduces mismatched clicks, and today's allocation does not depend on it."
+ }
+}

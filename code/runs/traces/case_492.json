@@ -1,0 +1,147 @@
+{
+ "case_id": "case_492",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_967"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 78.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope_id": "scope_967",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "Funded ad_124 in scope_967 (Massachusetts) at $77: it has 204 confirmed retained outcomes at $4.62 each and a 4.35% return rate, within the 8% limit, and the latest ad limit (ad-limit_389, effective 2026-06-17) caps it at $77, which is below the $125 scope cap. Net value per outcome is $42 with no incentive, so contribution per dollar is positive. ad_123 in scope_966 (New York) passes on results (276 outcomes, $3.42 each, 4.76% return rate) but gets $0 because ad-limit_387 set its max spend and remaining capacity to 0 (local stock approval, not transferable). The remaining $78 of the $155 budget stays unallocated, since no other eligible ad has capacity."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_492",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_967"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_966"
+    },
+    "spend_usd": 943.32,
+    "qualifying_outcomes": 276,
+    "primary": {
+     "name": "net_value",
+     "value": 10648.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_967"
+    },
+    "spend_usd": 943.32,
+    "qualifying_outcomes": 204,
+    "primary": {
+     "name": "net_value",
+     "value": 7624.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_492",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-18."
+   },
+   {
+    "source_id": "scope_966",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "scope_967",
+    "detail": "Eligible placement in Massachusetts. Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_3754",
+    "detail": "ad_123 in scope_966: 276 qualifying outcomes on $943.32 spend."
+   },
+   {
+    "source_id": "secondary-report_1856",
+    "detail": "ad_123 in scope_966: 24 of 504 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3756",
+    "detail": "ad_124 in scope_967: 204 qualifying outcomes on $943.32 spend."
+   },
+   {
+    "source_id": "secondary-report_1857",
+    "detail": "ad_124 in scope_967: 12 of 276 over 7 days."
+   },
+   {
+    "source_id": "delivery_1788",
+    "detail": "ad_124 ran on 2026-06-06: $943.32 spent, 87770 impressions, 1848 clicks."
+   },
+   {
+    "source_id": "ad-limit_389",
+    "detail": "ad_124 in scope_967: max $77. Approved local backup capacity."
+   }
+  ],
+  "rationale": "Funded ad_124 in scope_967 (Massachusetts) at $77: it has 204 confirmed retained outcomes at $4.62 each and a 4.35% return rate, within the 8% limit, and the latest ad limit (ad-limit_389, effective 2026-06-17) caps it at $77, which is below the $125 scope cap. Net value per outcome is $42 with no incentive, so contribution per dollar is positive. ad_123 in scope_966 (New York) passes on results (276 outcomes, $3.42 each, 4.76% return rate) but gets $0 because ad-limit_387 set its max spend and remaining capacity to 0 (local stock approval, not transferable). The remaining $78 of the $155 budget stays unallocated, since no other eligible ad has capacity."
+ }
+}

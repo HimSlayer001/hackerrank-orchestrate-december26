@@ -1,0 +1,191 @@
+{
+ "case_id": "case_440",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_556",
+    "allocation_usd": 138
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_712",
+    "detail": "Signed indivisible $138 block for ad_29 in scope_556, effective 2026-03-12; no partial placement."
+   },
+   {
+    "source_id": "ad-limit_710",
+    "detail": "Signed indivisible $65 block for ad_28 in scope_556, effective 2026-03-12; no partial placement."
+   },
+   {
+    "source_id": "outcome-report_2426",
+    "detail": "ad_29 had 64 confirmed four-line activations with ports complete on delivery_1161 ($447.08 spend)."
+   },
+   {
+    "source_id": "outcome-report_2424",
+    "detail": "ad_28 had 88 confirmed four-line activations with ports complete on delivery_1160 ($447.08 spend)."
+   },
+   {
+    "source_id": "secondary-report_1230",
+    "detail": "ad_29 transfer failure rate was 20/268 = 7.46%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1229",
+    "detail": "ad_28 transfer failure rate was 36/468 = 7.69%, within the 10% limit."
+   }
+  ],
+  "rationale": "Only one complete block can be booked, so I compared projected outcomes. ad_29's $138 block projects 138/447.08 × 64 = 19.76, rounded down to 19 households. ad_28's $65 block projects 65/447.08 × 88 = 12.79, rounded down to 12. Both ads pass the transfer failure limit (7.46% and 7.69% against 10%), and $138 fits the $145 budget. I funded ad_29 at $138 in scope_556 and left $7 unallocated, because the baseline's $65 + $80 split would be a partial block and a second block is not allowed. scope_557 (Monterrey) is ineligible (eligible = 0) and gets nothing, even though ad_28 shows a lower cost per outcome there."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_440",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "allocation_usd": 138
+   }
+  ],
+  "unallocated_budget_usd": 7,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "spend_usd": 447.08,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 88,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "spend_usd": 447.08,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 64,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_440",
+    "detail": "Budget $145, objective max_confirmed_outcomes, number_transfer_failure_rate <= 10%, cutoff 2026-03-13."
+   },
+   {
+    "source_id": "scope_556",
+    "detail": "Eligible placement in Dallas–Fort Worth."
+   },
+   {
+    "source_id": "scope_557",
+    "detail": "Monterrey (Shoppers checking whether all four phones can switch together, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2424",
+    "detail": "ad_28 in scope_556: 88 qualifying outcomes on $447.08 spend."
+   },
+   {
+    "source_id": "secondary-report_1229",
+    "detail": "ad_28 in scope_556: 36 of 468 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2426",
+    "detail": "ad_29 in scope_556: 64 qualifying outcomes on $447.08 spend."
+   },
+   {
+    "source_id": "secondary-report_1230",
+    "detail": "ad_29 in scope_556: 20 of 268 over 3 days."
+   },
+   {
+    "source_id": "delivery_1161",
+    "detail": "ad_29 ran on 2026-02-27: $447.08 spent, 32624 impressions, 1121 clicks."
+   },
+   {
+    "source_id": "outcome-report_2429",
+    "detail": "ad_28 in scope_557: 108 qualifying outcomes on $447.08 spend."
+   },
+   {
+    "source_id": "secondary-report_1231",
+    "detail": "ad_28 in scope_557: 27 of 372 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_712",
+    "detail": "ad_29 in scope_556: max $138. Signed indivisible booking for the next flight: $138 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "ad-limit_710",
+    "detail": "Signed indivisible $65 block for ad_28 in scope_556, effective 2026-03-12; no partial placement."
+   }
+  ],
+  "rationale": "Only one complete block can be booked, so I compared projected outcomes. ad_29's $138 block projects 138/447.08 × 64 = 19.76, rounded down to 19 households. ad_28's $65 block projects 65/447.08 × 88 = 12.79, rounded down to 12. Both ads pass the transfer failure limit (7.46% and 7.69% against 10%), and $138 fits the $145 budget. I funded ad_29 at $138 in scope_556 and left $7 unallocated, because the baseline's $65 + $80 split would be a partial block and a second block is not allowed. scope_557 (Monterrey) is ineligible (eligible = 0) and gets nothing, even though ad_28 shows a lower cost per outcome there."
+ }
+}

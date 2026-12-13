@@ -1,0 +1,200 @@
+{
+ "case_id": "case_140",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_1133",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2035",
+    "detail": "Reference extract for ad_113 in scope_1132. It has $435.24 spend and only funnel reports, with no verified_first_published_working_project count and no secondary report, so it gives no cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4276",
+    "detail": "84 landing_engaged_session is a funnel event, not the success event. The final day is a partial export and the window is 2026-01-01 to 2026-01-07."
+   },
+   {
+    "source_id": "outcome-report_4277",
+    "detail": "2,778 landing_page_session is a session denominator with an incomplete final day. It is not an outcome."
+   },
+   {
+    "source_id": "outcome-report_4270",
+    "detail": "ad_113 in scope_1133 has 102 verified first published projects on $460.86, or $4.52 each."
+   },
+   {
+    "source_id": "secondary-report_2092",
+    "detail": "ad_113 in scope_1133 has a verification failure rate of 18/246 = 7.32%, which is within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4272",
+    "detail": "ad_114 in scope_1133 has 78 verified projects on $460.86, or $5.91 each, so it costs more per outcome than ad_113."
+   },
+   {
+    "source_id": "secondary-report_2093",
+    "detail": "ad_114 in scope_1133 has a failure rate of 18/282 = 6.38%, which also meets the limit."
+   },
+   {
+    "source_id": "outcome-report_4274",
+    "detail": "ad_114 in scope_1134 has the lowest cost per outcome ($3.35 on 162 outcomes), but scope_1134 has eligible = 0, so it cannot be funded."
+   }
+  ],
+  "rationale": "The stronger-looking past report (delivery_2035, ad_113 in scope_1132) is not a usable benchmark. It only has funnel metrics (engaged and landing sessions, with a partial final day) and no confirmed verified-project count or verification-failure result, and scope_1132 is ineligible. All $145 goes to ad_113 in scope_1133, the only eligible scope, at the lowest confirmed cost per outcome ($4.52 against $5.91 for ad_114) with a 7.32% failure rate under the 10% limit. That is roughly 32 projected outcomes. The $145 equals the request budget and the scope cap, so nothing is left unallocated. ad_114 in scope_1134 is cheaper at $3.35 but that scope is ineligible, so it gets nothing; if that scope became eligible the plan would change. No ad limits are published and no reports are pending."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_140",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "spend_usd": 460.86,
+    "qualifying_outcomes": 102,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1133"
+    },
+    "spend_usd": 460.86,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_140",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-08."
+   },
+   {
+    "source_id": "scope_1132",
+    "detail": "Northeast (First-time builders getting a project ready to publish, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1133",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1134",
+    "detail": "West Coast (First-time builders getting a project ready to publish, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4270",
+    "detail": "ad_113 in scope_1133: 102 qualifying outcomes on $460.86 spend."
+   },
+   {
+    "source_id": "secondary-report_2092",
+    "detail": "ad_113 in scope_1133: 18 of 246 over 3 days."
+   },
+   {
+    "source_id": "delivery_2032",
+    "detail": "ad_113 ran on 2026-01-28: $460.86 spent, 43908 impressions, 876 clicks."
+   },
+   {
+    "source_id": "outcome-report_4272",
+    "detail": "ad_114 in scope_1133: 78 qualifying outcomes on $460.86 spend."
+   },
+   {
+    "source_id": "secondary-report_2093",
+    "detail": "ad_114 in scope_1133: 18 of 282 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4274",
+    "detail": "ad_114 in scope_1134: 162 qualifying outcomes on $542.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2094",
+    "detail": "ad_114 in scope_1134: 54 of 690 over 3 days."
+   },
+   {
+    "source_id": "delivery_2035",
+    "detail": "Reference extract for ad_113 in scope_1132. It has $435.24 spend and only funnel reports, with no verified_first_published_working_project count and no secondary report, so it gives no cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4276",
+    "detail": "84 landing_engaged_session is a funnel event, not the success event. The final day is a partial export and the window is 2026-01-01 to 2026-01-07."
+   },
+   {
+    "source_id": "outcome-report_4277",
+    "detail": "2,778 landing_page_session is a session denominator with an incomplete final day. It is not an outcome."
+   }
+  ],
+  "rationale": "The stronger-looking past report (delivery_2035, ad_113 in scope_1132) is not a usable benchmark. It only has funnel metrics (engaged and landing sessions, with a partial final day) and no confirmed verified-project count or verification-failure result, and scope_1132 is ineligible. All $145 goes to ad_113 in scope_1133, the only eligible scope, at the lowest confirmed cost per outcome ($4.52 against $5.91 for ad_114) with a 7.32% failure rate under the 10% limit. That is roughly 32 projected outcomes. The $145 equals the request budget and the scope cap, so nothing is left unallocated. ad_114 in scope_1134 is cheaper at $3.35 but that scope is ineligible, so it gets nothing; if that scope became eligible the plan would change. No ad limits are published and no reports are pending."
+ }
+}

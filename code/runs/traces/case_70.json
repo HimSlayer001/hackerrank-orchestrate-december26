@@ -1,0 +1,160 @@
+{
+ "case_id": "case_70",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope_id": "scope_351",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1703",
+    "detail": "ad_92 has 19 final retained eligible Air Monarch IV orders on $79.45 spend, which is $4.18 per outcome and clears the 8-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_915",
+    "detail": "ad_92 return rate is 3/38 = 7.89%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1701",
+    "detail": "ad_93 has 10 retained orders on $79.45, which is $7.95 per outcome, so it costs more than ad_92."
+   },
+   {
+    "source_id": "ad-limit_73",
+    "detail": "ad_93 is capped at $62 in scope_351. No cap is published for ad_92."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_92 in scope_351, the only eligible scope. It has the lowest confirmed cost per retained order ($4.18 on 19 outcomes, well above the 8-outcome minimum) and a 7.89% return rate, inside the 10% limit. No scope cap or ad limit applies to ad_92, so the whole budget fits. ad_93 also passes the return limit (7.69%) but costs $7.95 per outcome, and its $62 ceiling would leave money unplaced, so it gets nothing. The peer ad_95 is not a campaign ad and cannot be funded; its New Balance in-store sales are a different outcome and are not comparable. Nothing is pending that could beat ad_92, so the plan would change only if ad_92's return rate or cost per outcome shifted in later reports."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_70",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "spend_usd": 79.45,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_351"
+    },
+    "spend_usd": 79.45,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_70",
+    "detail": "Budget $125, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-23."
+   },
+   {
+    "source_id": "scope_351",
+    "detail": "Eligible placement in California."
+   },
+   {
+    "source_id": "outcome-report_1703",
+    "detail": "ad_92 in scope_351: 19 qualifying outcomes on $79.45 spend."
+   },
+   {
+    "source_id": "secondary-report_915",
+    "detail": "ad_92 in scope_351: 3 of 38 over 7 days."
+   },
+   {
+    "source_id": "delivery_846",
+    "detail": "ad_92 ran on 2026-09-12: $79.45 spent, 5725 impressions, 184 clicks."
+   },
+   {
+    "source_id": "outcome-report_1701",
+    "detail": "ad_93 in scope_351: 10 qualifying outcomes on $79.45 spend."
+   },
+   {
+    "source_id": "secondary-report_916",
+    "detail": "ad_93 in scope_351: 3 of 39 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_73",
+    "detail": "ad_93 is capped at $62 in scope_351. No cap is published for ad_92."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_92 in scope_351, the only eligible scope. It has the lowest confirmed cost per retained order ($4.18 on 19 outcomes, well above the 8-outcome minimum) and a 7.89% return rate, inside the 10% limit. No scope cap or ad limit applies to ad_92, so the whole budget fits. ad_93 also passes the return limit (7.69%) but costs $7.95 per outcome, and its $62 ceiling would leave money unplaced, so it gets nothing. The peer ad_95 is not a campaign ad and cannot be funded; its New Balance in-store sales are a different outcome and are not comparable. Nothing is pending that could beat ad_92, so the plan would change only if ad_92's return rate or cost per outcome shifted in later reports."
+ }
+}

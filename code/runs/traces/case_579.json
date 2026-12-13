@@ -1,0 +1,316 @@
+{
+ "case_id": "case_579",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope_id": "scope_1342",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "ad copy line (proposed single change for the follow-up test)",
+    "reference": "Ad copy: \"Download the assigned Postman guide to managing API sprawl.\" The cover title reads \"Platform Engineering for Financial Services:\"",
+    "proposed_change": "Keep the image, CTA (Download / Read the guide), audience, placement and destination unchanged. Change only the copy line to name the audience and edition, for example: \"Download Postman's Platform Engineering for Financial Services guide: from API sprawl to governed by default.\"",
+    "reason": "The current copy never names the edition, while the cleared cover does. The handoff requires the edition name to stay visible in the delivered artwork. Naming the edition in the copy tests an audience-message change without touching the cleared cover or PDF.",
+    "source_id": "ad_210"
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "element": "guide cover mockup text",
+    "reference": "On-image cover title \"API Platform Engineering:\" instead of \"Platform Engineering for Financial Services:\"",
+    "proposed_change": "Do not serve this creative. It shows the general edition, which the handoff has not cleared.",
+    "reason": "The handoff says the sponsor cleared only the financial-services PDF and its matching cover. ad_211 shows the general-edition cover and has no edition name that matches the cleared one.",
+    "source_id": "ad_211"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_579",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Advertised guide edition and its matching cover and destination: general \"API Platform Engineering\" guide (arm_01, ad_211, delivery_2322) vs \"Platform Engineering for Financial Services\" guide (arm_02, ad_210, delivery_2323)"
+    ],
+    "held_fixed": [
+     "Randomized eligible audience",
+     "placement (scope_1342, LinkedIn feed, US)",
+     "delivery dates",
+     "qualifying cohort",
+     "ad copy text",
+     "headline \"A faster way to tame API sprawl.\"",
+     "CTA \"Download\" / \"Read the guide\"",
+     "layout"
+    ],
+    "finding": "The two covers look nearly identical, but the test did not vary presentation alone: the advertised PDF edition and destination also changed. Cover title text differs (\"API Platform Engineering:\" vs \"Platform Engineering for Financial Services:\"), while copy, headline and CTA are identical. Arm_01 (ad_211) spent $558.46 for 68 confirmed intended-guide downloads, $8.21 per download. Its failed delivery rate was 20/360 = 5.56%, within the 8% limit. Arm_02 (ad_210) spent $558.46 for 92 confirmed downloads, $6.07 per download. Its failed delivery rate was 17/289 = 5.88%, also within the limit. Nothing is pending. Arm_02 was cheaper per confirmed download, but because the edition and destination changed together, the gap cannot be credited to the cover art or any single element; it compares two whole ads. The sponsor has cleared only the financial-services edition, so arm_02 (ad_210) is the only option that can go live, and this matches the result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_current_copy",
+     "variant_edition_named_copy"
+    ],
+    "varied": [
+     "Ad copy message only: current generic line vs copy that names the financial-services edition and audience"
+    ],
+    "held_fixed": [
+     "Creative image (financial-services cover, ad_210)",
+     "guide edition and PDF",
+     "destination",
+     "CTA",
+     "offer",
+     "placement scope_1342",
+     "US engineering audience",
+     "randomization and qualifying-outcome rule"
+    ],
+    "decision_rule": "Switch rollout to the variant copy only if its cost per unique confirmed intended guide download is lower than the control's and its failed guide delivery rate is at or below 8%. Otherwise keep the current copy."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_579",
+    "detail": "Completed comparison. The handoff confirms the advertised PDF edition and destination changed between arms."
+   },
+   {
+    "source_id": "ad-limit_885",
+    "detail": "ad_211 capped at $140 in scope_1342, but the handoff clears only the financial-services PDF and cover, so ad_211 is not funded."
+   },
+   {
+    "source_id": "ad-limit_886",
+    "detail": "ad_210 capped at $140 in scope_1342 and is cleared as the financial-services edition."
+   },
+   {
+    "source_id": "outcome-report_5256",
+    "detail": "ad_211 final attributed outcome: 68 confirmed downloads."
+   },
+   {
+    "source_id": "outcome-report_5257",
+    "detail": "ad_210 final attributed outcome: 92 confirmed downloads."
+   },
+   {
+    "source_id": "secondary-report_2338",
+    "detail": "ad_211 failed delivery 20/360 = 5.56%."
+   },
+   {
+    "source_id": "secondary-report_2339",
+    "detail": "ad_210 failed delivery 17/289 = 5.88%."
+   }
+  ],
+  "rationale": "Fund ad_210 in scope_1342 at $140, which is the scope cap and the ad limit, and also the baseline plan. It has the lowest confirmed cost per download ($6.07 vs $8.21) with failed delivery of 5.88%, within the 8% limit. ad_211 is not funded because the signed handoff clears only the financial-services PDF and matching cover, and ad_211 shows the general-edition cover. scope_1343 (Canada) is ineligible (eligible = 0), so ad_26 gets nothing. The completed test changed the edition and destination together, not just the cover look, so it supports choosing ad_210 but does not isolate an element. The proposed copy test would change the plan only if the variant lowers cost per download while staying at or under 8% failed delivery."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_579",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 92,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "ad copy line (proposed single change for the follow-up test)",
+    "reference": "Ad copy: \"Download the assigned Postman guide to managing API sprawl.\" The cover title reads \"Platform Engineering for Financial Services:\"",
+    "proposed_change": "Keep the image, CTA (Download / Read the guide), audience, placement and destination unchanged. Change only the copy line to name the audience and edition, for example: \"Download Postman's Platform Engineering for Financial Services guide: from API sprawl to governed by default.\"",
+    "reason": "The current copy never names the edition, while the cleared cover does. The handoff requires the edition name to stay visible in the delivered artwork. Naming the edition in the copy tests an audience-message change without touching the cleared cover or PDF.",
+    "source_id": "ad_210"
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "element": "guide cover mockup text",
+    "reference": "On-image cover title \"API Platform Engineering:\" instead of \"Platform Engineering for Financial Services:\"",
+    "proposed_change": "Do not serve this creative. It shows the general edition, which the handoff has not cleared.",
+    "reason": "The handoff says the sponsor cleared only the financial-services PDF and its matching cover. ad_211 shows the general-edition cover and has no edition name that matches the cleared one.",
+    "source_id": "ad_211"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_579",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Advertised guide edition and its matching cover and destination: general \"API Platform Engineering\" guide (arm_01, ad_211, delivery_2322) vs \"Platform Engineering for Financial Services\" guide (arm_02, ad_210, delivery_2323)"
+    ],
+    "held_fixed": [
+     "Randomized eligible audience",
+     "placement (scope_1342, LinkedIn feed, US)",
+     "delivery dates",
+     "qualifying cohort",
+     "ad copy text",
+     "headline \"A faster way to tame API sprawl.\"",
+     "CTA \"Download\" / \"Read the guide\"",
+     "layout"
+    ],
+    "finding": "The two covers look nearly identical, but the test did not vary presentation alone: the advertised PDF edition and destination also changed. Cover title text differs (\"API Platform Engineering:\" vs \"Platform Engineering for Financial Services:\"), while copy, headline and CTA are identical. Arm_01 (ad_211) spent $558.46 for 68 confirmed intended-guide downloads, $8.21 per download. Its failed delivery rate was 20/360 = 5.56%, within the 8% limit. Arm_02 (ad_210) spent $558.46 for 92 confirmed downloads, $6.07 per download. Its failed delivery rate was 17/289 = 5.88%, also within the limit. Nothing is pending. Arm_02 was cheaper per confirmed download, but because the edition and destination changed together, the gap cannot be credited to the cover art or any single element; it compares two whole ads. The sponsor has cleared only the financial-services edition, so arm_02 (ad_210) is the only option that can go live, and this matches the result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_current_copy",
+     "variant_edition_named_copy"
+    ],
+    "varied": [
+     "Ad copy message only: current generic line vs copy that names the financial-services edition and audience"
+    ],
+    "held_fixed": [
+     "Creative image (financial-services cover, ad_210)",
+     "guide edition and PDF",
+     "destination",
+     "CTA",
+     "offer",
+     "placement scope_1342",
+     "US engineering audience",
+     "randomization and qualifying-outcome rule"
+    ],
+    "decision_rule": "Switch rollout to the variant copy only if its cost per unique confirmed intended guide download is lower than the control's and its failed guide delivery rate is at or below 8%. Otherwise keep the current copy."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_579",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-20."
+   },
+   {
+    "source_id": "scope_1342",
+    "detail": "Eligible placement in United States. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1343",
+    "detail": "Canada (Engineering managers planning an API governance review, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5256",
+    "detail": "ad_211 in scope_1342: 68 qualifying outcomes on $558.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2338",
+    "detail": "ad_211 in scope_1342: 20 of 360 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5257",
+    "detail": "ad_210 in scope_1342: 92 qualifying outcomes on $558.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2339",
+    "detail": "ad_210 in scope_1342: 17 of 289 over 3 days."
+   },
+   {
+    "source_id": "delivery_2323",
+    "detail": "ad_210 ran on 2025-11-21: $558.46 spent, 25901 impressions, 638 clicks."
+   },
+   {
+    "source_id": "outcome-report_4881",
+    "detail": "ad_26 in scope_1343: 125 qualifying outcomes on $466.15 spend."
+   },
+   {
+    "source_id": "secondary-report_2340",
+    "detail": "ad_26 in scope_1343: 40 of 665 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_886",
+    "detail": "ad_210 in scope_1342: max $140. Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ab-test_579",
+    "detail": "Completed comparison. The handoff confirms the advertised PDF edition and destination changed between arms."
+   },
+   {
+    "source_id": "ad-limit_885",
+    "detail": "ad_211 capped at $140 in scope_1342, but the handoff clears only the financial-services PDF and cover, so ad_211 is not funded."
+   }
+  ],
+  "rationale": "Fund ad_210 in scope_1342 at $140, which is the scope cap and the ad limit, and also the baseline plan. It has the lowest confirmed cost per download ($6.07 vs $8.21) with failed delivery of 5.88%, within the 8% limit. ad_211 is not funded because the signed handoff clears only the financial-services PDF and matching cover, and ad_211 shows the general-edition cover. scope_1343 (Canada) is ineligible (eligible = 0), so ad_26 gets nothing. The completed test changed the edition and destination together, not just the cover look, so it supports choosing ad_210 but does not isolate an element. The proposed copy test would change the plan only if the variant lowers cost per download while staying at or under 8% failed delivery."
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "case_id": "case_384",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope_id": "scope_1271",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "image text overlay",
+    "reference": "ad_95 on-image text: 'Up to 40% off select styles', described as a large, black serif headline on a light background with high contrast. ad_92 has no promotional text and its only on-image text is 'AIR'.",
+    "proposed_change": "For the next creative test, add one large, high-contrast headline to the ad_92 packshot, such as 'See available sizes'. Keep the shoe, audience and CTA the same. Do not copy the peer's discount, since the Nike ads carry no offer.",
+    "reason": "The peer ad puts a single clear message in large type. ad_92 is a white-on-white packshot with no overlay copy, and its notes say it may blend into white feeds. Whether an overlay lifts retained orders is untested. This is an idea, not a benchmark.",
+    "source_id": "ad_95"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2225",
+    "detail": "New Balance peer ad_95 in a similar California iOS Facebook feed scope: 23,360 impressions, 1,000 interactions (about 4.3%), 705 outbound clicks (about 3.0%), $337.85 spend, 40 verified in-store footwear sales. Shown for context only; it is not used as a target."
+   },
+   {
+    "source_id": "delivery_2222",
+    "detail": "ad_92 in scope_1271: 225 retained orders on $1,061.70 ($4.72 each), return rate 30/480 = 6.25%, which meets the <=10% limit."
+   },
+   {
+    "source_id": "delivery_2223",
+    "detail": "ad_93 in scope_1271: 165 retained orders on $1,061.70 ($6.43 each), return rate 7.35%. It meets the limit but costs more per outcome than ad_92."
+   },
+   {
+    "source_id": "delivery_2224",
+    "detail": "ad_93 in scope_1272 has a cheaper $3.33 per order and an 8.0% return rate, but the scope is ineligible, so it gets nothing."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_92 in scope_1271. It has the lowest confirmed cost per retained order ($4.72 versus $6.43 for ad_93), and its 6.25% return rate meets the 10% limit. The $125 scope cap matches the request budget, so nothing is left unallocated. Scope_1272 gets $0 because it is flagged ineligible, even though ad_93's past cost there was lower. The New Balance delivery_2225 should not set the engagement target: its goal is in-store footwear sales with a 'Get Directions' CTA, not retained online orders, and its interaction definition includes reactions. Our own ads had about 2.8% (ad_92) and 4.1% (ad_93) interactions per impression, and the peer's 4.3% is context only. Set the next test's target from our own retained-order cost and return rate instead."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_384",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "spend_usd": 1061.7,
+    "qualifying_outcomes": 225,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "spend_usd": 1061.7,
+    "qualifying_outcomes": 165,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "image text overlay",
+    "reference": "ad_95 on-image text: 'Up to 40% off select styles', described as a large, black serif headline on a light background with high contrast. ad_92 has no promotional text and its only on-image text is 'AIR'.",
+    "proposed_change": "For the next creative test, add one large, high-contrast headline to the ad_92 packshot, such as 'See available sizes'. Keep the shoe, audience and CTA the same. Do not copy the peer's discount, since the Nike ads carry no offer.",
+    "reason": "The peer ad puts a single clear message in large type. ad_92 is a white-on-white packshot with no overlay copy, and its notes say it may blend into white feeds. Whether an overlay lifts retained orders is untested. This is an idea, not a benchmark.",
+    "source_id": "ad_95"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_384",
+    "detail": "Budget $125, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-27."
+   },
+   {
+    "source_id": "scope_1271",
+    "detail": "Eligible placement in California. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1272",
+    "detail": "New York (Air Monarch IV shoppers checking size availability, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4670",
+    "detail": "ad_92 in scope_1271: 225 qualifying outcomes on $1061.7 spend."
+   },
+   {
+    "source_id": "secondary-report_2251",
+    "detail": "ad_92 in scope_1271: 30 of 480 over 7 days."
+   },
+   {
+    "source_id": "delivery_2222",
+    "detail": "ad_92 ran on 2026-09-16: $1061.7 spent, 76185 impressions, 1425 clicks."
+   },
+   {
+    "source_id": "outcome-report_4672",
+    "detail": "ad_93 in scope_1271: 165 qualifying outcomes on $1061.7 spend."
+   },
+   {
+    "source_id": "secondary-report_2252",
+    "detail": "ad_93 in scope_1271: 55 of 748 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4674",
+    "detail": "ad_93 in scope_1272: 375 qualifying outcomes on $1250.55 spend."
+   },
+   {
+    "source_id": "secondary-report_2253",
+    "detail": "ad_93 in scope_1272: 98 of 1225 over 7 days."
+   },
+   {
+    "source_id": "delivery_2225",
+    "detail": "New Balance peer ad_95 in a similar California iOS Facebook feed scope: 23,360 impressions, 1,000 interactions (about 4.3%), 705 outbound clicks (about 3.0%), $337.85 spend, 40 verified in-store footwear sales. Shown for context only; it is not used as a target."
+   },
+   {
+    "source_id": "delivery_2223",
+    "detail": "ad_93 in scope_1271: 165 retained orders on $1,061.70 ($6.43 each), return rate 7.35%. It meets the limit but costs more per outcome than ad_92."
+   },
+   {
+    "source_id": "delivery_2224",
+    "detail": "ad_93 in scope_1272 has a cheaper $3.33 per order and an 8.0% return rate, but the scope is ineligible, so it gets nothing."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_92 in scope_1271. It has the lowest confirmed cost per retained order ($4.72 versus $6.43 for ad_93), and its 6.25% return rate meets the 10% limit. The $125 scope cap matches the request budget, so nothing is left unallocated. Scope_1272 gets $0 because it is flagged ineligible, even though ad_93's past cost there was lower. The New Balance delivery_2225 should not set the engagement target: its goal is in-store footwear sales with a 'Get Directions' CTA, not retained online orders, and its interaction definition includes reactions. Our own ads had about 2.8% (ad_92) and 4.1% (ad_93) interactions per impression, and the peer's 4.3% is context only. Set the next test's target from our own retained-order cost and return rate instead."
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "case_id": "case_179",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_409",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1913",
+    "detail": "ad_09 in scope_409: 198 confirmed net fulfilled featured Apple units on $870.39 spend, about $4.40 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1006",
+    "detail": "ad_09 in scope_409: late gift fulfillment 36/600 = 6.0%, which meets the <=6% limit because equality passes."
+   },
+   {
+    "source_id": "outcome-report_1915",
+    "detail": "ad_11 in scope_409: 153 confirmed units on $870.39, about $5.69 per outcome, so it is costlier than ad_09."
+   },
+   {
+    "source_id": "secondary-report_1007",
+    "detail": "ad_11 in scope_409: late rate 30/750 = 4.0%, which passes but does not offset its higher cost per outcome."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_09 in scope_409, the only eligible scope. ad_09 has the lowest confirmed cost per net fulfilled featured Apple unit there (about $4.40 vs about $5.69 for ad_11), and its late fulfillment rate of 6.0% exactly meets the 6% cap. scope_410 gets nothing because it is flagged ineligible, even though ad_09 looks good there at about $4.32 per outcome and 5.0% late. No scope or ad caps bind, and no ad limits are published, so the whole budget is allocated. This matches the baseline plan. The Best Buy Garmin peer records are a different brand and outcome, so they do not change the plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_179",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "spend_usd": 870.39,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 198,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "spend_usd": 870.39,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 153,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_179",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_409",
+    "detail": "Eligible placement in Twin Cities."
+   },
+   {
+    "source_id": "scope_410",
+    "detail": "Chicago (Gift shoppers checking stock for same-day Apple pickup, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1913",
+    "detail": "ad_09 in scope_409: 198 qualifying outcomes on $870.39 spend."
+   },
+   {
+    "source_id": "secondary-report_1006",
+    "detail": "ad_09 in scope_409: 36 of 600 over 3 days."
+   },
+   {
+    "source_id": "delivery_937",
+    "detail": "ad_09 ran on 2026-12-09: $870.39 spent, 90464 impressions, 1318 clicks."
+   },
+   {
+    "source_id": "outcome-report_1915",
+    "detail": "ad_11 in scope_409: 153 qualifying outcomes on $870.39 spend."
+   },
+   {
+    "source_id": "secondary-report_1007",
+    "detail": "ad_11 in scope_409: 30 of 750 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1917",
+    "detail": "ad_09 in scope_410: 252 qualifying outcomes on $1088.01 spend."
+   },
+   {
+    "source_id": "secondary-report_1008",
+    "detail": "ad_09 in scope_410: 45 of 900 over 3 days."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_09 in scope_409, the only eligible scope. ad_09 has the lowest confirmed cost per net fulfilled featured Apple unit there (about $4.40 vs about $5.69 for ad_11), and its late fulfillment rate of 6.0% exactly meets the 6% cap. scope_410 gets nothing because it is flagged ineligible, even though ad_09 looks good there at about $4.32 per outcome and 5.0% late. No scope or ad caps bind, and no ad limits are published, so the whole budget is allocated. This matches the baseline plan. The Best Buy Garmin peer records are a different brand and outcome, so they do not change the plan."
+ }
+}

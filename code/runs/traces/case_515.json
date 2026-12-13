@@ -1,0 +1,261 @@
+{
+ "case_id": "case_515",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1437"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1438"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_1437",
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_1438",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "address text vs ad copy",
+    "reference": "Image address line reads \"...WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136\", while the ad copy says \"In Panchvati, Nashik?\" and the scope is Nashik",
+    "proposed_change": "Confirm which parlour the ad points to. Make the image address and the copy name the same participating parlour, and put the parlour name and area in the headline above the fold.",
+    "reason": "The image and the copy name different locations, which could cause location errors. Ad_71's invalid code rate is 9.09%, close to the 10% limit.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_address_last",
+     "parlour_name_first"
+    ],
+    "varied": [
+     "Position of the correct parlour name and area: first, in the headline, versus the current small all-caps address at the bottom"
+    ],
+    "held_fixed": [
+     "Scope (scope_1437 Parbhani, mobile iOS, en-IN)",
+     "Audience",
+     "Image and kiosk photo",
+     "CTA (Learn more)",
+     "Budget split",
+     "3-day invalid-code measurement window",
+     "Verified-purchase definition (one per campaign code, store receipt)"
+    ],
+    "decision_rule": "Switch to the name-first variant only if its invalid_campaign_code_rate is lower than the current ad's and still <= 10%, and its cost per verified eligible in-store purchase is no higher than the current ad's (ad_72 pooled: $5.11, invalid rate 8.0%). Otherwise keep the current creative."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_598",
+    "detail": "ad_72 in scope_1437: $85 signed spend clearance effective 2026-05-18"
+   },
+   {
+    "source_id": "ad-limit_599",
+    "detail": "ad_71 in scope_1438: $65 signed spend clearance effective 2026-05-18"
+   },
+   {
+    "source_id": "secondary-report_2456",
+    "detail": "ad_72 invalid code rate 24/300 = 8.0%, within the 10% limit"
+   },
+   {
+    "source_id": "secondary-report_2457",
+    "detail": "ad_71 invalid code rate 12/132 = 9.09%, within the 10% limit"
+   },
+   {
+    "source_id": "outcome-report_5126",
+    "detail": "ad_72: 104 verified eligible in-store purchases"
+   },
+   {
+    "source_id": "outcome-report_5128",
+    "detail": "ad_71: 80 verified eligible in-store purchases"
+   }
+  ],
+  "rationale": "The full $150 can go into next week's budget: $85 to ad_72 in Parbhani ($5.11 per verified purchase, 8.0% invalid codes) and $65 to ad_71 in Nashik ($6.65, 9.09% invalid codes). Both are confirmed and meet the 10% limit. The $150 shared cap effective 2026-05-18 (it replaces the earlier $158) is exactly used by the two ad limits of $85 and $65, so nothing is left unallocated. The proposed name-first test is not part of today's allocation because it is still awaiting approval. The test pack gives no prices, so I did not estimate its cost or deadline fit. The test measures invalid campaign code rate, which only partly reflects location errors, so treat it as an indirect read. Ad_71's image address (Sambhajinagar) does not match its Nashik copy and is worth fixing first."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_515",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1437"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1438"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1437"
+    },
+    "spend_usd": 531.88,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1438"
+    },
+    "spend_usd": 531.88,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "address text vs ad copy",
+    "reference": "Image address line reads \"...WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136\", while the ad copy says \"In Panchvati, Nashik?\" and the scope is Nashik",
+    "proposed_change": "Confirm which parlour the ad points to. Make the image address and the copy name the same participating parlour, and put the parlour name and area in the headline above the fold.",
+    "reason": "The image and the copy name different locations, which could cause location errors. Ad_71's invalid code rate is 9.09%, close to the 10% limit.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_address_last",
+     "parlour_name_first"
+    ],
+    "varied": [
+     "Position of the correct parlour name and area: first, in the headline, versus the current small all-caps address at the bottom"
+    ],
+    "held_fixed": [
+     "Scope (scope_1437 Parbhani, mobile iOS, en-IN)",
+     "Audience",
+     "Image and kiosk photo",
+     "CTA (Learn more)",
+     "Budget split",
+     "3-day invalid-code measurement window",
+     "Verified-purchase definition (one per campaign code, store receipt)"
+    ],
+    "decision_rule": "Switch to the name-first variant only if its invalid_campaign_code_rate is lower than the current ad's and still <= 10%, and its cost per verified eligible in-store purchase is no higher than the current ad's (ad_72 pooled: $5.11, invalid rate 8.0%). Otherwise keep the current creative."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_515",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-19."
+   },
+   {
+    "source_id": "scope_1437",
+    "detail": "Eligible placement in Parbhani."
+   },
+   {
+    "source_id": "scope_1438",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_5126",
+    "detail": "ad_72 in scope_1437: 104 qualifying outcomes on $531.88 spend."
+   },
+   {
+    "source_id": "secondary-report_2456",
+    "detail": "ad_72 in scope_1437: 24 of 300 over 3 days."
+   },
+   {
+    "source_id": "delivery_2445",
+    "detail": "ad_72 ran on 2026-05-05: $531.88 spent, 100169 impressions, 2480 clicks."
+   },
+   {
+    "source_id": "outcome-report_5128",
+    "detail": "ad_71 in scope_1438: 80 qualifying outcomes on $531.88 spend."
+   },
+   {
+    "source_id": "secondary-report_2457",
+    "detail": "ad_71 in scope_1438: 12 of 132 over 3 days."
+   },
+   {
+    "source_id": "delivery_2446",
+    "detail": "ad_71 ran on 2026-05-05: $531.88 spent, 66585 impressions, 1049 clicks."
+   },
+   {
+    "source_id": "ad-limit_598",
+    "detail": "ad_72 in scope_1437: max $85. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_599",
+    "detail": "ad_71 in scope_1438: max $65. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "The full $150 can go into next week's budget: $85 to ad_72 in Parbhani ($5.11 per verified purchase, 8.0% invalid codes) and $65 to ad_71 in Nashik ($6.65, 9.09% invalid codes). Both are confirmed and meet the 10% limit. The $150 shared cap effective 2026-05-18 (it replaces the earlier $158) is exactly used by the two ad limits of $85 and $65, so nothing is left unallocated. The proposed name-first test is not part of today's allocation because it is still awaiting approval. The test pack gives no prices, so I did not estimate its cost or deadline fit. The test measures invalid campaign code rate, which only partly reflects location errors, so treat it as an indirect read. Ad_71's image address (Sambhajinagar) does not match its Nashik copy and is worth fixing first."
+ }
+}

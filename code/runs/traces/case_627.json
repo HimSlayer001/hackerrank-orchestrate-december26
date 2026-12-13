@@ -1,0 +1,312 @@
+{
+ "case_id": "case_627",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope_id": "scope_1377",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_203",
+    "element": "result screen callout (next edit, one change only)",
+    "reference": "00:10-00:11 'Release notes draft — August 17–21, 2026 / Highlights'; served window 8,700-11,600 ms",
+    "proposed_change": "Keep the 8.7-11.6 s cut, copy, CTA 'Download', audience, placement and destination unchanged. Add one short on-screen line over the finished draft at 00:10, for example 'Highlights visible = your workflow is verified'. The generated draft with the Highlights list must stay fully visible and unobstructed.",
+    "reason": "The signed handoff (ad-limit_837/838) requires the generated draft with Highlights visible and says a setup modal does not count as a result. ad_203's served window includes that screen, and its 00:10 segment shows the highest CTA clicks (50 in video-segment_577, 9,627-10,758 ms). Making the verification cue explicit is a small change that keeps the required screen.",
+    "source_id": "video-segment_577"
+   },
+   {
+    "ad_variant_id": "ad_202",
+    "element": "served footage window",
+    "reference": "00:04-00:06 'New automation' dialog, Name: Changelog Draft, cursor on 'Create'; served window 2,700-6,200 ms",
+    "proposed_change": "Do not use this window for the output-verification slot. It ends at 6.2 s, before the 00:10 Highlights draft, so it shows only the setup modal.",
+    "reason": "The limit reason says a setup modal is not a result and the limit applies to the footage that actually played. ad_202's segments (video-segment_573-575) stop before the Highlights frame.",
+    "source_id": "video-segment_575"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_627",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Presentation: the portion of the same video that played. Arm_01 (ad_202, delivery_2369) played 2.7-6.2 s (setup dialog). Arm_02 (ad_203, delivery_2370) played 8.7-11.6 s (agent output and the Highlights draft)."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement (YouTube in-feed, Northeast, iOS mobile, en-US), delivery date 2026-10-27, qualifying cohort, offer, destination, CTA 'Download', ad copy and media_path"
+    ],
+    "finding": "The ad catalog records for ad_202 and ad_203 are identical (same media file, copy and CTA), so the difference shows only in the playback windows. Arm_01 (ad_202) spent $419.46 for 47 verified first workflows, $8.92 each, with a failure rate of 25/305 = 8.2% (limit <=12%, passes). Arm_02 (ad_203) spent $419.46 for 64 verified first workflows, $6.55 each, with a failure rate of 24/294 = 8.16% (passes). Both final outcome reports (outcome-report_5240 and 5241, 2026-11-13) are confirmed and nothing is pending. The change that matters is the footage shown: arm_01 showed the setup modal and arm_02 showed the Highlights draft required by the limit. Arm_02 delivered 17 more outcomes at the same spend. CTA clicks across the played segments were 105 for arm_01 and 120 for arm_02. Only the played window differed, so the lift cannot be credited to any single on-screen element within it. Plan impact: fund ad_203 only."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_203 as served",
+     "ad_203 + verification callout"
+    ],
+    "varied": [
+     "One on-screen callout at 00:10 over the Highlights draft"
+    ],
+    "held_fixed": [
+     "8.7-11.6 s cut with the Highlights draft visible",
+     "ad copy",
+     "CTA 'Download'",
+     "audience",
+     "Northeast iOS YouTube in-feed placement",
+     "offer",
+     "destination",
+     "randomized assignment"
+    ],
+    "decision_rule": "Switch rollout to the callout arm only if its cost per first verified assigned workflow is below ad_203's $6.55 and its workflow_verification_failure_rate is <=12%. Otherwise keep ad_203 as served.",
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_627",
+    "detail": "Completed randomized comparison of ad_202 and ad_203; arms differ in the presentation/played window."
+   },
+   {
+    "source_id": "ad-limit_838",
+    "detail": "Signed handoff: the output slot needs the Highlights draft visible, and the limit applies to the footage that played; ad_203 $130 cap."
+   },
+   {
+    "source_id": "ad-limit_837",
+    "detail": "Same handoff for ad_202; the setup modal does not count as a result."
+   },
+   {
+    "source_id": "outcome-report_5241",
+    "detail": "ad_203 final 64 verified first workflows."
+   },
+   {
+    "source_id": "outcome-report_5240",
+    "detail": "ad_202 final 47 verified first workflows."
+   },
+   {
+    "source_id": "video-segment_578",
+    "detail": "ad_203 window ends at 11,600 ms, covering the 00:10-00:11 Highlights draft."
+   },
+   {
+    "source_id": "video-segment_575",
+    "detail": "ad_202 window ends at 6,200 ms, before the Highlights draft."
+   }
+  ],
+  "rationale": "Fund ad_203 in scope_1377 at $130, which is both the scope cap and the ad limit (ad-limit_838). It has the lowest confirmed cost per verified workflow ($6.55 against $8.92 for ad_202), its failure rate of 8.16% is within the 12% limit, and its played window includes the required Highlights draft; this matches the baseline plan. ad_202 gets nothing because it is costlier and its played window (2.7-6.2 s) shows only the setup modal. scope_1378 (West Coast) is ineligible, so ad_141 gets nothing despite its $5.06 cost per outcome. The $130 request budget is fully used. The proposed follow-up test cannot finish by the 2026-11-16 deadline, since the last pilot took about 17 days from delivery to final outcome report, and there is no budget left for it today, so it does not affect today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_627",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_202",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 47,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_203",
+    "element": "result screen callout (next edit, one change only)",
+    "reference": "00:10-00:11 'Release notes draft — August 17–21, 2026 / Highlights'; served window 8,700-11,600 ms",
+    "proposed_change": "Keep the 8.7-11.6 s cut, copy, CTA 'Download', audience, placement and destination unchanged. Add one short on-screen line over the finished draft at 00:10, for example 'Highlights visible = your workflow is verified'. The generated draft with the Highlights list must stay fully visible and unobstructed.",
+    "reason": "The signed handoff (ad-limit_837/838) requires the generated draft with Highlights visible and says a setup modal does not count as a result. ad_203's served window includes that screen, and its 00:10 segment shows the highest CTA clicks (50 in video-segment_577, 9,627-10,758 ms). Making the verification cue explicit is a small change that keeps the required screen.",
+    "source_id": "video-segment_577"
+   },
+   {
+    "ad_variant_id": "ad_202",
+    "element": "served footage window",
+    "reference": "00:04-00:06 'New automation' dialog, Name: Changelog Draft, cursor on 'Create'; served window 2,700-6,200 ms",
+    "proposed_change": "Do not use this window for the output-verification slot. It ends at 6.2 s, before the 00:10 Highlights draft, so it shows only the setup modal.",
+    "reason": "The limit reason says a setup modal is not a result and the limit applies to the footage that actually played. ad_202's segments (video-segment_573-575) stop before the Highlights frame.",
+    "source_id": "video-segment_575"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_627",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Presentation: the portion of the same video that played. Arm_01 (ad_202, delivery_2369) played 2.7-6.2 s (setup dialog). Arm_02 (ad_203, delivery_2370) played 8.7-11.6 s (agent output and the Highlights draft)."
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement (YouTube in-feed, Northeast, iOS mobile, en-US), delivery date 2026-10-27, qualifying cohort, offer, destination, CTA 'Download', ad copy and media_path"
+    ],
+    "finding": "The ad catalog records for ad_202 and ad_203 are identical (same media file, copy and CTA), so the difference shows only in the playback windows. Arm_01 (ad_202) spent $419.46 for 47 verified first workflows, $8.92 each, with a failure rate of 25/305 = 8.2% (limit <=12%, passes). Arm_02 (ad_203) spent $419.46 for 64 verified first workflows, $6.55 each, with a failure rate of 24/294 = 8.16% (passes). Both final outcome reports (outcome-report_5240 and 5241, 2026-11-13) are confirmed and nothing is pending. The change that matters is the footage shown: arm_01 showed the setup modal and arm_02 showed the Highlights draft required by the limit. Arm_02 delivered 17 more outcomes at the same spend. CTA clicks across the played segments were 105 for arm_01 and 120 for arm_02. Only the played window differed, so the lift cannot be credited to any single on-screen element within it. Plan impact: fund ad_203 only."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_203 as served",
+     "ad_203 + verification callout"
+    ],
+    "varied": [
+     "One on-screen callout at 00:10 over the Highlights draft"
+    ],
+    "held_fixed": [
+     "8.7-11.6 s cut with the Highlights draft visible",
+     "ad copy",
+     "CTA 'Download'",
+     "audience",
+     "Northeast iOS YouTube in-feed placement",
+     "offer",
+     "destination",
+     "randomized assignment"
+    ],
+    "decision_rule": "Switch rollout to the callout arm only if its cost per first verified assigned workflow is below ad_203's $6.55 and its workflow_verification_failure_rate is <=12%. Otherwise keep ad_203 as served.",
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_627",
+    "detail": "Budget $130, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, cutoff 2026-11-13."
+   },
+   {
+    "source_id": "scope_1377",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1378",
+    "detail": "West Coast (New Copilot app users checking their first workflow result, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5240",
+    "detail": "ad_202 in scope_1377: 47 qualifying outcomes on $419.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2380",
+    "detail": "ad_202 in scope_1377: 25 of 305 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5241",
+    "detail": "ad_203 in scope_1377: 64 qualifying outcomes on $419.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2381",
+    "detail": "ad_203 in scope_1377: 24 of 294 over 3 days."
+   },
+   {
+    "source_id": "delivery_2370",
+    "detail": "ad_203 ran on 2026-10-27: $419.46 spent, 32470 impressions, 1002 clicks."
+   },
+   {
+    "source_id": "outcome-report_4978",
+    "detail": "ad_141 in scope_1378: 102 qualifying outcomes on $516.3 spend."
+   },
+   {
+    "source_id": "secondary-report_2382",
+    "detail": "ad_141 in scope_1378: 66 of 654 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_838",
+    "detail": "ad_203 in scope_1377: max $130. Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ab-test_627",
+    "detail": "Completed randomized comparison of ad_202 and ad_203; arms differ in the presentation/played window."
+   },
+   {
+    "source_id": "ad-limit_837",
+    "detail": "Same handoff for ad_202; the setup modal does not count as a result."
+   },
+   {
+    "source_id": "video-segment_578",
+    "detail": "ad_203 window ends at 11,600 ms, covering the 00:10-00:11 Highlights draft."
+   },
+   {
+    "source_id": "video-segment_575",
+    "detail": "ad_202 window ends at 6,200 ms, before the Highlights draft."
+   }
+  ],
+  "rationale": "Fund ad_203 in scope_1377 at $130, which is both the scope cap and the ad limit (ad-limit_838). It has the lowest confirmed cost per verified workflow ($6.55 against $8.92 for ad_202), its failure rate of 8.16% is within the 12% limit, and its played window includes the required Highlights draft; this matches the baseline plan. ad_202 gets nothing because it is costlier and its played window (2.7-6.2 s) shows only the setup modal. scope_1378 (West Coast) is ineligible, so ad_141 gets nothing despite its $5.06 cost per outcome. The $130 request budget is fully used. The proposed follow-up test cannot finish by the 2026-11-16 deadline, since the last pilot took about 17 days from delivery to final outcome report, and there is no budget left for it today, so it does not affect today's allocation."
+ }
+}

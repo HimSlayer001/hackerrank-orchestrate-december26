@@ -1,0 +1,176 @@
+{
+ "case_id": "case_467",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_945"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_945",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_361",
+    "detail": "Latest limit for ad_13 in scope_945 is $130, effective 2026-06-02. It is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_363",
+    "detail": "Latest limit for ad_12 in scope_946 is $65, effective 2026-06-02. It would be a binding cap if the request budget allowed any spend there."
+   },
+   {
+    "source_id": "outcome-report_3703",
+    "detail": "209 confirmed first fulfilled attributed app orders for ad_13 in scope_945 on $1,320.44, about $6.32 each."
+   },
+   {
+    "source_id": "secondary-report_1831",
+    "detail": "Seven-day uninstall rate for ad_13 is 54/729 = 7.41%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3705",
+    "detail": "143 confirmed orders for ad_12 in scope_946 on $1,320.44, about $9.23 each."
+   },
+   {
+    "source_id": "secondary-report_1832",
+    "detail": "Seven-day uninstall rate for ad_12 is 22/341 = 6.45%, within the 10% limit."
+   }
+  ],
+  "rationale": "The full $130 budget goes to ad_13 in scope_945 (Seattle). It has the lowest confirmed cost per first fulfilled order ($6.32 vs $9.23), its 7.41% seven-day uninstall rate is within the 10% limit, and the scope is eligible. The $130 ad limit (also the scope max) matches the request budget, so nothing is left unallocated. Scope_946 (Boston, ad_12) is confirmed, eligible and under the uninstall limit, but it gets $0 because the request budget is used up on the cheaper ad; its $65 limit would apply if budget freed up. Dunkin' ad_17 records are peer ads, not campaign ads, so they are not funded and are not used as benchmarks. Nothing pending or after the cutoff affects this plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_467",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_945"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_945"
+    },
+    "spend_usd": 1320.44,
+    "qualifying_outcomes": 209,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_946"
+    },
+    "spend_usd": 1320.44,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_467",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-03."
+   },
+   {
+    "source_id": "scope_945",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "scope_946",
+    "detail": "Eligible placement in Boston. Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_3703",
+    "detail": "ad_13 in scope_945: 209 qualifying outcomes on $1320.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1831",
+    "detail": "ad_13 in scope_945: 54 of 729 over 7 days."
+   },
+   {
+    "source_id": "delivery_1762",
+    "detail": "ad_13 ran on 2026-05-12: $1320.44 spent, 73688 impressions, 2187 clicks."
+   },
+   {
+    "source_id": "outcome-report_3705",
+    "detail": "ad_12 in scope_946: 143 qualifying outcomes on $1320.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1832",
+    "detail": "ad_12 in scope_946: 22 of 341 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_361",
+    "detail": "ad_13 in scope_945: max $130. Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_363",
+    "detail": "Latest limit for ad_12 in scope_946 is $65, effective 2026-06-02. It would be a binding cap if the request budget allowed any spend there."
+   }
+  ],
+  "rationale": "The full $130 budget goes to ad_13 in scope_945 (Seattle). It has the lowest confirmed cost per first fulfilled order ($6.32 vs $9.23), its 7.41% seven-day uninstall rate is within the 10% limit, and the scope is eligible. The $130 ad limit (also the scope max) matches the request budget, so nothing is left unallocated. Scope_946 (Boston, ad_12) is confirmed, eligible and under the uninstall limit, but it gets $0 because the request budget is used up on the cheaper ad; its $65 limit would apply if budget freed up. Dunkin' ad_17 records are peer ads, not campaign ads, so they are not funded and are not used as benchmarks. Nothing pending or after the cutoff affects this plan."
+ }
+}

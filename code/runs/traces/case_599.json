@@ -1,0 +1,202 @@
+{
+ "case_id": "case_599",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_1358",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "ad copy, second line",
+    "reference": "Ad copy line 2: \"Open on the calendar\"",
+    "proposed_change": "Keep \"Open on the calendar\" as the first visible proof line and add no checklist line. Do not make the preview the lead. A short text line pointing to the two channel publishing statuses can follow the calendar line only if placement review accepts it. It is not in the shipped copy and no evidence in the pack supports it.",
+    "reason": "Placement approval needs calendar-first text proof with no checklist. ad_58 is the only ad that meets this. ad_61 leads with the scheduled post preview and includes \"Scheduling checklist\". ad_59 has the calendar but also the checklist. The qualifying outcome is confirmed publication on both channels, so the instruction can reference both publishing statuses, but the preview should not replace the calendar.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_58",
+    "detail": "Copy is calendar-first with no checklist, so it meets the placement requirement."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Preview-first copy with a \"Scheduling checklist\" line, so it fails the creative requirement despite the same cost per outcome."
+   },
+   {
+    "source_id": "ad_59",
+    "detail": "Copy includes a checklist, and its scope_1359 is ineligible."
+   },
+   {
+    "source_id": "outcome-report_4918",
+    "detail": "ad_58: 105 confirmed two-channel cross-posts on $581.98, which is $5.54 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2356",
+    "detail": "ad_58 failure rate is 42/434 = 9.68%, within the 12% limit."
+   }
+  ],
+  "rationale": "Fund ad_58 in scope_1358 with $135, which is both the scope cap and the request budget. It has a confirmed $5.54 per outcome and a 9.68% failure rate (limit 12%), and its copy is calendar-first with no checklist, as placement approval requires. ad_61 has the same cost per outcome but fails on creative, because it leads with the preview and includes a checklist. ad_59 has a lower cost per outcome but includes a checklist and sits in scope_1359, which is ineligible, so it gets nothing. Keep the calendar visible first and add no checklist; this plan would change only if placement rules or the creative change."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_599",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "spend_usd": 581.98,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "spend_usd": 581.98,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "ad copy, second line",
+    "reference": "Ad copy line 2: \"Open on the calendar\"",
+    "proposed_change": "Keep \"Open on the calendar\" as the first visible proof line and add no checklist line. Do not make the preview the lead. A short text line pointing to the two channel publishing statuses can follow the calendar line only if placement review accepts it. It is not in the shipped copy and no evidence in the pack supports it.",
+    "reason": "Placement approval needs calendar-first text proof with no checklist. ad_58 is the only ad that meets this. ad_61 leads with the scheduled post preview and includes \"Scheduling checklist\". ad_59 has the calendar but also the checklist. The qualifying outcome is confirmed publication on both channels, so the instruction can reference both publishing statuses, but the preview should not replace the calendar.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_599",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-09."
+   },
+   {
+    "source_id": "scope_1358",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "scope_1359",
+    "detail": "US Pacific (Teams checking the preview before publishing to both channels, workspace_prompt) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4918",
+    "detail": "ad_58 in scope_1358: 105 qualifying outcomes on $581.98 spend."
+   },
+   {
+    "source_id": "secondary-report_2356",
+    "detail": "ad_58 in scope_1358: 42 of 434 over 3 days."
+   },
+   {
+    "source_id": "delivery_2342",
+    "detail": "ad_58 ran on 2026-02-19: $581.98 spent, 56301 impressions, 1486 clicks."
+   },
+   {
+    "source_id": "outcome-report_4920",
+    "detail": "ad_61 in scope_1358: 105 qualifying outcomes on $581.98 spend."
+   },
+   {
+    "source_id": "secondary-report_2357",
+    "detail": "ad_61 in scope_1358: 35 of 427 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4922",
+    "detail": "ad_59 in scope_1359: 147 qualifying outcomes on $614.25 spend."
+   },
+   {
+    "source_id": "secondary-report_2358",
+    "detail": "ad_59 in scope_1359: 77 of 756 over 3 days."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Copy is calendar-first with no checklist, so it meets the placement requirement."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Preview-first copy with a \"Scheduling checklist\" line, so it fails the creative requirement despite the same cost per outcome."
+   },
+   {
+    "source_id": "ad_59",
+    "detail": "Copy includes a checklist, and its scope_1359 is ineligible."
+   }
+  ],
+  "rationale": "Fund ad_58 in scope_1358 with $135, which is both the scope cap and the request budget. It has a confirmed $5.54 per outcome and a 9.68% failure rate (limit 12%), and its copy is calendar-first with no checklist, as placement approval requires. ad_61 has the same cost per outcome but fails on creative, because it leads with the preview and includes a checklist. ad_59 has a lower cost per outcome but includes a checklist and sits in scope_1359, which is ineligible, so it gets nothing. Keep the calendar visible first and add no checklist; this plan would change only if placement rules or the creative change."
+ }
+}

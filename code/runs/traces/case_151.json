@@ -1,0 +1,164 @@
+{
+ "case_id": "case_151",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope_id": "scope_394",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_984",
+    "detail": "ad_124 return rate in scope_394 is 18/300 = 6%, within the 8% cap (reported 2026-06-16)."
+   },
+   {
+    "source_id": "outcome-report_1861",
+    "detail": "ad_124 has 77 confirmed retained eligible Coastal Collection orders on $541.24 spend in scope_394, a cost per outcome of $7.03."
+   },
+   {
+    "source_id": "secondary-report_983",
+    "detail": "ad_123 return rate in scope_394 is 36/400 = 9%, which fails the 8% cap."
+   }
+  ],
+  "rationale": "The $155 goes to ad_124 (QuietComfort video) in scope_394. It has a confirmed result of 77 retained orders at $7.03 per outcome and a 6% return rate, which meets the 8% cap. Each outcome is worth $42 with no incentive cost, so the net value is positive at about $5.97 of contribution per dollar. The $155 scope cap is the binding limit, and no ad-level limits were published. ad_123 is cheaper ($4.83 in scope_394) but its 9% return rate fails the cap, so it gets nothing there. ad_123 passes the cap in scope_395 (7%), but that scope is flagged ineligible, so it gets nothing."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_151",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "spend_usd": 541.24,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 4162.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "spend_usd": 541.24,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 2692.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_151",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-21."
+   },
+   {
+    "source_id": "scope_394",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "scope_395",
+    "detail": "Massachusetts (Shoppers looking for Bose Coastal Collection stock, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1859",
+    "detail": "ad_123 in scope_394: 112 qualifying outcomes on $541.24 spend."
+   },
+   {
+    "source_id": "secondary-report_983",
+    "detail": "ad_123 in scope_394: 36 of 400 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1861",
+    "detail": "ad_124 in scope_394: 77 qualifying outcomes on $541.24 spend."
+   },
+   {
+    "source_id": "secondary-report_984",
+    "detail": "ad_124 in scope_394: 18 of 300 over 7 days."
+   },
+   {
+    "source_id": "delivery_915",
+    "detail": "ad_124 ran on 2026-06-07: $541.24 spent, 31673 impressions, 944 clicks."
+   },
+   {
+    "source_id": "outcome-report_1863",
+    "detail": "ad_123 in scope_395: 154 qualifying outcomes on $676.55 spend."
+   },
+   {
+    "source_id": "secondary-report_985",
+    "detail": "ad_123 in scope_395: 42 of 600 over 7 days."
+   }
+  ],
+  "rationale": "The $155 goes to ad_124 (QuietComfort video) in scope_394. It has a confirmed result of 77 retained orders at $7.03 per outcome and a 6% return rate, which meets the 8% cap. Each outcome is worth $42 with no incentive cost, so the net value is positive at about $5.97 of contribution per dollar. The $155 scope cap is the binding limit, and no ad-level limits were published. ad_123 is cheaper ($4.83 in scope_394) but its 9% return rate fails the cap, so it gets nothing there. ad_123 passes the cap in scope_395 (7%), but that scope is flagged ineligible, so it gets nothing."
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "case_id": "case_198",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_1167",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2082",
+    "detail": "Reference extract for ad_81 in scope_1166 (ineligible). It reports only funnel events (landing_engaged_session 240 and landing_page_session 9,750, both from partial final-day exports). It has no fulfilled_eligible_first_grocery_order count and no substitution-rate report, so it is not a usable benchmark."
+   },
+   {
+    "source_id": "outcome-report_4374",
+    "detail": "Engaged sessions are a funnel event, not the qualifying outcome. The export has a partial final day."
+   },
+   {
+    "source_id": "outcome-report_4368",
+    "detail": "ad_81 in scope_1167: 315 confirmed fulfilled first grocery orders on $1,255.65, which is $3.99 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2131",
+    "detail": "ad_81 in scope_1167: substitution rate 30/480 = 6.25%, which meets the <=10% limit."
+   },
+   {
+    "source_id": "outcome-report_4370",
+    "detail": "ad_82 in scope_1167: 255 confirmed fulfilled orders on $1,255.65, which is $4.92 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2132",
+    "detail": "ad_82 in scope_1167: substitution rate 75/945 = 7.94%, which meets the limit."
+   }
+  ],
+  "rationale": "The past report (delivery_2082) is not a usable benchmark. It covers ineligible scope_1166 and contains only funnel sessions from partial-day exports, with no confirmed fulfilled first orders and no substitution rate, so its $1,185.90 of spend has no cost per outcome. The full $160 goes to ad_81 in scope_1167, the only eligible scope, which is also the scope's max_spend_usd cap. In that scope ad_81 has the lowest confirmed cost per fulfilled order ($3.99 vs $4.92 for ad_82), and its 6.25% substitution rate meets the <=10% limit. Scopes 1166 and 1168 get $0 because both are flagged ineligible, even though ad_82 in scope_1168 shows $3.18 per outcome. The plan would change only if scope eligibility changes."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_198",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "spend_usd": 1255.65,
+    "qualifying_outcomes": 315,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "spend_usd": 1255.65,
+    "qualifying_outcomes": 255,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_198",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-05."
+   },
+   {
+    "source_id": "scope_1166",
+    "detail": "Atlanta (First-time shoppers pricing their weekly grocery basket, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1167",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "scope_1168",
+    "detail": "Chicago (First-time shoppers pricing their weekly grocery basket, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4368",
+    "detail": "ad_81 in scope_1167: 315 qualifying outcomes on $1255.65 spend."
+   },
+   {
+    "source_id": "secondary-report_2131",
+    "detail": "ad_81 in scope_1167: 30 of 480 over 3 days."
+   },
+   {
+    "source_id": "delivery_2079",
+    "detail": "ad_81 ran on 2026-06-24: $1255.65 spent, 98595 impressions, 2415 clicks."
+   },
+   {
+    "source_id": "outcome-report_4370",
+    "detail": "ad_82 in scope_1167: 255 qualifying outcomes on $1255.65 spend."
+   },
+   {
+    "source_id": "secondary-report_2132",
+    "detail": "ad_82 in scope_1167: 75 of 945 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4372",
+    "detail": "ad_82 in scope_1168: 465 qualifying outcomes on $1478.85 spend."
+   },
+   {
+    "source_id": "secondary-report_2133",
+    "detail": "ad_82 in scope_1168: 135 of 1785 over 3 days."
+   },
+   {
+    "source_id": "delivery_2082",
+    "detail": "Reference extract for ad_81 in scope_1166 (ineligible). It reports only funnel events (landing_engaged_session 240 and landing_page_session 9,750, both from partial final-day exports). It has no fulfilled_eligible_first_grocery_order count and no substitution-rate report, so it is not a usable benchmark."
+   },
+   {
+    "source_id": "outcome-report_4374",
+    "detail": "Engaged sessions are a funnel event, not the qualifying outcome. The export has a partial final day."
+   }
+  ],
+  "rationale": "The past report (delivery_2082) is not a usable benchmark. It covers ineligible scope_1166 and contains only funnel sessions from partial-day exports, with no confirmed fulfilled first orders and no substitution rate, so its $1,185.90 of spend has no cost per outcome. The full $160 goes to ad_81 in scope_1167, the only eligible scope, which is also the scope's max_spend_usd cap. In that scope ad_81 has the lowest confirmed cost per fulfilled order ($3.99 vs $4.92 for ad_82), and its 6.25% substitution rate meets the <=10% limit. Scopes 1166 and 1168 get $0 because both are flagged ineligible, even though ad_82 in scope_1168 shows $3.18 per outcome. The plan would change only if scope eligibility changes."
+ }
+}

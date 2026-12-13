@@ -1,0 +1,160 @@
+{
+ "case_id": "case_327",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated": 60.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_492",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_104",
+    "detail": "Latest ad limit effective 2026-11-16 caps ad_86 in scope_492 at $60."
+   },
+   {
+    "source_id": "outcome-report_2205",
+    "detail": "ad_86 has 13 confirmed qualifying outcomes on $82.23 spend (cost per outcome $6.33), above the 11-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_1134",
+    "detail": "ad_86 first-order delivery failure rate 6/73 = 8.22%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2206",
+    "detail": "ad_85 qualifying outcome is still pending (qualification review open, settles 2026-11-21), so it cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_86 in scope_492 with $60: it is the only campaign ad with a confirmed primary result (13 first paid delivered eligible orders on $82.23, about $6.33 each, above the 11-outcome minimum) and a delivery failure rate of 8.22%, within the 10% limit. The latest ad limit (ad-limit_104) caps ad_86 at $60, so the other $60 of the $120 cannot be committed today and stays unallocated. ad_85 gets nothing because its qualifying outcomes are pending until 2026-11-21, after the 2026-11-20 decision deadline; its 7.08% failure rate is fine, so it could be revisited once the review settles. Peer-ad records belong to other brands, scopes and outcome definitions, so they were not used to fund anything."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_327",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "spend_usd": 82.23,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "spend_usd": 82.23,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_327",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-17."
+   },
+   {
+    "source_id": "scope_492",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_2206",
+    "detail": "ad_85 in scope_492: outcome count pending until 2026-11-21."
+   },
+   {
+    "source_id": "secondary-report_1133",
+    "detail": "ad_85 in scope_492: 8 of 113 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2205",
+    "detail": "ad_86 in scope_492: 13 qualifying outcomes on $82.23 spend."
+   },
+   {
+    "source_id": "secondary-report_1134",
+    "detail": "ad_86 in scope_492: 6 of 73 over 3 days."
+   },
+   {
+    "source_id": "delivery_1065",
+    "detail": "ad_86 ran on 2026-11-06: $82.23 spent, 12154 impressions, 363 clicks."
+   },
+   {
+    "source_id": "ad-limit_104",
+    "detail": "ad_86 in scope_492: max $60. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Fund ad_86 in scope_492 with $60: it is the only campaign ad with a confirmed primary result (13 first paid delivered eligible orders on $82.23, about $6.33 each, above the 11-outcome minimum) and a delivery failure rate of 8.22%, within the 10% limit. The latest ad limit (ad-limit_104) caps ad_86 at $60, so the other $60 of the $120 cannot be committed today and stays unallocated. ad_85 gets nothing because its qualifying outcomes are pending until 2026-11-21, after the 2026-11-20 decision deadline; its 7.08% failure rate is fine, so it could be revisited once the review settles. Peer-ad records belong to other brands, scopes and outcome definitions, so they were not used to fund anything."
+ }
+}

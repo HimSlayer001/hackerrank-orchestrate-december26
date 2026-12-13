@@ -1,0 +1,206 @@
+{
+ "case_id": "case_604",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_644"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_644",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "address text and copy consistency",
+    "reference": "Ad copy says \"In Panchvati, Nashik? Visit the Amul Scooping Parlour\", but the on-image address reads \"PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136\". The image also has no explicit CTA or campaign-code instruction.",
+    "proposed_change": "Make the copy and the on-image address name the same participating Nashik parlour. Enlarge the address and add a line telling shoppers to show or quote the campaign code at the counter.",
+    "reason": "Directions taps can lead to a wrong parlour, and wrong-parlour visits are excluded from the verified outcome. A consistent address and a clear code instruction should cut those losses and invalid codes. This is a hypothesis; the pack has no test isolating it.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2725",
+    "detail": "ad_71 in scope_644: 42 verified eligible in-store purchases on $165.21 spend, $3.93 per outcome, the lowest cost among eligible scopes."
+   },
+   {
+    "source_id": "secondary-report_1365",
+    "detail": "ad_71 invalid campaign code rate is 15/225 = 6.67%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2726",
+    "detail": "ad_72 in scope_643: 30 verified purchases after a signed review replaced the cumulative snapshot. Exclusions are repeat campaign code, wrong parlour, or missing eligible receipt."
+   },
+   {
+    "source_id": "outcome-report_2722",
+    "detail": "200 parlour_directions_tap events (funnel only) against 30 verified purchases for ad_72 in scope_643."
+   },
+   {
+    "source_id": "outcome-report_2724",
+    "detail": "225 directions taps (funnel only) against 42 verified purchases for ad_71 in scope_644."
+   },
+   {
+    "source_id": "scope_645",
+    "detail": "The scope is flagged eligible = 0, so its low $2.20 cost per outcome (75 purchases) cannot be funded."
+   }
+  ],
+  "rationale": "The next $150 goes to ad_71 in scope_644 (Nashik): it has the lowest cost per verified purchase among eligible scopes ($3.93 against $5.51 for ad_72 in scope_643) and its invalid-code rate of 6.67% is within the 10% limit. Scope_644 has no spend cap and no ad limit is published, so the full $150 fits the budget. Scope_645 is ineligible despite its $2.20 cost per outcome, and ad_72 in scope_643 is costlier, so it gets nothing. Directions taps and the final result disagree because taps are only a funnel event: ad_72 in Parbhani had 200 taps but 30 verified purchases, and ad_71 had 225 taps but 42. Only one eligible paid purchase per code, confirmed by receipt, counts, and repeat codes, wrong-parlour visits and missing receipts are excluded."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_604",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_644"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_643"
+    },
+    "spend_usd": 165.21,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_644"
+    },
+    "spend_usd": 165.21,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "address text and copy consistency",
+    "reference": "Ad copy says \"In Panchvati, Nashik? Visit the Amul Scooping Parlour\", but the on-image address reads \"PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136\". The image also has no explicit CTA or campaign-code instruction.",
+    "proposed_change": "Make the copy and the on-image address name the same participating Nashik parlour. Enlarge the address and add a line telling shoppers to show or quote the campaign code at the counter.",
+    "reason": "Directions taps can lead to a wrong parlour, and wrong-parlour visits are excluded from the verified outcome. A consistent address and a clear code instruction should cut those losses and invalid codes. This is a hypothesis; the pack has no test isolating it.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_604",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-21."
+   },
+   {
+    "source_id": "scope_643",
+    "detail": "Eligible placement in Parbhani. Spend cap $150."
+   },
+   {
+    "source_id": "scope_644",
+    "detail": "Eligible placement in Nashik."
+   },
+   {
+    "source_id": "scope_645",
+    "detail": "nonparticipating parlour catchment (People searching for directions to a participating parlour, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2726",
+    "detail": "ad_72 in scope_643: 30 qualifying outcomes on $165.21 spend."
+   },
+   {
+    "source_id": "secondary-report_1364",
+    "detail": "ad_72 in scope_643: 16 of 200 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2725",
+    "detail": "ad_71 in scope_644: 42 qualifying outcomes on $165.21 spend."
+   },
+   {
+    "source_id": "secondary-report_1365",
+    "detail": "ad_71 in scope_644: 15 of 225 over 3 days."
+   },
+   {
+    "source_id": "delivery_1296",
+    "detail": "ad_71 ran on 2026-01-14: $165.21 spent, 28737 impressions, 976 clicks."
+   },
+   {
+    "source_id": "outcome-report_2728",
+    "detail": "ad_72 in scope_645: 75 qualifying outcomes on $165.21 spend."
+   },
+   {
+    "source_id": "secondary-report_1366",
+    "detail": "ad_72 in scope_645: 21 of 297 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2722",
+    "detail": "200 parlour_directions_tap events (funnel only) against 30 verified purchases for ad_72 in scope_643."
+   },
+   {
+    "source_id": "outcome-report_2724",
+    "detail": "225 directions taps (funnel only) against 42 verified purchases for ad_71 in scope_644."
+   }
+  ],
+  "rationale": "The next $150 goes to ad_71 in scope_644 (Nashik): it has the lowest cost per verified purchase among eligible scopes ($3.93 against $5.51 for ad_72 in scope_643) and its invalid-code rate of 6.67% is within the 10% limit. Scope_644 has no spend cap and no ad limit is published, so the full $150 fits the budget. Scope_645 is ineligible despite its $2.20 cost per outcome, and ad_72 in scope_643 is costlier, so it gets nothing. Directions taps and the final result disagree because taps are only a funnel event: ad_72 in Parbhani had 200 taps but 30 verified purchases, and ad_71 had 225 taps but 42. Only one eligible paid purchase per code, confirmed by receipt, counts, and repeat codes, wrong-parlour visits and missing receipts are excluded."
+ }
+}

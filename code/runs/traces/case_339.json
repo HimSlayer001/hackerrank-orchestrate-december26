@@ -1,0 +1,184 @@
+{
+ "case_id": "case_339",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_498",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2222",
+    "detail": "ad_50 in scope_498: 1,703 playset orders placed, a funnel event that is not the success outcome."
+   },
+   {
+    "source_id": "outcome-report_2223",
+    "detail": "ad_50 in scope_498: 390 retained eligible playset orders, reported 2026-12-14. This is the qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_2224",
+    "detail": "ad_51 in scope_498: 1,125 playset orders placed (funnel)."
+   },
+   {
+    "source_id": "outcome-report_2225",
+    "detail": "ad_51 in scope_498: 300 retained eligible playset orders."
+   },
+   {
+    "source_id": "secondary-report_1141",
+    "detail": "ad_50 late gift delivery 91/1,703 = 5.34%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1142",
+    "detail": "ad_51 late gift delivery 60/1,125 = 5.33%, within the 8% limit."
+   }
+  ],
+  "rationale": "Orders placed and the final result disagree because orders placed is a funnel count. Only paid, fulfilled, eligible playset orders kept through the return window qualify. Of ad_50's 1,703 placed orders, 390 (about 23%) qualified, and of ad_51's 1,125, 300 (about 27%) qualified. The full $125 goes to ad_50 in scope_498, the only eligible scope, which is also its $125 cap. With no per-outcome incentive given, ad_50 returns about $7.41 of value per dollar ($26 / $3.51 cost per outcome), against about $5.70 for ad_51 ($26 / $4.56). Both ads meet the 8% late-delivery limit (5.34% and 5.33%), so cost per outcome decides. Scope_499 is ineligible (eligible = 0), so ad_50's cheaper result there is not used. Another ad_50 retained-order report is due 2026-12-19, after the cutoff, and its values were not used. It could revise the ad_50 count, so revisit the allocation once it posts."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_339",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "spend_usd": 1368.15,
+    "qualifying_outcomes": 390,
+    "primary": {
+     "name": "net_value",
+     "value": 8771.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "spend_usd": 1368.15,
+    "qualifying_outcomes": 300,
+    "primary": {
+     "name": "net_value",
+     "value": 6431.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_339",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_498",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_499",
+    "detail": "Toronto (Parents and relatives checking store stock for the holiday, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2223",
+    "detail": "ad_50 in scope_498: 390 qualifying outcomes on $1368.15 spend."
+   },
+   {
+    "source_id": "secondary-report_1141",
+    "detail": "ad_50 in scope_498: 91 of 1703 over 3 days."
+   },
+   {
+    "source_id": "delivery_1072",
+    "detail": "ad_50 ran on 2026-12-03: $1368.15 spent, 108519 impressions, 5402 clicks."
+   },
+   {
+    "source_id": "outcome-report_2225",
+    "detail": "ad_51 in scope_498: 300 qualifying outcomes on $1368.15 spend."
+   },
+   {
+    "source_id": "secondary-report_1142",
+    "detail": "ad_51 in scope_498: 60 of 1125 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2228",
+    "detail": "ad_50 in scope_499: 465 qualifying outcomes on $1368.15 spend."
+   },
+   {
+    "source_id": "secondary-report_1143",
+    "detail": "ad_50 in scope_499: 70 of 1274 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2222",
+    "detail": "ad_50 in scope_498: 1,703 playset orders placed, a funnel event that is not the success outcome."
+   },
+   {
+    "source_id": "outcome-report_2224",
+    "detail": "ad_51 in scope_498: 1,125 playset orders placed (funnel)."
+   }
+  ],
+  "rationale": "Orders placed and the final result disagree because orders placed is a funnel count. Only paid, fulfilled, eligible playset orders kept through the return window qualify. Of ad_50's 1,703 placed orders, 390 (about 23%) qualified, and of ad_51's 1,125, 300 (about 27%) qualified. The full $125 goes to ad_50 in scope_498, the only eligible scope, which is also its $125 cap. With no per-outcome incentive given, ad_50 returns about $7.41 of value per dollar ($26 / $3.51 cost per outcome), against about $5.70 for ad_51 ($26 / $4.56). Both ads meet the 8% late-delivery limit (5.34% and 5.33%), so cost per outcome decides. Scope_499 is ineligible (eligible = 0), so ad_50's cheaper result there is not used. Another ad_50 retained-order report is due 2026-12-19, after the cutoff, and its values were not used. It could revise the ad_50 count, so revisit the allocation once it posts."
+ }
+}

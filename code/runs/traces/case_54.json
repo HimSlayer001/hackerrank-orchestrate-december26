@@ -1,0 +1,191 @@
+{
+ "case_id": "case_54",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "allocation_usd": 71
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "allocation_usd": 89
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_336",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_713",
+    "detail": "Signed indivisible $150 block for ad_41 in scope_336, effective 2026-03-25."
+   },
+   {
+    "source_id": "ad-limit_715",
+    "detail": "Signed indivisible $71 block for ad_42 in scope_336, effective 2026-03-25."
+   },
+   {
+    "source_id": "outcome-report_1654",
+    "detail": "ad_41: 108 retained eligible Fold8 switcher orders from a signed review that replaced the cumulative snapshot and excludes later returns."
+   },
+   {
+    "source_id": "outcome-report_1653",
+    "detail": "ad_42: 156 retained eligible Fold8 switcher orders on $1453.08 historical spend."
+   },
+   {
+    "source_id": "secondary-report_894",
+    "detail": "ad_41 return rate 90/1180 = 7.63%, within the 10% ceiling."
+   },
+   {
+    "source_id": "secondary-report_895",
+    "detail": "ad_42 return rate 72/972 = 7.41%, within the 10% ceiling."
+   }
+  ],
+  "rationale": "Fund only the signed $150 ad_41 block in scope_336. Both blocks pass the return-rate ceiling (ad_41 7.63%, ad_42 7.41%, both ≤10%), and only one block may be booked. Projected retained orders, rounded down, are ad_41: 150/1453.08 × 108 = 11.15 → 11, and ad_42: 71/1453.08 × 156 = 7.62 → 7. Ad_41 projects more retained orders and fits the $160 budget, so it wins even though ad_42 has the lower historical cost per outcome. The baseline plan, which booked both blocks and split $160 into $71 and $89, is rejected because it breaks the at-most-one and no-partial-block rules. The $89 would be a partial placement of ad_41 below its $150 price. The remaining $10 stays unallocated. Scope_337 (Seoul) is ineligible. The plan would change only if ad_42's block price or projection improved enough to beat 11 orders."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_54",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "spend_usd": 1453.08,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 108,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "spend_usd": 1453.08,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 156,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_54",
+    "detail": "Budget $160, objective max_confirmed_outcomes, eligible_fold8_return_rate <= 10%, cutoff 2026-03-26."
+   },
+   {
+    "source_id": "scope_336",
+    "detail": "Eligible placement in California. Spend cap $160."
+   },
+   {
+    "source_id": "scope_337",
+    "detail": "Seoul (Phone switchers checking whether their chats and photos will transfer, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1654",
+    "detail": "ad_41 in scope_336: 108 qualifying outcomes on $1453.08 spend."
+   },
+   {
+    "source_id": "secondary-report_894",
+    "detail": "ad_41 in scope_336: 90 of 1180 over 7 days."
+   },
+   {
+    "source_id": "delivery_825",
+    "detail": "ad_41 ran on 2026-03-08: $1453.08 spent, 120388 impressions, 3309 clicks."
+   },
+   {
+    "source_id": "outcome-report_1653",
+    "detail": "ad_42 in scope_336: 156 qualifying outcomes on $1453.08 spend."
+   },
+   {
+    "source_id": "secondary-report_895",
+    "detail": "ad_42 in scope_336: 72 of 972 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1656",
+    "detail": "ad_41 in scope_337: 288 qualifying outcomes on $1453.08 spend."
+   },
+   {
+    "source_id": "secondary-report_896",
+    "detail": "ad_41 in scope_337: 60 of 855 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_713",
+    "detail": "ad_41 in scope_336: max $150. Signed indivisible booking for the next flight: $150 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "ad-limit_715",
+    "detail": "Signed indivisible $71 block for ad_42 in scope_336, effective 2026-03-25."
+   }
+  ],
+  "rationale": "Fund only the signed $150 ad_41 block in scope_336. Both blocks pass the return-rate ceiling (ad_41 7.63%, ad_42 7.41%, both ≤10%), and only one block may be booked. Projected retained orders, rounded down, are ad_41: 150/1453.08 × 108 = 11.15 → 11, and ad_42: 71/1453.08 × 156 = 7.62 → 7. Ad_41 projects more retained orders and fits the $160 budget, so it wins even though ad_42 has the lower historical cost per outcome. The baseline plan, which booked both blocks and split $160 into $71 and $89, is rejected because it breaks the at-most-one and no-partial-block rules. The $89 would be a partial placement of ad_41 below its $150 price. The remaining $10 stays unallocated. Scope_337 (Seoul) is ineligible. The plan would change only if ad_42's block price or projection improved enough to beat 11 orders."
+ }
+}

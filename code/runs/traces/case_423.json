@@ -1,0 +1,147 @@
+{
+ "case_id": "case_423",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_909"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated": 70.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope_id": "scope_909",
+    "allocation_usd": 70
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "Fund ad_64 in scope_909 at $70: it has 90 confirmed eligible first app opens at $5.40 each and a 1.92% install eligibility rejection rate, within the 5% limit. The latest ad limit (ad-limit_337, effective 2026-09-15) caps it at $70, below the $140 scope cap and the $140 budget. ad_63 in scope_908 is cheaper ($3.86) and passes the limit (2.54%), but its latest limit (ad-limit_335) sets max spend to $0 with zero remaining capacity and states that availability is local and cannot be transferred, so nothing goes there and the money cannot move to scope_909. The remaining $70 stays unallocated because no other eligible ad or capacity is supported; this would change if scope_908 capacity is reopened or the scope_909 limit is raised."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_423",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_909"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_908"
+    },
+    "spend_usd": 486.0,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_909"
+    },
+    "spend_usd": 486.0,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_423",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-16."
+   },
+   {
+    "source_id": "scope_908",
+    "detail": "Eligible placement in designated area A."
+   },
+   {
+    "source_id": "scope_909",
+    "detail": "Eligible placement in designated area B. Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_3584",
+    "detail": "ad_63 in scope_908: 126 qualifying outcomes on $486 spend."
+   },
+   {
+    "source_id": "secondary-report_1774",
+    "detail": "ad_63 in scope_908: 18 of 708 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3586",
+    "detail": "ad_64 in scope_909: 90 qualifying outcomes on $486 spend."
+   },
+   {
+    "source_id": "secondary-report_1775",
+    "detail": "ad_64 in scope_909: 12 of 624 over 3 days."
+   },
+   {
+    "source_id": "delivery_1706",
+    "detail": "ad_64 ran on 2026-09-03: $486 spent, 44432 impressions, 2290 clicks."
+   },
+   {
+    "source_id": "ad-limit_337",
+    "detail": "ad_64 in scope_909: max $70. Approved local backup capacity."
+   }
+  ],
+  "rationale": "Fund ad_64 in scope_909 at $70: it has 90 confirmed eligible first app opens at $5.40 each and a 1.92% install eligibility rejection rate, within the 5% limit. The latest ad limit (ad-limit_337, effective 2026-09-15) caps it at $70, below the $140 scope cap and the $140 budget. ad_63 in scope_908 is cheaper ($3.86) and passes the limit (2.54%), but its latest limit (ad-limit_335) sets max spend to $0 with zero remaining capacity and states that availability is local and cannot be transferred, so nothing goes there and the money cannot move to scope_909. The remaining $70 stays unallocated because no other eligible ad or capacity is supported; this would change if scope_908 capacity is reopened or the scope_909 limit is raised."
+ }
+}

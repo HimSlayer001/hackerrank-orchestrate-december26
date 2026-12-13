@@ -1,0 +1,268 @@
+{
+ "case_id": "case_352",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated": 71.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_299",
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_300",
+    "allocation_usd": 75
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_28 as-is (four-phone check)",
+     "ad_28 variant with household phone-count and add-a-line copy"
+    ],
+    "varied": [
+     "ad copy and headline: the variant tells households with fewer than four eligible phones how to count eligible phones and reach four lines, instead of asking them to bring four eligible phones"
+    ],
+    "held_fixed": [
+     "scope_299 Dallas–Fort Worth, Facebook feed, iOS mobile, en-US, 18+",
+     "same image and offer ($25/mo per line for 4 lines)",
+     "same delivery dates and spend per arm",
+     "same outcome rule: four distinct lines active and ports complete within 7 days of the click"
+    ],
+    "decision_rule": "Switch DFW spend to the variant only if its cost per confirmed household with four lines active is below ad_28's $3.58 and its number-transfer failure rate is 10% or lower. Otherwise keep ad_28.",
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 71,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_28",
+    "detail": "Caps ad_28 in scope_299 at $69 from 2026-03-10."
+   },
+   {
+    "source_id": "outcome-report_1535",
+    "detail": "ad_28 in DFW: $93 spend and 26 confirmed outcomes, so $3.58 per outcome."
+   },
+   {
+    "source_id": "secondary-report_837",
+    "detail": "ad_28 in DFW transfer failure 4/53 = 7.55%, which meets the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_839",
+    "detail": "ad_29 in DFW transfer failure 8/61 = 13.11%, which fails the 10% limit, so it is not funded there."
+   },
+   {
+    "source_id": "secondary-report_838",
+    "detail": "ad_29 in Houston transfer failure 4/51 = 7.84%, which meets the limit."
+   }
+  ],
+  "rationale": "The rollout funds ad_28 in Dallas–Fort Worth at $69, its signed ad limit, and ad_29 in Houston at $75, the full scope cap. Both have confirmed outcomes and a transfer failure rate within 10%. Ad_29 is not funded in DFW because its 13.11% failure rate exceeds the limit, even though it is cheaper per outcome there ($2.82). That leaves $71 of the $215 budget, but the DFW scope cap of $114 leaves only $45 for a test slot there. Two arms at the $32 minimum need $64, so the test does not fit the budget. Delivery plus the 7-day window and roughly 8-day reporting would also run past the 2026-03-15 decision date, so the deadline is not met. The test stays proposed and would need more DFW scope room and a later review date."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_352",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 71,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 13.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_28 as-is (four-phone check)",
+     "ad_28 variant with household phone-count and add-a-line copy"
+    ],
+    "varied": [
+     "ad copy and headline: the variant tells households with fewer than four eligible phones how to count eligible phones and reach four lines, instead of asking them to bring four eligible phones"
+    ],
+    "held_fixed": [
+     "scope_299 Dallas–Fort Worth, Facebook feed, iOS mobile, en-US, 18+",
+     "same image and offer ($25/mo per line for 4 lines)",
+     "same delivery dates and spend per arm",
+     "same outcome rule: four distinct lines active and ports complete within 7 days of the click"
+    ],
+    "decision_rule": "Switch DFW spend to the variant only if its cost per confirmed household with four lines active is below ad_28's $3.58 and its number-transfer failure rate is 10% or lower. Otherwise keep ad_28.",
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 71,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_352",
+    "detail": "Budget $215, objective cost_per_outcome, number_transfer_failure_rate <= 10%, cutoff 2026-03-11."
+   },
+   {
+    "source_id": "scope_299",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $114."
+   },
+   {
+    "source_id": "scope_300",
+    "detail": "Eligible placement in Houston. Spend cap $75."
+   },
+   {
+    "source_id": "outcome-report_1535",
+    "detail": "ad_28 in scope_299: 26 qualifying outcomes on $93 spend."
+   },
+   {
+    "source_id": "secondary-report_837",
+    "detail": "ad_28 in scope_299: 4 of 53 over 8 days."
+   },
+   {
+    "source_id": "delivery_768",
+    "detail": "ad_28 ran on 2026-02-27: $93 spent, 6440 impressions, 194 clicks."
+   },
+   {
+    "source_id": "outcome-report_1539",
+    "detail": "ad_29 in scope_299: 33 qualifying outcomes on $93 spend."
+   },
+   {
+    "source_id": "secondary-report_839",
+    "detail": "ad_29 in scope_299: 8 of 61 over 8 days."
+   },
+   {
+    "source_id": "outcome-report_1537",
+    "detail": "ad_29 in scope_300: 21 qualifying outcomes on $93 spend."
+   },
+   {
+    "source_id": "secondary-report_838",
+    "detail": "ad_29 in scope_300: 4 of 51 over 8 days."
+   },
+   {
+    "source_id": "delivery_769",
+    "detail": "ad_29 ran on 2026-02-27: $93 spent, 6850 impressions, 233 clicks."
+   },
+   {
+    "source_id": "ad-limit_28",
+    "detail": "ad_28 in scope_299: max $69. Signed placement clearance for the current rollout."
+   }
+  ],
+  "rationale": "The rollout funds ad_28 in Dallas–Fort Worth at $69, its signed ad limit, and ad_29 in Houston at $75, the full scope cap. Both have confirmed outcomes and a transfer failure rate within 10%. Ad_29 is not funded in DFW because its 13.11% failure rate exceeds the limit, even though it is cheaper per outcome there ($2.82). That leaves $71 of the $215 budget, but the DFW scope cap of $114 leaves only $45 for a test slot there. Two arms at the $32 minimum need $64, so the test does not fit the budget. Delivery plus the 7-day window and roughly 8-day reporting would also run past the 2026-03-15 decision date, so the deadline is not met. The test stays proposed and would need more DFW scope room and a later review date."
+ }
+}

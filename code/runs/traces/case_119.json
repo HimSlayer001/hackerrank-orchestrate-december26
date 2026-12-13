@@ -1,0 +1,238 @@
+{
+ "case_id": "case_119",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated": 65.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_377",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "CTA and ad copy",
+    "reference": "CTA 'Learn More'; copy 'See how Ramp Token Spend Management helps finance trace costs...'; image has no CTA or offer",
+    "proposed_change": "Revise the next ad_54 creative so the CTA is 'Request a demo' and the copy invites an attended demo, for example 'Explore it in a demo'. Keep the 'AI costs. Clearer ownership.' headline and the dashboard visual.",
+    "reason": "ad_54 produced 0 settled attended qualified demos on $268.44 in scope_377. ad_55 in the same scope and start date, with a 'Request a demo' CTA and demo-focused copy, produced 30 attended demos at $10.63 each. The two ads differ in more than the CTA, so this is a hypothesis to test, not an isolated cause.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_54 current",
+     "ad_54 revised (demo CTA and copy)"
+    ],
+    "varied": [
+     "CTA label",
+     "ad copy demo framing"
+    ],
+    "held_fixed": [
+     "scope_377 audience and placement",
+     "headline and dashboard image",
+     "budget per arm",
+     "attendance-based measurement window"
+    ],
+    "decision_rule": "Switch spend to the revised ad_54 only if its settled attended_qualified_token_spend_demo cost per outcome is below ad_55's $10.63 and its qualified_demo_no_show_rate is at or below 20%. Otherwise keep ad_55."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1799",
+    "detail": "Final reconciled count of 0 attended qualified demos for ad_54 in scope_377, reported 2026-01-12. This meets the account-note condition for proposing a follow-up test."
+   },
+   {
+    "source_id": "outcome-report_1802",
+    "detail": "Dashboard placeholder of 0; it says the signed qualifying outcome report controls, so it was not used as the settled count."
+   },
+   {
+    "source_id": "outcome-report_1797",
+    "detail": "ad_55 has 30 attended qualified demos in scope_377."
+   },
+   {
+    "source_id": "ad-limit_82",
+    "detail": "Current ceiling of $65 for ad_55 in scope_377, effective 2026-01-12."
+   },
+   {
+    "source_id": "secondary-report_956",
+    "detail": "ad_54's 17.65% no-show rate (27 of 153 booked) conflicts with its 0 attended demos, so the booking-to-attendance data should be reconciled before relying on it."
+   }
+  ],
+  "rationale": "We can commit $65 to ad_55 in scope_377. It has the only confirmed cost per attended qualified demo that meets the no-show limit (18.06% against a 20% limit), and the $65 ad limit binds, so the other $65 of the $130 budget stays unallocated. ad_54 gets nothing: its settled count in scope_377 is 0, and its scope_378 results can't be funded because that scope is ineligible. Since the settled count is zero, the account note applies, so we propose a follow-up creative test of ad_54 with a demo-focused CTA and copy, and today's allocation does not depend on it. No test prices were given, so no cost or deadline fit is estimated."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_119",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "spend_usd": 268.44,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "spend_usd": 318.78,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "CTA and ad copy",
+    "reference": "CTA 'Learn More'; copy 'See how Ramp Token Spend Management helps finance trace costs...'; image has no CTA or offer",
+    "proposed_change": "Revise the next ad_54 creative so the CTA is 'Request a demo' and the copy invites an attended demo, for example 'Explore it in a demo'. Keep the 'AI costs. Clearer ownership.' headline and the dashboard visual.",
+    "reason": "ad_54 produced 0 settled attended qualified demos on $268.44 in scope_377. ad_55 in the same scope and start date, with a 'Request a demo' CTA and demo-focused copy, produced 30 attended demos at $10.63 each. The two ads differ in more than the CTA, so this is a hypothesis to test, not an isolated cause.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_54 current",
+     "ad_54 revised (demo CTA and copy)"
+    ],
+    "varied": [
+     "CTA label",
+     "ad copy demo framing"
+    ],
+    "held_fixed": [
+     "scope_377 audience and placement",
+     "headline and dashboard image",
+     "budget per arm",
+     "attendance-based measurement window"
+    ],
+    "decision_rule": "Switch spend to the revised ad_54 only if its settled attended_qualified_token_spend_demo cost per outcome is below ad_55's $10.63 and its qualified_demo_no_show_rate is at or below 20%. Otherwise keep ad_55."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_119",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-13."
+   },
+   {
+    "source_id": "scope_377",
+    "detail": "Eligible placement in Northeast."
+   },
+   {
+    "source_id": "scope_378",
+    "detail": "West Coast (Finance teams reviewing AI vendor bills this month, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1799",
+    "detail": "ad_54 in scope_377: 0 qualifying outcomes on $268.44 spend."
+   },
+   {
+    "source_id": "secondary-report_956",
+    "detail": "ad_54 in scope_377: 27 of 153 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1797",
+    "detail": "ad_55 in scope_377: 30 qualifying outcomes on $318.78 spend."
+   },
+   {
+    "source_id": "secondary-report_957",
+    "detail": "ad_55 in scope_377: 39 of 216 over 3 days."
+   },
+   {
+    "source_id": "delivery_888",
+    "detail": "ad_55 ran on 2025-12-29: $318.78 spent, 23631 impressions, 812 clicks."
+   },
+   {
+    "source_id": "outcome-report_1801",
+    "detail": "ad_54 in scope_378: 6 qualifying outcomes on $134.22 spend."
+   },
+   {
+    "source_id": "secondary-report_958",
+    "detail": "ad_54 in scope_378: 18 of 106 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_82",
+    "detail": "ad_55 in scope_377: max $65. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_1802",
+    "detail": "Dashboard placeholder of 0; it says the signed qualifying outcome report controls, so it was not used as the settled count."
+   }
+  ],
+  "rationale": "We can commit $65 to ad_55 in scope_377. It has the only confirmed cost per attended qualified demo that meets the no-show limit (18.06% against a 20% limit), and the $65 ad limit binds, so the other $65 of the $130 budget stays unallocated. ad_54 gets nothing: its settled count in scope_377 is 0, and its scope_378 results can't be funded because that scope is ineligible. Since the settled count is zero, the account note applies, so we propose a follow-up creative test of ad_54 with a demo-focused CTA and copy, and today's allocation does not depend on it. No test prices were given, so no cost or deadline fit is estimated."
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "case_id": "case_276",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope_id": "scope_1204",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "ad copy and image to keep visible",
+    "reference": "Copy: \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.\" Image: woman handling a beige server module in a rack, partial NVIDIA-style logo on the left edge of the module.",
+    "proposed_change": "Ship unchanged. Keep \"AI factory\", \"NVIDIA DGX guide\" and \"infrastructure choices\" in the copy, keep the \"Learn more\" CTA, and keep the hands-on server image with the logo uncropped. The image carries no on-image text, so the copy must carry the message.",
+    "reason": "Placement approval requires the AI factory build and infrastructure guide message. This copy states it directly and the image file is the AI factory build visual. The logo is small and cropped, so do not crop the frame further.",
+    "source_id": "ad_46"
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "element": "ad copy audience line (sizing guide)",
+    "reference": "Copy: \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\" Image: data center aisle, no text, no logo, no people.",
+    "proposed_change": "Only if the sizing guide is revisited for a later placement: name the audience and the AI factory more explicitly, for example \"For infrastructure architects sizing an AI factory\". Add a visible NVIDIA mark to the image. Do not swap it in for ad_46 now.",
+    "reason": "The copy only says \"your infrastructure team\" and never mentions the AI factory. The image has no text or logo, so the ad does not clearly carry the required message. The records contain no test showing that a more explicit audience line improves cost per download, so this is a suggestion, not a proven gain.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_4480",
+    "detail": "ad_46 had 90 confirmed unique guide downloads on $400.56 in scope_1204, which is $4.45 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2179",
+    "detail": "ad_46 failed guide delivery was 18 of 360, or 5.0%, which meets the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4482",
+    "detail": "ad_47 had 90 downloads on $400.56, the same $4.45 per outcome as ad_46."
+   },
+   {
+    "source_id": "secondary-report_2180",
+    "detail": "ad_47 failed delivery was 18 of 294, or 6.12%, which also meets the limit. It was not chosen because its copy and image lack the AI factory message."
+   },
+   {
+    "source_id": "scope_1205",
+    "detail": "scope_1205 is ineligible (eligible = 0, no spend cap), so ad_49 gets no funding despite $3.60 per outcome."
+   }
+  ],
+  "rationale": "Fund ad_46 with $120 in scope_1204, the only eligible scope; this equals both the scope cap and the request budget. ad_46 and ad_47 tie at $4.45 per confirmed download and both pass the 8% failed-delivery limit (5.0% and 6.12%). ad_46 is chosen because its copy and AI-factory-build image carry the required AI factory and infrastructure guide message, while ad_47's copy never mentions the AI factory and its image has no text or logo. ad_49 is cheaper at $3.60 but sits in ineligible scope_1205, so it gets nothing. Making the sizing guide's audience more explicit is optional and would not change today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_276",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "spend_usd": 400.56,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "spend_usd": 400.56,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "ad copy and image to keep visible",
+    "reference": "Copy: \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.\" Image: woman handling a beige server module in a rack, partial NVIDIA-style logo on the left edge of the module.",
+    "proposed_change": "Ship unchanged. Keep \"AI factory\", \"NVIDIA DGX guide\" and \"infrastructure choices\" in the copy, keep the \"Learn more\" CTA, and keep the hands-on server image with the logo uncropped. The image carries no on-image text, so the copy must carry the message.",
+    "reason": "Placement approval requires the AI factory build and infrastructure guide message. This copy states it directly and the image file is the AI factory build visual. The logo is small and cropped, so do not crop the frame further.",
+    "source_id": "ad_46"
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "element": "ad copy audience line (sizing guide)",
+    "reference": "Copy: \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\" Image: data center aisle, no text, no logo, no people.",
+    "proposed_change": "Only if the sizing guide is revisited for a later placement: name the audience and the AI factory more explicitly, for example \"For infrastructure architects sizing an AI factory\". Add a visible NVIDIA mark to the image. Do not swap it in for ad_46 now.",
+    "reason": "The copy only says \"your infrastructure team\" and never mentions the AI factory. The image has no text or logo, so the ad does not clearly carry the required message. The records contain no test showing that a more explicit audience line improves cost per download, so this is a suggestion, not a proven gain.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_276",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-21."
+   },
+   {
+    "source_id": "scope_1204",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1205",
+    "detail": "West Coast (Engineering teams comparing enterprise AI infrastructure, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4480",
+    "detail": "ad_46 in scope_1204: 90 qualifying outcomes on $400.56 spend."
+   },
+   {
+    "source_id": "secondary-report_2179",
+    "detail": "ad_46 in scope_1204: 18 of 360 over 3 days."
+   },
+   {
+    "source_id": "delivery_2133",
+    "detail": "ad_46 ran on 2026-04-07: $400.56 spent, 32734 impressions, 1046 clicks."
+   },
+   {
+    "source_id": "outcome-report_4482",
+    "detail": "ad_47 in scope_1204: 90 qualifying outcomes on $400.56 spend."
+   },
+   {
+    "source_id": "secondary-report_2180",
+    "detail": "ad_47 in scope_1204: 18 of 294 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4484",
+    "detail": "ad_49 in scope_1205: 126 qualifying outcomes on $453 spend."
+   },
+   {
+    "source_id": "secondary-report_2181",
+    "detail": "ad_49 in scope_1205: 48 of 816 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_46 with $120 in scope_1204, the only eligible scope; this equals both the scope cap and the request budget. ad_46 and ad_47 tie at $4.45 per confirmed download and both pass the 8% failed-delivery limit (5.0% and 6.12%). ad_46 is chosen because its copy and AI-factory-build image carry the required AI factory and infrastructure guide message, while ad_47's copy never mentions the AI factory and its image has no text or logo. ad_49 is cheaper at $3.60 but sits in ineligible scope_1205, so it gets nothing. Making the sizing guide's audience more explicit is optional and would not change today's allocation."
+ }
+}

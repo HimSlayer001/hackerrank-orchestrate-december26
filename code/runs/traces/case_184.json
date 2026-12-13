@@ -1,0 +1,268 @@
+{
+ "case_id": "case_184",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_169",
+    "scope": {
+     "scope_id": "scope_196"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_169",
+    "scope_id": "scope_196",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_184",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.')",
+     "CTA button changed from 'Learn More' to 'See Details'"
+    ],
+    "held_fixed": [
+     "Audience (small fleet buyers planning a van replacement)",
+     "Instagram feed, Greater London",
+     "Delivery date 2025-07-19",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (control, ad_75, delivery_628) spent $734.34 for 72 confirmed attended eligible test drives, or $10.20 each. Its no-show rate was 80/480 = 16.67%, within the 18% limit. Arm B (treatment, ad_169, delivery_629) spent $734.34 for 156 confirmed test drives, or $4.71 each. Its no-show rate was 105/605 = 17.36%, also within the limit. Both results are confirmed and nothing is pending. Arm B had more than twice the outcomes at the same spend, with a slightly higher no-show rate that still passes. The test changed two things together, the added opening line and the CTA, so it cannot credit a single creative edit. The supportable claim is that the combined copy-plus-CTA change was associated with a lower cost per attended test drive in this one test, in Greater London Instagram feed on one delivery date. This supports keeping ad_169 and does not change the plan."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Opening line only (CTA 'Learn More')",
+     "CTA 'See Details' only (original copy)"
+    ],
+    "varied": [
+     "Opening line with the original CTA vs new CTA with the original copy, each against the ad_75 control"
+    ],
+    "held_fixed": [
+     "Image",
+     "Offer",
+     "Body copy",
+     "Audience",
+     "Placement",
+     "Dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Run only in an eligible scope. Credit an element if its arm beats ad_75's $10.20 per attended eligible test drive with dealer no-show rate at or below 18%. Switch the plan toward whichever single-element arm matches ad_169's $4.71 while meeting the 18% limit."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_184",
+    "detail": "Two-element change (opening line plus CTA) between ad_75 and ad_169, same audience, placement, date, media and spend."
+   },
+   {
+    "source_id": "outcome-report_1312",
+    "detail": "ad_75: 72 attended eligible test drives."
+   },
+   {
+    "source_id": "outcome-report_1314",
+    "detail": "ad_169: 156 attended eligible test drives."
+   },
+   {
+    "source_id": "secondary-report_721",
+    "detail": "ad_75 no-show 80/480 = 16.67%."
+   },
+   {
+    "source_id": "secondary-report_722",
+    "detail": "ad_169 no-show 105/605 = 17.36%."
+   },
+   {
+    "source_id": "scope_197",
+    "detail": "West Midlands scope is flagged ineligible, so it cannot be funded or used as a repeat location."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_169 in scope_196, the only eligible scope. It has the lowest confirmed cost per attended test drive ($4.71 vs $10.20 for ad_75) and its 17.36% no-show rate is within the 18% limit. The scope cap of $155 binds. Scope_197 gets nothing because it is flagged ineligible, even though ad_76 shows $3.36 per outcome there. The account team's claim is overstated: ab-test_184 changed both the opening line and the CTA, so the improvement cannot be credited to a single edit. The Ford peer ads measure different outcomes and models, so they are ideas rather than benchmarks. The repeat has no eligible scope to run in today, and a single-element test could separate the two changes once an eligible scope is available."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_184",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_169",
+    "scope": {
+     "scope_id": "scope_196"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_196"
+    },
+    "spend_usd": 734.34,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_169",
+    "scope": {
+     "scope_id": "scope_196"
+    },
+    "spend_usd": 734.34,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 17.36,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_184",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.')",
+     "CTA button changed from 'Learn More' to 'See Details'"
+    ],
+    "held_fixed": [
+     "Audience (small fleet buyers planning a van replacement)",
+     "Instagram feed, Greater London",
+     "Delivery date 2025-07-19",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (control, ad_75, delivery_628) spent $734.34 for 72 confirmed attended eligible test drives, or $10.20 each. Its no-show rate was 80/480 = 16.67%, within the 18% limit. Arm B (treatment, ad_169, delivery_629) spent $734.34 for 156 confirmed test drives, or $4.71 each. Its no-show rate was 105/605 = 17.36%, also within the limit. Both results are confirmed and nothing is pending. Arm B had more than twice the outcomes at the same spend, with a slightly higher no-show rate that still passes. The test changed two things together, the added opening line and the CTA, so it cannot credit a single creative edit. The supportable claim is that the combined copy-plus-CTA change was associated with a lower cost per attended test drive in this one test, in Greater London Instagram feed on one delivery date. This supports keeping ad_169 and does not change the plan."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Opening line only (CTA 'Learn More')",
+     "CTA 'See Details' only (original copy)"
+    ],
+    "varied": [
+     "Opening line with the original CTA vs new CTA with the original copy, each against the ad_75 control"
+    ],
+    "held_fixed": [
+     "Image",
+     "Offer",
+     "Body copy",
+     "Audience",
+     "Placement",
+     "Dates",
+     "Spend per arm"
+    ],
+    "decision_rule": "Run only in an eligible scope. Credit an element if its arm beats ad_75's $10.20 per attended eligible test drive with dealer no-show rate at or below 18%. Switch the plan toward whichever single-element arm matches ad_169's $4.71 while meeting the 18% limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_184",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-25."
+   },
+   {
+    "source_id": "scope_196",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "scope_197",
+    "detail": "West Midlands (Small fleet buyers planning a van replacement, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1312",
+    "detail": "ad_75 in scope_196: 72 qualifying outcomes on $734.34 spend."
+   },
+   {
+    "source_id": "secondary-report_721",
+    "detail": "ad_75 in scope_196: 80 of 480 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1314",
+    "detail": "ad_169 in scope_196: 156 qualifying outcomes on $734.34 spend."
+   },
+   {
+    "source_id": "secondary-report_722",
+    "detail": "ad_169 in scope_196: 105 of 605 over 3 days."
+   },
+   {
+    "source_id": "delivery_629",
+    "detail": "ad_169 ran on 2025-07-19: $734.34 spent, 52137 impressions, 1935 clicks."
+   },
+   {
+    "source_id": "outcome-report_1316",
+    "detail": "ad_76 in scope_197: 186 qualifying outcomes on $624.24 spend."
+   },
+   {
+    "source_id": "secondary-report_723",
+    "detail": "ad_76 in scope_197: 121 of 704 over 3 days."
+   },
+   {
+    "source_id": "ab-test_184",
+    "detail": "Two-element change (opening line plus CTA) between ad_75 and ad_169, same audience, placement, date, media and spend."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_169 in scope_196, the only eligible scope. It has the lowest confirmed cost per attended test drive ($4.71 vs $10.20 for ad_75) and its 17.36% no-show rate is within the 18% limit. The scope cap of $155 binds. Scope_197 gets nothing because it is flagged ineligible, even though ad_76 shows $3.36 per outcome there. The account team's claim is overstated: ab-test_184 changed both the opening line and the CTA, so the improvement cannot be credited to a single edit. The Ford peer ads measure different outcomes and models, so they are ideas rather than benchmarks. The repeat has no eligible scope to run in today, and a single-element test could separate the two changes once an eligible scope is available."
+ }
+}

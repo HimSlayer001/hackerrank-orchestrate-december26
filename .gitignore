@@ -6,3 +6,4 @@ agent-trace.zip
 submission-stage/
 __pycache__/
 code/runs_media.log
+agent-trace/

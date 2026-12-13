@@ -1,0 +1,268 @@
+{
+ "case_id": "case_195",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1391"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated": 10.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_1390",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope_id": "scope_1391",
+    "allocation_usd": 90
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_opening",
+     "isolated_first_flavor_opening"
+    ],
+    "varied": [
+     "opening shot: current Salted Caramel then Affogato sequence (00:00-00:02) vs. a single isolated Salted Caramel bar shot held through the opening"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA (Shop Now)",
+     "scope audience, platform, device and language",
+     "end card title",
+     "budget per arm",
+     "delivery window",
+     "outcome definition (retained order with a featured Creme Bar)",
+     "3-day substitution window"
+    ],
+    "decision_rule": "Switch the plan only if the isolated-shot arm shows a lower cost per retained order with a featured Creme Bar than the current arm AND its featured_bar_substitution_rate is at or below 10%. Otherwise keep the current ad."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_506",
+    "detail": "Caps ad_127 in scope_1390 at $60, effective 2026-05-04."
+   },
+   {
+    "source_id": "ad-limit_507",
+    "detail": "Caps ad_128 in scope_1391 at $90, effective 2026-05-04."
+   },
+   {
+    "source_id": "outcome-report_5014",
+    "detail": "ad_129 has the lowest cost per retained order ($3.56, 448 outcomes) but fails the substitution limit."
+   },
+   {
+    "source_id": "secondary-report_2400",
+    "detail": "ad_129 substitution rate is 194/1261 = 15.38%, above the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_127 in scope_1390 ($60, $4.98 per retained order, 7.98% substitution) and ad_128 in scope_1391 ($90, $7.66 per retained order, 7.62% substitution). Each is capped by its signed ad limit, leaving $10 unallocated. ad_129 has the lowest cost per outcome ($3.56) but its 15.38% substitution rate fails the 10% limit, so it gets nothing. The proposed first-flavor test is awaiting approval and does not affect today's spend. It addresses the question because it varies only the opening shot. The pack gives no test prices or delivery timing, so I did not assess budget or deadline fit. Revisit the plan only if the test shows lower cost per retained order with substitution at or below 10%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_195",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1391"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_129",
+    "scope": {
+     "scope_id": "scope_1390"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 448,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 15.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1391"
+    },
+    "spend_usd": 1593.44,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_opening",
+     "isolated_first_flavor_opening"
+    ],
+    "varied": [
+     "opening shot: current Salted Caramel then Affogato sequence (00:00-00:02) vs. a single isolated Salted Caramel bar shot held through the opening"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA (Shop Now)",
+     "scope audience, platform, device and language",
+     "end card title",
+     "budget per arm",
+     "delivery window",
+     "outcome definition (retained order with a featured Creme Bar)",
+     "3-day substitution window"
+    ],
+    "decision_rule": "Switch the plan only if the isolated-shot arm shows a lower cost per retained order with a featured Creme Bar than the current arm AND its featured_bar_substitution_rate is at or below 10%. Otherwise keep the current ad."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_195",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-05."
+   },
+   {
+    "source_id": "scope_1390",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "scope_1391",
+    "detail": "Eligible placement in Midwest. Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_5010",
+    "detail": "ad_127 in scope_1390: 320 qualifying outcomes on $1593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_2398",
+    "detail": "ad_127 in scope_1390: 143 of 1793 over 3 days."
+   },
+   {
+    "source_id": "delivery_2387",
+    "detail": "ad_127 ran on 2026-04-24: $1593.44 spent, 132355 impressions, 5550 clicks."
+   },
+   {
+    "source_id": "outcome-report_5014",
+    "detail": "ad_129 in scope_1390: 448 qualifying outcomes on $1593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_2400",
+    "detail": "ad_129 in scope_1390: 194 of 1261 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5012",
+    "detail": "ad_128 in scope_1391: 208 qualifying outcomes on $1593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_2399",
+    "detail": "ad_128 in scope_1391: 136 of 1785 over 3 days."
+   },
+   {
+    "source_id": "delivery_2388",
+    "detail": "ad_128 ran on 2026-04-24: $1593.44 spent, 157171 impressions, 5931 clicks."
+   },
+   {
+    "source_id": "ad-limit_506",
+    "detail": "ad_127 in scope_1390: max $60. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_507",
+    "detail": "ad_128 in scope_1391: max $90. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "Fund ad_127 in scope_1390 ($60, $4.98 per retained order, 7.98% substitution) and ad_128 in scope_1391 ($90, $7.66 per retained order, 7.62% substitution). Each is capped by its signed ad limit, leaving $10 unallocated. ad_129 has the lowest cost per outcome ($3.56) but its 15.38% substitution rate fails the 10% limit, so it gets nothing. The proposed first-flavor test is awaiting approval and does not affect today's spend. It addresses the question because it varies only the opening shot. The pack gives no test prices or delivery timing, so I did not assess budget or deadline fit. Revisit the plan only if the test shows lower cost per retained order with substitution at or below 10%."
+ }
+}

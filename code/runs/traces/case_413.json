@@ -1,0 +1,180 @@
+{
+ "case_id": "case_413",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_1284",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2244",
+    "detail": "Reference extract for scope_1283 / ad_127 (2026-04-07). It has only funnel reports (landing_engaged_session 225, landing_page_session 6822) with partial final-day exports. It has no retained_order_with_featured_creme_bar count and no substitution-rate report, so it is not a usable benchmark."
+   },
+   {
+    "source_id": "outcome-report_4709",
+    "detail": "ad_127 in scope_1284: 198 confirmed retained orders on $923.49 spend, which is $4.66 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2269",
+    "detail": "ad_127 substitution rate is 27/333 = 8.11%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4711",
+    "detail": "ad_128 in scope_1284: 162 confirmed retained orders on $923.49 spend, which is $5.70 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2270",
+    "detail": "ad_128 substitution rate is 35/448 = 7.81%, within the 10% limit."
+   }
+  ],
+  "rationale": "The past report (delivery_2244, scope_1283, ad_127) is not a usable benchmark. Scope_1283 is ineligible, and the extract has only funnel sessions with a partial final day. It has no confirmed retained-order count and no substitution rate, so its apparent strength cannot be compared with the outcome we pay for. All $160 goes to ad_127 in scope_1284, the only eligible scope. There ad_127 has the lowest confirmed cost per retained order ($4.66 vs $5.70 for ad_128) and an 8.11% substitution rate, within the 10% limit. The $160 scope cap binds, so nothing more can be spent. Scope_1285, where ad_128 shows $3.78 per outcome, is ineligible and gets nothing, as does scope_1283. Nothing is pending, so the plan would change only if scope eligibility or caps change."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_413",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "spend_usd": 923.49,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1284"
+    },
+    "spend_usd": 923.49,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_413",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-09."
+   },
+   {
+    "source_id": "scope_1283",
+    "detail": "Northeast (Chocolate shoppers comparing Salted Caramel and Affogato, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1284",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "scope_1285",
+    "detail": "Midwest (Chocolate shoppers comparing Salted Caramel and Affogato, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4709",
+    "detail": "ad_127 in scope_1284: 198 qualifying outcomes on $923.49 spend."
+   },
+   {
+    "source_id": "secondary-report_2269",
+    "detail": "ad_127 in scope_1284: 27 of 333 over 3 days."
+   },
+   {
+    "source_id": "delivery_2241",
+    "detail": "ad_127 ran on 2026-04-28: $923.49 spent, 74835 impressions, 1431 clicks."
+   },
+   {
+    "source_id": "outcome-report_4711",
+    "detail": "ad_128 in scope_1284: 162 qualifying outcomes on $923.49 spend."
+   },
+   {
+    "source_id": "secondary-report_2270",
+    "detail": "ad_128 in scope_1284: 35 of 448 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4713",
+    "detail": "ad_128 in scope_1285: 288 qualifying outcomes on $1087.65 spend."
+   },
+   {
+    "source_id": "secondary-report_2271",
+    "detail": "ad_128 in scope_1285: 63 of 819 over 3 days."
+   },
+   {
+    "source_id": "delivery_2244",
+    "detail": "Reference extract for scope_1283 / ad_127 (2026-04-07). It has only funnel reports (landing_engaged_session 225, landing_page_session 6822) with partial final-day exports. It has no retained_order_with_featured_creme_bar count and no substitution-rate report, so it is not a usable benchmark."
+   }
+  ],
+  "rationale": "The past report (delivery_2244, scope_1283, ad_127) is not a usable benchmark. Scope_1283 is ineligible, and the extract has only funnel sessions with a partial final day. It has no confirmed retained-order count and no substitution rate, so its apparent strength cannot be compared with the outcome we pay for. All $160 goes to ad_127 in scope_1284, the only eligible scope. There ad_127 has the lowest confirmed cost per retained order ($4.66 vs $5.70 for ad_128) and an 8.11% substitution rate, within the 10% limit. The $160 scope cap binds, so nothing more can be spent. Scope_1285, where ad_128 shows $3.78 per outcome, is ineligible and gets nothing, as does scope_1283. Nothing is pending, so the plan would change only if scope eligibility or caps change."
+ }
+}

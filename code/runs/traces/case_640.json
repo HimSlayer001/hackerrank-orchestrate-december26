@@ -1,0 +1,222 @@
+{
+ "case_id": "case_640",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_189",
+    "scope": {
+     "scope_id": "scope_1458"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_189",
+    "scope_id": "scope_1458",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_640",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language: English (arm_01, ad_85) vs Telugu (arm_02, ad_189)"
+    ],
+    "held_fixed": [
+     "Audience eligibility (same Telugu-preferred Hyderabad audience, randomized split)",
+     "Platform and placement (Instagram feed, Hyderabad, iOS)",
+     "Delivery date (2026-10-11)",
+     "Media asset",
+     "Offer",
+     "Destination",
+     "CTA label (Shop Now)",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (English, ad_85, delivery_2476) spent $706.79 for 98 confirmed first paid delivered eligible app orders, or $7.21 per order. Arm B (Telugu, ad_189, delivery_2477) spent $706.79 for 196 confirmed orders, or $3.61 per order. That is twice the orders at the same spend. The delivery-failure secondary is 60/660 = 9.09% for English and 77/847 = 9.09% for Telugu, so both meet the <=10% limit and failure rate does not separate them. Nothing is pending. Because the audience, media, offer, CTA and spend were identical and only the copy language changed, the gain in cost per order can be credited to the Telugu copy in this Hyderabad Instagram iOS scope. The test is one day and one scope, so it should not be extended to Pune or other platforms. It supports the plan to fund the Telugu ad."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_640",
+    "detail": "Randomized copy-language-only test in Hyderabad; supports crediting the Telugu copy for the lower cost per first order."
+   },
+   {
+    "source_id": "outcome-report_5188",
+    "detail": "English arm: 98 confirmed qualifying orders."
+   },
+   {
+    "source_id": "outcome-report_5190",
+    "detail": "Telugu arm: 196 confirmed qualifying orders."
+   },
+   {
+    "source_id": "secondary-report_2487",
+    "detail": "English arm delivery failure 60/660 = 9.09%."
+   },
+   {
+    "source_id": "secondary-report_2488",
+    "detail": "Telugu arm delivery failure 77/847 = 9.09%."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_189 (Telugu) in scope_1458 (Hyderabad). It has the lowest confirmed cost per order of the eligible options ($3.61 vs $7.21 for English), and its 9.09% delivery failure meets the <=10% limit. The $120 scope cap and the $120 request budget both bind, and no ad limits were published. Pune (scope_1459) gets nothing because it is flagged ineligible, even though ad_86 shows $2.60 per order there. Peer Meesho ads were not used as benchmarks because their goals, audiences and measurement differ. More Hyderabad Telugu-vs-English repeats would be needed before applying the translation effect elsewhere."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_640",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_189",
+    "scope": {
+     "scope_id": "scope_1458"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1458"
+    },
+    "spend_usd": 706.79,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_189",
+    "scope": {
+     "scope_id": "scope_1458"
+    },
+    "spend_usd": 706.79,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_640",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language: English (arm_01, ad_85) vs Telugu (arm_02, ad_189)"
+    ],
+    "held_fixed": [
+     "Audience eligibility (same Telugu-preferred Hyderabad audience, randomized split)",
+     "Platform and placement (Instagram feed, Hyderabad, iOS)",
+     "Delivery date (2026-10-11)",
+     "Media asset",
+     "Offer",
+     "Destination",
+     "CTA label (Shop Now)",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (English, ad_85, delivery_2476) spent $706.79 for 98 confirmed first paid delivered eligible app orders, or $7.21 per order. Arm B (Telugu, ad_189, delivery_2477) spent $706.79 for 196 confirmed orders, or $3.61 per order. That is twice the orders at the same spend. The delivery-failure secondary is 60/660 = 9.09% for English and 77/847 = 9.09% for Telugu, so both meet the <=10% limit and failure rate does not separate them. Nothing is pending. Because the audience, media, offer, CTA and spend were identical and only the copy language changed, the gain in cost per order can be credited to the Telugu copy in this Hyderabad Instagram iOS scope. The test is one day and one scope, so it should not be extended to Pune or other platforms. It supports the plan to fund the Telugu ad."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_640",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20."
+   },
+   {
+    "source_id": "scope_1458",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1459",
+    "detail": "Pune (New Flipkart app shoppers checking PIN-code delivery, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5188",
+    "detail": "ad_85 in scope_1458: 98 qualifying outcomes on $706.79 spend."
+   },
+   {
+    "source_id": "secondary-report_2487",
+    "detail": "ad_85 in scope_1458: 60 of 660 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5190",
+    "detail": "ad_189 in scope_1458: 196 qualifying outcomes on $706.79 spend."
+   },
+   {
+    "source_id": "secondary-report_2488",
+    "detail": "ad_189 in scope_1458: 77 of 847 over 3 days."
+   },
+   {
+    "source_id": "delivery_2477",
+    "detail": "ad_189 ran on 2026-10-11: $706.79 spent, 103647 impressions, 3734 clicks."
+   },
+   {
+    "source_id": "outcome-report_5192",
+    "detail": "ad_86 in scope_1459: 231 qualifying outcomes on $600.74 spend."
+   },
+   {
+    "source_id": "secondary-report_2489",
+    "detail": "ad_86 in scope_1459: 63 of 679 over 3 days."
+   },
+   {
+    "source_id": "ab-test_640",
+    "detail": "Randomized copy-language-only test in Hyderabad; supports crediting the Telugu copy for the lower cost per first order."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_189 (Telugu) in scope_1458 (Hyderabad). It has the lowest confirmed cost per order of the eligible options ($3.61 vs $7.21 for English), and its 9.09% delivery failure meets the <=10% limit. The $120 scope cap and the $120 request budget both bind, and no ad limits were published. Pune (scope_1459) gets nothing because it is flagged ineligible, even though ad_86 shows $2.60 per order there. Peer Meesho ads were not used as benchmarks because their goals, audiences and measurement differ. More Hyderabad Telugu-vs-English repeats would be needed before applying the translation effect elsewhere."
+ }
+}

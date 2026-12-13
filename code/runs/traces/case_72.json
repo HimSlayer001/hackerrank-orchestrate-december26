@@ -1,0 +1,198 @@
+{
+ "case_id": "case_72",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_1097",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "on-image offer text",
+    "reference": "Peer ad_91 copy line: 'Get up to 35% off on your first order! Also enjoy Free Delivery, Cash-on-delivery, Easy returns'. Its image (media_description notable_details) shows no offer, price or CTA, only the SKU code 's-10022669'. Our ad_85 image has on_image_text [] and no offer either.",
+    "proposed_change": "For the next creative test, add a short overlay to the ad_85 image stating the first-order offer plus a delivery-to-your-PIN-code cue, for example 'First-order offer in the app. Check delivery to your PIN code'. Keep the product shot and the 'Shop Now' CTA unchanged. Do not copy the peer's 35% figure unless the client confirms the offer terms.",
+    "reason": "The peer ad puts its first-order value and trust cues (free delivery, COD, easy returns) in the copy, while its image carries no offer. Our ad_85 and ad_86 images also carry no offer, so moving the offer into the image is a single-variable change that can be tested.",
+    "source_id": "ad_91"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_1984",
+    "detail": "Peer Meesho ad_91 reference: 7,868 interactions on 312,970 impressions (about 2.51%) and 7,098 clicks (about 2.27%), over a 2026-10-28 to 2026-11-10 window. Used for directional context only."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Source of the offer-in-copy idea: 'up to 35% off on your first order', with no offer in the image."
+   },
+   {
+    "source_id": "delivery_1981",
+    "detail": "ad_85 in scope_1097: 2,898 interactions on 134,162 impressions (about 2.16%), 147 qualifying outcomes on $768.74 ($5.23 each), delivery failure rate 14/224 = 6.25%, which meets the 10% limit."
+   },
+   {
+    "source_id": "delivery_1982",
+    "detail": "ad_86 in scope_1097: 2,516 interactions on 101,762 impressions (about 2.47%), 119 outcomes at $6.46 each, delivery failure rate 28/406 = 6.9%, which meets the limit but costs more per outcome than ad_85."
+   }
+  ],
+  "rationale": "Fund ad_85 in scope_1097 with the full $120, which is that scope's cap. It has the lowest confirmed cost per first paid delivered eligible order ($5.23 vs $6.46 for ad_86), and its delivery failure rate of 6.25% is within the 10% limit. The baseline plan is kept. scope_1098 gets $0 because it is flagged ineligible, even though ad_86 looks cheap there ($4.17), and that data is from October. The Meesho reference (delivery_1984, about 2.5% interaction rate) can serve as a rough engagement target for the next creative test, but not as a benchmark. Interactions are a funnel metric, not the qualifying outcome. The peer ran in a different scope with a 14-day window and has no secondary metric. Our own ads already sit at about 2.2–2.5%, so the test should be judged on cost per qualifying order and the failure rate, with engagement as a secondary signal."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_72",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "spend_usd": 768.74,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "spend_usd": 768.74,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "on-image offer text",
+    "reference": "Peer ad_91 copy line: 'Get up to 35% off on your first order! Also enjoy Free Delivery, Cash-on-delivery, Easy returns'. Its image (media_description notable_details) shows no offer, price or CTA, only the SKU code 's-10022669'. Our ad_85 image has on_image_text [] and no offer either.",
+    "proposed_change": "For the next creative test, add a short overlay to the ad_85 image stating the first-order offer plus a delivery-to-your-PIN-code cue, for example 'First-order offer in the app. Check delivery to your PIN code'. Keep the product shot and the 'Shop Now' CTA unchanged. Do not copy the peer's 35% figure unless the client confirms the offer terms.",
+    "reason": "The peer ad puts its first-order value and trust cues (free delivery, COD, easy returns) in the copy, while its image carries no offer. Our ad_85 and ad_86 images also carry no offer, so moving the offer into the image is a single-variable change that can be tested.",
+    "source_id": "ad_91"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_72",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-21."
+   },
+   {
+    "source_id": "scope_1097",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1098",
+    "detail": "Pune (First-time app shoppers browsing clothes with the welcome offer, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4163",
+    "detail": "ad_85 in scope_1097: 147 qualifying outcomes on $768.74 spend."
+   },
+   {
+    "source_id": "secondary-report_2047",
+    "detail": "ad_85 in scope_1097: 14 of 224 over 3 days."
+   },
+   {
+    "source_id": "delivery_1981",
+    "detail": "ad_85 ran on 2026-11-10: $768.74 spent, 134162 impressions, 2191 clicks."
+   },
+   {
+    "source_id": "outcome-report_4165",
+    "detail": "ad_86 in scope_1097: 119 qualifying outcomes on $768.74 spend."
+   },
+   {
+    "source_id": "secondary-report_2048",
+    "detail": "ad_86 in scope_1097: 28 of 406 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4167",
+    "detail": "ad_86 in scope_1098: 217 qualifying outcomes on $905.38 spend."
+   },
+   {
+    "source_id": "secondary-report_2049",
+    "detail": "ad_86 in scope_1098: 63 of 819 over 3 days."
+   },
+   {
+    "source_id": "delivery_1984",
+    "detail": "Peer Meesho ad_91 reference: 7,868 interactions on 312,970 impressions (about 2.51%) and 7,098 clicks (about 2.27%), over a 2026-10-28 to 2026-11-10 window. Used for directional context only."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Source of the offer-in-copy idea: 'up to 35% off on your first order', with no offer in the image."
+   },
+   {
+    "source_id": "delivery_1982",
+    "detail": "ad_86 in scope_1097: 2,516 interactions on 101,762 impressions (about 2.47%), 119 outcomes at $6.46 each, delivery failure rate 28/406 = 6.9%, which meets the limit but costs more per outcome than ad_85."
+   }
+  ],
+  "rationale": "Fund ad_85 in scope_1097 with the full $120, which is that scope's cap. It has the lowest confirmed cost per first paid delivered eligible order ($5.23 vs $6.46 for ad_86), and its delivery failure rate of 6.25% is within the 10% limit. The baseline plan is kept. scope_1098 gets $0 because it is flagged ineligible, even though ad_86 looks cheap there ($4.17), and that data is from October. The Meesho reference (delivery_1984, about 2.5% interaction rate) can serve as a rough engagement target for the next creative test, but not as a benchmark. Interactions are a funnel metric, not the qualifying outcome. The peer ran in a different scope with a 14-day window and has no secondary metric. Our own ads already sit at about 2.2–2.5%, so the test should be judged on cost per qualifying order and the failure rate, with engagement as a secondary signal."
+ }
+}

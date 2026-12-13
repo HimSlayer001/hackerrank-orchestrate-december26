@@ -1,0 +1,242 @@
+{
+ "case_id": "case_571",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated": 68.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_628",
+    "allocation_usd": 67
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "opening and offer visibility",
+    "reference": "00:00-00:01 shows a closed shutter with a small window in a zoomed-out frame. The 'Send a free gift secretly' sign is only partly legible at 00:01 and fully readable from 00:02.",
+    "proposed_change": "For the follow-up test version, open on the postal worker already holding the readable 'Send a free gift secretly' sign. Use a tighter frame and end on a clear 'Scan the QR code on a Secret Santa poster' line. Keep the copy and the Learn More CTA unchanged so the opening is the only thing that varies.",
+    "reason": "ad_21 had 670 claim starts in scope_628 but 0 confirmed claims in the final reconciled report. A clearer offer and QR instruction early on is a cheap hypothesis for the drop-off. The cause is not proven, because a claim-flow problem is also possible.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_21 current",
+     "ad_21 revised opening"
+    ],
+    "varied": [
+     "video opening (00:00-00:02 framing and sign legibility)",
+     "end-card QR instruction"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA Learn More",
+     "scope_628 audience, platform, device and language",
+     "claim flow and confirmation definition"
+    ],
+    "decision_rule": "Switch spend toward the revised ad_21 only if its cost per confirmed_eligible_gift_claim is below ad_23's $8.80 and its rejected_eligible_area_claim_rate is at or below 8%. Otherwise keep ad_23. The test must settle before the promotion closes on 20 Dec 2026. No test prices or fees were given, so cost and budget fit are not estimated."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2674",
+    "detail": "ad_21 in scope_628 has a final reconciled settled count of 0 confirmed claims on 2026-12-08, which meets the account-note condition for proposing a follow-up test."
+   },
+   {
+    "source_id": "outcome-report_2677",
+    "detail": "The dashboard display count of 0 is a funnel placeholder, not an outcome. The signed report outcome-report_2674 controls."
+   },
+   {
+    "source_id": "outcome-report_2672",
+    "detail": "ad_23 in scope_628 has 60 confirmed claims on $528 spend, which is $8.80 per claim."
+   },
+   {
+    "source_id": "secondary-report_1342",
+    "detail": "ad_23's rejected eligible-area rate is 30/495 = 6.06%, which meets the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_123",
+    "detail": "The latest ad_23 limit in scope_628 is a $67 ceiling, effective 2026-12-08."
+   },
+   {
+    "source_id": "outcome-report_2676",
+    "detail": "ad_21's 12 confirmed claims are in scope_629, which is ineligible, so they do not support funding."
+   }
+  ],
+  "rationale": "Fund only ad_23 in scope_628, $67 at $8.80 per confirmed claim with a 6.06% rejection rate, which meets the 8% limit. The $67 ad limit binds, so $68 of the $135 budget stays unallocated. scope_629 gets nothing because it is flagged ineligible. ad_21 gets nothing in scope_628 because its settled confirmed count is zero, and its 12 claims in scope_629 cannot be funded. Because the account-note condition is met, a follow-up test of a revised ad_21 opening is proposed, but today's allocation does not depend on it. The test would change the plan only if it beats ad_23's $8.80 and stays within the 8% rejection limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_571",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "spend_usd": 444.6,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "spend_usd": 528.0,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "opening and offer visibility",
+    "reference": "00:00-00:01 shows a closed shutter with a small window in a zoomed-out frame. The 'Send a free gift secretly' sign is only partly legible at 00:01 and fully readable from 00:02.",
+    "proposed_change": "For the follow-up test version, open on the postal worker already holding the readable 'Send a free gift secretly' sign. Use a tighter frame and end on a clear 'Scan the QR code on a Secret Santa poster' line. Keep the copy and the Learn More CTA unchanged so the opening is the only thing that varies.",
+    "reason": "ad_21 had 670 claim starts in scope_628 but 0 confirmed claims in the final reconciled report. A clearer offer and QR instruction early on is a cheap hypothesis for the drop-off. The cause is not proven, because a claim-flow problem is also possible.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_21 current",
+     "ad_21 revised opening"
+    ],
+    "varied": [
+     "video opening (00:00-00:02 framing and sign legibility)",
+     "end-card QR instruction"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA Learn More",
+     "scope_628 audience, platform, device and language",
+     "claim flow and confirmation definition"
+    ],
+    "decision_rule": "Switch spend toward the revised ad_21 only if its cost per confirmed_eligible_gift_claim is below ad_23's $8.80 and its rejected_eligible_area_claim_rate is at or below 8%. Otherwise keep ad_23. The test must settle before the promotion closes on 20 Dec 2026. No test prices or fees were given, so cost and budget fit are not estimated."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_571",
+    "detail": "Budget $135, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-09."
+   },
+   {
+    "source_id": "scope_628",
+    "detail": "Eligible placement in Greater London."
+   },
+   {
+    "source_id": "scope_629",
+    "detail": "West Midlands (Gift shoppers who opened the Secret Santa poster map, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2674",
+    "detail": "ad_21 in scope_628: 0 qualifying outcomes on $444.6 spend."
+   },
+   {
+    "source_id": "secondary-report_1341",
+    "detail": "ad_21 in scope_628: 40 of 670 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2672",
+    "detail": "ad_23 in scope_628: 60 qualifying outcomes on $528 spend."
+   },
+   {
+    "source_id": "secondary-report_1342",
+    "detail": "ad_23 in scope_628: 30 of 495 over 3 days."
+   },
+   {
+    "source_id": "delivery_1273",
+    "detail": "ad_23 ran on 2026-11-25: $528 spent, 29224 impressions, 783 clicks."
+   },
+   {
+    "source_id": "outcome-report_2676",
+    "detail": "ad_21 in scope_629: 12 qualifying outcomes on $222.3 spend."
+   },
+   {
+    "source_id": "secondary-report_1343",
+    "detail": "ad_21 in scope_629: 18 of 366 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_123",
+    "detail": "ad_23 in scope_628: max $67. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_2677",
+    "detail": "The dashboard display count of 0 is a funnel placeholder, not an outcome. The signed report outcome-report_2674 controls."
+   }
+  ],
+  "rationale": "Fund only ad_23 in scope_628, $67 at $8.80 per confirmed claim with a 6.06% rejection rate, which meets the 8% limit. The $67 ad limit binds, so $68 of the $135 budget stays unallocated. scope_629 gets nothing because it is flagged ineligible. ad_21 gets nothing in scope_628 because its settled confirmed count is zero, and its 12 claims in scope_629 cannot be funded. Because the account-note condition is met, a follow-up test of a revised ad_21 opening is proposed, but today's allocation does not depend on it. The test would change the plan only if it beats ad_23's $8.80 and stays within the 8% rejection limit."
+ }
+}

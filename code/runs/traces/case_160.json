@@ -1,0 +1,198 @@
+{
+ "case_id": "case_160",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_1144",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "closing frame text (shutter-closing end card)",
+    "reference": "Peer ad_20 on-image headline 'Chocolate Gifts Delivered to your Door' (implied delivery CTA). Applies to ad_21 at 00:05-00:06, where the shutter closes on the logo with no offer line",
+    "proposed_change": "Add a short delivery-confirmation line on the end card, such as 'Free gift, sent in secret to their door', in high-contrast text on the plain purple shutter. This adapts Lindt's delivery-convenience message to the free claim and ties it to the confirmation step that defines a qualifying claim. Do not put the text over a busy area.",
+    "reason": "The Lindt headline makes delivery the whole message. ad_21 currently ends on a logo with no CTA line (its only offer text is the 'Send a free gift secretly' sign at 00:01-00:05). The Lindt creative's own note says its headline over the busy ribbon may hurt legibility, so the new line should sit on the plain shutter. This is an idea, not evidence of lift.",
+    "source_id": "ad_20"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2050",
+    "detail": "Lindt reference extract: 58,023 impressions, 1,539 outbound clicks (about 2.65% click rate), 72 fulfilled paid gift orders. Outcome is a paid order, not a free claim. Used only as context for an engagement target."
+   },
+   {
+    "source_id": "delivery_2047",
+    "detail": "ad_21: 73,910 impressions and 900 outbound clicks (about 1.22%), $1,135.40 spend, 140 confirmed claims, rejection rate 19/475 = 4.0% against the 8% limit."
+   },
+   {
+    "source_id": "delivery_2048",
+    "detail": "ad_23 in scope_1144: 76,913 impressions and 1,647 clicks (about 2.14%), $1,135.40 spend, 100 confirmed claims ($11.35 each), rejection rate 30/520 = 5.77%."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Peer Lindt creative detail 'Chocolate Gifts Delivered to your Door' inspired the end-card line."
+   }
+  ],
+  "rationale": "Fund the full $135 on ad_21 in scope_1144. It has the lowest confirmed cost per claim ($8.11 vs $11.35 for ad_23), its rejection rate of 4.0% is within the 8% limit, and $135 is both the scope cap and the request budget; at $8.11 that projects to roughly 16 claims. scope_1145 (West Midlands) gets nothing because it is flagged ineligible, even though ad_23's historical $5.57 there looks cheap. Lindt should not set the engagement target: its outcome is a paid order and its CTA is Shop Now, so it is a peer idea rather than a benchmark. Its 2.65% outbound click rate is context only, and the campaign's own ad_23 (2.14%) and ad_21 (1.22%) are the better starting points, though a higher click rate has not meant a cheaper claim (ad_21 has the lower click rate but the lower cost per claim). The plan would change if scope_1145 becomes eligible or an ad limit is published."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_160",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "spend_usd": 1135.4,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "spend_usd": 1135.4,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "closing frame text (shutter-closing end card)",
+    "reference": "Peer ad_20 on-image headline 'Chocolate Gifts Delivered to your Door' (implied delivery CTA). Applies to ad_21 at 00:05-00:06, where the shutter closes on the logo with no offer line",
+    "proposed_change": "Add a short delivery-confirmation line on the end card, such as 'Free gift, sent in secret to their door', in high-contrast text on the plain purple shutter. This adapts Lindt's delivery-convenience message to the free claim and ties it to the confirmation step that defines a qualifying claim. Do not put the text over a busy area.",
+    "reason": "The Lindt headline makes delivery the whole message. ad_21 currently ends on a logo with no CTA line (its only offer text is the 'Send a free gift secretly' sign at 00:01-00:05). The Lindt creative's own note says its headline over the busy ribbon may hurt legibility, so the new line should sit on the plain shutter. This is an idea, not evidence of lift.",
+    "source_id": "ad_20"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_160",
+    "detail": "Budget $135, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-13."
+   },
+   {
+    "source_id": "scope_1144",
+    "detail": "Eligible placement in Greater London. Spend cap $135."
+   },
+   {
+    "source_id": "scope_1145",
+    "detail": "West Midlands (Christmas gift shoppers checking how to claim a bar, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4301",
+    "detail": "ad_21 in scope_1144: 140 qualifying outcomes on $1135.4 spend."
+   },
+   {
+    "source_id": "secondary-report_2104",
+    "detail": "ad_21 in scope_1144: 19 of 475 over 3 days."
+   },
+   {
+    "source_id": "delivery_2047",
+    "detail": "ad_21 ran on 2026-12-02: $1135.4 spent, 73910 impressions, 900 clicks."
+   },
+   {
+    "source_id": "outcome-report_4303",
+    "detail": "ad_23 in scope_1144: 100 qualifying outcomes on $1135.4 spend."
+   },
+   {
+    "source_id": "secondary-report_2105",
+    "detail": "ad_23 in scope_1144: 30 of 520 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4305",
+    "detail": "ad_23 in scope_1145: 240 qualifying outcomes on $1337.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2106",
+    "detail": "ad_23 in scope_1145: 60 of 1140 over 3 days."
+   },
+   {
+    "source_id": "delivery_2050",
+    "detail": "Lindt reference extract: 58,023 impressions, 1,539 outbound clicks (about 2.65% click rate), 72 fulfilled paid gift orders. Outcome is a paid order, not a free claim. Used only as context for an engagement target."
+   },
+   {
+    "source_id": "delivery_2048",
+    "detail": "ad_23 in scope_1144: 76,913 impressions and 1,647 clicks (about 2.14%), $1,135.40 spend, 100 confirmed claims ($11.35 each), rejection rate 30/520 = 5.77%."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "Peer Lindt creative detail 'Chocolate Gifts Delivered to your Door' inspired the end-card line."
+   }
+  ],
+  "rationale": "Fund the full $135 on ad_21 in scope_1144. It has the lowest confirmed cost per claim ($8.11 vs $11.35 for ad_23), its rejection rate of 4.0% is within the 8% limit, and $135 is both the scope cap and the request budget; at $8.11 that projects to roughly 16 claims. scope_1145 (West Midlands) gets nothing because it is flagged ineligible, even though ad_23's historical $5.57 there looks cheap. Lindt should not set the engagement target: its outcome is a paid order and its CTA is Shop Now, so it is a peer idea rather than a benchmark. Its 2.65% outbound click rate is context only, and the campaign's own ad_23 (2.14%) and ad_21 (1.22%) are the better starting points, though a higher click rate has not meant a cheaper claim (ad_21 has the lower click rate but the lower cost per claim). The plan would change if scope_1145 becomes eligible or an ad limit is published."
+ }
+}

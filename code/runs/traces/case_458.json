@@ -1,0 +1,222 @@
+{
+ "case_id": "case_458",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope_id": "scope_169",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_458",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: control (arm_01, ad_50) opens with 'Shopping for a Calico Critters fan?', treatment (arm_02, ad_159) adds 'Check when the Cozy Cottage playset can arrive before ordering.' as the first line"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement (Instagram feed, Northeast)",
+     "delivery date 2026-12-02",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label 'Shop now'",
+     "total arm spend"
+    ],
+    "finding": "Both arms spent $728.28 in Northeast (scope_169). Control arm_01 (ad_50, delivery_587) had 98 retained eligible playset orders, about $7.43 per outcome. Treatment arm_02 (ad_159, delivery_588) had 161, about $4.52 per outcome. Late gift delivery rate (limit <= 8%): arm_01 was 43/602 = 7.14% and arm_02 was 48/678 = 7.08%, so both pass. Nothing is pending. The test isolated the opening line, so the added delivery-timing line is the likely driver of the lift. The treatment is cheaper per confirmed outcome and also meets the late-delivery limit, so the plan uses it. The team can apply the edit in Northeast before the next flight."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_458",
+    "detail": "Randomized test isolating the added delivery-timing opening line in Northeast; supports applying the edit."
+   },
+   {
+    "source_id": "outcome-report_1232",
+    "detail": "161 retained eligible playset orders for ad_159 in scope_169."
+   },
+   {
+    "source_id": "outcome-report_1230",
+    "detail": "98 retained eligible playset orders for ad_50 in scope_169."
+   },
+   {
+    "source_id": "secondary-report_679",
+    "detail": "ad_159 late delivery 48/602... reported as 48/678 = 7.08%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_678",
+    "detail": "ad_50 late delivery 43/602 = 7.14%, within the 8% limit."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_159 in Northeast (scope_169), which is eligible and has a $125 cap. ad_159 has the lowest confirmed cost per retained order ($4.52 vs $7.43 for ad_50), so the highest net contribution per dollar at $26 per outcome and no incentive cost. Its late-delivery rate of 7.08% is within the 8% limit. The A/B test supports applying the proposed opening-line edit before the next flight, and the decision deadline of 2026-12-22 is not at risk. scope_170 (Midwest) gets nothing because it is flagged ineligible, so ad_51 is not funded despite its low cost per outcome. No ad limits were published by the cutoff, so the scope cap and request budget are the binding limits."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_458",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "spend_usd": 728.28,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "net_value",
+     "value": 1819.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "spend_usd": 728.28,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "net_value",
+     "value": 3457.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 7.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_458",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: control (arm_01, ad_50) opens with 'Shopping for a Calico Critters fan?', treatment (arm_02, ad_159) adds 'Check when the Cozy Cottage playset can arrive before ordering.' as the first line"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform and placement (Instagram feed, Northeast)",
+     "delivery date 2026-12-02",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label 'Shop now'",
+     "total arm spend"
+    ],
+    "finding": "Both arms spent $728.28 in Northeast (scope_169). Control arm_01 (ad_50, delivery_587) had 98 retained eligible playset orders, about $7.43 per outcome. Treatment arm_02 (ad_159, delivery_588) had 161, about $4.52 per outcome. Late gift delivery rate (limit <= 8%): arm_01 was 43/602 = 7.14% and arm_02 was 48/678 = 7.08%, so both pass. Nothing is pending. The test isolated the opening line, so the added delivery-timing line is the likely driver of the lift. The treatment is cheaper per confirmed outcome and also meets the late-delivery limit, so the plan uses it. The team can apply the edit in Northeast before the next flight."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_458",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_169",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_170",
+    "detail": "Midwest (Gift shoppers browsing the Calico Critters playsets, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1230",
+    "detail": "ad_50 in scope_169: 98 qualifying outcomes on $728.28 spend."
+   },
+   {
+    "source_id": "secondary-report_678",
+    "detail": "ad_50 in scope_169: 43 of 602 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1232",
+    "detail": "ad_159 in scope_169: 161 qualifying outcomes on $728.28 spend."
+   },
+   {
+    "source_id": "secondary-report_679",
+    "detail": "ad_159 in scope_169: 48 of 678 over 3 days."
+   },
+   {
+    "source_id": "delivery_588",
+    "detail": "ad_159 ran on 2026-12-02: $728.28 spent, 44026 impressions, 1929 clicks."
+   },
+   {
+    "source_id": "outcome-report_1234",
+    "detail": "ad_51 in scope_170: 196 qualifying outcomes on $619.08 spend."
+   },
+   {
+    "source_id": "secondary-report_680",
+    "detail": "ad_51 in scope_170: 42 of 602 over 3 days."
+   },
+   {
+    "source_id": "ab-test_458",
+    "detail": "Randomized test isolating the added delivery-timing opening line in Northeast; supports applying the edit."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_159 in Northeast (scope_169), which is eligible and has a $125 cap. ad_159 has the lowest confirmed cost per retained order ($4.52 vs $7.43 for ad_50), so the highest net contribution per dollar at $26 per outcome and no incentive cost. Its late-delivery rate of 7.08% is within the 8% limit. The A/B test supports applying the proposed opening-line edit before the next flight, and the decision deadline of 2026-12-22 is not at risk. scope_170 (Midwest) gets nothing because it is flagged ineligible, so ad_51 is not funded despite its low cost per outcome. No ad limits were published by the cutoff, so the scope cap and request budget are the binding limits."
+ }
+}

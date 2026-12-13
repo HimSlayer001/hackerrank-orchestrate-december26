@@ -1,0 +1,228 @@
+{
+ "case_id": "case_242",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "on-image early-access drop wording and visual",
+    "reference": "Image media_description: on_image_text is empty, cta_or_offer is null, and notable_details says the early-access message does not appear in the image. Ad copy line: \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\"",
+    "proposed_change": "Keep the early-access drop copy line visible, and add a visible early-access drop element to the image itself, such as a badge reading \"Early-access drop, in the app\" next to the red-and-white sneakers and orange-stripe track suit. Keep the \"Install Now\" CTA and the large white PUMA logo top-left. Resubmit this version for placement review.",
+    "reason": "Placement approval needs both early-access drop wording and a visual. The ad_97 copy has the wording, but the shipped image is pure lifestyle imagery with no early-access message.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "first-order cue late (current ad_97 copy)",
+     "first-order cue early (cue in the first line and on the image)"
+    ],
+    "varied": [
+     "position of the first-order cue: in the opening line and image text versus the closing clause of the copy"
+    ],
+    "held_fixed": [
+     "image",
+     "early-access drop wording",
+     "CTA Install Now",
+     "scope scope_1188 (Colorado, iOS, 18-24, en-US)",
+     "delivery dates and budget split"
+    ],
+    "decision_rule": "Switch to the early-cue version only if its seven-day uninstall rate is lower than the late-cue arm's and still at or below 10%, and its cost per fulfilled first app order is not higher than $4.27. Count only fulfilled_first_app_order_from_new_install as the outcome."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_97",
+    "detail": "Copy has early-access drop wording, but the image has no on-image text or early-access visual, so it fails the placement requirement as shipped."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Copy has no early-access wording and the image has no text, so it does not meet the placement requirement. Its different image and copy mean it cannot isolate the cue position."
+   },
+   {
+    "source_id": "ad_99",
+    "detail": "Its copy says 'exclusive drops', not early access. Its only scope, scope_1189, is ineligible (eligible 0)."
+   },
+   {
+    "source_id": "scope_1189",
+    "detail": "Ineligible scope, so no funding."
+   },
+   {
+    "source_id": "secondary-report_2158",
+    "detail": "ad_97: 28 uninstalls of 378 installs (7.41%), within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_2159",
+    "detail": "ad_98: 24 uninstalls of 342 installs (7.02%), within the 10% limit."
+   }
+  ],
+  "rationale": "No allocation is made: placement approval requires early-access drop wording and a visual in the shipped creative, and no existing ad has both. ad_97 is the cheapest compliant-on-metrics ad ($4.27 per fulfilled first order, 7.41% seven-day uninstall rate vs the 10% limit) and has the early-access copy, but its image carries no early-access message. ad_98 has no early-access wording. ad_99 is in the ineligible scope_1189 and also lacks early-access wording. The existing data cannot show whether an earlier first-order cue lowers low-intent installs, because ad_97 and ad_98 differ in both copy and image and have similar uninstall rates (7.41% vs 7.02%). If ad_97 is revised with an on-image early-access drop badge and approved, the baseline of $130 in scope_1188 would apply."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_242",
+  "allocations_json": [],
+  "unallocated_budget_usd": 130,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "spend_usd": 567.63,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "spend_usd": 567.63,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "on-image early-access drop wording and visual",
+    "reference": "Image media_description: on_image_text is empty, cta_or_offer is null, and notable_details says the early-access message does not appear in the image. Ad copy line: \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\"",
+    "proposed_change": "Keep the early-access drop copy line visible, and add a visible early-access drop element to the image itself, such as a badge reading \"Early-access drop, in the app\" next to the red-and-white sneakers and orange-stripe track suit. Keep the \"Install Now\" CTA and the large white PUMA logo top-left. Resubmit this version for placement review.",
+    "reason": "Placement approval needs both early-access drop wording and a visual. The ad_97 copy has the wording, but the shipped image is pure lifestyle imagery with no early-access message.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "first-order cue late (current ad_97 copy)",
+     "first-order cue early (cue in the first line and on the image)"
+    ],
+    "varied": [
+     "position of the first-order cue: in the opening line and image text versus the closing clause of the copy"
+    ],
+    "held_fixed": [
+     "image",
+     "early-access drop wording",
+     "CTA Install Now",
+     "scope scope_1188 (Colorado, iOS, 18-24, en-US)",
+     "delivery dates and budget split"
+    ],
+    "decision_rule": "Switch to the early-cue version only if its seven-day uninstall rate is lower than the late-cue arm's and still at or below 10%, and its cost per fulfilled first app order is not higher than $4.27. Count only fulfilled_first_app_order_from_new_install as the outcome."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_242",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-16."
+   },
+   {
+    "source_id": "scope_1188",
+    "detail": "Eligible placement in Colorado. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1189",
+    "detail": "Texas (First-time PUMA app shoppers comparing items in the drop, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4433",
+    "detail": "ad_97 in scope_1188: 133 qualifying outcomes on $567.63 spend."
+   },
+   {
+    "source_id": "secondary-report_2158",
+    "detail": "ad_97 in scope_1188: 28 of 378 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4435",
+    "detail": "ad_98 in scope_1188: 133 qualifying outcomes on $567.63 spend."
+   },
+   {
+    "source_id": "secondary-report_2159",
+    "detail": "ad_98 in scope_1188: 24 of 342 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4437",
+    "detail": "ad_99 in scope_1189: 175 qualifying outcomes on $691.32 spend."
+   },
+   {
+    "source_id": "secondary-report_2160",
+    "detail": "ad_99 in scope_1189: 45 of 621 over 7 days."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Copy has early-access drop wording, but the image has no on-image text or early-access visual, so it fails the placement requirement as shipped."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Copy has no early-access wording and the image has no text, so it does not meet the placement requirement. Its different image and copy mean it cannot isolate the cue position."
+   },
+   {
+    "source_id": "ad_99",
+    "detail": "Its copy says 'exclusive drops', not early access. Its only scope, scope_1189, is ineligible (eligible 0)."
+   }
+  ],
+  "rationale": "No allocation is made: placement approval requires early-access drop wording and a visual in the shipped creative, and no existing ad has both. ad_97 is the cheapest compliant-on-metrics ad ($4.27 per fulfilled first order, 7.41% seven-day uninstall rate vs the 10% limit) and has the early-access copy, but its image carries no early-access message. ad_98 has no early-access wording. ad_99 is in the ineligible scope_1189 and also lacks early-access wording. The existing data cannot show whether an earlier first-order cue lowers low-intent installs, because ad_97 and ad_98 differ in both copy and image and have similar uninstall rates (7.41% vs 7.02%). If ad_97 is revised with an on-image early-access drop badge and approved, the baseline of $130 in scope_1188 would apply."
+ }
+}

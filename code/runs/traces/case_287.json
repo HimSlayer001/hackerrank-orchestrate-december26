@@ -1,0 +1,196 @@
+{
+ "case_id": "case_287",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1216"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_1216",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2151",
+    "detail": "The reference extract is for ad_72 in scope_1215, which is flagged ineligible. It reports only funnel events (landing_engaged_session 228, landing_page_session 4344) and no verified in-store purchase. Its final day is a partial export, and the 2026-04-15 to 2026-04-21 window is older than the May deliveries. It cannot serve as a cost-per-purchase benchmark."
+   },
+   {
+    "source_id": "outcome-report_4517",
+    "detail": "Engaged sessions are a funnel event, not a verified purchase. They do not show the cost per verified purchase."
+   },
+   {
+    "source_id": "delivery_2148",
+    "detail": "Scope_1216, ad_72: $331.12 spend and 60 verified purchases, which is $5.52 per outcome. The invalid code rate is 12/160 = 7.5%, within the 10% limit."
+   },
+   {
+    "source_id": "delivery_2149",
+    "detail": "Scope_1217, ad_71: $331.12 spend and 44 verified purchases, which is $7.53 per outcome. The invalid code rate is 19/247 = 7.69%, within the limit, but the cost is higher than scope_1216."
+   },
+   {
+    "source_id": "delivery_2150",
+    "detail": "Scope_1218, ad_71: $3.90 per outcome, the lowest cost. The scope is ineligible and the delivery is from April, so it is not funded or used as a benchmark."
+   }
+  ],
+  "rationale": "The whole $150 goes to ad_72 in scope_1216, the cheapest eligible confirmed option at $5.52 per verified purchase with a 7.5% invalid code rate against the 10% limit. The scope cap of $150 equals the request budget, so nothing is left unallocated. Scope_1217 (ad_71, $7.53 per outcome) passes the limit but costs more, and the budget is used up on scope_1216. Scope_1215 and scope_1218 are flagged ineligible, so they get nothing despite scope_1218's $3.90 cost per outcome. The delivery_2151 extract is not a usable benchmark: it is an ineligible scope with only funnel sessions, a partial final day and no verified purchases, and scope_1218's stronger April result is also ineligible and from a different window. The plan would change if scope_1218 became eligible or if scope_1217's cost per purchase improved."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_287",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1216"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1216"
+    },
+    "spend_usd": 331.12,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1217"
+    },
+    "spend_usd": 331.12,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_287",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-23."
+   },
+   {
+    "source_id": "scope_1215",
+    "detail": "Parbhani (People checking directions to the local Amul parlour, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1216",
+    "detail": "Eligible placement in Parbhani. Spend cap $150."
+   },
+   {
+    "source_id": "scope_1217",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "scope_1218",
+    "detail": "Nashik (People checking directions to the local Amul parlour, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4511",
+    "detail": "ad_72 in scope_1216: 60 qualifying outcomes on $331.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2191",
+    "detail": "ad_72 in scope_1216: 12 of 160 over 3 days."
+   },
+   {
+    "source_id": "delivery_2148",
+    "detail": "ad_72 ran on 2026-05-12: $331.12 spent, 56632 impressions, 780 clicks."
+   },
+   {
+    "source_id": "outcome-report_4513",
+    "detail": "ad_71 in scope_1217: 44 qualifying outcomes on $331.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2192",
+    "detail": "ad_71 in scope_1217: 19 of 247 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4515",
+    "detail": "ad_71 in scope_1218: 100 qualifying outcomes on $390.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2193",
+    "detail": "ad_71 in scope_1218: 36 of 480 over 3 days."
+   },
+   {
+    "source_id": "delivery_2151",
+    "detail": "The reference extract is for ad_72 in scope_1215, which is flagged ineligible. It reports only funnel events (landing_engaged_session 228, landing_page_session 4344) and no verified in-store purchase. Its final day is a partial export, and the 2026-04-15 to 2026-04-21 window is older than the May deliveries. It cannot serve as a cost-per-purchase benchmark."
+   },
+   {
+    "source_id": "outcome-report_4517",
+    "detail": "Engaged sessions are a funnel event, not a verified purchase. They do not show the cost per verified purchase."
+   },
+   {
+    "source_id": "delivery_2149",
+    "detail": "Scope_1217, ad_71: $331.12 spend and 44 verified purchases, which is $7.53 per outcome. The invalid code rate is 19/247 = 7.69%, within the limit, but the cost is higher than scope_1216."
+   },
+   {
+    "source_id": "delivery_2150",
+    "detail": "Scope_1218, ad_71: $3.90 per outcome, the lowest cost. The scope is ineligible and the delivery is from April, so it is not funded or used as a benchmark."
+   }
+  ],
+  "rationale": "The whole $150 goes to ad_72 in scope_1216, the cheapest eligible confirmed option at $5.52 per verified purchase with a 7.5% invalid code rate against the 10% limit. The scope cap of $150 equals the request budget, so nothing is left unallocated. Scope_1217 (ad_71, $7.53 per outcome) passes the limit but costs more, and the budget is used up on scope_1216. Scope_1215 and scope_1218 are flagged ineligible, so they get nothing despite scope_1218's $3.90 cost per outcome. The delivery_2151 extract is not a usable benchmark: it is an ineligible scope with only funnel sessions, a partial final day and no verified purchases, and scope_1218's stronger April result is also ineligible and from a different window. The plan would change if scope_1218 became eligible or if scope_1217's cost per purchase improved."
+ }
+}

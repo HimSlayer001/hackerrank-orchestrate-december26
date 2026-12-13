@@ -1,0 +1,160 @@
+{
+ "case_id": "case_576",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1032"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated": 68.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope_id": "scope_1032",
+    "allocation_usd": 67
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_453",
+    "detail": "ad_58 in scope_1031 has a max spend of $0 and remaining capacity 0 effective 2026-04-07, so nothing can be funded there."
+   },
+   {
+    "source_id": "ad-limit_455",
+    "detail": "ad_61 in scope_1032 is capped at $67 effective 2026-04-07, which is the binding cap on the allocation."
+   }
+  ],
+  "rationale": "Fund ad_61 in scope_1032 with $67: it has a confirmed 65 qualifying outcomes at $7.17 per outcome, and its failure rate of 35/380 (9.21%) meets the 12% limit. ad_58 in scope_1031 has the lower cost per outcome ($4.90, 95 outcomes, 8.75% failure rate) and also passes, but its latest limit (ad-limit_453) is $0 with no remaining capacity, so scope_1031 gets nothing. The remaining $68 of the $135 budget stays unallocated because ad_61's $67 cap binds and the limit is local and cannot be transferred. More money could be used only if a new limit for ad_58 in scope_1031 or a higher cap for ad_61 is published."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_576",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1032"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1031"
+    },
+    "spend_usd": 465.85,
+    "qualifying_outcomes": 95,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1032"
+    },
+    "spend_usd": 465.85,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.21,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_576",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-08."
+   },
+   {
+    "source_id": "scope_1031",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "scope_1032",
+    "detail": "Eligible placement in US Pacific. Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_3953",
+    "detail": "ad_58 in scope_1031: 95 qualifying outcomes on $465.85 spend."
+   },
+   {
+    "source_id": "secondary-report_1949",
+    "detail": "ad_58 in scope_1031: 35 of 400 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3955",
+    "detail": "ad_61 in scope_1032: 65 qualifying outcomes on $465.85 spend."
+   },
+   {
+    "source_id": "secondary-report_1950",
+    "detail": "ad_61 in scope_1032: 35 of 380 over 3 days."
+   },
+   {
+    "source_id": "delivery_1881",
+    "detail": "ad_61 ran on 2025-08-09: $465.85 spent, 41480 impressions, 860 clicks."
+   },
+   {
+    "source_id": "ad-limit_455",
+    "detail": "ad_61 in scope_1032: max $67. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_453",
+    "detail": "ad_58 in scope_1031 has a max spend of $0 and remaining capacity 0 effective 2026-04-07, so nothing can be funded there."
+   }
+  ],
+  "rationale": "Fund ad_61 in scope_1032 with $67: it has a confirmed 65 qualifying outcomes at $7.17 per outcome, and its failure rate of 35/380 (9.21%) meets the 12% limit. ad_58 in scope_1031 has the lower cost per outcome ($4.90, 95 outcomes, 8.75% failure rate) and also passes, but its latest limit (ad-limit_453) is $0 with no remaining capacity, so scope_1031 gets nothing. The remaining $68 of the $135 budget stays unallocated because ad_61's $67 cap binds and the limit is local and cannot be transferred. More money could be used only if a new limit for ad_58 in scope_1031 or a higher cap for ad_61 is published."
+ }
+}

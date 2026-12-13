@@ -1,0 +1,218 @@
+{
+ "case_id": "case_293",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_291",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_292",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_16",
+    "detail": "Seattle ad_13 is capped at $62 from 2026-06-01, so the $60 Seattle video booking fits. The Seattle scope cap is $80."
+   },
+   {
+    "source_id": "secondary-report_825",
+    "detail": "Seattle ad_13 history: 4 uninstalls from 50 installs (8.0%), which meets the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_826",
+    "detail": "Boston ad_12 history: 4 uninstalls from 48 installs (8.33%), which meets the 10% limit. The Boston scope cap is $64."
+   },
+   {
+    "source_id": "secondary-report_827",
+    "detail": "ad_12 in Seattle has 7 uninstalls from 58 installs (12.07%), which fails the limit, so it gets no Seattle money."
+   }
+  ],
+  "rationale": "Book the Seattle video option ($60, ad_13, scope_291) and the Boston text option ($60, ad_12, scope_292), skipping the bundle. Together they total $120 and project 20 first fulfilled orders (12 + 8) from 40 installs with 4 expected uninstalls, which is exactly 10% and passes the '<=' limit. The bundle overlaps both standalone buys, so it can't be added to either. On its own it costs $100 and projects only 17 orders (10 + 7) from 30 installs with 2 uninstalls (6.7%), so it is cheaper per order but yields 3 fewer orders. Both bookings stay within the $62 ad_13 limit, the $80 Seattle cap and the $64 Boston cap, and the options are fixed, so the baseline's $62/$58 split is replaced with $60/$60. The bundle would win if the combined 10% rate turned out to be at risk, since the standalone pair has no headroom."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_293",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 23,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 30,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 12.07,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 18,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_293",
+    "detail": "Budget $120, objective max_confirmed_outcomes, seven_day_uninstall_rate <= 10%, cutoff 2026-06-02."
+   },
+   {
+    "source_id": "scope_291",
+    "detail": "Eligible placement in Seattle. Spend cap $80."
+   },
+   {
+    "source_id": "scope_292",
+    "detail": "Eligible placement in Boston. Spend cap $64."
+   },
+   {
+    "source_id": "outcome-report_1511",
+    "detail": "ad_13 in scope_291: 23 qualifying outcomes on $105 spend."
+   },
+   {
+    "source_id": "secondary-report_825",
+    "detail": "ad_13 in scope_291: 4 of 50 over 7 days."
+   },
+   {
+    "source_id": "delivery_756",
+    "detail": "ad_13 ran on 2026-05-22: $105 spent, 5795 impressions, 182 clicks."
+   },
+   {
+    "source_id": "outcome-report_1515",
+    "detail": "ad_12 in scope_291: 30 qualifying outcomes on $105 spend."
+   },
+   {
+    "source_id": "secondary-report_827",
+    "detail": "ad_12 in scope_291: 7 of 58 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1513",
+    "detail": "ad_12 in scope_292: 18 qualifying outcomes on $105 spend."
+   },
+   {
+    "source_id": "secondary-report_826",
+    "detail": "ad_12 in scope_292: 4 of 48 over 7 days."
+   },
+   {
+    "source_id": "delivery_757",
+    "detail": "ad_12 ran on 2026-05-22: $105 spent, 6205 impressions, 221 clicks."
+   },
+   {
+    "source_id": "ad-limit_16",
+    "detail": "ad_13 in scope_291: max $62. Signed placement clearance for the current rollout."
+   }
+  ],
+  "rationale": "Book the Seattle video option ($60, ad_13, scope_291) and the Boston text option ($60, ad_12, scope_292), skipping the bundle. Together they total $120 and project 20 first fulfilled orders (12 + 8) from 40 installs with 4 expected uninstalls, which is exactly 10% and passes the '<=' limit. The bundle overlaps both standalone buys, so it can't be added to either. On its own it costs $100 and projects only 17 orders (10 + 7) from 30 installs with 2 uninstalls (6.7%), so it is cheaper per order but yields 3 fewer orders. Both bookings stay within the $62 ad_13 limit, the $80 Seattle cap and the $64 Boston cap, and the options are fixed, so the baseline's $62/$58 split is replaced with $60/$60. The bundle would win if the combined 10% rate turned out to be at risk, since the standalone pair has no headroom."
+ }
+}

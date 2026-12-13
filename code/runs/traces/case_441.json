@@ -1,0 +1,226 @@
+{
+ "case_id": "case_441",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_921"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_922"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 25.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_921",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_922",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3624",
+    "detail": "The planning deck's 57 credited outcomes for ad_46 is a planning attribution, not a confirmed count. The 57 matches ad_47's confirmed downloads in delivery_1723."
+   },
+   {
+    "source_id": "outcome-report_3621",
+    "detail": "ad_47 in scope_921 has 57 confirmed unique guide downloads on $206.07 of spend, or $3.62 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3619",
+    "detail": "ad_46 in scope_921 has only 39 confirmed downloads on $206.07, or $5.28 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3623",
+    "detail": "ad_47 in scope_922 has 30 confirmed downloads on $218.94, or $7.30 per outcome. Its failed-delivery rate is 4.84%, within the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_345",
+    "detail": "ad_47 is approved up to $60 in scope_921."
+   }
+  ],
+  "rationale": "Fund ad_47 (the Download-CTA version), not ad_46. In the Northeast (scope_921) ad_47 costs $3.62 per confirmed download against $5.28 for ad_46, and its failed-delivery rate is 5.84%, within the 8% limit. The deck's credit to ad_46 is a planning attribution; the 57 it credits matches ad_47's confirmed downloads in delivery_1723, so the deck's pick is not supported. ad_47 gets $60 in scope_921 (its scope cap and ad limit) and $35 in scope_922, the West Coast (scope cap). Its cost there is $7.30 per download and its failed-delivery rate is 4.84%, also within the limit. This allocates $95 of the $120 budget. The remaining $25 stays unallocated because both scope caps are fully used and ad_46 is not allowed to displace the cheaper ad. A published ad limit for another ad or scope, or a higher scope cap, would change this."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_441",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_921"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_922"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_921"
+    },
+    "spend_usd": 206.07,
+    "qualifying_outcomes": 39,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_921"
+    },
+    "spend_usd": 206.07,
+    "qualifying_outcomes": 57,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_922"
+    },
+    "spend_usd": 218.94,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_441",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-20."
+   },
+   {
+    "source_id": "scope_921",
+    "detail": "Eligible placement in Northeast. Spend cap $60."
+   },
+   {
+    "source_id": "scope_922",
+    "detail": "Eligible placement in West Coast. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3619",
+    "detail": "ad_46 in scope_921: 39 qualifying outcomes on $206.07 spend."
+   },
+   {
+    "source_id": "secondary-report_1791",
+    "detail": "ad_46 in scope_921: 6 of 99 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3621",
+    "detail": "ad_47 in scope_921: 57 qualifying outcomes on $206.07 spend."
+   },
+   {
+    "source_id": "secondary-report_1792",
+    "detail": "ad_47 in scope_921: 8 of 137 over 3 days."
+   },
+   {
+    "source_id": "delivery_1723",
+    "detail": "ad_47 ran on 2026-08-04: $206.07 spent, 16483 impressions, 411 clicks."
+   },
+   {
+    "source_id": "outcome-report_3623",
+    "detail": "ad_47 in scope_922: 30 qualifying outcomes on $218.94 spend."
+   },
+   {
+    "source_id": "secondary-report_1793",
+    "detail": "ad_47 in scope_922: 6 of 124 over 3 days."
+   },
+   {
+    "source_id": "delivery_1724",
+    "detail": "ad_47 ran on 2026-08-04: $218.94 spent, 15668 impressions, 292 clicks."
+   },
+   {
+    "source_id": "ad-limit_345",
+    "detail": "ad_47 in scope_921: max $60. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3624",
+    "detail": "The planning deck's 57 credited outcomes for ad_46 is a planning attribution, not a confirmed count. The 57 matches ad_47's confirmed downloads in delivery_1723."
+   }
+  ],
+  "rationale": "Fund ad_47 (the Download-CTA version), not ad_46. In the Northeast (scope_921) ad_47 costs $3.62 per confirmed download against $5.28 for ad_46, and its failed-delivery rate is 5.84%, within the 8% limit. The deck's credit to ad_46 is a planning attribution; the 57 it credits matches ad_47's confirmed downloads in delivery_1723, so the deck's pick is not supported. ad_47 gets $60 in scope_921 (its scope cap and ad limit) and $35 in scope_922, the West Coast (scope cap). Its cost there is $7.30 per download and its failed-delivery rate is 4.84%, also within the limit. This allocates $95 of the $120 budget. The remaining $25 stays unallocated because both scope caps are fully used and ad_46 is not allowed to displace the cheaper ad. A published ad limit for another ad or scope, or a higher scope cap, would change this."
+ }
+}

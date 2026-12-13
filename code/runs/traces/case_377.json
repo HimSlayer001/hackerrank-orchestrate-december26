@@ -1,0 +1,244 @@
+{
+ "case_id": "case_377",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_1266",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening (first frame headline)",
+    "reference": "Peer ad_17 states the value in its on-image text, 'trying Dunkin's $6 Meal Deal', so the offer reads immediately. ad_13 at 00:00 shows only 'STARBUCKS® REWARDS [FUNKY MUSIC]', and its first benefit line, 'Coffee break? We've got you.', arrives at 00:01-00:02.",
+    "proposed_change": "Put a concrete benefit headline on the 00:00 frame, for example 'Pick your pickup time. Skip the wait.'. This is the pickup-time selector already shown at 00:05-00:07. Keep the 'Install Now' CTA and the 00:08 end card.",
+    "reason": "The Dunkin' image makes its value clear at first glance. The Starbucks ad currently delays its main benefit, the scheduled pickup, until 00:05. This is an idea to test, not proof that it works.",
+    "source_id": "ad_17",
+    "extra_evidence_refs": [
+     "ad_13"
+    ]
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "benefit headline at 00:00"
+    ],
+    "varied": [
+     "text on the 00:00 frame of ad_13"
+    ],
+    "held_fixed": [
+     "scope_1266 audience and placement",
+     "ad copy",
+     "CTA Install Now",
+     "rest of the video",
+     "budget split"
+    ],
+    "decision_rule": "Switch to the new opening only if cost per first fulfilled attributed app order is at or below $4.42 and seven-day uninstall rate is 10% or lower, both on settled cohorts. Engagement interactions alone would not trigger a switch."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2218",
+    "detail": "Dunkin' reference extract in scope_1265: 1,296 engagement interactions on 37,016 impressions (about 3.5%) and $555.20 spend, which is about $0.43 per interaction. 80 first fulfilled orders, about $6.94 per order. No uninstall report. The interaction window runs 2026-05-13 to 05-26 (14 days) and counts clicks and reactions, so it differs from the Starbucks 7-day outbound-click reporting."
+   },
+   {
+    "source_id": "delivery_2215",
+    "detail": "ad_13 in scope_1266: $1,414.72 spend, 320 confirmed first fulfilled orders ($4.42 each), uninstall rate 39/598 = 6.52%, within the 10% limit. Interactions 2,784 on 127,728 impressions (about 2.2%)."
+   },
+   {
+    "source_id": "delivery_2216",
+    "detail": "ad_12 in scope_1266: 256 confirmed first fulfilled orders ($5.53 each), uninstall rate 7.69%, within the limit but costlier than ad_13. Interactions 3,900 on 100,717 impressions (about 3.9%)."
+   },
+   {
+    "source_id": "ad_17",
+    "detail": "Peer creative that inspired the opening-frame idea: on-image text 'trying Dunkin's $6 Meal Deal' puts the price and value up front."
+   }
+  ],
+  "rationale": "Fund ad_13 in scope_1266 for $130. That is the full request budget and the scope cap. It has the lowest confirmed cost per first fulfilled order ($4.42 versus $5.53 for ad_12), and its 6.52% uninstall rate is within the 10% limit. scope_1267 gets nothing because it is flagged ineligible, even though ad_12 looks cheaper there. Dunkin' delivery_2218 should not set the engagement target. It is a peer ad with a different 14-day window and a looser interaction definition, it has no uninstall data, and its cost per order ($6.94) is worse than ad_13's. Interactions are also not the success event, so the plan is driven by cost per confirmed order. At most, use the Dunkin' rate of about 3.5% as a loose reference, alongside Starbucks' own 2.2% to 3.9%. Settled cohorts from the proposed opening-frame test would be the evidence that changes the plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_377",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 256,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening (first frame headline)",
+    "reference": "Peer ad_17 states the value in its on-image text, 'trying Dunkin's $6 Meal Deal', so the offer reads immediately. ad_13 at 00:00 shows only 'STARBUCKS® REWARDS [FUNKY MUSIC]', and its first benefit line, 'Coffee break? We've got you.', arrives at 00:01-00:02.",
+    "proposed_change": "Put a concrete benefit headline on the 00:00 frame, for example 'Pick your pickup time. Skip the wait.'. This is the pickup-time selector already shown at 00:05-00:07. Keep the 'Install Now' CTA and the 00:08 end card.",
+    "reason": "The Dunkin' image makes its value clear at first glance. The Starbucks ad currently delays its main benefit, the scheduled pickup, until 00:05. This is an idea to test, not proof that it works.",
+    "source_id": "ad_17",
+    "extra_evidence_refs": [
+     "ad_13"
+    ]
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "benefit headline at 00:00"
+    ],
+    "varied": [
+     "text on the 00:00 frame of ad_13"
+    ],
+    "held_fixed": [
+     "scope_1266 audience and placement",
+     "ad copy",
+     "CTA Install Now",
+     "rest of the video",
+     "budget split"
+    ],
+    "decision_rule": "Switch to the new opening only if cost per first fulfilled attributed app order is at or below $4.42 and seven-day uninstall rate is 10% or lower, both on settled cohorts. Engagement interactions alone would not trigger a switch."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_377",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-06."
+   },
+   {
+    "source_id": "scope_1266",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1267",
+    "detail": "Boston (New iPhone customers checking the Starbucks Rewards offer, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4655",
+    "detail": "ad_13 in scope_1266: 320 qualifying outcomes on $1414.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2245",
+    "detail": "ad_13 in scope_1266: 39 of 598 over 7 days."
+   },
+   {
+    "source_id": "delivery_2215",
+    "detail": "ad_13 ran on 2026-05-26: $1414.72 spent, 127728 impressions, 1888 clicks."
+   },
+   {
+    "source_id": "outcome-report_4657",
+    "detail": "ad_12 in scope_1266: 256 qualifying outcomes on $1414.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2246",
+    "detail": "ad_12 in scope_1266: 60 of 780 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4659",
+    "detail": "ad_12 in scope_1267: 480 qualifying outcomes on $1666.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2247",
+    "detail": "ad_12 in scope_1267: 130 of 1651 over 7 days."
+   },
+   {
+    "source_id": "delivery_2218",
+    "detail": "Dunkin' reference extract in scope_1265: 1,296 engagement interactions on 37,016 impressions (about 3.5%) and $555.20 spend, which is about $0.43 per interaction. 80 first fulfilled orders, about $6.94 per order. No uninstall report. The interaction window runs 2026-05-13 to 05-26 (14 days) and counts clicks and reactions, so it differs from the Starbucks 7-day outbound-click reporting."
+   },
+   {
+    "source_id": "delivery_2216",
+    "detail": "ad_12 in scope_1266: 256 confirmed first fulfilled orders ($5.53 each), uninstall rate 7.69%, within the limit but costlier than ad_13. Interactions 3,900 on 100,717 impressions (about 3.9%)."
+   },
+   {
+    "source_id": "ad_17",
+    "detail": "Peer creative that inspired the opening-frame idea: on-image text 'trying Dunkin's $6 Meal Deal' puts the price and value up front."
+   }
+  ],
+  "rationale": "Fund ad_13 in scope_1266 for $130. That is the full request budget and the scope cap. It has the lowest confirmed cost per first fulfilled order ($4.42 versus $5.53 for ad_12), and its 6.52% uninstall rate is within the 10% limit. scope_1267 gets nothing because it is flagged ineligible, even though ad_12 looks cheaper there. Dunkin' delivery_2218 should not set the engagement target. It is a peer ad with a different 14-day window and a looser interaction definition, it has no uninstall data, and its cost per order ($6.94) is worse than ad_13's. Interactions are also not the success event, so the plan is driven by cost per confirmed order. At most, use the Dunkin' rate of about 3.5% as a loose reference, alongside Starbucks' own 2.2% to 3.9%. Settled cohorts from the proposed opening-frame test would be the evidence that changes the plan."
+ }
+}

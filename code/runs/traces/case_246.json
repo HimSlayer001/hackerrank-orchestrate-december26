@@ -1,0 +1,332 @@
+{
+ "case_id": "case_246",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1190"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_206",
+    "scope_id": "scope_1190",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_206",
+    "element": "opening shot on-screen text / CTA visibility",
+    "reference": "00:00-00:03 wide shot of the light-brown-haired man in the olive-green sweater at the wooden table; on_screen_text is empty and the CTA 'Open the starter exercise' is not shown on screen. Only 0-2900 ms of the video played in this placement.",
+    "proposed_change": "Keep the cleared green-sweater footage unchanged. Add a short text line over it, such as 'Open the starter repo, run the tests, submit your first review', so the offer is visible within the 2.9 seconds viewers actually see. This needs clearance because the approved package is the delivered asset, caption and CTA.",
+    "reason": "Viewers only saw the first ~3 seconds. The end card with the logo (00:25) was never reached, and the CTA clicks (21, 35 and 28 across the three segments) all came from the opening footage.",
+    "source_id": "video-segment_594",
+    "extra_evidence_refs": [
+     "ad_206",
+     "video-segment_595",
+     "video-segment_596"
+    ]
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_246",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "opening footage and presentation (arm_02 / ad_206 opens on the green-sweater man at 00:00-00:03; arm_01 / ad_207 opens on the navy-sweater man behind a closed laptop)",
+     "CTA ('Open the starter exercise' in ad_206 vs 'Sign Up' in ad_207)"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement (scope_1190, LinkedIn feed)",
+     "delivery date 2026-09-18",
+     "qualifying cohort",
+     "offer",
+     "destination",
+     "ad copy (identical in both ads)"
+    ],
+    "finding": "Both arms are complete. arm_02 (ad_206, delivery_2113) spent $473.16 for 31 confirmed first submitted reviews, or $15.26 each. Its failure rate was 36/402 = 8.96%, within the 12% limit. arm_01 (ad_207, delivery_2114) spent $473.16 for 42 confirmed outcomes, or $11.27 each. Its failure rate was 36/414 = 8.70%, also within the limit. Nothing is pending. ad_207 is cheaper per outcome, but the test changed two things at once, the opening footage and the CTA, so neither element can be credited alone. The production clearance for this slot requires the green-sweater shot with the laptop out of frame. Only that shot appears in ad_206 (00:00-00:03), while ad_207 opens on the navy-sweater man behind the laptop. Playback ended at 2.9 s (ad_206) and 3.0 s (ad_207), so the footage viewers saw is what the clearance applies to. This changes the plan: ad_207's cost advantage cannot be bought for this slot."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_206 current CTA 'Open the starter exercise'",
+     "ad_206 with CTA 'Sign Up'"
+    ],
+    "varied": [
+     "CTA label only"
+    ],
+    "held_fixed": [
+     "cleared green-sweater opening footage and media file",
+     "ad copy",
+     "audience",
+     "placement (scope_1190)",
+     "offer",
+     "destination",
+     "delivery window"
+    ],
+    "decision_rule": "Switch to the 'Sign Up' CTA only if its cost per confirmed first_submitted_review_of_passing_agent_change is clearly lower than $15.26 and its first_exercise_test_failure_rate stays at or below 12%. Otherwise keep the current CTA. The CTA text change needs production clearance before launch."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_246",
+    "detail": "Two-arm pilot in scope_1190 where the creative and the CTA both changed."
+   },
+   {
+    "source_id": "ad-limit_855",
+    "detail": "Signed handoff: the slot requires the green-sweater shot with the laptop out of frame. This matches ad_206's 00:00-00:03 footage, and the $125 cap applies."
+   },
+   {
+    "source_id": "ad-limit_856",
+    "detail": "ad_207 carries the same $125 cap and the same slot requirement, but its played footage shows the navy-sweater man behind the laptop, so it was not funded."
+   },
+   {
+    "source_id": "outcome-report_5246",
+    "detail": "ad_206: 31 final attributed outcomes."
+   },
+   {
+    "source_id": "outcome-report_5247",
+    "detail": "ad_207: 42 final attributed outcomes."
+   },
+   {
+    "source_id": "secondary-report_2161",
+    "detail": "ad_206 test failure rate 36/402 = 8.96%."
+   },
+   {
+    "source_id": "secondary-report_2162",
+    "detail": "ad_207 test failure rate 36/414 = 8.70%."
+   },
+   {
+    "source_id": "video-segment_594",
+    "detail": "ad_206 0-933 ms segment: 21 CTA clicks, playbacks fell from 7363 to 5816."
+   },
+   {
+    "source_id": "video-segment_596",
+    "detail": "ad_206 playback ended at 2900 ms, so only the opening green-sweater shot was seen."
+   },
+   {
+    "source_id": "video-segment_593",
+    "detail": "ad_207 playback ended at 3000 ms, so it showed only the navy-sweater footage."
+   }
+  ],
+  "rationale": "Fund ad_206 in scope_1190 at $125, the scope cap and the signed ad limit, which is the most that scope allows. The baseline would pick ad_207 as the cheaper ad ($11.27 vs $15.26 per outcome), but the signed handoff requires the green-sweater shot with the laptop out of frame. Only ad_206 shows that shot in the 2.9 seconds viewers saw (00:00-00:03). Both ads meet the 12% failure limit. scope_1191 gets nothing because it is ineligible (eligible = 0, no cap), which also rules out ad_137. The remaining $0 of the $125 request budget is fully allocated. The plan would change if ad_207 received a clearance for its opening footage, or if the CTA test shows a lower cost per outcome."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_246",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1190"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1190"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 31,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1190"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_206",
+    "element": "opening shot on-screen text / CTA visibility",
+    "reference": "00:00-00:03 wide shot of the light-brown-haired man in the olive-green sweater at the wooden table; on_screen_text is empty and the CTA 'Open the starter exercise' is not shown on screen. Only 0-2900 ms of the video played in this placement.",
+    "proposed_change": "Keep the cleared green-sweater footage unchanged. Add a short text line over it, such as 'Open the starter repo, run the tests, submit your first review', so the offer is visible within the 2.9 seconds viewers actually see. This needs clearance because the approved package is the delivered asset, caption and CTA.",
+    "reason": "Viewers only saw the first ~3 seconds. The end card with the logo (00:25) was never reached, and the CTA clicks (21, 35 and 28 across the three segments) all came from the opening footage.",
+    "source_id": "video-segment_594",
+    "extra_evidence_refs": [
+     "ad_206",
+     "video-segment_595",
+     "video-segment_596"
+    ]
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_246",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "opening footage and presentation (arm_02 / ad_206 opens on the green-sweater man at 00:00-00:03; arm_01 / ad_207 opens on the navy-sweater man behind a closed laptop)",
+     "CTA ('Open the starter exercise' in ad_206 vs 'Sign Up' in ad_207)"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement (scope_1190, LinkedIn feed)",
+     "delivery date 2026-09-18",
+     "qualifying cohort",
+     "offer",
+     "destination",
+     "ad copy (identical in both ads)"
+    ],
+    "finding": "Both arms are complete. arm_02 (ad_206, delivery_2113) spent $473.16 for 31 confirmed first submitted reviews, or $15.26 each. Its failure rate was 36/402 = 8.96%, within the 12% limit. arm_01 (ad_207, delivery_2114) spent $473.16 for 42 confirmed outcomes, or $11.27 each. Its failure rate was 36/414 = 8.70%, also within the limit. Nothing is pending. ad_207 is cheaper per outcome, but the test changed two things at once, the opening footage and the CTA, so neither element can be credited alone. The production clearance for this slot requires the green-sweater shot with the laptop out of frame. Only that shot appears in ad_206 (00:00-00:03), while ad_207 opens on the navy-sweater man behind the laptop. Playback ended at 2.9 s (ad_206) and 3.0 s (ad_207), so the footage viewers saw is what the clearance applies to. This changes the plan: ad_207's cost advantage cannot be bought for this slot."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_206 current CTA 'Open the starter exercise'",
+     "ad_206 with CTA 'Sign Up'"
+    ],
+    "varied": [
+     "CTA label only"
+    ],
+    "held_fixed": [
+     "cleared green-sweater opening footage and media file",
+     "ad copy",
+     "audience",
+     "placement (scope_1190)",
+     "offer",
+     "destination",
+     "delivery window"
+    ],
+    "decision_rule": "Switch to the 'Sign Up' CTA only if its cost per confirmed first_submitted_review_of_passing_agent_change is clearly lower than $15.26 and its first_exercise_test_failure_rate stays at or below 12%. Otherwise keep the current CTA. The CTA text change needs production clearance before launch."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_246",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-08."
+   },
+   {
+    "source_id": "scope_1190",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1191",
+    "detail": "West Coast (Developers reviewing their first passing change in the starter repo, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5246",
+    "detail": "ad_206 in scope_1190: 31 qualifying outcomes on $473.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2161",
+    "detail": "ad_206 in scope_1190: 36 of 402 over 3 days."
+   },
+   {
+    "source_id": "delivery_2113",
+    "detail": "ad_206 ran on 2026-09-18: $473.16 spent, 32013 impressions, 710 clicks."
+   },
+   {
+    "source_id": "outcome-report_5247",
+    "detail": "ad_207 in scope_1190: 42 qualifying outcomes on $473.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2162",
+    "detail": "ad_207 in scope_1190: 36 of 414 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4443",
+    "detail": "ad_137 in scope_1191: 102 qualifying outcomes on $561.84 spend."
+   },
+   {
+    "source_id": "secondary-report_2163",
+    "detail": "ad_137 in scope_1191: 60 of 582 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_855",
+    "detail": "ad_206 in scope_1190: max $125. Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ab-test_246",
+    "detail": "Two-arm pilot in scope_1190 where the creative and the CTA both changed."
+   },
+   {
+    "source_id": "ad-limit_856",
+    "detail": "ad_207 carries the same $125 cap and the same slot requirement, but its played footage shows the navy-sweater man behind the laptop, so it was not funded."
+   },
+   {
+    "source_id": "video-segment_594",
+    "detail": "ad_206 0-933 ms segment: 21 CTA clicks, playbacks fell from 7363 to 5816."
+   },
+   {
+    "source_id": "video-segment_596",
+    "detail": "ad_206 playback ended at 2900 ms, so only the opening green-sweater shot was seen."
+   },
+   {
+    "source_id": "video-segment_593",
+    "detail": "ad_207 playback ended at 3000 ms, so it showed only the navy-sweater footage."
+   }
+  ],
+  "rationale": "Fund ad_206 in scope_1190 at $125, the scope cap and the signed ad limit, which is the most that scope allows. The baseline would pick ad_207 as the cheaper ad ($11.27 vs $15.26 per outcome), but the signed handoff requires the green-sweater shot with the laptop out of frame. Only ad_206 shows that shot in the 2.9 seconds viewers saw (00:00-00:03). Both ads meet the 12% failure limit. scope_1191 gets nothing because it is ineligible (eligible = 0, no cap), which also rules out ad_137. The remaining $0 of the $125 request budget is fully allocated. The plan would change if ad_207 received a clearance for its opening footage, or if the CTA test shows a lower cost per outcome."
+ }
+}

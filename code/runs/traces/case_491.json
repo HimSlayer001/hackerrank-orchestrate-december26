@@ -1,0 +1,192 @@
+{
+ "case_id": "case_491",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope_id": "scope_964",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3748",
+    "detail": "ad_132 in scope_964: 182 verified first sandbox campaigns published on $648.76 spend, about $3.56 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1853",
+    "detail": "ad_132 in scope_964: publish failure rate 14/196 = 7.14%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3746",
+    "detail": "ad_131 in scope_964: 91 outcomes at about $7.13 per outcome, roughly twice the cost of ad_132 in the same scope."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_132 in scope_964 (Texas, desktop, Facebook feed). It is the only eligible scope, and ad_132 has the lowest confirmed cost per verified first publish there ($3.56 vs $7.13 for ad_131) with a 7.14% failure rate, under the 10% limit. The scope cap of $120 binds and uses the whole request budget. Scope_963 (Texas, iOS mobile) and scope_965 (New York) are flagged ineligible, so they get $0 even though ad_131 in scope_963 ($4.21) and ad_132 in scope_965 ($5.15) look efficient. The breakdown that matters is scope (region, device and OS eligibility) crossed with ad, because the ranking of the two ads flips between scopes: ad_131 is cheaper in scope_963, and ad_132 is cheaper in scopes 964 and 965. The plan would change if scope_963 or scope_965 became eligible, since both have confirmed results with failure rates under the limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_491",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "spend_usd": 648.76,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "spend_usd": 648.76,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_491",
+    "detail": "Budget $120, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28."
+   },
+   {
+    "source_id": "scope_963",
+    "detail": "Texas (Marketing leads who have yet to publish their first sandbox ad, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_964",
+    "detail": "Eligible placement in Texas. Spend cap $120."
+   },
+   {
+    "source_id": "scope_965",
+    "detail": "New York (Marketing leads who have yet to publish their first sandbox ad, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3742",
+    "detail": "ad_131 in scope_963: 154 qualifying outcomes on $648.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1850",
+    "detail": "ad_131 in scope_963: 14 of 287 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3744",
+    "detail": "ad_132 in scope_963: 98 qualifying outcomes on $648.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1851",
+    "detail": "ad_132 in scope_963: 77 of 1022 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3746",
+    "detail": "ad_131 in scope_964: 91 qualifying outcomes on $648.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1852",
+    "detail": "ad_131 in scope_964: 105 of 1337 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3748",
+    "detail": "ad_132 in scope_964: 182 qualifying outcomes on $648.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1853",
+    "detail": "ad_132 in scope_964: 14 of 196 over 3 days."
+   },
+   {
+    "source_id": "delivery_1784",
+    "detail": "ad_132 ran on 2026-04-28: $648.76 spent, 41366 impressions, 765 clicks."
+   },
+   {
+    "source_id": "outcome-report_3750",
+    "detail": "ad_131 in scope_965: 175 qualifying outcomes on $1729.91 spend."
+   },
+   {
+    "source_id": "secondary-report_1854",
+    "detail": "ad_131 in scope_965: 98 of 1211 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3752",
+    "detail": "ad_132 in scope_965: 238 qualifying outcomes on $1225.35 spend."
+   },
+   {
+    "source_id": "secondary-report_1855",
+    "detail": "ad_132 in scope_965: 77 of 1092 over 3 days."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_132 in scope_964 (Texas, desktop, Facebook feed). It is the only eligible scope, and ad_132 has the lowest confirmed cost per verified first publish there ($3.56 vs $7.13 for ad_131) with a 7.14% failure rate, under the 10% limit. The scope cap of $120 binds and uses the whole request budget. Scope_963 (Texas, iOS mobile) and scope_965 (New York) are flagged ineligible, so they get $0 even though ad_131 in scope_963 ($4.21) and ad_132 in scope_965 ($5.15) look efficient. The breakdown that matters is scope (region, device and OS eligibility) crossed with ad, because the ranking of the two ads flips between scopes: ad_131 is cheaper in scope_963, and ad_132 is cheaper in scopes 964 and 965. The plan would change if scope_963 or scope_965 became eligible, since both have confirmed results with failure rates under the limit."
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "case_id": "case_603",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_1050",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_4018",
+    "detail": "ad_67 in scope_1050: 85 fulfilled featured multipack orders on $430.25 spend, about $5.06 per order."
+   },
+   {
+    "source_id": "outcome-report_4020",
+    "detail": "ad_68 in scope_1050: 45 fulfilled orders on $430.25 spend, about $9.56 per order."
+   },
+   {
+    "source_id": "secondary-report_1980",
+    "detail": "ad_67 stock-related cancellation rate is 50/935 = 5.35%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1981",
+    "detail": "ad_68 stock-related cancellation rate is 20/375 = 5.33%, within the 8% limit."
+   }
+  ],
+  "rationale": "The next $145 goes to ad_67 in scope_1050 (Greater London, iOS mobile Facebook feed). It is the only eligible scope, and ad_67 has the lowest confirmed cost per fulfilled order there ($5.06 vs $9.56 for ad_68). Its stock-related cancellation rate of 5.35% is within the 8% limit, and the scope cap of $145 binds the whole budget. The breakdown that matters is scope (region, device and OS eligibility) combined with the ad: ad_68 is cheaper in scope_1051 ($4.10) and scope_1052 ($5.60), but both scopes are flagged ineligible, so they get nothing, and the ad ranking flips between scopes. No ad limits, pending reports or A/B tests change this, so the plan matches the baseline."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_603",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "spend_usd": 430.25,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "spend_usd": 430.25,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_603",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_1050",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1051",
+    "detail": "Greater London (Holiday hosts checking Red Bull multipack availability, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1052",
+    "detail": "West Midlands (Holiday hosts checking Red Bull multipack availability, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4018",
+    "detail": "ad_67 in scope_1050: 85 qualifying outcomes on $430.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1980",
+    "detail": "ad_67 in scope_1050: 50 of 935 over 3 days."
+   },
+   {
+    "source_id": "delivery_1911",
+    "detail": "ad_67 ran on 2026-12-06: $430.25 spent, 40813 impressions, 2722 clicks."
+   },
+   {
+    "source_id": "outcome-report_4020",
+    "detail": "ad_68 in scope_1050: 45 qualifying outcomes on $430.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1981",
+    "detail": "ad_68 in scope_1050: 20 of 375 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4022",
+    "detail": "ad_67 in scope_1051: 40 qualifying outcomes on $430.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1982",
+    "detail": "ad_67 in scope_1051: 24 of 432 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4024",
+    "detail": "ad_68 in scope_1051: 105 qualifying outcomes on $430.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1983",
+    "detail": "ad_68 in scope_1051: 25 of 465 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4026",
+    "detail": "ad_67 in scope_1052: 100 qualifying outcomes on $1147.35 spend."
+   },
+   {
+    "source_id": "secondary-report_1984",
+    "detail": "ad_67 in scope_1052: 25 of 455 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4028",
+    "detail": "ad_68 in scope_1052: 145 qualifying outcomes on $812.7 spend."
+   },
+   {
+    "source_id": "secondary-report_1985",
+    "detail": "ad_68 in scope_1052: 40 of 690 over 3 days."
+   }
+  ],
+  "rationale": "The next $145 goes to ad_67 in scope_1050 (Greater London, iOS mobile Facebook feed). It is the only eligible scope, and ad_67 has the lowest confirmed cost per fulfilled order there ($5.06 vs $9.56 for ad_68). Its stock-related cancellation rate of 5.35% is within the 8% limit, and the scope cap of $145 binds the whole budget. The breakdown that matters is scope (region, device and OS eligibility) combined with the ad: ad_68 is cheaper in scope_1051 ($4.10) and scope_1052 ($5.60), but both scopes are flagged ineligible, so they get nothing, and the ad ranking flips between scopes. No ad limits, pending reports or A/B tests change this, so the plan matches the baseline."
+ }
+}

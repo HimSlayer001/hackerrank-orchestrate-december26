@@ -1,0 +1,184 @@
+{
+ "case_id": "case_469",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1309"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope_id": "scope_1309",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2278",
+    "detail": "Reference extract is ad_37 in ineligible scope_1308. It has only outbound_click (3,340) in outcome-report_4785, with no qualifying outcome or invalid-estimate rate, so it gives no cost per estimate."
+   },
+   {
+    "source_id": "delivery_2275",
+    "detail": "ad_37 in scope_1309: 150 first completed eligible estimates on $796.60 spend ($5.31 each). Invalid-estimate rate is 20/370 = 5.41%, within the 8% limit."
+   },
+   {
+    "source_id": "delivery_2276",
+    "detail": "ad_38 in scope_1309: 110 estimates on $796.60 ($7.24 each). Invalid-estimate rate is 28/476 = 5.88%, within the limit but costlier than ad_37 in the same scope."
+   },
+   {
+    "source_id": "delivery_2277",
+    "detail": "ad_38 in scope_1310 shows $3.75 per estimate, but scope_1310 is ineligible, so it cannot be funded or used as a target."
+   }
+  ],
+  "rationale": "The past report (delivery_2278, ad_37 in scope_1308) is not a usable benchmark: it is an ineligible scope, it reports only outbound clicks, and it has no confirmed qualifying estimates or invalid-estimate rate. The only eligible scope is scope_1309, which has a $155 cap and a $155 budget. There ad_37 has the lowest confirmed cost per outcome ($5.31 vs $7.24 for ad_38) and meets the 8% invalid-estimate limit at 5.41%, so it gets the full $155. ad_38's $3.75 in scope_1310 and any scope_1308 spend are excluded because both scopes are ineligible; the plan would change only if those scopes become eligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_469",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1309"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1309"
+    },
+    "spend_usd": 796.6,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1309"
+    },
+    "spend_usd": 796.6,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_469",
+    "detail": "Budget $155, objective cost_per_outcome, invalid_estimate_rate <= 8%, cutoff 2026-11-08."
+   },
+   {
+    "source_id": "scope_1308",
+    "detail": "California (iPhone shoppers comparing trade-in values for an upgrade, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1309",
+    "detail": "Eligible placement in California. Spend cap $155."
+   },
+   {
+    "source_id": "scope_1310",
+    "detail": "New York (iPhone shoppers comparing trade-in values for an upgrade, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4779",
+    "detail": "ad_37 in scope_1309: 150 qualifying outcomes on $796.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2299",
+    "detail": "ad_37 in scope_1309: 20 of 370 over 3 days."
+   },
+   {
+    "source_id": "delivery_2275",
+    "detail": "ad_37 ran on 2026-10-28: $796.6 spent, 64950 impressions, 1570 clicks."
+   },
+   {
+    "source_id": "outcome-report_4781",
+    "detail": "ad_38 in scope_1309: 110 qualifying outcomes on $796.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2300",
+    "detail": "ad_38 in scope_1309: 28 of 476 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4783",
+    "detail": "ad_38 in scope_1310: 250 qualifying outcomes on $938.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2301",
+    "detail": "ad_38 in scope_1310: 21 of 429 over 3 days."
+   },
+   {
+    "source_id": "delivery_2278",
+    "detail": "Reference extract is ad_37 in ineligible scope_1308. It has only outbound_click (3,340) in outcome-report_4785, with no qualifying outcome or invalid-estimate rate, so it gives no cost per estimate."
+   },
+   {
+    "source_id": "delivery_2276",
+    "detail": "ad_38 in scope_1309: 110 estimates on $796.60 ($7.24 each). Invalid-estimate rate is 28/476 = 5.88%, within the limit but costlier than ad_37 in the same scope."
+   },
+   {
+    "source_id": "delivery_2277",
+    "detail": "ad_38 in scope_1310 shows $3.75 per estimate, but scope_1310 is ineligible, so it cannot be funded or used as a target."
+   }
+  ],
+  "rationale": "The past report (delivery_2278, ad_37 in scope_1308) is not a usable benchmark: it is an ineligible scope, it reports only outbound clicks, and it has no confirmed qualifying estimates or invalid-estimate rate. The only eligible scope is scope_1309, which has a $155 cap and a $155 budget. There ad_37 has the lowest confirmed cost per outcome ($5.31 vs $7.24 for ad_38) and meets the 8% invalid-estimate limit at 5.41%, so it gets the full $155. ad_38's $3.75 in scope_1310 and any scope_1308 spend are excluded because both scopes are ineligible; the plan would change only if those scopes become eligible."
+ }
+}

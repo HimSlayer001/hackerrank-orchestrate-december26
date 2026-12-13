@@ -1,0 +1,222 @@
+{
+ "case_id": "case_472",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_949"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_950"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 28.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope_id": "scope_949",
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope_id": "scope_950",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3716",
+    "detail": "The planning deck's 184 credited outcomes for ad_50 is a funnel-stage planning attribution. The 184 matches ad_51's confirmed count in delivery_1767 (outcome-report_3713), while ad_50's own confirmed count is 136 (outcome-report_3711)."
+   },
+   {
+    "source_id": "outcome-report_3713",
+    "detail": "ad_51 in scope_949: 184 confirmed retained eligible playset orders on $553.60 spend, a cost per outcome of $3.01."
+   },
+   {
+    "source_id": "outcome-report_3715",
+    "detail": "ad_51 in scope_950: 112 confirmed outcomes on $588.16 spend, a cost per outcome of $5.25."
+   },
+   {
+    "source_id": "ad-limit_369",
+    "detail": "Latest ad limit for ad_51 in scope_949 is $62, effective 2026-12-16, which is before the cutoff."
+   }
+  ],
+  "rationale": "Fund ad_51 (Country Home) in both eligible scopes: $62 in scope_949 and $35 in scope_950, for $97 in total. Net contribution per dollar is about 8.6 in scope_949 and about 5.0 in scope_950 ($26 value, no incentive cost, divided by cost per outcome), and both scopes meet the late-delivery limit of 8% or less (5.45% and 5.43%). The deck's credit to ad_50 is a planning attribution that matches ad_51's 184 confirmed outcomes. ad_50's own confirmed result is 136 outcomes at $4.07 each, which is worse than ad_51 in scope_949, and it has no delivery in scope_950. The scope caps ($62 and $35) bind, so $28 of the $125 budget stays unallocated because no further supported capacity exists; new limits or evidence would change this."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_472",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_949"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_950"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_949"
+    },
+    "spend_usd": 553.6,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "net_value",
+     "value": 2982.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_949"
+    },
+    "spend_usd": 553.6,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "net_value",
+     "value": 4230.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_950"
+    },
+    "spend_usd": 588.16,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 2323.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.43,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_472",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_949",
+    "detail": "Eligible placement in Northeast. Spend cap $62."
+   },
+   {
+    "source_id": "scope_950",
+    "detail": "Eligible placement in Midwest. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3711",
+    "detail": "ad_50 in scope_949: 136 qualifying outcomes on $553.6 spend."
+   },
+   {
+    "source_id": "secondary-report_1835",
+    "detail": "ad_50 in scope_949: 30 of 510 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3713",
+    "detail": "ad_51 in scope_949: 184 qualifying outcomes on $553.6 spend."
+   },
+   {
+    "source_id": "secondary-report_1836",
+    "detail": "ad_51 in scope_949: 36 of 660 over 3 days."
+   },
+   {
+    "source_id": "delivery_1767",
+    "detail": "ad_51 ran on 2026-12-01: $553.6 spent, 45246 impressions, 1605 clicks."
+   },
+   {
+    "source_id": "outcome-report_3715",
+    "detail": "ad_51 in scope_950: 112 qualifying outcomes on $588.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1837",
+    "detail": "ad_51 in scope_950: 49 of 903 over 3 days."
+   },
+   {
+    "source_id": "delivery_1768",
+    "detail": "ad_51 ran on 2026-12-01: $588.16 spent, 45088 impressions, 1953 clicks."
+   },
+   {
+    "source_id": "ad-limit_369",
+    "detail": "ad_51 in scope_949: max $62. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3716",
+    "detail": "The planning deck's 184 credited outcomes for ad_50 is a funnel-stage planning attribution. The 184 matches ad_51's confirmed count in delivery_1767 (outcome-report_3713), while ad_50's own confirmed count is 136 (outcome-report_3711)."
+   }
+  ],
+  "rationale": "Fund ad_51 (Country Home) in both eligible scopes: $62 in scope_949 and $35 in scope_950, for $97 in total. Net contribution per dollar is about 8.6 in scope_949 and about 5.0 in scope_950 ($26 value, no incentive cost, divided by cost per outcome), and both scopes meet the late-delivery limit of 8% or less (5.45% and 5.43%). The deck's credit to ad_50 is a planning attribution that matches ad_51's 184 confirmed outcomes. ad_50's own confirmed result is 136 outcomes at $4.07 each, which is worse than ad_51 in scope_949, and it has no delivery in scope_950. The scope caps ($62 and $35) bind, so $28 of the $125 budget stays unallocated because no further supported capacity exists; new limits or evidence would change this."
+ }
+}

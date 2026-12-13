@@ -1,0 +1,176 @@
+{
+ "case_id": "case_544",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1006"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_1006",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_419",
+    "detail": "Latest limit for ad_117 in scope_1006 is $150, effective 2026-07-14. It supports funding the full $150 and no more."
+   },
+   {
+    "source_id": "ad-limit_421",
+    "detail": "Latest limit for ad_118 in scope_1007 is $75, effective 2026-07-14. It would be usable only if budget remained after ad_117."
+   },
+   {
+    "source_id": "outcome-report_3882",
+    "detail": "Confirmed 147 retained eligible Soundgear Clips orders for ad_117 on $689.50 spend, which is $4.69 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1916",
+    "detail": "Return rate for ad_117 is 36/486 = 7.41%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3884",
+    "detail": "Confirmed 105 retained orders for ad_118 on $689.50 spend, which is $6.57 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1917",
+    "detail": "Return rate for ad_118 is 14/294 = 4.76%, within the 10% limit."
+   }
+  ],
+  "rationale": "The full $150 request budget goes to ad_117 in scope_1006. It has the lowest confirmed cost per retained order ($4.69, 147 outcomes) and a 7.41% return rate, which meets the 10% limit, and its ad limit ad-limit_419 caps it at exactly $150. Ad_118 in scope_1007 also confirms and passes the limit ($6.57 per outcome, 4.76% return rate) with a $75 cap, but it gets $0 because the cheaper ad_117 uses up the whole budget. The Anker peer ads (ad_119, ad_122) are not ad_source=campaign for funding purposes and their scopes are not eligible for this client's request, so they get nothing. The plan would change only if the budget rose above $150, in which case up to $75 would go to ad_118."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_544",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1006"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1006"
+    },
+    "spend_usd": 689.5,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1007"
+    },
+    "spend_usd": 689.5,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_544",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-15."
+   },
+   {
+    "source_id": "scope_1006",
+    "detail": "Eligible placement in California."
+   },
+   {
+    "source_id": "scope_1007",
+    "detail": "Eligible placement in Florida."
+   },
+   {
+    "source_id": "outcome-report_3882",
+    "detail": "ad_117 in scope_1006: 147 qualifying outcomes on $689.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1916",
+    "detail": "ad_117 in scope_1006: 36 of 486 over 7 days."
+   },
+   {
+    "source_id": "delivery_1847",
+    "detail": "ad_117 ran on 2026-06-27: $689.5 spent, 65457 impressions, 1223 clicks."
+   },
+   {
+    "source_id": "outcome-report_3884",
+    "detail": "ad_118 in scope_1007: 105 qualifying outcomes on $689.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1917",
+    "detail": "ad_118 in scope_1007: 14 of 294 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_419",
+    "detail": "ad_117 in scope_1006: max $150. Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_421",
+    "detail": "Latest limit for ad_118 in scope_1007 is $75, effective 2026-07-14. It would be usable only if budget remained after ad_117."
+   }
+  ],
+  "rationale": "The full $150 request budget goes to ad_117 in scope_1006. It has the lowest confirmed cost per retained order ($4.69, 147 outcomes) and a 7.41% return rate, which meets the 10% limit, and its ad limit ad-limit_419 caps it at exactly $150. Ad_118 in scope_1007 also confirms and passes the limit ($6.57 per outcome, 4.76% return rate) with a $75 cap, but it gets $0 because the cheaper ad_117 uses up the whole budget. The Anker peer ads (ad_119, ad_122) are not ad_source=campaign for funding purposes and their scopes are not eligible for this client's request, so they get nothing. The plan would change only if the budget rose above $150, in which case up to $75 would go to ad_118."
+ }
+}

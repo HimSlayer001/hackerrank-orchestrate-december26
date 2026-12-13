@@ -1,0 +1,192 @@
+{
+ "case_id": "case_362",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_874"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope_id": "scope_874",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3483",
+    "detail": "ad_37 in scope_874: 120 first completed eligible trade-in estimates on $684.08 spend, about $5.70 each."
+   },
+   {
+    "source_id": "secondary-report_1725",
+    "detail": "ad_37 in scope_874: invalid estimate rate 40/705 = 5.67%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3485",
+    "detail": "ad_38 in scope_874: 56 outcomes on $684.08, about $12.22 each, which is costlier than ad_37 in the same scope."
+   }
+  ],
+  "rationale": "The whole $155 goes to ad_37 in scope_874 (California, iOS mobile). It is the only eligible scope, and ad_37 has the lowest confirmed cost per outcome there ($5.70 vs $12.22 for ad_38) with an invalid rate of 5.67%, under the 8% limit. The scope max_spend_usd of $155 and the $155 request budget are both met exactly, and no ad limits were published. The breakdown that matters is scope, meaning device, OS and region. ad_38 is cheaper in scope_875 (California desktop, $4.50) and scope_876 (New York Android, $5.98 vs ad_37's $12.67), but both are flagged ineligible and get $0. Which ad wins also reverses between scopes, so the ad ranking from one scope should not be applied to another. Eligibility of those scopes would need to change to move money there."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_362",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_874"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_874"
+    },
+    "spend_usd": 684.08,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_874"
+    },
+    "spend_usd": 684.08,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_362",
+    "detail": "Budget $155, objective cost_per_outcome, invalid_estimate_rate <= 8%, cutoff 2026-11-07."
+   },
+   {
+    "source_id": "scope_874",
+    "detail": "Eligible placement in California. Spend cap $155."
+   },
+   {
+    "source_id": "scope_875",
+    "detail": "California (iPhone shoppers who opened a trade-in quote, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_876",
+    "detail": "New York (iPhone shoppers who opened a trade-in quote, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3483",
+    "detail": "ad_37 in scope_874: 120 qualifying outcomes on $684.08 spend."
+   },
+   {
+    "source_id": "secondary-report_1725",
+    "detail": "ad_37 in scope_874: 40 of 705 over 3 days."
+   },
+   {
+    "source_id": "delivery_1656",
+    "detail": "ad_37 ran on 2026-10-23: $684.08 spent, 51374 impressions, 2303 clicks."
+   },
+   {
+    "source_id": "outcome-report_3485",
+    "detail": "ad_38 in scope_874: 56 qualifying outcomes on $684.08 spend."
+   },
+   {
+    "source_id": "secondary-report_1726",
+    "detail": "ad_38 in scope_874: 28 of 546 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3487",
+    "detail": "ad_37 in scope_875: 48 qualifying outcomes on $684.08 spend."
+   },
+   {
+    "source_id": "secondary-report_1727",
+    "detail": "ad_37 in scope_875: 35 of 660 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3489",
+    "detail": "ad_38 in scope_875: 152 qualifying outcomes on $684.08 spend."
+   },
+   {
+    "source_id": "secondary-report_1728",
+    "detail": "ad_38 in scope_875: 18 of 297 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3491",
+    "detail": "ad_37 in scope_876: 144 qualifying outcomes on $1824.24 spend."
+   },
+   {
+    "source_id": "secondary-report_1729",
+    "detail": "ad_37 in scope_876: 8 of 216 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3493",
+    "detail": "ad_38 in scope_876: 216 qualifying outcomes on $1292.24 spend."
+   },
+   {
+    "source_id": "secondary-report_1730",
+    "detail": "ad_38 in scope_876: 35 of 588 over 3 days."
+   }
+  ],
+  "rationale": "The whole $155 goes to ad_37 in scope_874 (California, iOS mobile). It is the only eligible scope, and ad_37 has the lowest confirmed cost per outcome there ($5.70 vs $12.22 for ad_38) with an invalid rate of 5.67%, under the 8% limit. The scope max_spend_usd of $155 and the $155 request budget are both met exactly, and no ad limits were published. The breakdown that matters is scope, meaning device, OS and region. ad_38 is cheaper in scope_875 (California desktop, $4.50) and scope_876 (New York Android, $5.98 vs ad_37's $12.67), but both are flagged ineligible and get $0. Which ad wins also reverses between scopes, so the ad ranking from one scope should not be applied to another. Eligibility of those scopes would need to change to move money there."
+ }
+}

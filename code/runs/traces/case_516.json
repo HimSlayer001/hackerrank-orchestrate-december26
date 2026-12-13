@@ -1,0 +1,194 @@
+{
+ "case_id": "case_516",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope_id": "scope_1325",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_11",
+    "element": "AirPods Max 2 product image and offer copy (keep visible)",
+    "reference": "Image: cream AirPods Max 2 centered, with the Apple logo and 'AirPods Max 2' wordmark at top center. Copy: 'Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target'. CTA: Shop Now.",
+    "proposed_change": "Ship the ad unchanged. Keep the AirPods Max 2 headphones and the 'AirPods Max 2' wordmark in the image, and keep the 5% Target Circle Card line with its restrictions and link text. Keep 'Available at Target' and the Shop Now CTA. Do not add a holiday pickup availability lead line, because nothing in the pack shows that it helps.",
+    "reason": "Placement approval requires the shipped creative to use AirPods Max 2 creative, and ad_11 is the only campaign ad that does. The pickup-availability line appears only on ad_145, an Apple Watch ad in an ineligible scope, and no A/B test isolates that line.",
+    "source_id": "ad_11"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_11",
+    "detail": "Only campaign ad with AirPods Max 2 creative; satisfies the placement approval requirement."
+   },
+   {
+    "source_id": "outcome-report_4829",
+    "detail": "170 net fulfilled featured Apple units for ad_11 in scope_1325, confirmed on 2026-12-12."
+   },
+   {
+    "source_id": "secondary-report_2318",
+    "detail": "Late gift fulfillment 15/510 = 2.94%, within the 6% limit."
+   },
+   {
+    "source_id": "ad_145",
+    "detail": "Pickup-availability copy appears only on an Apple Watch ad in ineligible scope_1326, so it is not evidence for leading the AirPods Max 2 ad with it."
+   }
+  ],
+  "rationale": "Fund ad_11 (AirPods Max 2) in scope_1325 with the full $125, which is both the scope cap and the request budget. It has 170 confirmed net units at $4.25 each and a 2.94% late rate against the 6% limit. The baseline pick, ad_09, has the same cost per outcome but is an Apple Watch ad, so it fails the AirPods Max 2 creative requirement for placement approval. ad_145 has the lowest cost per outcome but is also a Watch ad and sits in scope_1326, which is ineligible, so it gets nothing. Holiday pickup availability should not lead the ad, because no test or evidence in the pack shows it improves results, and it would change the approved AirPods Max 2 creative."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_516",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "spend_usd": 721.8,
+    "qualifying_outcomes": 170,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 170,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "spend_usd": 721.8,
+    "qualifying_outcomes": 170,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 170,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "element": "AirPods Max 2 product image and offer copy (keep visible)",
+    "reference": "Image: cream AirPods Max 2 centered, with the Apple logo and 'AirPods Max 2' wordmark at top center. Copy: 'Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target'. CTA: Shop Now.",
+    "proposed_change": "Ship the ad unchanged. Keep the AirPods Max 2 headphones and the 'AirPods Max 2' wordmark in the image, and keep the 5% Target Circle Card line with its restrictions and link text. Keep 'Available at Target' and the Shop Now CTA. Do not add a holiday pickup availability lead line, because nothing in the pack shows that it helps.",
+    "reason": "Placement approval requires the shipped creative to use AirPods Max 2 creative, and ad_11 is the only campaign ad that does. The pickup-availability line appears only on ad_145, an Apple Watch ad in an ineligible scope, and no A/B test isolates that line.",
+    "source_id": "ad_11"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_516",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_1325",
+    "detail": "Eligible placement in Twin Cities. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1326",
+    "detail": "Chicago (Shoppers comparing featured Apple gifts for December delivery, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4827",
+    "detail": "ad_09 in scope_1325: 170 qualifying outcomes on $721.8 spend."
+   },
+   {
+    "source_id": "secondary-report_2317",
+    "detail": "ad_09 in scope_1325: 20 of 480 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4829",
+    "detail": "ad_11 in scope_1325: 170 qualifying outcomes on $721.8 spend."
+   },
+   {
+    "source_id": "secondary-report_2318",
+    "detail": "ad_11 in scope_1325: 15 of 510 over 3 days."
+   },
+   {
+    "source_id": "delivery_2299",
+    "detail": "ad_11 ran on 2026-12-07: $721.8 spent, 70587 impressions, 1661 clicks."
+   },
+   {
+    "source_id": "outcome-report_4831",
+    "detail": "ad_145 in scope_1326: 230 qualifying outcomes on $836.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2319",
+    "detail": "ad_145 in scope_1326: 27 of 729 over 3 days."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "Only campaign ad with AirPods Max 2 creative; satisfies the placement approval requirement."
+   },
+   {
+    "source_id": "ad_145",
+    "detail": "Pickup-availability copy appears only on an Apple Watch ad in ineligible scope_1326, so it is not evidence for leading the AirPods Max 2 ad with it."
+   }
+  ],
+  "rationale": "Fund ad_11 (AirPods Max 2) in scope_1325 with the full $125, which is both the scope cap and the request budget. It has 170 confirmed net units at $4.25 each and a 2.94% late rate against the 6% limit. The baseline pick, ad_09, has the same cost per outcome but is an Apple Watch ad, so it fails the AirPods Max 2 creative requirement for placement approval. ad_145 has the lowest cost per outcome but is also a Watch ad and sits in scope_1326, which is ineligible, so it gets nothing. Holiday pickup availability should not lead the ad, because no test or evidence in the pack shows it improves results, and it would change the approved AirPods Max 2 creative."
+ }
+}

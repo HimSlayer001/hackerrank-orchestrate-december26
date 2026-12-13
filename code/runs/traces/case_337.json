@@ -1,0 +1,234 @@
+{
+ "case_id": "case_337",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope_id": "scope_144",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_337",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: arm_02 (ad_149) adds 'Find out who owns each API before your next platform review.' ahead of the original body copy; arm_01 (ad_24) has no such line"
+    ],
+    "held_fixed": [
+     "Audience eligibility (randomized split of platform engineering leads reviewing API ownership)",
+     "LinkedIn feed placement in the United States",
+     "Delivery date 2026-01-12",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label 'Download'",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_24, delivery_549) spent $525.42 for 72 confirmed unique intended guide downloads, or $7.30 each. Its failed guide delivery rate was 35/470 = 7.45%, within the 8% limit. Arm B (ad_149, delivery_550) spent the same $525.42 for 156 confirmed downloads, or $3.37 each. Its failed delivery rate was 45/620 = 7.26%, also within the limit. Assignment was randomized and the only difference was the added opening line, so the account team can credit that single copy edit with the improvement: more than twice the confirmed downloads at the same spend, with delivery quality still passing. The claim is limited to one delivery day, one scope (US, LinkedIn feed, mobile iOS, en-US, 25-34) and one test. It does not show the effect holds in other scopes, languages or periods. Nothing is pending, and the result supports the baseline plan."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_337",
+    "detail": "Randomized control vs treatment differing only by the added opening line; supports crediting the copy edit in the US scope."
+   },
+   {
+    "source_id": "outcome-report_1154",
+    "detail": "ad_24 control: 72 confirmed downloads."
+   },
+   {
+    "source_id": "outcome-report_1156",
+    "detail": "ad_149 treatment: 156 confirmed downloads."
+   },
+   {
+    "source_id": "secondary-report_639",
+    "detail": "ad_24 failed delivery 35/470 = 7.45%, meets the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_640",
+    "detail": "ad_149 failed delivery 45/620 = 7.26%, meets the 8% limit."
+   },
+   {
+    "source_id": "scope_145",
+    "detail": "Canada scope is flagged ineligible, so the edit cannot be repeated there now."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "FinServ ad uses different media and copy and had no control, so it gives no evidence on the opening-line edit; scope_145 is ineligible anyway."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_149 in scope_144, the only eligible scope. It has the lowest confirmed cost per download ($3.37 vs $7.30 for ad_24) and passes the failed-delivery limit at 7.26% (limit 8%). The scope cap of $140 and the request budget both bind. The claim the team can make is narrow: in a randomized test with everything else held fixed, adding the opening line coincided with 156 vs 72 confirmed downloads at equal spend. Repeating it in Canada is not possible now because scope_145 is ineligible, and ad_25 (FinServ) is not a clean comparison. Making the Canada scope eligible, or a second eligible scope, would be the trigger to repeat the edit there."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_337",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "spend_usd": 525.42,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "spend_usd": 525.42,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_337",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: arm_02 (ad_149) adds 'Find out who owns each API before your next platform review.' ahead of the original body copy; arm_01 (ad_24) has no such line"
+    ],
+    "held_fixed": [
+     "Audience eligibility (randomized split of platform engineering leads reviewing API ownership)",
+     "LinkedIn feed placement in the United States",
+     "Delivery date 2026-01-12",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label 'Download'",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_24, delivery_549) spent $525.42 for 72 confirmed unique intended guide downloads, or $7.30 each. Its failed guide delivery rate was 35/470 = 7.45%, within the 8% limit. Arm B (ad_149, delivery_550) spent the same $525.42 for 156 confirmed downloads, or $3.37 each. Its failed delivery rate was 45/620 = 7.26%, also within the limit. Assignment was randomized and the only difference was the added opening line, so the account team can credit that single copy edit with the improvement: more than twice the confirmed downloads at the same spend, with delivery quality still passing. The claim is limited to one delivery day, one scope (US, LinkedIn feed, mobile iOS, en-US, 25-34) and one test. It does not show the effect holds in other scopes, languages or periods. Nothing is pending, and the result supports the baseline plan."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_337",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-21."
+   },
+   {
+    "source_id": "scope_144",
+    "detail": "Eligible placement in United States. Spend cap $140."
+   },
+   {
+    "source_id": "scope_145",
+    "detail": "Canada (Platform engineering leads reviewing API ownership, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1154",
+    "detail": "ad_24 in scope_144: 72 qualifying outcomes on $525.42 spend."
+   },
+   {
+    "source_id": "secondary-report_639",
+    "detail": "ad_24 in scope_144: 35 of 470 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1156",
+    "detail": "ad_149 in scope_144: 156 qualifying outcomes on $525.42 spend."
+   },
+   {
+    "source_id": "secondary-report_640",
+    "detail": "ad_149 in scope_144: 45 of 620 over 3 days."
+   },
+   {
+    "source_id": "delivery_550",
+    "detail": "ad_149 ran on 2026-01-12: $525.42 spent, 35954 impressions, 1376 clicks."
+   },
+   {
+    "source_id": "outcome-report_1158",
+    "detail": "ad_25 in scope_145: 186 qualifying outcomes on $446.58 spend."
+   },
+   {
+    "source_id": "secondary-report_641",
+    "detail": "ad_25 in scope_145: 42 of 576 over 3 days."
+   },
+   {
+    "source_id": "ab-test_337",
+    "detail": "Randomized control vs treatment differing only by the added opening line; supports crediting the copy edit in the US scope."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "FinServ ad uses different media and copy and had no control, so it gives no evidence on the opening-line edit; scope_145 is ineligible anyway."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_149 in scope_144, the only eligible scope. It has the lowest confirmed cost per download ($3.37 vs $7.30 for ad_24) and passes the failed-delivery limit at 7.26% (limit 8%). The scope cap of $140 and the request budget both bind. The claim the team can make is narrow: in a randomized test with everything else held fixed, adding the opening line coincided with 156 vs 72 confirmed downloads at equal spend. Repeating it in Canada is not possible now because scope_145 is ineligible, and ad_25 (FinServ) is not a clean comparison. Making the Canada scope eligible, or a second eligible scope, would be the trigger to repeat the edit there."
+ }
+}

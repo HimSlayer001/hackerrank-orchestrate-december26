@@ -1,0 +1,292 @@
+{
+ "case_id": "case_490",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_317"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_318"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated": 41.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_317",
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_318",
+    "allocation_usd": 78
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image text and CTA (booking cue)",
+    "reference": "Image has on-image text only 'RENAULT / KANGOO VAN' with no CTA or offer; CTA is 'Learn More'; copy says 'before you book a test drive'",
+    "proposed_change": "Keep the same image and audience. Add a clear booking cue: on-image line 'Book your Kangoo E-Tech test drive at a participating dealer', CTA 'Book Now', and copy opening 'Run a small fleet? Book a Kangoo E-Tech test drive at a participating Renault dealer.'",
+    "reason": "ad_75 shows no booking prompt and has the weaker booking-to-attendance pattern. ad_76, with the 'Book Now' CTA, produced more bookings (58 vs 50) at a lower cost per attended drive in Greater London (3.47 vs 4.52). It also changed the image and copy, so the booking cue is not isolated as the cause.",
+    "source_id": "ad_75"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_75 current (Learn More)",
+     "ad_75 with booking cue (Book Now)"
+    ],
+    "varied": [
+     "booking cue: CTA button, on-image booking line, and the opening line of the copy"
+    ],
+    "held_fixed": [
+     "image",
+     "Greater London scope_317 (Facebook feed, mobile, iOS, en-GB)",
+     "audience",
+     "daily budget and flight dates",
+     "success event: attended eligible Kangoo E-Tech test drive"
+    ],
+    "decision_rule": "Switch to the booking-cue arm only if its cost per attended eligible test drive is below the control's (about $4.52 in the mature data) and its dealer no-show rate is at or below 18%. Otherwise keep the current ad. ad_76 vs ad_75 cannot serve as this test because they differ in image, copy and CTA.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 41,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_55",
+    "detail": "Caps ad_75 in scope_317 at $85, below the $103 scope cap."
+   },
+   {
+    "source_id": "secondary-report_866",
+    "detail": "ad_76 in Greater London has a no-show rate of 12/58 = 20.69%, which fails the 18% limit despite the lowest cost per outcome."
+   },
+   {
+    "source_id": "secondary-report_865",
+    "detail": "ad_76 in West Midlands has a no-show rate of 7/46 = 15.22%, which meets the limit."
+   },
+   {
+    "source_id": "secondary-report_864",
+    "detail": "ad_75 in Greater London has a no-show rate of 8/50 = 16%, which meets the limit."
+   },
+   {
+    "source_id": "outcome-report_1589",
+    "detail": "ad_75 in Greater London: 23 attended drives on $104, $4.52 each."
+   },
+   {
+    "source_id": "outcome-report_1591",
+    "detail": "ad_76 in West Midlands: 16 attended drives on $104, $6.50 each."
+   }
+  ],
+  "rationale": "The rollout funds ad_75 in Greater London ($85, capped by its signed ad limit rather than the $103 scope cap) and ad_76 in West Midlands ($78, the scope cap). ad_76 is cheaper in Greater London ($3.47) but is rejected there because its 20.69% no-show rate fails the 18% limit. That leaves $41 of the $204 budget unallocated, which is below the $56 needed for two arms at the $28 minimum, so no test is funded now. The test would also not report by the 2026-04-26 deadline: the mature deliveries took about six days to report, and the test would start after the 04-22 cutoff. Revisit the test if more budget or a later review date becomes available."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_490",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_317"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_318"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 41,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_317"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_317"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 20.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_318"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image text and CTA (booking cue)",
+    "reference": "Image has on-image text only 'RENAULT / KANGOO VAN' with no CTA or offer; CTA is 'Learn More'; copy says 'before you book a test drive'",
+    "proposed_change": "Keep the same image and audience. Add a clear booking cue: on-image line 'Book your Kangoo E-Tech test drive at a participating dealer', CTA 'Book Now', and copy opening 'Run a small fleet? Book a Kangoo E-Tech test drive at a participating Renault dealer.'",
+    "reason": "ad_75 shows no booking prompt and has the weaker booking-to-attendance pattern. ad_76, with the 'Book Now' CTA, produced more bookings (58 vs 50) at a lower cost per attended drive in Greater London (3.47 vs 4.52). It also changed the image and copy, so the booking cue is not isolated as the cause.",
+    "source_id": "ad_75"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_75 current (Learn More)",
+     "ad_75 with booking cue (Book Now)"
+    ],
+    "varied": [
+     "booking cue: CTA button, on-image booking line, and the opening line of the copy"
+    ],
+    "held_fixed": [
+     "image",
+     "Greater London scope_317 (Facebook feed, mobile, iOS, en-GB)",
+     "audience",
+     "daily budget and flight dates",
+     "success event: attended eligible Kangoo E-Tech test drive"
+    ],
+    "decision_rule": "Switch to the booking-cue arm only if its cost per attended eligible test drive is below the control's (about $4.52 in the mature data) and its dealer no-show rate is at or below 18%. Otherwise keep the current ad. ad_76 vs ad_75 cannot serve as this test because they differ in image, copy and CTA.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 41,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_490",
+    "detail": "Budget $204, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-22."
+   },
+   {
+    "source_id": "scope_317",
+    "detail": "Eligible placement in Greater London. Spend cap $103."
+   },
+   {
+    "source_id": "scope_318",
+    "detail": "Eligible placement in West Midlands. Spend cap $78."
+   },
+   {
+    "source_id": "outcome-report_1589",
+    "detail": "ad_75 in scope_317: 23 qualifying outcomes on $104 spend."
+   },
+   {
+    "source_id": "secondary-report_864",
+    "detail": "ad_75 in scope_317: 8 of 50 over 6 days."
+   },
+   {
+    "source_id": "delivery_795",
+    "detail": "ad_75 ran on 2026-04-11: $104 spent, 8805 impressions, 238 clicks."
+   },
+   {
+    "source_id": "outcome-report_1593",
+    "detail": "ad_76 in scope_317: 30 qualifying outcomes on $104 spend."
+   },
+   {
+    "source_id": "secondary-report_866",
+    "detail": "ad_76 in scope_317: 12 of 58 over 6 days."
+   },
+   {
+    "source_id": "outcome-report_1591",
+    "detail": "ad_76 in scope_318: 16 qualifying outcomes on $104 spend."
+   },
+   {
+    "source_id": "secondary-report_865",
+    "detail": "ad_76 in scope_318: 7 of 46 over 6 days."
+   },
+   {
+    "source_id": "delivery_796",
+    "detail": "ad_76 ran on 2026-04-11: $104 spent, 9215 impressions, 277 clicks."
+   },
+   {
+    "source_id": "ad-limit_55",
+    "detail": "ad_75 in scope_317: max $85. Signed placement clearance for the current rollout."
+   }
+  ],
+  "rationale": "The rollout funds ad_75 in Greater London ($85, capped by its signed ad limit rather than the $103 scope cap) and ad_76 in West Midlands ($78, the scope cap). ad_76 is cheaper in Greater London ($3.47) but is rejected there because its 20.69% no-show rate fails the 18% limit. That leaves $41 of the $204 budget unallocated, which is below the $56 needed for two arms at the $28 minimum, so no test is funded now. The test would also not report by the 2026-04-26 deadline: the mature deliveries took about six days to report, and the test would start after the 04-22 cutoff. Revisit the test if more budget or a later review date becomes available."
+ }
+}

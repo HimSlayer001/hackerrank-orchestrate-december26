@@ -1,0 +1,188 @@
+{
+ "case_id": "case_573",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1340"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_1340",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2321",
+    "detail": "Reference extract for ad_113 in scope_1339: $821.28 spend and 2,112 outbound clicks, but no verified_first_published_working_project count and no secondary result. Scope_1339 is also eligible=0. It cannot serve as a cost-per-outcome benchmark."
+   },
+   {
+    "source_id": "outcome-report_4875",
+    "detail": "Only reports outbound_click (funnel event, window 2026-01-01 to 2026-01-07). Clicks are not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_4869",
+    "detail": "ad_113 in scope_1340: 204 verified first published projects on $869.64, which is $4.26 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2335",
+    "detail": "ad_113 in scope_1340: failure rate 36/492 = 7.32%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4871",
+    "detail": "ad_114 in scope_1340: 156 verified projects on $869.64, which is $5.57 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2336",
+    "detail": "ad_114 in scope_1340: failure rate 36/564 = 6.38%, within the 10% limit."
+   }
+  ],
+  "rationale": "The reference extract delivery_2321 is not a usable benchmark. It covers ad_113 in scope_1339, which is ineligible, and it has only outbound clicks, with no confirmed verified-project outcome and no failure-rate result. The full $145 goes to ad_113 in scope_1340, the only eligible scope, because its confirmed $4.26 per verified project beats ad_114's $5.57 and its 7.32% failure rate meets the 10% limit; the scope cap of $145 and the request budget both bind. Scope_1341 has the cheapest confirmed ad (ad_114 at $3.16), but it is ineligible, so it gets $0. Scope_1339 is also ineligible and has no confirmed results. Revisit if scope_1341 becomes eligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_573",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1340"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1340"
+    },
+    "spend_usd": 869.64,
+    "qualifying_outcomes": 204,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1340"
+    },
+    "spend_usd": 869.64,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_573",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-08."
+   },
+   {
+    "source_id": "scope_1339",
+    "detail": "Northeast (First-time builders getting a project ready to publish, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1340",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1341",
+    "detail": "West Coast (First-time builders getting a project ready to publish, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4869",
+    "detail": "ad_113 in scope_1340: 204 qualifying outcomes on $869.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2335",
+    "detail": "ad_113 in scope_1340: 36 of 492 over 3 days."
+   },
+   {
+    "source_id": "delivery_2318",
+    "detail": "ad_113 ran on 2026-01-28: $869.64 spent, 88584 impressions, 1752 clicks."
+   },
+   {
+    "source_id": "outcome-report_4871",
+    "detail": "ad_114 in scope_1340: 156 qualifying outcomes on $869.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2336",
+    "detail": "ad_114 in scope_1340: 36 of 564 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4873",
+    "detail": "ad_114 in scope_1341: 324 qualifying outcomes on $1024.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2337",
+    "detail": "ad_114 in scope_1341: 108 of 1380 over 3 days."
+   },
+   {
+    "source_id": "delivery_2321",
+    "detail": "Reference extract for ad_113 in scope_1339: $821.28 spend and 2,112 outbound clicks, but no verified_first_published_working_project count and no secondary result. Scope_1339 is also eligible=0. It cannot serve as a cost-per-outcome benchmark."
+   },
+   {
+    "source_id": "outcome-report_4875",
+    "detail": "Only reports outbound_click (funnel event, window 2026-01-01 to 2026-01-07). Clicks are not a qualifying outcome."
+   }
+  ],
+  "rationale": "The reference extract delivery_2321 is not a usable benchmark. It covers ad_113 in scope_1339, which is ineligible, and it has only outbound clicks, with no confirmed verified-project outcome and no failure-rate result. The full $145 goes to ad_113 in scope_1340, the only eligible scope, because its confirmed $4.26 per verified project beats ad_114's $5.57 and its 7.32% failure rate meets the 10% limit; the scope cap of $145 and the request budget both bind. Scope_1341 has the cheapest confirmed ad (ad_114 at $3.16), but it is ineligible, so it gets $0. Scope_1339 is also ineligible and has no confirmed results. Revisit if scope_1341 becomes eligible."
+ }
+}

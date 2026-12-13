@@ -1,0 +1,290 @@
+{
+ "case_id": "case_455",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_217",
+    "scope_id": "scope_1301",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_217",
+    "element": "Telugu caption opening line (test variant only)",
+    "reference": "ad_217 copy: \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\" The image shows a black Nike polo on a white background with no on-image text or offer (on_image_text is empty).",
+    "proposed_change": "Run the same approved Telugu caption with the first-order-offer clause moved to the front, before the 'new to Flipkart?' question. Keep the image, the 'Shop Now' CTA, the offer, the destination and the pin-code delivery wording unchanged.",
+    "reason": "The image carries no offer, so the caption is the only place the offer appears. Testing its position isolates one change inside the Telugu body copy the Hyderabad handoff requires.",
+    "source_id": "ad_217"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_455",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption language: arm_01 (ad_216, delivery_2265) is English, arm_02 (ad_217, delivery_2266) is Telugu"
+    ],
+    "held_fixed": [
+     "Same image file (media/flipkart/apparel-first-order-2747340085716616.jpg)",
+     "'Shop Now' CTA",
+     "Eligible randomized audience in scope_1301 (Hyderabad, Facebook feed, iOS, en-IN)",
+     "Placement and delivery dates",
+     "First-order offer and destination"
+    ],
+    "finding": "Both arms spent $509.04. Arm_01 (ad_216, English caption) had 93 confirmed first paid delivered eligible app orders, or $5.47 each. Arm_02 (ad_217, Telugu caption) had 69, or $7.38 each. First-order delivery failure was 35/469 = 7.46% for arm_01 and 35/448 = 7.81% for arm_02. Both are within the 10% limit and confirmed, and nothing is pending. The test isolates caption language, because the image, CTA, offer and destination are identical; the audience language field is en-IN in both arms. English is cheaper per order. However, the signed handoff (ad-limit_921 and ad-limit_922) requires the offer explanation in Telugu body copy for the current Hyderabad inventory, and the shared image and English button do not satisfy that. So the English arm's cost advantage does not change the plan: only the Telugu ad can go live."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Telugu caption",
+     "Offer-first Telugu caption"
+    ],
+    "varied": [
+     "Order of the Telugu caption: the current version opens with 'new to Flipkart?', the test version opens with the first-order offer clause"
+    ],
+    "held_fixed": [
+     "Same image",
+     "'Shop Now' CTA",
+     "Telugu body copy",
+     "First-order offer and destination",
+     "Scope_1301 audience, placement and device",
+     "Pin-code delivery wording"
+    ],
+    "decision_rule": "Switch to the offer-first caption only if it has a lower cost per first paid delivered eligible app order than the current ad_217 caption and its first-order delivery failure rate is at or below 10%. Otherwise keep the current caption."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_455",
+    "detail": "Completed randomized test of English vs Telugu caption on the same image in scope_1301."
+   },
+   {
+    "source_id": "ad-limit_921",
+    "detail": "Hyderabad handoff requires Telugu body copy; ad_216 has English copy and does not meet it. Cap $120."
+   },
+   {
+    "source_id": "ad-limit_922",
+    "detail": "Same handoff for ad_217, which has Telugu copy. Cap $120."
+   },
+   {
+    "source_id": "outcome-report_5268",
+    "detail": "ad_216: 93 final qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_5269",
+    "detail": "ad_217: 69 final qualifying outcomes."
+   },
+   {
+    "source_id": "secondary-report_2290",
+    "detail": "ad_216 delivery failure 35/469 = 7.46%."
+   },
+   {
+    "source_id": "secondary-report_2291",
+    "detail": "ad_217 delivery failure 35/448 = 7.81%."
+   }
+  ],
+  "rationale": "Fund ad_217 in scope_1301 at $120, the scope cap and the ad limit. The baseline would fund ad_216 because it has the lower cost per order ($5.47 vs $7.38), but the signed Hyderabad handoff requires Telugu body copy and ad_216's caption is English, so I switched to ad_217. It has a confirmed result of 69 orders and a 7.81% delivery failure rate, which is within the 10% limit. Scope_1302 (Pune) is ineligible (eligible = 0, no cap), so ad_90 gets nothing despite its $3.38 cost per order. The $120 total is below the $120 budget only by being equal to it, so nothing is left unallocated. The plan would change if an English-copy variant is approved for Hyderabad, or if the proposed Telugu caption test shows a lower cost per order within the failure limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_455",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_217",
+    "element": "Telugu caption opening line (test variant only)",
+    "reference": "ad_217 copy: \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\" The image shows a black Nike polo on a white background with no on-image text or offer (on_image_text is empty).",
+    "proposed_change": "Run the same approved Telugu caption with the first-order-offer clause moved to the front, before the 'new to Flipkart?' question. Keep the image, the 'Shop Now' CTA, the offer, the destination and the pin-code delivery wording unchanged.",
+    "reason": "The image carries no offer, so the caption is the only place the offer appears. Testing its position isolates one change inside the Telugu body copy the Hyderabad handoff requires.",
+    "source_id": "ad_217"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_455",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption language: arm_01 (ad_216, delivery_2265) is English, arm_02 (ad_217, delivery_2266) is Telugu"
+    ],
+    "held_fixed": [
+     "Same image file (media/flipkart/apparel-first-order-2747340085716616.jpg)",
+     "'Shop Now' CTA",
+     "Eligible randomized audience in scope_1301 (Hyderabad, Facebook feed, iOS, en-IN)",
+     "Placement and delivery dates",
+     "First-order offer and destination"
+    ],
+    "finding": "Both arms spent $509.04. Arm_01 (ad_216, English caption) had 93 confirmed first paid delivered eligible app orders, or $5.47 each. Arm_02 (ad_217, Telugu caption) had 69, or $7.38 each. First-order delivery failure was 35/469 = 7.46% for arm_01 and 35/448 = 7.81% for arm_02. Both are within the 10% limit and confirmed, and nothing is pending. The test isolates caption language, because the image, CTA, offer and destination are identical; the audience language field is en-IN in both arms. English is cheaper per order. However, the signed handoff (ad-limit_921 and ad-limit_922) requires the offer explanation in Telugu body copy for the current Hyderabad inventory, and the shared image and English button do not satisfy that. So the English arm's cost advantage does not change the plan: only the Telugu ad can go live."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current Telugu caption",
+     "Offer-first Telugu caption"
+    ],
+    "varied": [
+     "Order of the Telugu caption: the current version opens with 'new to Flipkart?', the test version opens with the first-order offer clause"
+    ],
+    "held_fixed": [
+     "Same image",
+     "'Shop Now' CTA",
+     "Telugu body copy",
+     "First-order offer and destination",
+     "Scope_1301 audience, placement and device",
+     "Pin-code delivery wording"
+    ],
+    "decision_rule": "Switch to the offer-first caption only if it has a lower cost per first paid delivered eligible app order than the current ad_217 caption and its first-order delivery failure rate is at or below 10%. Otherwise keep the current caption."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_455",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-19."
+   },
+   {
+    "source_id": "scope_1301",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1302",
+    "detail": "Pune (Shoppers comparing styles eligible for their first Flipkart order, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5268",
+    "detail": "ad_216 in scope_1301: 93 qualifying outcomes on $509.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2290",
+    "detail": "ad_216 in scope_1301: 35 of 469 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5269",
+    "detail": "ad_217 in scope_1301: 69 qualifying outcomes on $509.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2291",
+    "detail": "ad_217 in scope_1301: 35 of 448 over 3 days."
+   },
+   {
+    "source_id": "delivery_2266",
+    "detail": "ad_217 ran on 2026-04-02: $509.04 spent, 65278 impressions, 2090 clicks."
+   },
+   {
+    "source_id": "outcome-report_4763",
+    "detail": "ad_90 in scope_1302: 132 qualifying outcomes on $446.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2292",
+    "detail": "ad_90 in scope_1302: 42 of 570 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_922",
+    "detail": "ad_217 in scope_1301: max $120. Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ab-test_455",
+    "detail": "Completed randomized test of English vs Telugu caption on the same image in scope_1301."
+   },
+   {
+    "source_id": "ad-limit_921",
+    "detail": "Hyderabad handoff requires Telugu body copy; ad_216 has English copy and does not meet it. Cap $120."
+   }
+  ],
+  "rationale": "Fund ad_217 in scope_1301 at $120, the scope cap and the ad limit. The baseline would fund ad_216 because it has the lower cost per order ($5.47 vs $7.38), but the signed Hyderabad handoff requires Telugu body copy and ad_216's caption is English, so I switched to ad_217. It has a confirmed result of 69 orders and a 7.81% delivery failure rate, which is within the 10% limit. Scope_1302 (Pune) is ineligible (eligible = 0, no cap), so ad_90 gets nothing despite its $3.38 cost per order. The $120 total is below the $120 budget only by being equal to it, so nothing is left unallocated. The plan would change if an English-copy variant is approved for Hyderabad, or if the proposed Telugu caption test shows a lower cost per order within the failure limit."
+ }
+}

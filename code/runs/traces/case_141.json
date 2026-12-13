@@ -1,0 +1,151 @@
+{
+ "case_id": "case_141",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_387"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_387",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "The full $135 goes to ad_101 in scope_387, the only eligible scope (cap $135). ad_101 has 160 confirmed fulfilled paid outcomes at $5.62 each and a 6.0% paid pickup cancellation rate (45/750), within the 8% limit. ad_102 is cheaper at $4.28 in scope_387 but its cancellation rate is 9.0% (45/500), which fails the limit, so it gets nothing there. ad_102 passes in scope_388 (7.0%, $4.16), but that scope is flagged ineligible with no spend cap, so it gets $0. No ad limits were published, so the scope cap and the request budget are the binding constraints; the plan would change if scope_388 became eligible or if ad_102's cancellation rate in scope_387 came in at 8% or lower."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_141",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_387"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_387"
+    },
+    "spend_usd": 898.7,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_387"
+    },
+    "spend_usd": 898.7,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_141",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-26."
+   },
+   {
+    "source_id": "scope_387",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "scope_388",
+    "detail": "Orange County (Customers who viewed tiramisu tea at a participating shop, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1835",
+    "detail": "ad_102 in scope_387: 210 qualifying outcomes on $898.7 spend."
+   },
+   {
+    "source_id": "secondary-report_972",
+    "detail": "ad_102 in scope_387: 45 of 500 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1837",
+    "detail": "ad_101 in scope_387: 160 qualifying outcomes on $898.7 spend."
+   },
+   {
+    "source_id": "secondary-report_973",
+    "detail": "ad_101 in scope_387: 45 of 750 over 3 days."
+   },
+   {
+    "source_id": "delivery_904",
+    "detail": "ad_101 ran on 2026-07-08: $898.7 spent, 41174 impressions, 1686 clicks."
+   },
+   {
+    "source_id": "outcome-report_1839",
+    "detail": "ad_102 in scope_388: 270 qualifying outcomes on $1123.4 spend."
+   },
+   {
+    "source_id": "secondary-report_974",
+    "detail": "ad_102 in scope_388: 56 of 800 over 3 days."
+   }
+  ],
+  "rationale": "The full $135 goes to ad_101 in scope_387, the only eligible scope (cap $135). ad_101 has 160 confirmed fulfilled paid outcomes at $5.62 each and a 6.0% paid pickup cancellation rate (45/750), within the 8% limit. ad_102 is cheaper at $4.28 in scope_387 but its cancellation rate is 9.0% (45/500), which fails the limit, so it gets nothing there. ad_102 passes in scope_388 (7.0%, $4.16), but that scope is flagged ineligible with no spend cap, so it gets $0. No ad limits were published, so the scope cap and the request budget are the binding constraints; the plan would change if scope_388 became eligible or if ad_102's cancellation rate in scope_387 came in at 8% or lower."
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "case_id": "case_304",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope_id": "scope_1227",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_124",
+    "element": "QuietComfort product identification (keep visible)",
+    "reference": "00:06-00:07 on-screen text \"QuietComfort\" then \"QuietComfort Headphones (2nd Gen)\"; 00:08-00:09 still life of light-blue QuietComfort headphones on a denim jacket; ad copy \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection.\"",
+    "proposed_change": "Keep these unchanged in the shipped creative. They are what shows the QuietComfort Coastal Collection headphones, which placement approval requires. Do not trim or replace them when adding any availability message.",
+    "reason": "The placement review requires QuietComfort Coastal Collection headphones creative. ad_124 shows the product from 00:00 and names it at 00:07.",
+    "source_id": "ad_124"
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "element": "opening message / availability",
+    "reference": "00:00-00:01 on-screen text \"COASTAL / LIMITED-EDITION COLLECTION\"; cta_or_offer_shown is null",
+    "proposed_change": "Only as a test variant, add a short SKU availability line (for example \"QuietComfort Headphones (2nd Gen) in Coastal: in stock now\", using real stock data) at 00:00-00:01, keeping the product lineup visible behind it. Keep the collection name and the 00:07 product name.",
+    "reason": "The CTA is \"Check availability\", but the video never shows availability. The first message is the collection name only. There is no test data on whether leading with availability helps.",
+    "source_id": "ad_124"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "collection-first (current ad_124)",
+     "availability-first"
+    ],
+    "varied": [
+     "opening message at 00:00-00:01: collection name vs real SKU availability line"
+    ],
+    "held_fixed": [
+     "QuietComfort Coastal headphones footage and the 00:07 product name",
+     "CTA",
+     "scope_1227 audience, platform, device and language",
+     "budget and flight dates",
+     "retained-order window and return-rate window"
+    ],
+    "decision_rule": "Switch to availability-first only if it gives a lower cost per retained_eligible_coastal_collection_order than collection-first (currently $4.71) and its coastal_collection_return_rate stays at or below 8%. Otherwise keep the current opening."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_124",
+    "detail": "Video features QuietComfort Headphones (2nd Gen) in the Coastal Collection, so it meets the placement requirement."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Sport Open Earbuds creative with no QuietComfort headphones, so it fails the placement requirement even though the baseline picked it."
+   },
+   {
+    "source_id": "outcome-report_4546",
+    "detail": "84 retained eligible orders for ad_124 in scope_1227."
+   },
+   {
+    "source_id": "secondary-report_2204",
+    "detail": "Return rate 15/310 = 4.84%, within the 8% limit."
+   },
+   {
+    "source_id": "scope_1228",
+    "detail": "Marked eligible = 0, so ad_126 cannot be funded despite its $3.56 cost per outcome."
+   }
+  ],
+  "rationale": "Fund ad_124 in scope_1227 with the full $155, which is the scope cap. It is a campaign ad showing QuietComfort Coastal Collection headphones. It has 84 confirmed retained orders at $4.71 per outcome and a 4.84% return rate, within the 8% limit. This replaces the baseline's ad_123, which has the same cost per outcome but shows Sport Open Earbuds and fails the placement requirement. ad_126 uses the same video at a lower cost per outcome but sits in scope_1228, which is ineligible, so $0 goes there. No evidence shows whether leading with availability helps, so it is proposed as a test and does not affect today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_304",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "spend_usd": 395.22,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "net_value",
+     "value": 3132.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "spend_usd": 395.22,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "net_value",
+     "value": 3132.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "element": "QuietComfort product identification (keep visible)",
+    "reference": "00:06-00:07 on-screen text \"QuietComfort\" then \"QuietComfort Headphones (2nd Gen)\"; 00:08-00:09 still life of light-blue QuietComfort headphones on a denim jacket; ad copy \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection.\"",
+    "proposed_change": "Keep these unchanged in the shipped creative. They are what shows the QuietComfort Coastal Collection headphones, which placement approval requires. Do not trim or replace them when adding any availability message.",
+    "reason": "The placement review requires QuietComfort Coastal Collection headphones creative. ad_124 shows the product from 00:00 and names it at 00:07.",
+    "source_id": "ad_124"
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "element": "opening message / availability",
+    "reference": "00:00-00:01 on-screen text \"COASTAL / LIMITED-EDITION COLLECTION\"; cta_or_offer_shown is null",
+    "proposed_change": "Only as a test variant, add a short SKU availability line (for example \"QuietComfort Headphones (2nd Gen) in Coastal: in stock now\", using real stock data) at 00:00-00:01, keeping the product lineup visible behind it. Keep the collection name and the 00:07 product name.",
+    "reason": "The CTA is \"Check availability\", but the video never shows availability. The first message is the collection name only. There is no test data on whether leading with availability helps.",
+    "source_id": "ad_124"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "collection-first (current ad_124)",
+     "availability-first"
+    ],
+    "varied": [
+     "opening message at 00:00-00:01: collection name vs real SKU availability line"
+    ],
+    "held_fixed": [
+     "QuietComfort Coastal headphones footage and the 00:07 product name",
+     "CTA",
+     "scope_1227 audience, platform, device and language",
+     "budget and flight dates",
+     "retained-order window and return-rate window"
+    ],
+    "decision_rule": "Switch to availability-first only if it gives a lower cost per retained_eligible_coastal_collection_order than collection-first (currently $4.71) and its coastal_collection_return_rate stays at or below 8%. Otherwise keep the current opening."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_304",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-19."
+   },
+   {
+    "source_id": "scope_1227",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "scope_1228",
+    "detail": "Massachusetts (People checking delivery for limited-edition Bose headphones and earbuds, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4544",
+    "detail": "ad_123 in scope_1227: 84 qualifying outcomes on $395.22 spend."
+   },
+   {
+    "source_id": "secondary-report_2203",
+    "detail": "ad_123 in scope_1227: 18 of 360 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4546",
+    "detail": "ad_124 in scope_1227: 84 qualifying outcomes on $395.22 spend."
+   },
+   {
+    "source_id": "secondary-report_2204",
+    "detail": "ad_124 in scope_1227: 15 of 310 over 7 days."
+   },
+   {
+    "source_id": "delivery_2164",
+    "detail": "ad_124 ran on 2026-06-07: $395.22 spent, 35884 impressions, 1036 clicks."
+   },
+   {
+    "source_id": "outcome-report_4548",
+    "detail": "ad_126 in scope_1228: 120 qualifying outcomes on $426.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2205",
+    "detail": "ad_126 in scope_1228: 42 of 744 over 7 days."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "Video features QuietComfort Headphones (2nd Gen) in the Coastal Collection, so it meets the placement requirement."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Sport Open Earbuds creative with no QuietComfort headphones, so it fails the placement requirement even though the baseline picked it."
+   }
+  ],
+  "rationale": "Fund ad_124 in scope_1227 with the full $155, which is the scope cap. It is a campaign ad showing QuietComfort Coastal Collection headphones. It has 84 confirmed retained orders at $4.71 per outcome and a 4.84% return rate, within the 8% limit. This replaces the baseline's ad_123, which has the same cost per outcome but shows Sport Open Earbuds and fails the placement requirement. ad_126 uses the same video at a lower cost per outcome but sits in scope_1228, which is ineligible, so $0 goes there. No evidence shows whether leading with availability helps, so it is proposed as a test and does not affect today's allocation."
+ }
+}

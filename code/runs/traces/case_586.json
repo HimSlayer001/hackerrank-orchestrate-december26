@@ -1,0 +1,191 @@
+{
+ "case_id": "case_586",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "allocation_usd": 73
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_638",
+    "allocation_usd": 139
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2708",
+    "detail": "Signed review for ad_75 (delivery_1287) replaces the cumulative snapshot: 96 attended eligible Kangoo E-Tech test drives on $454.80 spend."
+   },
+   {
+    "source_id": "outcome-report_2707",
+    "detail": "ad_76 (delivery_1288): 120 attended eligible test drives on $454.80 spend."
+   },
+   {
+    "source_id": "secondary-report_1356",
+    "detail": "ad_75 no-show rate 65/415 = 15.66%, within the 18% ceiling."
+   },
+   {
+    "source_id": "secondary-report_1357",
+    "detail": "ad_76 no-show rate 60/392 = 15.31%, within the 18% ceiling."
+   },
+   {
+    "source_id": "ad-limit_728",
+    "detail": "ad_75 block in scope_638: signed indivisible $139, no partial placement."
+   },
+   {
+    "source_id": "ad-limit_730",
+    "detail": "ad_76 block in scope_638: signed indivisible $73, no partial placement."
+   }
+  ],
+  "rationale": "Book the $139 ad_75 block in scope_638 (Greater London). Projected outcomes are 139/454.8 x 96 = 29.3, rounded down to 29. The $73 ad_76 block projects 73/454.8 x 120 = 19.3, rounded down to 19. Both ads meet the 18% no-show ceiling (15.66% and 15.31%), so ad_75 wins on the larger count. Only one block may be booked, and the baseline split of $73 plus $82 is not allowed because it would use a partial ad_75 block. $16 stays unallocated. scope_639 (Lyon) is ineligible, so its ad_75 results are not used."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_586",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "allocation_usd": 139
+   }
+  ],
+  "unallocated_budget_usd": 16,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "spend_usd": 454.8,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 96,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.66,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "spend_usd": 454.8,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 120,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_586",
+    "detail": "Budget $155, objective max_confirmed_outcomes, dealer_no_show_rate <= 18%, cutoff 2026-04-24."
+   },
+   {
+    "source_id": "scope_638",
+    "detail": "Eligible placement in Greater London."
+   },
+   {
+    "source_id": "scope_639",
+    "detail": "Lyon (Small fleet buyers who opened a participating dealer page, instagram_stories) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2708",
+    "detail": "ad_75 in scope_638: 96 qualifying outcomes on $454.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1356",
+    "detail": "ad_75 in scope_638: 65 of 415 over 3 days."
+   },
+   {
+    "source_id": "delivery_1287",
+    "detail": "ad_75 ran on 2025-10-01: $454.8 spent, 41694 impressions, 1922 clicks."
+   },
+   {
+    "source_id": "outcome-report_2707",
+    "detail": "ad_76 in scope_638: 120 qualifying outcomes on $454.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1357",
+    "detail": "ad_76 in scope_638: 60 of 392 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2710",
+    "detail": "ad_75 in scope_639: 186 qualifying outcomes on $454.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1358",
+    "detail": "ad_75 in scope_639: 84 of 546 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_728",
+    "detail": "ad_75 in scope_638: max $139. Signed indivisible booking for the next flight: $139 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "ad-limit_730",
+    "detail": "ad_76 block in scope_638: signed indivisible $73, no partial placement."
+   }
+  ],
+  "rationale": "Book the $139 ad_75 block in scope_638 (Greater London). Projected outcomes are 139/454.8 x 96 = 29.3, rounded down to 29. The $73 ad_76 block projects 73/454.8 x 120 = 19.3, rounded down to 19. Both ads meet the 18% no-show ceiling (15.66% and 15.31%), so ad_75 wins on the larger count. Only one block may be booked, and the baseline split of $73 plus $82 is not allowed because it would use a partial ad_75 block. $16 stays unallocated. scope_639 (Lyon) is ineligible, so its ad_75 results are not used."
+ }
+}

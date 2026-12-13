@@ -1,0 +1,218 @@
+{
+ "case_id": "case_427",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope_id": "scope_244",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_427",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: control has none; treatment adds 'Run the starter tests before submitting your first agent-change review.'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement (LinkedIn feed, Northeast)",
+     "Delivery date (2026-07-30)",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label ('Open the starter exercise')",
+     "Total arm spend ($212.49 each)"
+    ],
+    "finding": "Arm A (ad_135, control, delivery_701) spent $212.49 for 36 confirmed first submitted reviews of a passing agent change ($5.90 each); its first-exercise test failure rate was 33/309 = 10.68%, within the 12% limit. Arm B (ad_185, treatment, delivery_702) spent $212.49 for 78 confirmed outcomes ($2.72 each); its failure rate was 30/276 = 10.87%, also within the limit. Nothing is pending. The only difference is the added opening line, so the improvement in outcomes (78 vs 36 at equal spend) can be credited to that copy edit in this Northeast LinkedIn desktop setting. Both secondary rates meet the limit, so the edit did not raise test failures beyond the limit. The failure rates are about equal (10.68% vs 10.87%), so the edit is not shown to lower failures. The plan funds the treatment ad, which is consistent with the baseline."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_427",
+    "detail": "Randomized test in Northeast isolating the added opening line of copy; supports claiming the edit lifted confirmed outcomes at equal spend."
+   },
+   {
+    "source_id": "ad_185",
+    "detail": "Treatment ad: $2.72 per confirmed outcome, failure rate 10.87% meets the <=12% limit."
+   },
+   {
+    "source_id": "scope_245",
+    "detail": "West Coast scope is flagged eligible=0, so it cannot be funded or used to repeat the edit now, despite ad_136 showing $1.94 per outcome."
+   }
+  ],
+  "rationale": "All $125 goes to ad_185 in scope_244 (Northeast): it has the lowest cost per confirmed outcome ($2.72) of the eligible, limit-meeting ads, with a 10.87% failure rate against the 12% limit, and the $125 scope cap binds. The randomized test isolated the added opening line, so the claim is supported for Northeast LinkedIn desktop developers only: 78 vs 36 outcomes at equal spend. ad_136 in West Coast has a lower cost per outcome ($1.94) but that scope is ineligible (eligible=0), and ad_136 also differs in copy, CTA and media, so it is not a repeat of the edit and cannot be funded. Repeating the edit on the West Coast would need that scope to become eligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_427",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "spend_usd": 212.49,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "spend_usd": 212.49,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_427",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: control has none; treatment adds 'Run the starter tests before submitting your first agent-change review.'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement (LinkedIn feed, Northeast)",
+     "Delivery date (2026-07-30)",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label ('Open the starter exercise')",
+     "Total arm spend ($212.49 each)"
+    ],
+    "finding": "Arm A (ad_135, control, delivery_701) spent $212.49 for 36 confirmed first submitted reviews of a passing agent change ($5.90 each); its first-exercise test failure rate was 33/309 = 10.68%, within the 12% limit. Arm B (ad_185, treatment, delivery_702) spent $212.49 for 78 confirmed outcomes ($2.72 each); its failure rate was 30/276 = 10.87%, also within the limit. Nothing is pending. The only difference is the added opening line, so the improvement in outcomes (78 vs 36 at equal spend) can be credited to that copy edit in this Northeast LinkedIn desktop setting. Both secondary rates meet the limit, so the edit did not raise test failures beyond the limit. The failure rates are about equal (10.68% vs 10.87%), so the edit is not shown to lower failures. The plan funds the treatment ad, which is consistent with the baseline."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_427",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-09."
+   },
+   {
+    "source_id": "scope_244",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_245",
+    "detail": "West Coast (Developers setting up the assigned Cursor starter repo, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1458",
+    "detail": "ad_135 in scope_244: 36 qualifying outcomes on $212.49 spend."
+   },
+   {
+    "source_id": "secondary-report_799",
+    "detail": "ad_135 in scope_244: 33 of 309 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1460",
+    "detail": "ad_185 in scope_244: 78 qualifying outcomes on $212.49 spend."
+   },
+   {
+    "source_id": "secondary-report_800",
+    "detail": "ad_185 in scope_244: 30 of 276 over 3 days."
+   },
+   {
+    "source_id": "delivery_702",
+    "detail": "ad_185 ran on 2026-07-30: $212.49 spent, 12441 impressions, 849 clicks."
+   },
+   {
+    "source_id": "outcome-report_1462",
+    "detail": "ad_136 in scope_245: 93 qualifying outcomes on $180.63 spend."
+   },
+   {
+    "source_id": "secondary-report_801",
+    "detail": "ad_136 in scope_245: 42 of 375 over 3 days."
+   },
+   {
+    "source_id": "ab-test_427",
+    "detail": "Randomized test in Northeast isolating the added opening line of copy; supports claiming the edit lifted confirmed outcomes at equal spend."
+   },
+   {
+    "source_id": "ad_185",
+    "detail": "Treatment ad: $2.72 per confirmed outcome, failure rate 10.87% meets the <=12% limit."
+   }
+  ],
+  "rationale": "All $125 goes to ad_185 in scope_244 (Northeast): it has the lowest cost per confirmed outcome ($2.72) of the eligible, limit-meeting ads, with a 10.87% failure rate against the 12% limit, and the $125 scope cap binds. The randomized test isolated the added opening line, so the claim is supported for Northeast LinkedIn desktop developers only: 78 vs 36 outcomes at equal spend. ad_136 in West Coast has a lower cost per outcome ($1.94) but that scope is ineligible (eligible=0), and ad_136 also differs in copy, CTA and media, so it is not a repeat of the edit and cannot be funded. Repeating the edit on the West Coast would need that scope to become eligible."
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "case_id": "case_435",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope_id": "scope_1289",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_220",
+    "element": "end card",
+    "reference": "00:12-00:15 end card shows only 'Spend less. Smile more.' and the cta_or_offer_shown field says 'no explicit CTA'. The offer line 'Low prices, every day.' appears only at 00:03-00:04.",
+    "proposed_change": "Add one line to the end card, 'Check delivery for your ZIP code', so it echoes the ad copy. Leave the Shop Now CTA, the offer, the destination and every other scene unchanged.",
+    "reason": "The end card is the last frame before the tap, and it currently carries no action or ZIP-check cue. Segment 6.7-8.9s had the most CTA clicks (83), but the final segment still produced 66 clicks (video-segment_626), so the ending is worth testing.",
+    "source_id": "ad_220",
+    "extra_evidence_refs_note": "video-segment_625, video-segment_626"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_435",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Presentation, meaning the footage that played. arm_01 (ad_221, delivery_2249) is the family-table master with kids in soccer jerseys at 00:06-00:11. arm_02 (ad_220, delivery_2250) is the solo kitchen sequence with a woman and a mug at 00:05-00:11 and a man with a smoothie at 00:08-00:09. The two arms use different media files, and several scenes differ."
+    ],
+    "held_fixed": [
+     "Ad copy ('Check delivery for your ZIP code...')",
+     "Shop Now CTA",
+     "Atlanta Instagram feed placement (scope_1289)",
+     "Randomized eligible audience",
+     "Delivery date 2026-04-08",
+     "Offer",
+     "Destination",
+     "Shared opening (porch, Amazon Grocery bags) and shared end-card concept"
+    ],
+    "finding": "arm_01 (ad_221) spent $664.08 and got 82 fulfilled eligible first grocery orders, $8.10 each. Its substitution rate was 24/376 = 6.38%, which meets the 10% limit. arm_02 (ad_220) spent the same $664.08 and got 110 orders, $6.04 each. Its substitution rate was 32/432 = 7.41%, which also meets the limit. Both final outcome reports (outcome-report_5276 and 5277) are in and nothing is pending. CTA clicks in the video segments were 168 for arm_01 and 199 for arm_02. The test compares whole ads. Because several scenes differ, it does not isolate any single element, so no one scene can be credited for the gap. The 07-02 signed handoff says the pantry-restock placement needs the solo kitchen-counter sequence and that the family-table version is booked separately and cannot substitute. That rules out ad_221 for this placement regardless of its result, and the plan funds ad_220 only."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_220 current end card",
+     "ad_220 end card with ZIP-check line"
+    ],
+    "varied": [
+     "End-card on-screen text at 00:12-00:15: add 'Check delivery for your ZIP code' under the tagline"
+    ],
+    "held_fixed": [
+     "Solo kitchen-counter footage",
+     "Ad copy",
+     "Shop Now CTA",
+     "Offer",
+     "Destination",
+     "Atlanta Instagram feed placement, audience and device",
+     "Delivery dates and randomized eligible roster"
+    ],
+    "decision_rule": "Switch to the ZIP-line version only if its cost per fulfilled eligible first grocery order is lower than the current ad_220 arm (baseline $6.04) and its substitution rate is still at or below 10%. Otherwise keep the current end card. Settle on orders that have fulfilled by the decision deadline of 2026-07-07."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_946",
+    "detail": "Latest signed handoff: $160 cap for ad_220. It requires the solo kitchen-counter sequence and states the family-table version cannot substitute."
+   },
+   {
+    "source_id": "ad-limit_945",
+    "detail": "Family-table footage in ad_221 cannot stand in for the solo sequence, so ad_221 gets no funding."
+   },
+   {
+    "source_id": "outcome-report_5277",
+    "detail": "ad_220 final attributed outcome: 110 fulfilled eligible first grocery orders."
+   },
+   {
+    "source_id": "outcome-report_5276",
+    "detail": "ad_221 final attributed outcome: 82 fulfilled eligible first grocery orders."
+   },
+   {
+    "source_id": "secondary-report_2276",
+    "detail": "ad_220 substitution rate is 32/432 = 7.41%, which meets the 10% limit."
+   },
+   {
+    "source_id": "video-segment_625",
+    "detail": "ad_220 segment 6700-8895 ms: playbacks fell from 8612 to 6759 and there were 83 CTA clicks, the most of any segment."
+   },
+   {
+    "source_id": "video-segment_626",
+    "detail": "ad_220 final segment 8895-10500 ms: 66 CTA clicks, supporting an end-card test."
+   },
+   {
+    "source_id": "ab-test_435",
+    "detail": "Completed randomized two-arm comparison of ad_221 vs ad_220."
+   }
+  ],
+  "rationale": "Fund ad_220 in scope_1289 at $160, which is the full ad cap and the full request budget. It has the lowest confirmed cost per fulfilled eligible first grocery order ($6.04, against $8.10 for ad_221) and meets the 10% substitution limit at 7.41%. Its footage is the solo kitchen sequence the signed handoff requires, while ad_221 plays the family-table version that the handoff says cannot substitute. scope_1290 is ineligible (eligible = 0), so ad_83 gets nothing despite its $3.47 cost. The next test is the end-card ZIP-check line on ad_220, and it does not change today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_435",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_221",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 82,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "spend_usd": 664.08,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_220",
+    "element": "end card",
+    "reference": "00:12-00:15 end card shows only 'Spend less. Smile more.' and the cta_or_offer_shown field says 'no explicit CTA'. The offer line 'Low prices, every day.' appears only at 00:03-00:04.",
+    "proposed_change": "Add one line to the end card, 'Check delivery for your ZIP code', so it echoes the ad copy. Leave the Shop Now CTA, the offer, the destination and every other scene unchanged.",
+    "reason": "The end card is the last frame before the tap, and it currently carries no action or ZIP-check cue. Segment 6.7-8.9s had the most CTA clicks (83), but the final segment still produced 66 clicks (video-segment_626), so the ending is worth testing.",
+    "source_id": "ad_220",
+    "extra_evidence_refs_note": "video-segment_625, video-segment_626"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_435",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Presentation, meaning the footage that played. arm_01 (ad_221, delivery_2249) is the family-table master with kids in soccer jerseys at 00:06-00:11. arm_02 (ad_220, delivery_2250) is the solo kitchen sequence with a woman and a mug at 00:05-00:11 and a man with a smoothie at 00:08-00:09. The two arms use different media files, and several scenes differ."
+    ],
+    "held_fixed": [
+     "Ad copy ('Check delivery for your ZIP code...')",
+     "Shop Now CTA",
+     "Atlanta Instagram feed placement (scope_1289)",
+     "Randomized eligible audience",
+     "Delivery date 2026-04-08",
+     "Offer",
+     "Destination",
+     "Shared opening (porch, Amazon Grocery bags) and shared end-card concept"
+    ],
+    "finding": "arm_01 (ad_221) spent $664.08 and got 82 fulfilled eligible first grocery orders, $8.10 each. Its substitution rate was 24/376 = 6.38%, which meets the 10% limit. arm_02 (ad_220) spent the same $664.08 and got 110 orders, $6.04 each. Its substitution rate was 32/432 = 7.41%, which also meets the limit. Both final outcome reports (outcome-report_5276 and 5277) are in and nothing is pending. CTA clicks in the video segments were 168 for arm_01 and 199 for arm_02. The test compares whole ads. Because several scenes differ, it does not isolate any single element, so no one scene can be credited for the gap. The 07-02 signed handoff says the pantry-restock placement needs the solo kitchen-counter sequence and that the family-table version is booked separately and cannot substitute. That rules out ad_221 for this placement regardless of its result, and the plan funds ad_220 only."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_220 current end card",
+     "ad_220 end card with ZIP-check line"
+    ],
+    "varied": [
+     "End-card on-screen text at 00:12-00:15: add 'Check delivery for your ZIP code' under the tagline"
+    ],
+    "held_fixed": [
+     "Solo kitchen-counter footage",
+     "Ad copy",
+     "Shop Now CTA",
+     "Offer",
+     "Destination",
+     "Atlanta Instagram feed placement, audience and device",
+     "Delivery dates and randomized eligible roster"
+    ],
+    "decision_rule": "Switch to the ZIP-line version only if its cost per fulfilled eligible first grocery order is lower than the current ad_220 arm (baseline $6.04) and its substitution rate is still at or below 10%. Otherwise keep the current end card. Settle on orders that have fulfilled by the decision deadline of 2026-07-07."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_435",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-03."
+   },
+   {
+    "source_id": "scope_1289",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "scope_1290",
+    "detail": "Chicago (Shoppers checking available slots for a first grocery order, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5276",
+    "detail": "ad_221 in scope_1289: 82 qualifying outcomes on $664.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2275",
+    "detail": "ad_221 in scope_1289: 24 of 376 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5277",
+    "detail": "ad_220 in scope_1289: 110 qualifying outcomes on $664.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2276",
+    "detail": "ad_220 in scope_1289: 32 of 432 over 3 days."
+   },
+   {
+    "source_id": "delivery_2250",
+    "detail": "ad_220 ran on 2026-04-08: $664.08 spent, 47400 impressions, 1671 clicks."
+   },
+   {
+    "source_id": "outcome-report_4731",
+    "detail": "ad_83 in scope_1290: 150 qualifying outcomes on $520.26 spend."
+   },
+   {
+    "source_id": "secondary-report_2277",
+    "detail": "ad_83 in scope_1290: 60 of 774 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_946",
+    "detail": "ad_220 in scope_1289: max $160. Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_945",
+    "detail": "Family-table footage in ad_221 cannot stand in for the solo sequence, so ad_221 gets no funding."
+   },
+   {
+    "source_id": "video-segment_625",
+    "detail": "ad_220 segment 6700-8895 ms: playbacks fell from 8612 to 6759 and there were 83 CTA clicks, the most of any segment."
+   },
+   {
+    "source_id": "video-segment_626",
+    "detail": "ad_220 final segment 8895-10500 ms: 66 CTA clicks, supporting an end-card test."
+   },
+   {
+    "source_id": "ab-test_435",
+    "detail": "Completed randomized two-arm comparison of ad_221 vs ad_220."
+   }
+  ],
+  "rationale": "Fund ad_220 in scope_1289 at $160, which is the full ad cap and the full request budget. It has the lowest confirmed cost per fulfilled eligible first grocery order ($6.04, against $8.10 for ad_221) and meets the 10% substitution limit at 7.41%. Its footage is the solo kitchen sequence the signed handoff requires, while ad_221 plays the family-table version that the handoff says cannot substitute. scope_1290 is ineligible (eligible = 0), so ad_83 gets nothing despite its $3.47 cost. The next test is the end-card ZIP-check line on ad_220, and it does not change today's allocation."
+ }
+}

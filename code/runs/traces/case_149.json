@@ -1,0 +1,160 @@
+{
+ "case_id": "case_149",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_393",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1857",
+    "detail": "ad_131: 19 final unique verified first sandbox campaigns published (reconciled, reported 2026-08-24), which clears the 8-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_981",
+    "detail": "ad_131 publish failure rate is 11/151 = 7.28%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_1855",
+    "detail": "ad_132: 10 outcomes on $110.51, a cost per outcome of $11.05, almost twice ad_131's."
+   },
+   {
+    "source_id": "ad-limit_86",
+    "detail": "ad_132 is capped at $60 in scope_393, effective 2026-08-24."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_131 in scope_393. It has the lowest confirmed cost per outcome ($5.82, 19 outcomes on $110.51), its failure rate of 7.28% is under the 10% limit, and it clears the 8-outcome minimum. The $120 equals both the request budget and the scope cap, and no ad-level limit applies to ad_131, so nothing is left unallocated. ad_132 also qualifies (10 outcomes, 8.14% failure rate) but costs $11.05 per outcome and has a $60 ceiling, so it gets nothing. Nothing is pending, so the plan would only change if a new cost or limit report appeared."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_149",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "spend_usd": 110.51,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.28,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "spend_usd": 110.51,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_149",
+    "detail": "Budget $120, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-25."
+   },
+   {
+    "source_id": "scope_393",
+    "detail": "Eligible placement in Texas. Spend cap $120."
+   },
+   {
+    "source_id": "outcome-report_1857",
+    "detail": "ad_131 in scope_393: 19 qualifying outcomes on $110.51 spend."
+   },
+   {
+    "source_id": "secondary-report_981",
+    "detail": "ad_131 in scope_393: 11 of 151 over 3 days."
+   },
+   {
+    "source_id": "delivery_912",
+    "detail": "ad_131 ran on 2026-08-14: $110.51 spent, 6752 impressions, 186 clicks."
+   },
+   {
+    "source_id": "outcome-report_1855",
+    "detail": "ad_132 in scope_393: 10 qualifying outcomes on $110.51 spend."
+   },
+   {
+    "source_id": "secondary-report_982",
+    "detail": "ad_132 in scope_393: 7 of 86 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_86",
+    "detail": "ad_132 is capped at $60 in scope_393, effective 2026-08-24."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_131 in scope_393. It has the lowest confirmed cost per outcome ($5.82, 19 outcomes on $110.51), its failure rate of 7.28% is under the 10% limit, and it clears the 8-outcome minimum. The $120 equals both the request budget and the scope cap, and no ad-level limit applies to ad_131, so nothing is left unallocated. ad_132 also qualifies (10 outcomes, 8.14% failure rate) but costs $11.05 per outcome and has a $60 ceiling, so it gets nothing. Nothing is pending, so the plan would only change if a new cost or limit report appeared."
+ }
+}

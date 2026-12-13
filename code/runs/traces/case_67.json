@@ -1,0 +1,172 @@
+{
+ "case_id": "case_67",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope_id": "scope_349",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1696",
+    "detail": "Signed review replaced the cumulative snapshot for ad_123 in scope_349. It excludes returned, unfulfilled and different-SKU orders, so 488 orders placed became 80 retained eligible orders."
+   },
+   {
+    "source_id": "outcome-report_1692",
+    "detail": "The 488 coastal_order_placed count for ad_123 is a funnel event, not the qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_1695",
+    "detail": "ad_124 has 112 confirmed retained eligible orders on $958.08 spend (about $8.55 per outcome)."
+   },
+   {
+    "source_id": "secondary-report_913",
+    "detail": "ad_124 return rate is 12/190 = 6.32%, which meets the limit of 8% or less."
+   }
+  ],
+  "rationale": "Placed orders and the final result disagree because the placed-order counts are funnel events, while the qualifying outcome is the signed or confirmed retained eligible order count. For ad_123 in scope_349, 488 placed orders became 80 retained after the signed review excluded returned, unfulfilled and different-SKU orders. All $155 goes to ad_124 in scope_349, the only eligible scope: it has the lowest confirmed cost per outcome ($8.55 vs $11.98 for ad_123), so the highest net value per dollar at $42 per outcome with no incentive cost. Its 6.32% return rate meets the 8% limit, and the $155 scope cap and the budget are both fully used. Scope_350 gets nothing because it is flagged ineligible, even though ad_123 looks cheap there ($4.79 per outcome). No ad limits are published, so none further constrains the spend."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_67",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "spend_usd": 958.08,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "net_value",
+     "value": 2401.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "spend_usd": 958.08,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 3745.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_67",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-19."
+   },
+   {
+    "source_id": "scope_349",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "scope_350",
+    "detail": "Osaka (Audio shoppers comparing available Coastal Collection colors, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1696",
+    "detail": "ad_123 in scope_349: 80 qualifying outcomes on $958.08 spend."
+   },
+   {
+    "source_id": "secondary-report_912",
+    "detail": "ad_123 in scope_349: 28 of 488 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1695",
+    "detail": "ad_124 in scope_349: 112 qualifying outcomes on $958.08 spend."
+   },
+   {
+    "source_id": "secondary-report_913",
+    "detail": "ad_124 in scope_349: 12 of 190 over 7 days."
+   },
+   {
+    "source_id": "delivery_844",
+    "detail": "ad_124 ran on 2026-05-31: $958.08 spent, 48637 impressions, 882 clicks."
+   },
+   {
+    "source_id": "outcome-report_1698",
+    "detail": "ad_123 in scope_350: 200 qualifying outcomes on $958.08 spend."
+   },
+   {
+    "source_id": "secondary-report_914",
+    "detail": "ad_123 in scope_350: 14 of 256 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1692",
+    "detail": "The 488 coastal_order_placed count for ad_123 is a funnel event, not the qualifying outcome."
+   }
+  ],
+  "rationale": "Placed orders and the final result disagree because the placed-order counts are funnel events, while the qualifying outcome is the signed or confirmed retained eligible order count. For ad_123 in scope_349, 488 placed orders became 80 retained after the signed review excluded returned, unfulfilled and different-SKU orders. All $155 goes to ad_124 in scope_349, the only eligible scope: it has the lowest confirmed cost per outcome ($8.55 vs $11.98 for ad_123), so the highest net value per dollar at $42 per outcome with no incentive cost. Its 6.32% return rate meets the 8% limit, and the $155 scope cap and the budget are both fully used. Scope_350 gets nothing because it is flagged ineligible, even though ad_123 looks cheap there ($4.79 per outcome). No ad limits are published, so none further constrains the spend."
+ }
+}

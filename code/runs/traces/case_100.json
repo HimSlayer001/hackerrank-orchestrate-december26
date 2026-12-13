@@ -1,0 +1,274 @@
+{
+ "case_id": "case_100",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1384"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_1383",
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope_id": "scope_1384",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_two_flavor_opening",
+     "isolated_first_flavor_opening"
+    ],
+    "varied": [
+     "opening shot (00:00-00:02): the current quick Salted Caramel then Affogato sequence vs a single held Salted Caramel shot"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA (Shop Now)",
+     "end card",
+     "audience",
+     "scope (region, device, OS, age band)",
+     "delivery dates",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch the plan to the isolated-shot arm only if its cost per retained order with a featured Creme Bar is lower than the current arm's and its featured_bar_substitution_rate is at or below 10%. Otherwise keep the current creative."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_128",
+    "detail": "Its 00:00-00:02 opening shows both flavors in quick succession and its copy says to start with Salted Caramel. This is the closest existing ad to the draft question."
+   },
+   {
+    "source_id": "ad_129",
+    "detail": "It uses the same video as ad_128 but different copy and a different scope. It has the lowest cost per outcome ($3.38) but fails the limit at 15.38% substitution, so it is not a clean test of the opening shot."
+   },
+   {
+    "source_id": "ad-limit_494",
+    "detail": "Caps ad_127 in scope_1383 at $95."
+   },
+   {
+    "source_id": "ad-limit_495",
+    "detail": "Caps ad_128 in scope_1384 at $90, so $65 fits."
+   }
+  ],
+  "rationale": "Fund ad_127 in scope_1383 at its $95 signed limit ($4.73 per retained order, 7.98% substitution, within the 10% limit). The remaining $65 goes to ad_128 in scope_1384 ($7.27 per retained order, 7.62% substitution), which is under its $90 limit; this uses the full $160. Ad_129 is cheapest ($3.38) but fails the substitution limit at 15.38%, so it gets nothing. The proposed isolated first-flavor test addresses the draft question, because the existing ads differ in more than the opening shot and cannot isolate it. It is still awaiting approval, so it should not affect today's spend. No test prices or timing were given, so cost and deadline fit are not assessed; revisit the plan only if the test shows lower cost per order with substitution at or below 10%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_100",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1384"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "spend_usd": 661.71,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_129",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "spend_usd": 661.71,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 15.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1384"
+    },
+    "spend_usd": 661.71,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_two_flavor_opening",
+     "isolated_first_flavor_opening"
+    ],
+    "varied": [
+     "opening shot (00:00-00:02): the current quick Salted Caramel then Affogato sequence vs a single held Salted Caramel shot"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA (Shop Now)",
+     "end card",
+     "audience",
+     "scope (region, device, OS, age band)",
+     "delivery dates",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch the plan to the isolated-shot arm only if its cost per retained order with a featured Creme Bar is lower than the current arm's and its featured_bar_substitution_rate is at or below 10%. Otherwise keep the current creative."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_100",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-05."
+   },
+   {
+    "source_id": "scope_1383",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "scope_1384",
+    "detail": "Eligible placement in Midwest. Spend cap $160."
+   },
+   {
+    "source_id": "outcome-report_4992",
+    "detail": "ad_127 in scope_1383: 140 qualifying outcomes on $661.71 spend."
+   },
+   {
+    "source_id": "secondary-report_2389",
+    "detail": "ad_127 in scope_1383: 65 of 815 over 3 days."
+   },
+   {
+    "source_id": "delivery_2378",
+    "detail": "ad_127 ran on 2026-04-24: $661.71 spent, 38057 impressions, 2068 clicks."
+   },
+   {
+    "source_id": "outcome-report_4996",
+    "detail": "ad_129 in scope_1383: 196 qualifying outcomes on $661.71 spend."
+   },
+   {
+    "source_id": "secondary-report_2391",
+    "detail": "ad_129 in scope_1383: 78 of 507 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4994",
+    "detail": "ad_128 in scope_1384: 91 qualifying outcomes on $661.71 spend."
+   },
+   {
+    "source_id": "secondary-report_2390",
+    "detail": "ad_128 in scope_1384: 64 of 840 over 3 days."
+   },
+   {
+    "source_id": "delivery_2379",
+    "detail": "ad_128 ran on 2026-04-24: $661.71 spent, 52254 impressions, 2422 clicks."
+   },
+   {
+    "source_id": "ad-limit_494",
+    "detail": "ad_127 in scope_1383: max $95. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_495",
+    "detail": "ad_128 in scope_1384: max $90. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad_128",
+    "detail": "Its 00:00-00:02 opening shows both flavors in quick succession and its copy says to start with Salted Caramel. This is the closest existing ad to the draft question."
+   },
+   {
+    "source_id": "ad_129",
+    "detail": "It uses the same video as ad_128 but different copy and a different scope. It has the lowest cost per outcome ($3.38) but fails the limit at 15.38% substitution, so it is not a clean test of the opening shot."
+   }
+  ],
+  "rationale": "Fund ad_127 in scope_1383 at its $95 signed limit ($4.73 per retained order, 7.98% substitution, within the 10% limit). The remaining $65 goes to ad_128 in scope_1384 ($7.27 per retained order, 7.62% substitution), which is under its $90 limit; this uses the full $160. Ad_129 is cheapest ($3.38) but fails the substitution limit at 15.38%, so it gets nothing. The proposed isolated first-flavor test addresses the draft question, because the existing ads differ in more than the opening shot and cannot isolate it. It is still awaiting approval, so it should not affect today's spend. No test prices or timing were given, so cost and deadline fit are not assessed; revisit the plan only if the test shows lower cost per order with substitution at or below 10%."
+ }
+}

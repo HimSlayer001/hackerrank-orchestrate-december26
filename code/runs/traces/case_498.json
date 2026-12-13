@@ -1,0 +1,160 @@
+{
+ "case_id": "case_498",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated": 73.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope_id": "scope_583",
+    "allocation_usd": 72
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_115",
+    "detail": "Latest ad limit effective 2026-12-15 caps ad_68 in scope_583 at $72."
+   },
+   {
+    "source_id": "outcome-report_2513",
+    "detail": "ad_68 has 13 confirmed fulfilled featured multipack orders on $111.76 spend ($8.60 per outcome), above the 11-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_1271",
+    "detail": "ad_68 stock-related cancellation rate is 4/74 = 5.41%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2514",
+    "detail": "ad_67 fulfilled-order result is still pending (qualification review open, settles 2026-12-20), so it cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_68 in scope_583 at $72: it has 13 confirmed fulfilled orders at $8.60 each, which clears the 11-outcome minimum, and its 5.41% stock-related cancellation rate is within the 8% limit. The latest ad limit (ad-limit_115) caps ad_68 at $72, so the other $73 of the $145 cannot be committed today and stays unallocated. ad_67 gets nothing because its primary result is pending until 2026-12-20, after the decision deadline; its 6.25% cancellation rate passes, but without confirmed outcomes it cannot be funded. If ad_68's ceiling is raised, or ad_67's review settles with a lower cost per order, the plan could change."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_498",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_498",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_583",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "outcome-report_2514",
+    "detail": "ad_67 in scope_583: outcome count pending until 2026-12-20."
+   },
+   {
+    "source_id": "secondary-report_1270",
+    "detail": "ad_67 in scope_583: 5 of 80 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2513",
+    "detail": "ad_68 in scope_583: 13 qualifying outcomes on $111.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1271",
+    "detail": "ad_68 in scope_583: 4 of 74 over 3 days."
+   },
+   {
+    "source_id": "delivery_1202",
+    "detail": "ad_68 ran on 2026-12-05: $111.76 spent, 9518 impressions, 259 clicks."
+   },
+   {
+    "source_id": "ad-limit_115",
+    "detail": "ad_68 in scope_583: max $72. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Fund ad_68 in scope_583 at $72: it has 13 confirmed fulfilled orders at $8.60 each, which clears the 11-outcome minimum, and its 5.41% stock-related cancellation rate is within the 8% limit. The latest ad limit (ad-limit_115) caps ad_68 at $72, so the other $73 of the $145 cannot be committed today and stays unallocated. ad_67 gets nothing because its primary result is pending until 2026-12-20, after the decision deadline; its 6.25% cancellation rate passes, but without confirmed outcomes it cannot be funded. If ad_68's ceiling is raised, or ad_67's review settles with a lower cost per order, the plan could change."
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "case_id": "case_78",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope_id": "scope_1104",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_219",
+    "element": "ad copy (image left untouched)",
+    "reference": "Current copy line: \"See available sizes for the Nike Air Monarch IV before ordering.\" The served still shows a white leather upper with a navy and silver-gray Swoosh and a navy 'AIR' heel unit.",
+    "proposed_change": "Keep the approved white SKU still, CTA (Shop Now), offer, destination, audience and placement exactly as they are. Add one benefit line to the copy: \"A trainer for days on and off the field.\" followed by the existing sizes line. This is the only change.",
+    "reason": "The file name suggests an on/off-field angle, but nothing in the image or the current copy says it. Adding the line in copy puts the angle in without altering the approved presentation. ad_173 already uses this line on the same still, but in the ineligible New York scope and a different delivery window, so it is an idea rather than a benchmark.",
+    "source_id": "ad_219"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_78",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Product presentation of the still: white leather upper with navy/silver-gray Swoosh (ad_219) vs all-black triple-black shoe with tone-on-tone Swoosh (ad_218)"
+    ],
+    "held_fixed": [
+     "Same randomized audience in scope_1104",
+     "Placement and delivery date (2026-07-26)",
+     "Ad copy (identical)",
+     "CTA Shop Now",
+     "Offer and destination"
+    ],
+    "finding": "Arm_02 (ad_219, delivery_1992, white SKU) spent $518.14 and produced 93 retained eligible Air Monarch IV orders, $5.57 per outcome. Its 7-day return rate was 28/399 = 7.02%, within the 10% limit. Arm_01 (ad_218, delivery_1993, all-black shoe) spent $518.14 and produced 69 retained orders, $7.51 per outcome. Its return rate was 23/322 = 7.14%, also within the limit. Spend was equal, and the only difference the pack records is the colorway of the shoe still. The copy was identical, so the lift cannot be credited to copy, and the Swoosh contrast was not isolated from the overall colorway. Nothing is pending. The result supports the plan: the white SKU is cheaper per outcome and is the only presentation approved in the handoff (ad-limit_927/928). The black still fails the handoff requirement of a light upper with a contrasting Swoosh, so ad_218 gets no funding. The return-rate window is 7 days, so I am relying on the final outcome reports (outcome-report_5270 and outcome-report_5271, dated 2026-09-25) for retention."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_sizes_copy",
+     "on_off_field_copy"
+    ],
+    "varied": [
+     "Copy line: add \"A trainer for days on and off the field.\" to the existing sizes line"
+    ],
+    "held_fixed": [
+     "Approved white SKU still (ad_219 media)",
+     "CTA Shop Now",
+     "Audience, placement and scope_1104",
+     "Offer and destination",
+     "Delivery window and randomization method"
+    ],
+    "decision_rule": "Switch the rollout to the on/off-field copy only if it has a lower cost per retained eligible Air Monarch IV order than control and its eligible_air_monarch_iv_return_rate stays at or below 10%. Otherwise keep the control copy."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_78",
+    "detail": "Completed randomized comparison of white (ad_219) vs black (ad_218) presentation."
+   },
+   {
+    "source_id": "ad-limit_927",
+    "detail": "Signed handoff for scope_1104: $125 cap on ad_219. The white SKU display is the only approved presentation, with a light upper and contrasting Swoosh."
+   },
+   {
+    "source_id": "ad-limit_928",
+    "detail": "Same handoff and $125 cap for ad_218, but the all-black shoe does not match the approved presentation."
+   },
+   {
+    "source_id": "outcome-report_5270",
+    "detail": "ad_219: 93 retained eligible orders, final as of 2026-09-25."
+   },
+   {
+    "source_id": "outcome-report_5271",
+    "detail": "ad_218: 69 retained eligible orders, final as of 2026-09-25."
+   },
+   {
+    "source_id": "ad_173",
+    "detail": "Source of the on/off-field copy line. Its scope_1105 is ineligible, so it is an idea, not a benchmark."
+   }
+  ],
+  "rationale": "Fund ad_219 in scope_1104 at $125, the binding scope and ad cap: it has the lowest cost per retained order ($5.57, return rate 7.02% against the 10% limit) and its white shoe with navy Swoosh matches the approved handoff. ad_218 is the black shoe, which does not match the handoff and costs more per order ($7.51), so it gets $0. scope_1105 is ineligible (eligible = 0, no cap), so ad_173 gets nothing despite its $3.55 cost per outcome. The remaining request budget stays unallocated because no other eligible, approved ad exists. A copy-only test on ad_219 could change which copy rolls out, but today's allocation does not depend on it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_78",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1104"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_219",
+    "element": "ad copy (image left untouched)",
+    "reference": "Current copy line: \"See available sizes for the Nike Air Monarch IV before ordering.\" The served still shows a white leather upper with a navy and silver-gray Swoosh and a navy 'AIR' heel unit.",
+    "proposed_change": "Keep the approved white SKU still, CTA (Shop Now), offer, destination, audience and placement exactly as they are. Add one benefit line to the copy: \"A trainer for days on and off the field.\" followed by the existing sizes line. This is the only change.",
+    "reason": "The file name suggests an on/off-field angle, but nothing in the image or the current copy says it. Adding the line in copy puts the angle in without altering the approved presentation. ad_173 already uses this line on the same still, but in the ineligible New York scope and a different delivery window, so it is an idea rather than a benchmark.",
+    "source_id": "ad_219"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_78",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Product presentation of the still: white leather upper with navy/silver-gray Swoosh (ad_219) vs all-black triple-black shoe with tone-on-tone Swoosh (ad_218)"
+    ],
+    "held_fixed": [
+     "Same randomized audience in scope_1104",
+     "Placement and delivery date (2026-07-26)",
+     "Ad copy (identical)",
+     "CTA Shop Now",
+     "Offer and destination"
+    ],
+    "finding": "Arm_02 (ad_219, delivery_1992, white SKU) spent $518.14 and produced 93 retained eligible Air Monarch IV orders, $5.57 per outcome. Its 7-day return rate was 28/399 = 7.02%, within the 10% limit. Arm_01 (ad_218, delivery_1993, all-black shoe) spent $518.14 and produced 69 retained orders, $7.51 per outcome. Its return rate was 23/322 = 7.14%, also within the limit. Spend was equal, and the only difference the pack records is the colorway of the shoe still. The copy was identical, so the lift cannot be credited to copy, and the Swoosh contrast was not isolated from the overall colorway. Nothing is pending. The result supports the plan: the white SKU is cheaper per outcome and is the only presentation approved in the handoff (ad-limit_927/928). The black still fails the handoff requirement of a light upper with a contrasting Swoosh, so ad_218 gets no funding. The return-rate window is 7 days, so I am relying on the final outcome reports (outcome-report_5270 and outcome-report_5271, dated 2026-09-25) for retention."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_sizes_copy",
+     "on_off_field_copy"
+    ],
+    "varied": [
+     "Copy line: add \"A trainer for days on and off the field.\" to the existing sizes line"
+    ],
+    "held_fixed": [
+     "Approved white SKU still (ad_219 media)",
+     "CTA Shop Now",
+     "Audience, placement and scope_1104",
+     "Offer and destination",
+     "Delivery window and randomization method"
+    ],
+    "decision_rule": "Switch the rollout to the on/off-field copy only if it has a lower cost per retained eligible Air Monarch IV order than control and its eligible_air_monarch_iv_return_rate stays at or below 10%. Otherwise keep the control copy."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_78",
+    "detail": "Budget $125, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25."
+   },
+   {
+    "source_id": "scope_1104",
+    "detail": "Eligible placement in California. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1105",
+    "detail": "New York (Shoppers comparing everyday trainers for walking and errands, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5270",
+    "detail": "ad_219 in scope_1104: 93 qualifying outcomes on $518.14 spend."
+   },
+   {
+    "source_id": "secondary-report_2056",
+    "detail": "ad_219 in scope_1104: 28 of 399 over 7 days."
+   },
+   {
+    "source_id": "delivery_1992",
+    "detail": "ad_219 ran on 2026-07-26: $518.14 spent, 66481 impressions, 1211 clicks."
+   },
+   {
+    "source_id": "outcome-report_5271",
+    "detail": "ad_218 in scope_1104: 69 qualifying outcomes on $518.14 spend."
+   },
+   {
+    "source_id": "secondary-report_2057",
+    "detail": "ad_218 in scope_1104: 23 of 322 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4190",
+    "detail": "ad_173 in scope_1105: 154 qualifying outcomes on $546.98 spend."
+   },
+   {
+    "source_id": "secondary-report_2058",
+    "detail": "ad_173 in scope_1105: 66 of 864 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_927",
+    "detail": "ad_219 in scope_1104: max $125. Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ab-test_78",
+    "detail": "Completed randomized comparison of white (ad_219) vs black (ad_218) presentation."
+   },
+   {
+    "source_id": "ad-limit_928",
+    "detail": "Same handoff and $125 cap for ad_218, but the all-black shoe does not match the approved presentation."
+   },
+   {
+    "source_id": "ad_173",
+    "detail": "Source of the on/off-field copy line. Its scope_1105 is ineligible, so it is an idea, not a benchmark."
+   }
+  ],
+  "rationale": "Fund ad_219 in scope_1104 at $125, the binding scope and ad cap: it has the lowest cost per retained order ($5.57, return rate 7.02% against the 10% limit) and its white shoe with navy Swoosh matches the approved handoff. ad_218 is the black shoe, which does not match the handoff and costs more per order ($7.51), so it gets $0. scope_1105 is ineligible (eligible = 0, no cap), so ad_173 gets nothing despite its $3.55 cost per outcome. The remaining request budget stays unallocated because no other eligible, approved ad exists. A copy-only test on ad_219 could change which copy rolls out, but today's allocation does not depend on it."
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "case_id": "case_147",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_391",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "The full $130 goes to ad_55 in scope_391: it has a confirmed $5.49 cost per attended qualified demo (56 outcomes on $307.44) and a 18% no-show rate (18/100), which meets the 20% cap. ad_54 is cheaper in scope_391 ($4.05) but fails the cap at 21% (42/200), so it gets nothing there. ad_54 in scope_392 meets the cap (19%) and is cheapest at $3.84, but scope_392 is ineligible (eligible = 0, no max spend), so it gets nothing. The scope_391 cap of $130 is the binding limit and no ad-level limits were published; this plan would change only if scope_392 became eligible or new settled data changed ad_54's no-show rate."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_147",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "spend_usd": 307.44,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 21.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "spend_usd": 307.44,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.49,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_147",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-17."
+   },
+   {
+    "source_id": "scope_391",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_392",
+    "detail": "West Coast (Finance leads trying to trace AI charges to teams, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1848",
+    "detail": "ad_54 in scope_391: 76 qualifying outcomes on $307.44 spend."
+   },
+   {
+    "source_id": "secondary-report_978",
+    "detail": "ad_54 in scope_391: 42 of 200 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1850",
+    "detail": "ad_55 in scope_391: 56 qualifying outcomes on $307.44 spend."
+   },
+   {
+    "source_id": "secondary-report_979",
+    "detail": "ad_55 in scope_391: 18 of 100 over 3 days."
+   },
+   {
+    "source_id": "delivery_910",
+    "detail": "ad_55 ran on 2025-12-28: $307.44 spent, 16396 impressions, 476 clicks."
+   },
+   {
+    "source_id": "outcome-report_1852",
+    "detail": "ad_54 in scope_392: 100 qualifying outcomes on $384.28 spend."
+   },
+   {
+    "source_id": "secondary-report_980",
+    "detail": "ad_54 in scope_392: 19 of 100 over 3 days."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_55 in scope_391: it has a confirmed $5.49 cost per attended qualified demo (56 outcomes on $307.44) and a 18% no-show rate (18/100), which meets the 20% cap. ad_54 is cheaper in scope_391 ($4.05) but fails the cap at 21% (42/200), so it gets nothing there. ad_54 in scope_392 meets the cap (19%) and is cheapest at $3.84, but scope_392 is ineligible (eligible = 0, no max spend), so it gets nothing. The scope_391 cap of $130 is the binding limit and no ad-level limits were published; this plan would change only if scope_392 became eligible or new settled data changed ad_54's no-show rate."
+ }
+}

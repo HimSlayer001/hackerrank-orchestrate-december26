@@ -1,0 +1,226 @@
+{
+ "case_id": "case_378",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_175",
+    "scope_id": "scope_215",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_378",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption: 'Picking up one tiramisu tea? Check which drinks your shop has available.' (arm_02, ad_175) versus no such line (arm_01, ad_102)"
+    ],
+    "held_fixed": [
+     "Audience eligibility (randomized split of customers near participating shops browsing tiramisu tea)",
+     "Instagram feed placement in Los Angeles",
+     "Delivery date 2026-07-12",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (none)",
+     "Total arm spend ($637.14 each)"
+    ],
+    "finding": "Arm_01 (control, ad_102, delivery_657) spent $637.14 for 78 confirmed fulfilled paid featured tiramisu orders, or $8.17 per order. Its paid pickup cancellation rate was 35/530 = 6.6%, which meets the 8% limit. Arm_02 (treatment, ad_175, delivery_658) spent $637.14 for 162 confirmed orders, or $3.93 per order. Its cancellation rate was 40/540 = 7.41%, which also meets the limit but is higher than the control's. Nothing is pending. Placed-order counts were similar (566 vs 550), so the gap comes from fulfilled orders, not from more orders placed. Because this is a randomized split with only the opening line changed, the account team can claim that adding that opening line improved cost per fulfilled paid featured order in this test. The claim covers Los Angeles, Instagram feed, iOS, ages 25-34, one delivery day, and this image. It does not cover the Da Hong Pao versus matcha creative, Orange County or other audiences. The higher cancellation rate is still within the limit but should be watched. This supports the current plan to fund ad_175 in scope_215."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_378",
+    "detail": "Randomized LA test isolating the added caption opening line; arm_02 cost per fulfilled order $3.93 vs $8.17 for arm_01"
+   },
+   {
+    "source_id": "outcome-report_1370",
+    "detail": "ad_102 confirmed 78 fulfilled paid featured orders"
+   },
+   {
+    "source_id": "outcome-report_1372",
+    "detail": "ad_175 confirmed 162 fulfilled paid featured orders"
+   },
+   {
+    "source_id": "secondary-report_752",
+    "detail": "ad_102 cancellation 35/530 = 6.6%, meets limit"
+   },
+   {
+    "source_id": "secondary-report_753",
+    "detail": "ad_175 cancellation 40/540 = 7.41%, meets limit"
+   },
+   {
+    "source_id": "scope_216",
+    "detail": "Orange County scope has eligible = 0 and no spend cap, so the edit cannot be repeated there now"
+   }
+  ],
+  "rationale": "The full $135 goes to ad_175 in scope_215 (Los Angeles). It has the lowest confirmed cost per fulfilled order ($3.93) and its 7.41% cancellation rate is within the 8% limit; the scope cap of $135 and the request budget both bind at that amount. Scope_216 (Orange County) gets nothing because it is flagged ineligible, even though ad_101 shows $2.82 per order there; that ad also uses a different image and caption, so it says nothing about the edit. The edit can only be repeated in Orange County if that scope becomes eligible, and the peer Gong cha mint ads (different market, product and outcome definition) are not comparable evidence."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_378",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "spend_usd": 637.14,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "spend_usd": 637.14,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_378",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption: 'Picking up one tiramisu tea? Check which drinks your shop has available.' (arm_02, ad_175) versus no such line (arm_01, ad_102)"
+    ],
+    "held_fixed": [
+     "Audience eligibility (randomized split of customers near participating shops browsing tiramisu tea)",
+     "Instagram feed placement in Los Angeles",
+     "Delivery date 2026-07-12",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (none)",
+     "Total arm spend ($637.14 each)"
+    ],
+    "finding": "Arm_01 (control, ad_102, delivery_657) spent $637.14 for 78 confirmed fulfilled paid featured tiramisu orders, or $8.17 per order. Its paid pickup cancellation rate was 35/530 = 6.6%, which meets the 8% limit. Arm_02 (treatment, ad_175, delivery_658) spent $637.14 for 162 confirmed orders, or $3.93 per order. Its cancellation rate was 40/540 = 7.41%, which also meets the limit but is higher than the control's. Nothing is pending. Placed-order counts were similar (566 vs 550), so the gap comes from fulfilled orders, not from more orders placed. Because this is a randomized split with only the opening line changed, the account team can claim that adding that opening line improved cost per fulfilled paid featured order in this test. The claim covers Los Angeles, Instagram feed, iOS, ages 25-34, one delivery day, and this image. It does not cover the Da Hong Pao versus matcha creative, Orange County or other audiences. The higher cancellation rate is still within the limit but should be watched. This supports the current plan to fund ad_175 in scope_215."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_378",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25."
+   },
+   {
+    "source_id": "scope_215",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "scope_216",
+    "detail": "Orange County (Customers near participating shops browsing tiramisu tea, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1370",
+    "detail": "ad_102 in scope_215: 78 qualifying outcomes on $637.14 spend."
+   },
+   {
+    "source_id": "secondary-report_752",
+    "detail": "ad_102 in scope_215: 35 of 530 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1372",
+    "detail": "ad_175 in scope_215: 162 qualifying outcomes on $637.14 spend."
+   },
+   {
+    "source_id": "secondary-report_753",
+    "detail": "ad_175 in scope_215: 40 of 540 over 3 days."
+   },
+   {
+    "source_id": "delivery_658",
+    "detail": "ad_175 ran on 2026-07-12: $637.14 spent, 32753 impressions, 1654 clicks."
+   },
+   {
+    "source_id": "outcome-report_1374",
+    "detail": "ad_101 in scope_216: 192 qualifying outcomes on $541.56 spend."
+   },
+   {
+    "source_id": "secondary-report_754",
+    "detail": "ad_101 in scope_216: 42 of 606 over 3 days."
+   },
+   {
+    "source_id": "ab-test_378",
+    "detail": "Randomized LA test isolating the added caption opening line; arm_02 cost per fulfilled order $3.93 vs $8.17 for arm_01"
+   }
+  ],
+  "rationale": "The full $135 goes to ad_175 in scope_215 (Los Angeles). It has the lowest confirmed cost per fulfilled order ($3.93) and its 7.41% cancellation rate is within the 8% limit; the scope cap of $135 and the request budget both bind at that amount. Scope_216 (Orange County) gets nothing because it is flagged ineligible, even though ad_101 shows $2.82 per order there; that ad also uses a different image and caption, so it says nothing about the edit. The edit can only be repeated in Orange County if that scope becomes eligible, and the peer Gong cha mint ads (different market, product and outcome definition) are not comparable evidence."
+ }
+}

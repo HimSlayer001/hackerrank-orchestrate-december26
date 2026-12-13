@@ -1,0 +1,306 @@
+{
+ "case_id": "case_454",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_215",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_215",
+    "scope_id": "scope_1299",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_215",
+    "element": "hero image: missing trade-in cue",
+    "reference": "Served image shows two white/silver iPhones (back with triple-lens camera and Apple logo, front with Dynamic Island) on a plain white background with no on-image text. Ad copy line: \"Check your current phone model and condition for an eligible trade-in estimate.\"",
+    "proposed_change": "Go live today with the image as served. For the follow-up test, keep the silver hero and add one short on-image line, e.g. \"Trade in your phone. Get an estimate.\", in the white margin. Keep the copy, CTA \"Check trade-in value\", audience, placement, offer and destination unchanged.",
+    "reason": "The signed handoff (ad-limit_910) clears the slot for the light silver device hero and says to match the visible finish. ad_215 shows white/silver, so it meets that requirement. The image has no trade-in cue of its own, so the message rests on the caption alone.",
+    "source_id": "ad_215"
+   },
+   {
+    "ad_variant_id": "ad_214",
+    "element": "hero image finish",
+    "reference": "Served image shows two black iPhone Pro-style phones (matte black back with Apple logo, black front with dark wallpaper) on a white background.",
+    "proposed_change": "Do not run this image in the California trade-in slot. If it is reused, replace it with the light silver hero.",
+    "reason": "The handoff clears only the light silver device hero. The visible finish is black, so ad_214 fails the placement requirement even though its invalid rate passes.",
+    "source_id": "ad_214"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_454",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Hero image asset: arm_01 (ad_215, delivery_2263) shows white/silver iPhones with a white abstract wallpaper; arm_02 (ad_214, delivery_2262) shows black iPhones with a dark wallpaper. The layout also differs slightly."
+    ],
+    "held_fixed": [
+     "Ad copy (\"Check your current phone model and condition for an eligible trade-in estimate.\")",
+     "CTA \"Check trade-in value\"",
+     "Randomized eligible audience, placement (scope_1299, California Facebook feed)",
+     "Delivery date 2026-10-16",
+     "Offer and destination"
+    ],
+    "finding": "arm_01 (ad_215) spent $703.52 for 100 confirmed first completed eligible trade-in estimates, or $7.04 each. Its invalid estimate rate was 32/536 = 5.97%, which meets the <=8% limit. arm_02 (ad_214) spent $703.52 for 74 confirmed estimates, or $9.51 each. Its invalid rate was 24/504 = 4.76%, which also meets the limit. Both primary results are final as of 2026-11-06, and nothing is pending. Same spend gave 26 more outcomes (about 35% more) for the silver image, so it changes the plan: ad_215 is funded and ad_214 gets nothing. The test changed the whole image (finish, wallpaper, framing), not an isolated element, so the gain cannot be credited to finish alone. The black arm's lower invalid rate does not change the choice because both arms pass the limit and the objective is cost per outcome. ad_215's silver finish is also the one the handoff clears for the slot."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "silver hero, no overlay (ad_215 as served)",
+     "silver hero + one-line trade-in overlay"
+    ],
+    "varied": [
+     "Presence of a single on-image trade-in line (e.g. \"Trade in your phone. Get an estimate.\")"
+    ],
+    "held_fixed": [
+     "Light silver device hero and layout",
+     "Ad copy",
+     "CTA \"Check trade-in value\"",
+     "Audience and placement (scope_1299)",
+     "Offer and destination",
+     "Delivery dates and randomization method"
+    ],
+    "decision_rule": "Switch the rollout to the overlay arm only if its cost per first completed eligible trade-in estimate is lower than the control's and its invalid_estimate_rate stays at or below 8%. Otherwise keep ad_215 as served. The overlay needs approval under the signed handoff before it runs."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_454",
+    "detail": "Randomized, mutually exclusive arms: arm_01 = ad_215 (delivery_2263), arm_02 = ad_214 (delivery_2262)."
+   },
+   {
+    "source_id": "ad-limit_910",
+    "detail": "Signed handoff clears the light silver device hero, caps ad_215 at $155 in scope_1299, and says to match the visible finish rather than a colour claimed only in copy."
+   },
+   {
+    "source_id": "ad-limit_909",
+    "detail": "The same $155 cap and silver-hero requirement apply to ad_214, whose served image is black."
+   },
+   {
+    "source_id": "outcome-report_5265",
+    "detail": "ad_215: 100 final attributed qualifying estimates, reported 2026-11-06."
+   },
+   {
+    "source_id": "outcome-report_5264",
+    "detail": "ad_214: 74 final attributed qualifying estimates, reported 2026-11-06."
+   },
+   {
+    "source_id": "secondary-report_2288",
+    "detail": "ad_215 invalid estimate rate 32/536 = 5.97%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2287",
+    "detail": "ad_214 invalid estimate rate 24/504 = 4.76%, within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_215 in California (scope_1299) at $155, the full request budget and also the ad-limit and scope cap. It has the lowest confirmed cost per estimate ($7.04 vs $9.51), a passing invalid rate (5.97% vs the 8% limit), and a served image showing the light silver finish that the signed handoff clears for this slot. ad_214 is excluded because its image is black, even though its metrics are valid. scope_1300 (New York) gets nothing because it is flagged ineligible, so ad_40's good numbers there do not count. Nothing is pending. The follow-up overlay test could change the creative, but today's allocation does not depend on it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_454",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_215",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_214",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 74,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_215",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_215",
+    "element": "hero image: missing trade-in cue",
+    "reference": "Served image shows two white/silver iPhones (back with triple-lens camera and Apple logo, front with Dynamic Island) on a plain white background with no on-image text. Ad copy line: \"Check your current phone model and condition for an eligible trade-in estimate.\"",
+    "proposed_change": "Go live today with the image as served. For the follow-up test, keep the silver hero and add one short on-image line, e.g. \"Trade in your phone. Get an estimate.\", in the white margin. Keep the copy, CTA \"Check trade-in value\", audience, placement, offer and destination unchanged.",
+    "reason": "The signed handoff (ad-limit_910) clears the slot for the light silver device hero and says to match the visible finish. ad_215 shows white/silver, so it meets that requirement. The image has no trade-in cue of its own, so the message rests on the caption alone.",
+    "source_id": "ad_215"
+   },
+   {
+    "ad_variant_id": "ad_214",
+    "element": "hero image finish",
+    "reference": "Served image shows two black iPhone Pro-style phones (matte black back with Apple logo, black front with dark wallpaper) on a white background.",
+    "proposed_change": "Do not run this image in the California trade-in slot. If it is reused, replace it with the light silver hero.",
+    "reason": "The handoff clears only the light silver device hero. The visible finish is black, so ad_214 fails the placement requirement even though its invalid rate passes.",
+    "source_id": "ad_214"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_454",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Hero image asset: arm_01 (ad_215, delivery_2263) shows white/silver iPhones with a white abstract wallpaper; arm_02 (ad_214, delivery_2262) shows black iPhones with a dark wallpaper. The layout also differs slightly."
+    ],
+    "held_fixed": [
+     "Ad copy (\"Check your current phone model and condition for an eligible trade-in estimate.\")",
+     "CTA \"Check trade-in value\"",
+     "Randomized eligible audience, placement (scope_1299, California Facebook feed)",
+     "Delivery date 2026-10-16",
+     "Offer and destination"
+    ],
+    "finding": "arm_01 (ad_215) spent $703.52 for 100 confirmed first completed eligible trade-in estimates, or $7.04 each. Its invalid estimate rate was 32/536 = 5.97%, which meets the <=8% limit. arm_02 (ad_214) spent $703.52 for 74 confirmed estimates, or $9.51 each. Its invalid rate was 24/504 = 4.76%, which also meets the limit. Both primary results are final as of 2026-11-06, and nothing is pending. Same spend gave 26 more outcomes (about 35% more) for the silver image, so it changes the plan: ad_215 is funded and ad_214 gets nothing. The test changed the whole image (finish, wallpaper, framing), not an isolated element, so the gain cannot be credited to finish alone. The black arm's lower invalid rate does not change the choice because both arms pass the limit and the objective is cost per outcome. ad_215's silver finish is also the one the handoff clears for the slot."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "silver hero, no overlay (ad_215 as served)",
+     "silver hero + one-line trade-in overlay"
+    ],
+    "varied": [
+     "Presence of a single on-image trade-in line (e.g. \"Trade in your phone. Get an estimate.\")"
+    ],
+    "held_fixed": [
+     "Light silver device hero and layout",
+     "Ad copy",
+     "CTA \"Check trade-in value\"",
+     "Audience and placement (scope_1299)",
+     "Offer and destination",
+     "Delivery dates and randomization method"
+    ],
+    "decision_rule": "Switch the rollout to the overlay arm only if its cost per first completed eligible trade-in estimate is lower than the control's and its invalid_estimate_rate stays at or below 8%. Otherwise keep ad_215 as served. The overlay needs approval under the signed handoff before it runs."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_454",
+    "detail": "Budget $155, objective cost_per_outcome, invalid_estimate_rate <= 8%, cutoff 2026-11-06."
+   },
+   {
+    "source_id": "scope_1299",
+    "detail": "Eligible placement in California. Spend cap $155."
+   },
+   {
+    "source_id": "scope_1300",
+    "detail": "New York (Android owners looking up which phones qualify for trade-in, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5264",
+    "detail": "ad_214 in scope_1299: 74 qualifying outcomes on $703.52 spend."
+   },
+   {
+    "source_id": "secondary-report_2287",
+    "detail": "ad_214 in scope_1299: 24 of 504 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5265",
+    "detail": "ad_215 in scope_1299: 100 qualifying outcomes on $703.52 spend."
+   },
+   {
+    "source_id": "secondary-report_2288",
+    "detail": "ad_215 in scope_1299: 32 of 536 over 3 days."
+   },
+   {
+    "source_id": "delivery_2263",
+    "detail": "ad_215 ran on 2026-10-16: $703.52 spent, 55334 impressions, 1615 clicks."
+   },
+   {
+    "source_id": "outcome-report_4757",
+    "detail": "ad_40 in scope_1300: 171 qualifying outcomes on $982.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2289",
+    "detail": "ad_40 in scope_1300: 48 of 784 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_910",
+    "detail": "ad_215 in scope_1299: max $155. Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ab-test_454",
+    "detail": "Randomized, mutually exclusive arms: arm_01 = ad_215 (delivery_2263), arm_02 = ad_214 (delivery_2262)."
+   },
+   {
+    "source_id": "ad-limit_909",
+    "detail": "The same $155 cap and silver-hero requirement apply to ad_214, whose served image is black."
+   }
+  ],
+  "rationale": "Fund ad_215 in California (scope_1299) at $155, the full request budget and also the ad-limit and scope cap. It has the lowest confirmed cost per estimate ($7.04 vs $9.51), a passing invalid rate (5.97% vs the 8% limit), and a served image showing the light silver finish that the signed handoff clears for this slot. ad_214 is excluded because its image is black, even though its metrics are valid. scope_1300 (New York) gets nothing because it is flagged ineligible, so ad_40's good numbers there do not count. Nothing is pending. The follow-up overlay test could change the creative, but today's allocation does not depend on it."
+ }
+}

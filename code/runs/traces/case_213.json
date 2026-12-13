@@ -1,0 +1,179 @@
+{
+ "case_id": "case_213",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_774",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "The full $135 goes to ad_58 in scope_774, the only eligible scope (scope_775 and scope_776 are flagged eligible = 0, so they get nothing even though ad_61 in scope_775 shows $3.03 per outcome). In scope_774 ad_58 has the lowest confirmed cost per first two-channel cross-post ($3.67 on 57 outcomes vs $6.33 for ad_61) and its failure rate of 9.71% (30/309) meets the 12% limit. The scope's $135 max spend is the binding cap and no ad-level limits were published. The breakdown that matters is scope, meaning the channel placement: ad_58 is cheapest in scope_774 but ad_61 is cheapest in scope_775 and scope_776, so the ranking flips by scope, and only eligibility keeps the money in scope_774. The plan would change if scope_775 were made eligible, since ad_61 there is cheaper."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_213",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "spend_usd": 209.01,
+    "qualifying_outcomes": 57,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "spend_usd": 209.01,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_213",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-10."
+   },
+   {
+    "source_id": "scope_774",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "scope_775",
+    "detail": "US Eastern (Small teams with a launch post saved in their workspace, dashboard_before_channel_connection) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_776",
+    "detail": "US Pacific (Small teams with a launch post saved in their workspace, workspace_prompt) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3154",
+    "detail": "ad_58 in scope_774: 57 qualifying outcomes on $209.01 spend."
+   },
+   {
+    "source_id": "secondary-report_1568",
+    "detail": "ad_58 in scope_774: 30 of 309 over 3 days."
+   },
+   {
+    "source_id": "delivery_1499",
+    "detail": "ad_58 ran on 2026-03-27: $209.01 spent, 21020 impressions, 756 clicks."
+   },
+   {
+    "source_id": "outcome-report_3156",
+    "detail": "ad_61 in scope_774: 33 qualifying outcomes on $209.01 spend."
+   },
+   {
+    "source_id": "secondary-report_1569",
+    "detail": "ad_61 in scope_774: 18 of 171 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3158",
+    "detail": "ad_58 in scope_775: 30 qualifying outcomes on $209.01 spend."
+   },
+   {
+    "source_id": "secondary-report_1570",
+    "detail": "ad_58 in scope_775: 18 of 192 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3160",
+    "detail": "ad_61 in scope_775: 69 qualifying outcomes on $209.01 spend."
+   },
+   {
+    "source_id": "secondary-report_1571",
+    "detail": "ad_61 in scope_775: 24 of 243 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3162",
+    "detail": "ad_58 in scope_776: 66 qualifying outcomes on $557.37 spend."
+   },
+   {
+    "source_id": "secondary-report_1572",
+    "detail": "ad_58 in scope_776: 30 of 336 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3164",
+    "detail": "ad_61 in scope_776: 93 qualifying outcomes on $394.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1573",
+    "detail": "ad_61 in scope_776: 45 of 474 over 3 days."
+   }
+  ],
+  "rationale": "The full $135 goes to ad_58 in scope_774, the only eligible scope (scope_775 and scope_776 are flagged eligible = 0, so they get nothing even though ad_61 in scope_775 shows $3.03 per outcome). In scope_774 ad_58 has the lowest confirmed cost per first two-channel cross-post ($3.67 on 57 outcomes vs $6.33 for ad_61) and its failure rate of 9.71% (30/309) meets the 12% limit. The scope's $135 max spend is the binding cap and no ad-level limits were published. The breakdown that matters is scope, meaning the channel placement: ad_58 is cheapest in scope_774 but ad_61 is cheapest in scope_775 and scope_776, so the ranking flips by scope, and only eligibility keeps the money in scope_774. The plan would change if scope_775 were made eligible, since ad_61 there is cheaper."
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "case_id": "case_424",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_157",
+    "scope": {
+     "scope_id": "scope_165"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_157",
+    "scope_id": "scope_165",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_424",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy: 'Start here if you are planning AI factory infrastructure.' (arm_02 / ad_157 only)"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement (Facebook feed, Northeast)",
+     "Delivery date 2026-03-28",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label 'Learn more'",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_46, delivery_581) spent $544.24 and got 52 unique confirmed guide downloads, which is $10.47 per download. Its failed delivery rate was 24/336 = 7.14%, within the 8% limit. Treatment arm_02 (ad_157, delivery_582) spent $544.24 and got 108 downloads, which is $5.04 per download. Its failed delivery rate was 28/396 = 7.07%, also within the limit. Nothing is pending. Assignment was randomized and only the opening line changed, so the team can claim that adding that line is associated with roughly double the confirmed downloads at equal spend in this test. That claim is limited to Northeast, Facebook feed, iOS mobile, one delivery day (2026-03-28), and one test. The pack gives no significance test, and the test is several months old. The edit did not worsen delivery failures (7.07% vs 7.14%). Clicks (1,739 vs 1,853) and form submissions (435 vs 470) differ only modestly, so the gain shows up mainly at the confirmed-download stage. The finding supports keeping ad_157 in scope_165 and does not change the plan."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_424",
+    "detail": "Randomized two-arm test isolating the added opening line in Northeast; supports the claim and limits it to this scope."
+   },
+   {
+    "source_id": "outcome-report_1218",
+    "detail": "Control: 52 confirmed downloads."
+   },
+   {
+    "source_id": "outcome-report_1220",
+    "detail": "Treatment: 108 confirmed downloads."
+   },
+   {
+    "source_id": "secondary-report_672",
+    "detail": "Control failed delivery 24/336 = 7.14%."
+   },
+   {
+    "source_id": "secondary-report_673",
+    "detail": "Treatment failed delivery 28/396 = 7.07%."
+   }
+  ],
+  "rationale": "Fund ad_157 in scope_165 at the $120 scope cap. It has the lowest confirmed cost per download there ($5.04 vs $10.47 for ad_46), and its failed delivery rate of 7.07% is within the 8% limit, so the baseline plan stands. The randomized test supports crediting the added opening line, but only for Northeast Facebook feed iOS mobile, from a single day of delivery. scope_166 gets nothing because it is flagged ineligible, even though ad_47 shows $3.61 per download there. ad_47 differs from the tested ads in image, copy and CTA, so its result cannot be attributed to the opening line or used to claim the edit repeats there. The edit could be repeated elsewhere only after scope_166 becomes eligible and a test with the same structure is run."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_424",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_157",
+    "scope": {
+     "scope_id": "scope_165"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_165"
+    },
+    "spend_usd": 544.24,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_157",
+    "scope": {
+     "scope_id": "scope_165"
+    },
+    "spend_usd": 544.24,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.07,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_424",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the ad copy: 'Start here if you are planning AI factory infrastructure.' (arm_02 / ad_157 only)"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement (Facebook feed, Northeast)",
+     "Delivery date 2026-03-28",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label 'Learn more'",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_46, delivery_581) spent $544.24 and got 52 unique confirmed guide downloads, which is $10.47 per download. Its failed delivery rate was 24/336 = 7.14%, within the 8% limit. Treatment arm_02 (ad_157, delivery_582) spent $544.24 and got 108 downloads, which is $5.04 per download. Its failed delivery rate was 28/396 = 7.07%, also within the limit. Nothing is pending. Assignment was randomized and only the opening line changed, so the team can claim that adding that line is associated with roughly double the confirmed downloads at equal spend in this test. That claim is limited to Northeast, Facebook feed, iOS mobile, one delivery day (2026-03-28), and one test. The pack gives no significance test, and the test is several months old. The edit did not worsen delivery failures (7.07% vs 7.14%). Clicks (1,739 vs 1,853) and form submissions (435 vs 470) differ only modestly, so the gain shows up mainly at the confirmed-download stage. The finding supports keeping ad_157 in scope_165 and does not change the plan."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_424",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-22."
+   },
+   {
+    "source_id": "scope_165",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "scope_166",
+    "detail": "West Coast (Infrastructure leads planning their first AI factory build, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1218",
+    "detail": "ad_46 in scope_165: 52 qualifying outcomes on $544.24 spend."
+   },
+   {
+    "source_id": "secondary-report_672",
+    "detail": "ad_46 in scope_165: 24 of 336 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1220",
+    "detail": "ad_157 in scope_165: 108 qualifying outcomes on $544.24 spend."
+   },
+   {
+    "source_id": "secondary-report_673",
+    "detail": "ad_157 in scope_165: 28 of 396 over 3 days."
+   },
+   {
+    "source_id": "delivery_582",
+    "detail": "ad_157 ran on 2026-03-28: $544.24 spent, 40478 impressions, 1853 clicks."
+   },
+   {
+    "source_id": "outcome-report_1222",
+    "detail": "ad_47 in scope_166: 128 qualifying outcomes on $462.6 spend."
+   },
+   {
+    "source_id": "secondary-report_674",
+    "detail": "ad_47 in scope_166: 28 of 396 over 3 days."
+   },
+   {
+    "source_id": "ab-test_424",
+    "detail": "Randomized two-arm test isolating the added opening line in Northeast; supports the claim and limits it to this scope."
+   }
+  ],
+  "rationale": "Fund ad_157 in scope_165 at the $120 scope cap. It has the lowest confirmed cost per download there ($5.04 vs $10.47 for ad_46), and its failed delivery rate of 7.07% is within the 8% limit, so the baseline plan stands. The randomized test supports crediting the added opening line, but only for Northeast Facebook feed iOS mobile, from a single day of delivery. scope_166 gets nothing because it is flagged ineligible, even though ad_47 shows $3.61 per download there. ad_47 differs from the tested ads in image, copy and CTA, so its result cannot be attributed to the opening line or used to claim the edit repeats there. The edit could be repeated elsewhere only after scope_166 becomes eligible and a test with the same structure is run."
+ }
+}

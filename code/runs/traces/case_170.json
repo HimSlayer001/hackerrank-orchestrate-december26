@@ -1,0 +1,194 @@
+{
+ "case_id": "case_170",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1149"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope_id": "scope_1149",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_107",
+    "element": "video opening captions and first frame",
+    "reference": "00:00-00:06, where the on-screen text reads 'I WAS / COUNTLESS / FOR MY / BUSINESS, / FOUND / ACTUALLY / WORK.'",
+    "proposed_change": "Replace the fragmented opening captions with one short setup-ease line in the style of the Square headline, for example 'Create a link. Complete your first test checkout.' Keep the same talking-head shot and put the line in large, high-contrast text.",
+    "reason": "The peer ad's headline 'Easy to set up. Ready to sell.' is short and high-contrast, and the ad relies on it alone. Our opening captions are fragmented and do not state the assigned test exercise. This is an idea only, not a benchmark, because the peer ad is a static image with a different outcome and no comparable measurement window.",
+    "source_id": "ad_110"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2057",
+    "detail": "Reference extract. It reports outbound_click (2,140) and verified_first_merchant_payment (90), a different outcome from ours. It has no secondary report and sits in scope_1148, which is not one of our scopes. It cannot set an engagement target for our test."
+   },
+   {
+    "source_id": "delivery_2159",
+    "detail": "The only Square record with an engagement_interaction count (2,354). It uses a different window (2026-10-01 to 2026-10-14) and a different outcome, so it is not comparable."
+   },
+   {
+    "source_id": "outcome-report_4316",
+    "detail": "ad_107 in scope_1149: 90 confirmed first_completed_assigned_test_mode_checkout on $427.85, or $4.75 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2110",
+    "detail": "ad_107 live_mode_misrouting_rate is 0/175, within the 2% limit."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_107 in scope_1149, the only eligible scope and capped at $140. ad_107 has the lowest confirmed cost per completed assigned test checkout ($4.75, against $6.11 for ad_108), and its misrouting rate is 0/175, within the 2% limit. scope_1150 gets nothing because it is flagged ineligible, so ad_108's cheaper $3.60 there cannot be used. Square cannot set an engagement target: delivery_2057 reports a different outcome (verified first merchant payment) and clicks, and engagement counts are funnel events, not our success event, so any target should come from our own settled checkout data."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_170",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1149"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1149"
+    },
+    "spend_usd": 427.85,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_1149"
+    },
+    "spend_usd": 427.85,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "element": "video opening captions and first frame",
+    "reference": "00:00-00:06, where the on-screen text reads 'I WAS / COUNTLESS / FOR MY / BUSINESS, / FOUND / ACTUALLY / WORK.'",
+    "proposed_change": "Replace the fragmented opening captions with one short setup-ease line in the style of the Square headline, for example 'Create a link. Complete your first test checkout.' Keep the same talking-head shot and put the line in large, high-contrast text.",
+    "reason": "The peer ad's headline 'Easy to set up. Ready to sell.' is short and high-contrast, and the ad relies on it alone. Our opening captions are fragmented and do not state the assigned test exercise. This is an idea only, not a benchmark, because the peer ad is a static image with a different outcome and no comparable measurement window.",
+    "source_id": "ad_110"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_170",
+    "detail": "Budget $140, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, cutoff 2026-10-25."
+   },
+   {
+    "source_id": "scope_1149",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1150",
+    "detail": "US Pacific (Merchants setting up a first test checkout, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4316",
+    "detail": "ad_107 in scope_1149: 90 qualifying outcomes on $427.85 spend."
+   },
+   {
+    "source_id": "secondary-report_2110",
+    "detail": "ad_107 in scope_1149: 0 of 175 over 3 days."
+   },
+   {
+    "source_id": "delivery_2054",
+    "detail": "ad_107 ran on 2026-10-14: $427.85 spent, 23870 impressions, 530 clicks."
+   },
+   {
+    "source_id": "outcome-report_4318",
+    "detail": "ad_108 in scope_1149: 70 qualifying outcomes on $427.85 spend."
+   },
+   {
+    "source_id": "secondary-report_2111",
+    "detail": "ad_108 in scope_1149: 0 of 230 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4320",
+    "detail": "ad_108 in scope_1150: 140 qualifying outcomes on $503.95 spend."
+   },
+   {
+    "source_id": "secondary-report_2112",
+    "detail": "ad_108 in scope_1150: 0 of 368 over 3 days."
+   },
+   {
+    "source_id": "delivery_2057",
+    "detail": "Reference extract. It reports outbound_click (2,140) and verified_first_merchant_payment (90), a different outcome from ours. It has no secondary report and sits in scope_1148, which is not one of our scopes. It cannot set an engagement target for our test."
+   },
+   {
+    "source_id": "delivery_2159",
+    "detail": "The only Square record with an engagement_interaction count (2,354). It uses a different window (2026-10-01 to 2026-10-14) and a different outcome, so it is not comparable."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_107 in scope_1149, the only eligible scope and capped at $140. ad_107 has the lowest confirmed cost per completed assigned test checkout ($4.75, against $6.11 for ad_108), and its misrouting rate is 0/175, within the 2% limit. scope_1150 gets nothing because it is flagged ineligible, so ad_108's cheaper $3.60 there cannot be used. Square cannot set an engagement target: delivery_2057 reports a different outcome (verified first merchant payment) and clicks, and engagement counts are funnel events, not our success event, so any target should come from our own settled checkout data."
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "case_id": "case_285",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1213"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_1213",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2147",
+    "detail": "Reference extract (scope_1212, ad_123, 2026-05-20). It has only a funnel outbound_click report (3,360 clicks, outcome-report_4509). It has no retained-order count and no return rate, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4503",
+    "detail": "ad_123 in scope_1213: 190 retained eligible Coastal orders on $817.80 spend, about $4.30 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2188",
+    "detail": "ad_123 in scope_1213: return rate 17/374 = 4.55%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4505",
+    "detail": "ad_124 in scope_1213: 150 retained orders, about $5.45 per outcome, so it is less efficient than ad_123."
+   },
+   {
+    "source_id": "secondary-report_2189",
+    "detail": "ad_124 in scope_1213: return rate 28/441 = 6.35%, within the limit."
+   }
+  ],
+  "rationale": "The whole $155 goes to ad_123 in scope_1213, the only eligible scope. Its net contribution per dollar is (42 - 0) / 4.30, about 9.8, which beats ad_124's 42 / 5.45, about 7.7. Both ads meet the 8% return limit (4.55% and 6.35%). The $155 scope cap is the binding limit and equals the request budget, so nothing is left unallocated. The past report in delivery_2147 is not a usable benchmark. It is in ineligible scope_1212, it only reports outbound clicks (a funnel event), and it has no confirmed retained-order outcome or return rate, so its apparent strength cannot be compared with the confirmed results. ad_124 in scope_1214 has the lowest cost per outcome ($3.32, 5.61% returns), but scope_1214 is ineligible and gets $0, and scope_1212 is likewise ineligible. If either scope becomes eligible, ad_124 in scope_1214 should be revisited."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_285",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1213"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1213"
+    },
+    "spend_usd": 817.8,
+    "qualifying_outcomes": 190,
+    "primary": {
+     "name": "net_value",
+     "value": 7162.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1213"
+    },
+    "spend_usd": 817.8,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "net_value",
+     "value": 5482.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_285",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-21."
+   },
+   {
+    "source_id": "scope_1212",
+    "detail": "New York (Audio shoppers comparing available Coastal Collection colors, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1213",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "scope_1214",
+    "detail": "Massachusetts (Audio shoppers comparing available Coastal Collection colors, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4503",
+    "detail": "ad_123 in scope_1213: 190 qualifying outcomes on $817.8 spend."
+   },
+   {
+    "source_id": "secondary-report_2188",
+    "detail": "ad_123 in scope_1213: 17 of 374 over 7 days."
+   },
+   {
+    "source_id": "delivery_2144",
+    "detail": "ad_123 ran on 2026-06-10: $817.8 spent, 65940 impressions, 1590 clicks."
+   },
+   {
+    "source_id": "outcome-report_4505",
+    "detail": "ad_124 in scope_1213: 150 qualifying outcomes on $817.8 spend."
+   },
+   {
+    "source_id": "secondary-report_2189",
+    "detail": "ad_124 in scope_1213: 28 of 441 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4507",
+    "detail": "ad_124 in scope_1214: 290 qualifying outcomes on $963 spend."
+   },
+   {
+    "source_id": "secondary-report_2190",
+    "detail": "ad_124 in scope_1214: 48 of 856 over 7 days."
+   },
+   {
+    "source_id": "delivery_2147",
+    "detail": "Reference extract (scope_1212, ad_123, 2026-05-20). It has only a funnel outbound_click report (3,360 clicks, outcome-report_4509). It has no retained-order count and no return rate, so it cannot serve as a benchmark."
+   }
+  ],
+  "rationale": "The whole $155 goes to ad_123 in scope_1213, the only eligible scope. Its net contribution per dollar is (42 - 0) / 4.30, about 9.8, which beats ad_124's 42 / 5.45, about 7.7. Both ads meet the 8% return limit (4.55% and 6.35%). The $155 scope cap is the binding limit and equals the request budget, so nothing is left unallocated. The past report in delivery_2147 is not a usable benchmark. It is in ineligible scope_1212, it only reports outbound clicks (a funnel event), and it has no confirmed retained-order outcome or return rate, so its apparent strength cannot be compared with the confirmed results. ad_124 in scope_1214 has the lowest cost per outcome ($3.32, 5.61% returns), but scope_1214 is ineligible and gets $0, and scope_1212 is likewise ineligible. If either scope becomes eligible, ad_124 in scope_1214 should be revisited."
+ }
+}

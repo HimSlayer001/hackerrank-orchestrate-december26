@@ -1,0 +1,160 @@
+{
+ "case_id": "case_422",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_547"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope_id": "scope_547",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2393",
+    "detail": "ad_01 has 20 confirmed eligible kit requests after reconciliation, reported 2026-01-27, which meets the 9-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_1215",
+    "detail": "ad_01 rejection rate is 10/105 = 9.52%, within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_2391",
+    "detail": "ad_05 has 11 confirmed outcomes at $7.59 each, which is costlier than ad_01."
+   },
+   {
+    "source_id": "ad-limit_111",
+    "detail": "ad_05 is capped at $60. Because ad_05 gets no funding, the cap does not bind."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_01 in scope_547, the only eligible scope. ad_01 has the lowest confirmed cost per outcome ($4.18 from 20 outcomes on $83.53, against $7.59 for ad_05) and its rejection rate of 9.52% is under the 12% limit. It also clears the 9-outcome minimum, and neither the scope nor ad_01 has a spend cap, so nothing limits the full amount. ad_05 also passes the limit (9.88%) but costs more per outcome, so it gets nothing; its $60 cap does not matter here. The plan would change if new reconciled data raised ad_01's cost per outcome above ad_05's or pushed its rejection rate over 12%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_422",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_547"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_547"
+    },
+    "spend_usd": 83.53,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_547"
+    },
+    "spend_usd": 83.53,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_422",
+    "detail": "Budget $120, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-27."
+   },
+   {
+    "source_id": "scope_547",
+    "detail": "Eligible placement in New York City."
+   },
+   {
+    "source_id": "outcome-report_2393",
+    "detail": "ad_01 in scope_547: 20 qualifying outcomes on $83.53 spend."
+   },
+   {
+    "source_id": "secondary-report_1215",
+    "detail": "ad_01 in scope_547: 10 of 105 over 3 days."
+   },
+   {
+    "source_id": "delivery_1146",
+    "detail": "ad_01 ran on 2026-01-16: $83.53 spent, 6680 impressions, 253 clicks."
+   },
+   {
+    "source_id": "outcome-report_2391",
+    "detail": "ad_05 in scope_547: 11 qualifying outcomes on $83.53 spend."
+   },
+   {
+    "source_id": "secondary-report_1216",
+    "detail": "ad_05 in scope_547: 8 of 81 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_111",
+    "detail": "ad_05 is capped at $60. Because ad_05 gets no funding, the cap does not bind."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_01 in scope_547, the only eligible scope. ad_01 has the lowest confirmed cost per outcome ($4.18 from 20 outcomes on $83.53, against $7.59 for ad_05) and its rejection rate of 9.52% is under the 12% limit. It also clears the 9-outcome minimum, and neither the scope nor ad_01 has a spend cap, so nothing limits the full amount. ad_05 also passes the limit (9.88%) but costs more per outcome, so it gets nothing; its $60 cap does not matter here. The plan would change if new reconciled data raised ad_01's cost per outcome above ad_05's or pushed its rejection rate over 12%."
+ }
+}

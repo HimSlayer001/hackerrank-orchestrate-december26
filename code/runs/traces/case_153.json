@@ -1,0 +1,290 @@
+{
+ "case_id": "case_153",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_310"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated": 43.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_309",
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_310",
+    "allocation_usd": 73
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": null,
+    "element": "test arm: concrete cost-ownership example",
+    "reference": "ad_54 on-image text 'AI costs. Clearer ownership.' and 'See spend by team, project or key where available.'; dashboard card '$884K spent this week' and 'Claude Opus 4.6 $598,400'",
+    "proposed_change": "Keep the ad_54 layout, 4:5 format, copy opening and 'Learn More' CTA. Replace the generic subhead with one concrete example, e.g. 'Opus 4.6: $598,400 this week. Which team owns it?' Add a card showing that spend assigned to a named team or project, and drop the 'where available' hedge from the on-image subhead. Suggested copy: 'See which team owns each AI cost, like the $598,400 on Opus 4.6, with Ramp Token Spend Management.'",
+    "reason": "ad_54 states ownership only in general terms, and the small subhead is low-contrast. A named example may make the offer clearer. This is a hypothesis to test, not an established result.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_54 generic ownership (control)",
+     "ad_54 with concrete cost-ownership example"
+    ],
+    "varied": [
+     "concrete cost-ownership example in the on-image subhead and ad copy"
+    ],
+    "held_fixed": [
+     "scope_309 Northeast",
+     "Facebook feed desktop",
+     "qualified finance and operations audience",
+     "en-US",
+     "4:5 image format",
+     "Learn More CTA",
+     "equal spend per arm",
+     "same flight dates"
+    ],
+    "decision_rule": "Switch Northeast to the example variant only if its cost per attended qualified Token Spend Management demo is below the control's (the control's pooled history is $4.08) AND its qualified_demo_no_show_rate is <= 20%. Otherwise keep ad_54.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 43,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_43",
+    "detail": "Caps ad_54 in scope_309 at $80, below the $98 scope cap, effective 2026-01-12."
+   },
+   {
+    "source_id": "secondary-report_854",
+    "detail": "ad_55 in Northeast has a no-show rate of 14/60 = 23.33%, which fails the 20% limit despite the lower cost per demo ($3.19)."
+   },
+   {
+    "source_id": "outcome-report_1565",
+    "detail": "ad_54 in Northeast: 25 attended qualified demos on $102, $4.08 each."
+   },
+   {
+    "source_id": "outcome-report_1567",
+    "detail": "ad_55 in West Coast: 20 attended qualified demos on $102, $5.10 each, with a no-show rate of 9/50 = 18%."
+   }
+  ],
+  "rationale": "Northeast gets $80 for ad_54, which has 25 confirmed attended demos at $4.08 and a no-show rate of 17.31%, within the 20% limit. The $80 is the ad-level cap (ad-limit_43), below the $98 scope cap. ad_55 in Northeast is cheaper ($3.19) but its 23.33% no-show rate fails the limit, so it gets nothing there. West Coast gets the full $73 scope cap for ad_55, the only ad with evidence there, at $5.10 per demo and 18% no-show. That leaves $43 of the $196 budget. The cost-ownership test needs 2 x $24 of media plus the $12 setup fee, or $60, so it does not fit the $43 balance. It also would not report in time: past attendance reports arrived about 5 days after delivery, and the review date of 2026-01-17 is only 4 days after the cutoff. The test should run only if at least $17 more is available and the review date is moved later."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_153",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_310"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_budget_usd": 43,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 25,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 23.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_310"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "test arm: concrete cost-ownership example",
+    "reference": "ad_54 on-image text 'AI costs. Clearer ownership.' and 'See spend by team, project or key where available.'; dashboard card '$884K spent this week' and 'Claude Opus 4.6 $598,400'",
+    "proposed_change": "Keep the ad_54 layout, 4:5 format, copy opening and 'Learn More' CTA. Replace the generic subhead with one concrete example, e.g. 'Opus 4.6: $598,400 this week. Which team owns it?' Add a card showing that spend assigned to a named team or project, and drop the 'where available' hedge from the on-image subhead. Suggested copy: 'See which team owns each AI cost, like the $598,400 on Opus 4.6, with Ramp Token Spend Management.'",
+    "reason": "ad_54 states ownership only in general terms, and the small subhead is low-contrast. A named example may make the offer clearer. This is a hypothesis to test, not an established result.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_54 generic ownership (control)",
+     "ad_54 with concrete cost-ownership example"
+    ],
+    "varied": [
+     "concrete cost-ownership example in the on-image subhead and ad copy"
+    ],
+    "held_fixed": [
+     "scope_309 Northeast",
+     "Facebook feed desktop",
+     "qualified finance and operations audience",
+     "en-US",
+     "4:5 image format",
+     "Learn More CTA",
+     "equal spend per arm",
+     "same flight dates"
+    ],
+    "decision_rule": "Switch Northeast to the example variant only if its cost per attended qualified Token Spend Management demo is below the control's (the control's pooled history is $4.08) AND its qualified_demo_no_show_rate is <= 20%. Otherwise keep ad_54.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 43,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_153",
+    "detail": "Budget $196, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-13."
+   },
+   {
+    "source_id": "scope_309",
+    "detail": "Eligible placement in Northeast. Spend cap $98."
+   },
+   {
+    "source_id": "scope_310",
+    "detail": "Eligible placement in West Coast. Spend cap $73."
+   },
+   {
+    "source_id": "outcome-report_1565",
+    "detail": "ad_54 in scope_309: 25 qualifying outcomes on $102 spend."
+   },
+   {
+    "source_id": "secondary-report_852",
+    "detail": "ad_54 in scope_309: 9 of 52 over 5 days."
+   },
+   {
+    "source_id": "delivery_783",
+    "detail": "ad_54 ran on 2026-01-02: $102 spent, 7730 impressions, 218 clicks."
+   },
+   {
+    "source_id": "outcome-report_1569",
+    "detail": "ad_55 in scope_309: 32 qualifying outcomes on $102 spend."
+   },
+   {
+    "source_id": "secondary-report_854",
+    "detail": "ad_55 in scope_309: 14 of 60 over 5 days."
+   },
+   {
+    "source_id": "outcome-report_1567",
+    "detail": "ad_55 in scope_310: 20 qualifying outcomes on $102 spend."
+   },
+   {
+    "source_id": "secondary-report_853",
+    "detail": "ad_55 in scope_310: 9 of 50 over 5 days."
+   },
+   {
+    "source_id": "delivery_784",
+    "detail": "ad_55 ran on 2026-01-02: $102 spent, 8140 impressions, 257 clicks."
+   },
+   {
+    "source_id": "ad-limit_43",
+    "detail": "ad_54 in scope_309: max $80. Signed placement clearance for the current rollout."
+   }
+  ],
+  "rationale": "Northeast gets $80 for ad_54, which has 25 confirmed attended demos at $4.08 and a no-show rate of 17.31%, within the 20% limit. The $80 is the ad-level cap (ad-limit_43), below the $98 scope cap. ad_55 in Northeast is cheaper ($3.19) but its 23.33% no-show rate fails the limit, so it gets nothing there. West Coast gets the full $73 scope cap for ad_55, the only ad with evidence there, at $5.10 per demo and 18% no-show. That leaves $43 of the $196 budget. The cost-ownership test needs 2 x $24 of media plus the $12 setup fee, or $60, so it does not fit the $43 balance. It also would not report in time: past attendance reports arrived about 5 days after delivery, and the review date of 2026-01-17 is only 4 days after the cutoff. The test should run only if at least $17 more is available and the review date is moved later."
+ }
+}

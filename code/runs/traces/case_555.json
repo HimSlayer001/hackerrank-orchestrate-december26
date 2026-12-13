@@ -1,0 +1,160 @@
+{
+ "case_id": "case_555",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated": 70.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope_id": "scope_619",
+    "allocation_usd": 70
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_120",
+    "detail": "Latest ad limit for ad_64 in scope_619, effective 2026-09-14, caps spend at $70."
+   },
+   {
+    "source_id": "outcome-report_2638",
+    "detail": "12 confirmed eligible attributed first app opens for ad_64, reported 2026-09-07, meeting the 10-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_1327",
+    "detail": "ad_64 install eligibility rejection rate 2/100 = 2.0%, within the 5% limit."
+   },
+   {
+    "source_id": "outcome-report_2639",
+    "detail": "ad_63 first-app-open result is pending until 2026-09-18 (qualification review open), so it gets no funding."
+   }
+  ],
+  "rationale": "Fund $70 to ad_64 in scope_619: it has 12 confirmed eligible attributed first app opens at $9.24 each (above the 10-outcome minimum) and a 2.0% rejection rate, within the 5% limit. The ad-limit_120 ceiling of $70 binds, so the other $70 of the $140 stays unallocated; scope_619 is the only scope and is eligible. ad_63 gets nothing because its primary result is pending until 2026-09-18, after the 2026-09-17 decision deadline, even though its 2.31% rejection rate passes. The plan would change only if the ad_64 ceiling is raised or ad_63 settles with a lower cost per outcome."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_555",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "spend_usd": 110.92,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "spend_usd": 110.92,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_555",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-15."
+   },
+   {
+    "source_id": "scope_619",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_2639",
+    "detail": "ad_63 in scope_619: outcome count pending until 2026-09-18."
+   },
+   {
+    "source_id": "secondary-report_1326",
+    "detail": "ad_63 in scope_619: 3 of 130 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2638",
+    "detail": "ad_64 in scope_619: 12 qualifying outcomes on $110.92 spend."
+   },
+   {
+    "source_id": "secondary-report_1327",
+    "detail": "ad_64 in scope_619: 2 of 100 over 3 days."
+   },
+   {
+    "source_id": "delivery_1258",
+    "detail": "ad_64 ran on 2026-09-04: $110.92 spent, 8355 impressions, 310 clicks."
+   },
+   {
+    "source_id": "ad-limit_120",
+    "detail": "ad_64 in scope_619: max $70. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Fund $70 to ad_64 in scope_619: it has 12 confirmed eligible attributed first app opens at $9.24 each (above the 10-outcome minimum) and a 2.0% rejection rate, within the 5% limit. The ad-limit_120 ceiling of $70 binds, so the other $70 of the $140 stays unallocated; scope_619 is the only scope and is eligible. ad_63 gets nothing because its primary result is pending until 2026-09-18, after the 2026-09-17 decision deadline, even though its 2.31% rejection rate passes. The plan would change only if the ad_64 ceiling is raised or ad_63 settles with a lower cost per outcome."
+ }
+}

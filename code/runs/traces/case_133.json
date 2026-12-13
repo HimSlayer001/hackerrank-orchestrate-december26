@@ -1,0 +1,204 @@
+{
+ "case_id": "case_133",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_1130",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2031",
+    "detail": "The reference extract (ad_54, scope_1129, 2025-12-16) has only funnel reports: 78 engaged sessions out of 1,452 landing sessions, both from partial or incomplete final-day exports. It has no attended_qualified_token_spend_demo count and no no-show rate. Its scope is flagged eligible = 0, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4267",
+    "detail": "Engaged sessions are a funnel event, not the success event, and the report notes the final day is a partial export."
+   },
+   {
+    "source_id": "outcome-report_4268",
+    "detail": "The session denominator is incomplete for the final day."
+   },
+   {
+    "source_id": "outcome-report_4261",
+    "detail": "ad_54 in scope_1130: 60 attended qualified demos on $276.24, or $4.60 each."
+   },
+   {
+    "source_id": "secondary-report_2089",
+    "detail": "ad_54 in scope_1130: no-show rate 21/114 = 18.42%, within the 20% limit."
+   },
+   {
+    "source_id": "outcome-report_4263",
+    "detail": "ad_55 in scope_1130: 48 attended qualified demos on $276.24, or $5.75 each."
+   },
+   {
+    "source_id": "secondary-report_2090",
+    "detail": "ad_55 in scope_1130: no-show rate 16/102 = 15.69%, within the limit."
+   },
+   {
+    "source_id": "outcome-report_4265",
+    "detail": "ad_55 in scope_1131 (West Coast, 2025-12-09): 90 attended demos at $3.62 each. This is the stronger past result, but scope_1131 is ineligible (eligible = 0), so it is not fundable and not a clean benchmark."
+   },
+   {
+    "source_id": "secondary-report_2091",
+    "detail": "ad_55 in scope_1131: no-show rate 34/190 = 17.89%, within the limit."
+   }
+  ],
+  "rationale": "The whole $130 goes to ad_54 in scope_1130, the only eligible scope (cap $130). ad_54 has the lowest confirmed cost per attended qualified demo there ($4.60 vs $5.75 for ad_55) and its no-show rate of 18.42% is within the 20% limit. This matches the baseline plan. The reference extract delivery_2031 is not a usable benchmark: it reports only funnel sessions from partial exports, with no attended demos or no-show rate, and sits in an ineligible scope. The apparently stronger past result, ad_55 in scope_1131 at $3.62, comes from a different region and an earlier December window, and that scope is ineligible, so it gets no money and does not change the plan. No ad limits were published, and nothing is pending that could beat ad_54. Eligibility or comparable confirmed attended-demo data for the other scopes would be needed to revisit this."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_133",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "spend_usd": 276.24,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "spend_usd": 276.24,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 15.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_133",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-17."
+   },
+   {
+    "source_id": "scope_1129",
+    "detail": "Northeast (Operations teams reviewing bills from supported AI providers, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1130",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1131",
+    "detail": "West Coast (Operations teams reviewing bills from supported AI providers, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4261",
+    "detail": "ad_54 in scope_1130: 60 qualifying outcomes on $276.24 spend."
+   },
+   {
+    "source_id": "secondary-report_2089",
+    "detail": "ad_54 in scope_1130: 21 of 114 over 3 days."
+   },
+   {
+    "source_id": "delivery_2028",
+    "detail": "ad_54 ran on 2026-01-06: $276.24 spent, 20466 impressions, 246 clicks."
+   },
+   {
+    "source_id": "outcome-report_4263",
+    "detail": "ad_55 in scope_1130: 48 qualifying outcomes on $276.24 spend."
+   },
+   {
+    "source_id": "secondary-report_2090",
+    "detail": "ad_55 in scope_1130: 16 of 102 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4265",
+    "detail": "ad_55 in scope_1131: 90 qualifying outcomes on $325.35 spend."
+   },
+   {
+    "source_id": "secondary-report_2091",
+    "detail": "ad_55 in scope_1131: 34 of 190 over 3 days."
+   },
+   {
+    "source_id": "delivery_2031",
+    "detail": "The reference extract (ad_54, scope_1129, 2025-12-16) has only funnel reports: 78 engaged sessions out of 1,452 landing sessions, both from partial or incomplete final-day exports. It has no attended_qualified_token_spend_demo count and no no-show rate. Its scope is flagged eligible = 0, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4267",
+    "detail": "Engaged sessions are a funnel event, not the success event, and the report notes the final day is a partial export."
+   },
+   {
+    "source_id": "outcome-report_4268",
+    "detail": "The session denominator is incomplete for the final day."
+   }
+  ],
+  "rationale": "The whole $130 goes to ad_54 in scope_1130, the only eligible scope (cap $130). ad_54 has the lowest confirmed cost per attended qualified demo there ($4.60 vs $5.75 for ad_55) and its no-show rate of 18.42% is within the 20% limit. This matches the baseline plan. The reference extract delivery_2031 is not a usable benchmark: it reports only funnel sessions from partial exports, with no attended demos or no-show rate, and sits in an ineligible scope. The apparently stronger past result, ad_55 in scope_1131 at $3.62, comes from a different region and an earlier December window, and that scope is ineligible, so it gets no money and does not change the plan. No ad limits were published, and nothing is pending that could beat ad_54. Eligibility or comparable confirmed attended-demo data for the other scopes would be needed to revisit this."
+ }
+}

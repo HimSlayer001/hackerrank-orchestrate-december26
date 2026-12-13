@@ -1,0 +1,262 @@
+{
+ "case_id": "case_503",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_186",
+    "scope": {
+     "scope_id": "scope_246"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_186",
+    "scope_id": "scope_246",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_503",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to the ad copy (\"Run the starter tests before submitting your first agent-change review.\")",
+     "CTA button changed from \"Open the starter exercise\" to \"Learn More\""
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "LinkedIn feed placement in Northeast",
+     "delivery date 2026-08-03",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_135, delivery_704) spent $324.68 for 48 confirmed first submitted reviews of a passing agent change, or $6.76 each. Treatment arm_02 (ad_186, delivery_705) spent $324.68 for 104 confirmed reviews, or $3.12 each. The first exercise test failure rate was 33/309 = 10.68% for control and 44/384 = 11.46% for treatment. Both are within the 12% limit (<=). Nothing is pending. The treatment clearly did better on the primary result at no secondary cost. However, the test changed two things at once, the added opening line and the CTA, so it cannot credit the single creative edit the account team names. What can be claimed is that the combined change (opening line plus Learn More CTA) was associated with about 2.2x the outcomes at equal spend. This supports funding ad_186 and does not change the plan."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "opening line + original CTA",
+     "no opening line + Learn More CTA"
+    ],
+    "varied": [
+     "which of the two edits is present: opening line or CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "LinkedIn feed Northeast",
+     "media asset",
+     "body copy",
+     "delivery dates",
+     "equal arm spend"
+    ],
+    "decision_rule": "Switch the plan to whichever single-edit arm matches or beats ad_186's confirmed cost per first submitted review of a passing change ($3.12) while keeping first_exercise_test_failure_rate at or below 12%. Only then credit that edit. No test prices were given, so cost and deadline fit are not estimated. The full $125 is allocated to the rollout, leaving $0 available for the test from this budget, so it would need separate funding."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_503",
+    "detail": "Treatment changed both the opening copy line and the CTA, so the lift cannot be credited to one edit"
+   },
+   {
+    "source_id": "outcome-report_1464",
+    "detail": "Control: 48 confirmed qualifying reviews"
+   },
+   {
+    "source_id": "outcome-report_1466",
+    "detail": "Treatment: 104 confirmed qualifying reviews"
+   },
+   {
+    "source_id": "secondary-report_802",
+    "detail": "Control failure rate 33/309 = 10.68%"
+   },
+   {
+    "source_id": "secondary-report_803",
+    "detail": "Treatment failure rate 44/384 = 11.46%"
+   }
+  ],
+  "rationale": "Fund ad_186 in scope_246 (Northeast) with the full $125. It has the lowest confirmed cost per outcome among eligible options ($3.12 vs $6.76 for ad_135) and meets the 12% failure limit at 11.46%. The $125 scope cap and the request budget both bind, and no ad limits were published. West Coast (scope_247) gets nothing because it is flagged ineligible, even though ad_136 looks cheaper at $2.23 there. ab-test_503 changed both an opening line and the CTA, so the account team can claim only that the combined change was associated with the improvement, not a single edit. Repeating it elsewhere is not possible now, since the only other scope is ineligible. A test separating the two edits would be needed before crediting either one."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_503",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_186",
+    "scope": {
+     "scope_id": "scope_246"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_246"
+    },
+    "spend_usd": 324.68,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_186",
+    "scope": {
+     "scope_id": "scope_246"
+    },
+    "spend_usd": 324.68,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 11.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_503",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "opening line added to the ad copy (\"Run the starter tests before submitting your first agent-change review.\")",
+     "CTA button changed from \"Open the starter exercise\" to \"Learn More\""
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "LinkedIn feed placement in Northeast",
+     "delivery date 2026-08-03",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_135, delivery_704) spent $324.68 for 48 confirmed first submitted reviews of a passing agent change, or $6.76 each. Treatment arm_02 (ad_186, delivery_705) spent $324.68 for 104 confirmed reviews, or $3.12 each. The first exercise test failure rate was 33/309 = 10.68% for control and 44/384 = 11.46% for treatment. Both are within the 12% limit (<=). Nothing is pending. The treatment clearly did better on the primary result at no secondary cost. However, the test changed two things at once, the added opening line and the CTA, so it cannot credit the single creative edit the account team names. What can be claimed is that the combined change (opening line plus Learn More CTA) was associated with about 2.2x the outcomes at equal spend. This supports funding ad_186 and does not change the plan."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "opening line + original CTA",
+     "no opening line + Learn More CTA"
+    ],
+    "varied": [
+     "which of the two edits is present: opening line or CTA"
+    ],
+    "held_fixed": [
+     "audience",
+     "LinkedIn feed Northeast",
+     "media asset",
+     "body copy",
+     "delivery dates",
+     "equal arm spend"
+    ],
+    "decision_rule": "Switch the plan to whichever single-edit arm matches or beats ad_186's confirmed cost per first submitted review of a passing change ($3.12) while keeping first_exercise_test_failure_rate at or below 12%. Only then credit that edit. No test prices were given, so cost and deadline fit are not estimated. The full $125 is allocated to the rollout, leaving $0 available for the test from this budget, so it would need separate funding."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_503",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-09."
+   },
+   {
+    "source_id": "scope_246",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_247",
+    "detail": "West Coast (Developers setting up the assigned Cursor starter repo, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1464",
+    "detail": "ad_135 in scope_246: 48 qualifying outcomes on $324.68 spend."
+   },
+   {
+    "source_id": "secondary-report_802",
+    "detail": "ad_135 in scope_246: 33 of 309 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1466",
+    "detail": "ad_186 in scope_246: 104 qualifying outcomes on $324.68 spend."
+   },
+   {
+    "source_id": "secondary-report_803",
+    "detail": "ad_186 in scope_246: 44 of 384 over 3 days."
+   },
+   {
+    "source_id": "delivery_705",
+    "detail": "ad_186 ran on 2026-08-03: $324.68 spent, 18306 impressions, 915 clicks."
+   },
+   {
+    "source_id": "outcome-report_1468",
+    "detail": "ad_136 in scope_247: 124 qualifying outcomes on $276 spend."
+   },
+   {
+    "source_id": "secondary-report_804",
+    "detail": "ad_136 in scope_247: 56 of 500 over 3 days."
+   },
+   {
+    "source_id": "ab-test_503",
+    "detail": "Treatment changed both the opening copy line and the CTA, so the lift cannot be credited to one edit"
+   }
+  ],
+  "rationale": "Fund ad_186 in scope_246 (Northeast) with the full $125. It has the lowest confirmed cost per outcome among eligible options ($3.12 vs $6.76 for ad_135) and meets the 12% failure limit at 11.46%. The $125 scope cap and the request budget both bind, and no ad limits were published. West Coast (scope_247) gets nothing because it is flagged ineligible, even though ad_136 looks cheaper at $2.23 there. ab-test_503 changed both an opening line and the CTA, so the account team can claim only that the combined change was associated with the improvement, not a single edit. Repeating it elsewhere is not possible now, since the only other scope is ineligible. A test separating the two edits would be needed before crediting either one."
+ }
+}

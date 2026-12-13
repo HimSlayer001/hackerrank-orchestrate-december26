@@ -1,0 +1,262 @@
+{
+ "case_id": "case_107",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope_id": "scope_160",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_107",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: arm_02 (ad_156) adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Learn More)",
+     "Same video media and original body copy",
+     "Same market (California, scope_160), channel and delivery dates",
+     "Mutually exclusive assignment roster and matched audit window"
+    ],
+    "finding": "Arm_01 (ad_41, delivery_573) spent $582.48 for 80 retained eligible switcher orders, $7.28 per order. Its return rate was 48/552 = 8.7%, within the 10% limit. Arm_02 (ad_156, deliveries 574 and 575) spent $349.44 + $233.04 = $582.48 for 40 + 128 = 168 orders, $3.47 per order. Its return rate was (48+32)/(600+336) = 80/936 = 8.55%, also within the limit. Spend is identical across arms and nothing is pending. The post-flight audit found one eligible assignment per subject, disjoint rosters and distinct eligible keys, so the pooled result is valid for the caption change, the only element varied. The gain is uneven across the two treatment batches. Delivery_574 alone cost $8.74 per order (40 orders), worse than control. Delivery_575 cost $1.82 per order (128 orders). So the pooled roughly 2.1x cost advantage comes entirely from the second batch. The caption is credited with the pooled gain, but the batch-1 result shows it is not consistent. The plan funds ad_156 on the pooled result, with that caveat."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_41 original caption",
+     "ad_156 added caption opening"
+    ],
+    "varied": [
+     "Caption opening sentence only"
+    ],
+    "held_fixed": [
+     "Video, body copy, CTA, California iOS en-US 25-34 scope",
+     "Delivery dates and matched audit window",
+     "Single assignment roster with disjoint subjects",
+     "Deduplication by eligible household, counting the first paid, fulfilled order kept after the return window"
+    ],
+    "decision_rule": "Run one treatment delivery per arm with equal spend and the same pre-registered household eligibility audit. Keep ad_156 if its cost per retained eligible switcher order is lower than ad_41's and its eligible_fold8_return_rate is at or below 10% in each treatment delivery, not only pooled. Switch back to ad_41 if ad_156 is higher on cost, or exceeds 10% returns."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_107",
+    "detail": "Audited control vs treatment: ad_41 $7.28 per order versus ad_156 $3.47 per order, both meeting the 10% return limit"
+   },
+   {
+    "source_id": "outcome-report_1204",
+    "detail": "ad_156 delivery_574: 40 retained orders on $349.44 spend, worse than control"
+   },
+   {
+    "source_id": "outcome-report_1206",
+    "detail": "ad_156 delivery_575: 128 retained orders on $233.04 spend, source of the pooled gain"
+   },
+   {
+    "source_id": "secondary-report_665",
+    "detail": "delivery_574 return rate 48/600"
+   },
+   {
+    "source_id": "secondary-report_666",
+    "detail": "delivery_575 return rate 32/336"
+   }
+  ],
+  "rationale": "The full $160 request budget goes to ad_156 in scope_160 (California, eligible, $160 cap). It has the lowest confirmed cost per retained eligible switcher order ($3.47 vs ad_41's $7.28) and its 8.55% return rate meets the 10% limit. The $160 scope cap and request budget both bind, and no ad limits were published. Scope_161 (Texas) gets nothing because it is ineligible, even though ad_42 looks cheap. Ad_41 is dominated on cost, and the peer ad_44 is a different brand and outcome and was not used. The caption gain is carried forward, but it came from the second treatment batch (delivery_575) while the first (delivery_574) was worse than control, so the proposed rerun checks it batch by batch."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_107",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_107",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: arm_02 (ad_156) adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Learn More)",
+     "Same video media and original body copy",
+     "Same market (California, scope_160), channel and delivery dates",
+     "Mutually exclusive assignment roster and matched audit window"
+    ],
+    "finding": "Arm_01 (ad_41, delivery_573) spent $582.48 for 80 retained eligible switcher orders, $7.28 per order. Its return rate was 48/552 = 8.7%, within the 10% limit. Arm_02 (ad_156, deliveries 574 and 575) spent $349.44 + $233.04 = $582.48 for 40 + 128 = 168 orders, $3.47 per order. Its return rate was (48+32)/(600+336) = 80/936 = 8.55%, also within the limit. Spend is identical across arms and nothing is pending. The post-flight audit found one eligible assignment per subject, disjoint rosters and distinct eligible keys, so the pooled result is valid for the caption change, the only element varied. The gain is uneven across the two treatment batches. Delivery_574 alone cost $8.74 per order (40 orders), worse than control. Delivery_575 cost $1.82 per order (128 orders). So the pooled roughly 2.1x cost advantage comes entirely from the second batch. The caption is credited with the pooled gain, but the batch-1 result shows it is not consistent. The plan funds ad_156 on the pooled result, with that caveat."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_41 original caption",
+     "ad_156 added caption opening"
+    ],
+    "varied": [
+     "Caption opening sentence only"
+    ],
+    "held_fixed": [
+     "Video, body copy, CTA, California iOS en-US 25-34 scope",
+     "Delivery dates and matched audit window",
+     "Single assignment roster with disjoint subjects",
+     "Deduplication by eligible household, counting the first paid, fulfilled order kept after the return window"
+    ],
+    "decision_rule": "Run one treatment delivery per arm with equal spend and the same pre-registered household eligibility audit. Keep ad_156 if its cost per retained eligible switcher order is lower than ad_41's and its eligible_fold8_return_rate is at or below 10% in each treatment delivery, not only pooled. Switch back to ad_41 if ad_156 is higher on cost, or exceeds 10% returns."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_107",
+    "detail": "Budget $160, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, cutoff 2026-03-27."
+   },
+   {
+    "source_id": "scope_160",
+    "detail": "Eligible placement in California. Spend cap $160."
+   },
+   {
+    "source_id": "scope_161",
+    "detail": "Texas (People switching to Fold8 who want to keep their chats, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1202",
+    "detail": "ad_41 in scope_160: 80 qualifying outcomes on $582.48 spend."
+   },
+   {
+    "source_id": "secondary-report_664",
+    "detail": "ad_41 in scope_160: 48 of 552 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1204",
+    "detail": "ad_156 in scope_160: 40 qualifying outcomes on $349.44 spend."
+   },
+   {
+    "source_id": "secondary-report_665",
+    "detail": "ad_156 in scope_160: 48 of 600 over 7 days."
+   },
+   {
+    "source_id": "delivery_574",
+    "detail": "ad_156 ran on 2026-03-13: $349.44 spent, 25500 impressions, 1383 clicks."
+   },
+   {
+    "source_id": "outcome-report_1206",
+    "detail": "ad_156 in scope_160: 128 qualifying outcomes on $233.04 spend."
+   },
+   {
+    "source_id": "secondary-report_666",
+    "detail": "ad_156 in scope_160: 32 of 336 over 7 days."
+   },
+   {
+    "source_id": "delivery_575",
+    "detail": "ad_156 ran on 2026-03-13: $233.04 spent, 16997 impressions, 840 clicks."
+   },
+   {
+    "source_id": "outcome-report_1208",
+    "detail": "ad_42 in scope_161: 156 qualifying outcomes on $312.72 spend."
+   },
+   {
+    "source_id": "secondary-report_667",
+    "detail": "ad_42 in scope_161: 40 of 465 over 7 days."
+   },
+   {
+    "source_id": "ab-test_107",
+    "detail": "Audited control vs treatment: ad_41 $7.28 per order versus ad_156 $3.47 per order, both meeting the 10% return limit"
+   }
+  ],
+  "rationale": "The full $160 request budget goes to ad_156 in scope_160 (California, eligible, $160 cap). It has the lowest confirmed cost per retained eligible switcher order ($3.47 vs ad_41's $7.28) and its 8.55% return rate meets the 10% limit. The $160 scope cap and request budget both bind, and no ad limits were published. Scope_161 (Texas) gets nothing because it is ineligible, even though ad_42 looks cheap. Ad_41 is dominated on cost, and the peer ad_44 is a different brand and outcome and was not used. The caption gain is carried forward, but it came from the second treatment batch (delivery_575) while the first (delivery_574) was worse than control, so the proposed rerun checks it batch by batch."
+ }
+}

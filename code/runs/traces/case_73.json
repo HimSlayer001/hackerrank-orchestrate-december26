@@ -1,0 +1,184 @@
+{
+ "case_id": "case_73",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_1100",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_1988",
+    "detail": "Reference extract (scope_1099, ad_135, 2026-09-08). It has only a paid outbound_click funnel report (outcome-report_4178: 888 clicks) and no first_submitted_review_of_passing_agent_change count or failure-rate report. Its primary and secondary results are unavailable, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "delivery_1987",
+    "detail": "The strongest-looking past result is ad_136 in scope_1101 at $3.79 per outcome (116 outcomes on $439.32 spend, failure rate 9.24%). That scope is ineligible, the delivery ran on a different date (2026-09-01), and the region is different, so it is not a comparable benchmark and cannot be funded."
+   },
+   {
+    "source_id": "delivery_1985",
+    "detail": "ad_135 in eligible scope_1100: 76 confirmed outcomes on $373.04 ($4.91 each), failure rate 16/160 = 10.0%, within the 12% limit."
+   },
+   {
+    "source_id": "delivery_1986",
+    "detail": "ad_136 in eligible scope_1100: 60 confirmed outcomes on $373.04 ($6.22 each), failure rate 20/204 = 9.8%, within the 12% limit. It passes the limit but costs more per outcome than ad_135."
+   }
+  ],
+  "rationale": "The whole $125 goes to ad_135 in scope_1100, the only eligible scope. It has the lowest confirmed cost per outcome there ($4.91 vs $6.22 for ad_136) and a 10.0% first-exercise test failure rate, within the 12% limit; the $125 scope cap equals the request budget, so nothing is left unallocated. The reference extract delivery_1988 is not a usable benchmark: it sits in ineligible scope_1099 and has only outbound clicks, with no confirmed review outcome or failure rate. The apparently stronger $3.79 result for ad_136 in scope_1101 is also not usable, because that scope is ineligible and the delivery ran on a different date and region. The plan would change only if scope_1099 or scope_1101 becomes eligible with confirmed results."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_73",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_73",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-10."
+   },
+   {
+    "source_id": "scope_1099",
+    "detail": "Northeast (Developers preparing their first tested agent change, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1100",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1101",
+    "detail": "West Coast (Developers preparing their first tested agent change, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4172",
+    "detail": "ad_135 in scope_1100: 76 qualifying outcomes on $373.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2050",
+    "detail": "ad_135 in scope_1100: 16 of 160 over 3 days."
+   },
+   {
+    "source_id": "delivery_1985",
+    "detail": "ad_135 ran on 2026-09-29: $373.04 spent, 36416 impressions, 744 clicks."
+   },
+   {
+    "source_id": "outcome-report_4174",
+    "detail": "ad_136 in scope_1100: 60 qualifying outcomes on $373.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2051",
+    "detail": "ad_136 in scope_1100: 20 of 204 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4176",
+    "detail": "ad_136 in scope_1101: 116 qualifying outcomes on $439.32 spend."
+   },
+   {
+    "source_id": "secondary-report_2052",
+    "detail": "ad_136 in scope_1101: 44 of 476 over 3 days."
+   },
+   {
+    "source_id": "delivery_1988",
+    "detail": "Reference extract (scope_1099, ad_135, 2026-09-08). It has only a paid outbound_click funnel report (outcome-report_4178: 888 clicks) and no first_submitted_review_of_passing_agent_change count or failure-rate report. Its primary and secondary results are unavailable, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "delivery_1987",
+    "detail": "The strongest-looking past result is ad_136 in scope_1101 at $3.79 per outcome (116 outcomes on $439.32 spend, failure rate 9.24%). That scope is ineligible, the delivery ran on a different date (2026-09-01), and the region is different, so it is not a comparable benchmark and cannot be funded."
+   },
+   {
+    "source_id": "delivery_1986",
+    "detail": "ad_136 in eligible scope_1100: 60 confirmed outcomes on $373.04 ($6.22 each), failure rate 20/204 = 9.8%, within the 12% limit. It passes the limit but costs more per outcome than ad_135."
+   }
+  ],
+  "rationale": "The whole $125 goes to ad_135 in scope_1100, the only eligible scope. It has the lowest confirmed cost per outcome there ($4.91 vs $6.22 for ad_136) and a 10.0% first-exercise test failure rate, within the 12% limit; the $125 scope cap equals the request budget, so nothing is left unallocated. The reference extract delivery_1988 is not a usable benchmark: it sits in ineligible scope_1099 and has only outbound clicks, with no confirmed review outcome or failure rate. The apparently stronger $3.79 result for ad_136 in scope_1101 is also not usable, because that scope is ineligible and the delivery ran on a different date and region. The plan would change only if scope_1099 or scope_1101 becomes eligible with confirmed results."
+ }
+}

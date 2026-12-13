@@ -1,0 +1,262 @@
+{
+ "case_id": "case_77",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope_id": "scope_167",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_77",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line 'Start here if you are planning AI factory infrastructure.' to the ad copy",
+     "CTA button changed from 'Learn more' to 'See Details'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Facebook feed placement in Northeast",
+     "Delivery date 2026-03-30",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_46, control, delivery_584) spent $720.12 for 78 unique confirmed guide downloads, about $9.23 each. Arm B (ad_158, delivery_585) spent $720.12 for 162 downloads, about $4.45 each. Arm B's cost per outcome was roughly half, and it delivered about twice the outcomes at equal spend. The secondary result is the same for both arms: failed guide delivery rate was 36/504 = 7.14% for A and 48/672 = 7.14% for B, both within the 8% limit. Nothing is pending. The test changed two things at once, the opening line and the CTA, so the improvement cannot be credited to a single creative edit. What can be claimed is that the combined change (opening line plus 'See Details' CTA) outperformed the control in this Northeast mobile iOS scope with no cost to delivery reliability. This supports keeping ad_158 funded. It does not show which element drove the lift."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Opening line only (keep 'Learn more')",
+     "CTA only ('See Details', no opening line)"
+    ],
+    "varied": [
+     "Which single element is added: the opening line or the CTA change"
+    ],
+    "held_fixed": [
+     "Image (ai-factory-build asset)",
+     "Body copy",
+     "Audience",
+     "Placement",
+     "Spend per arm",
+     "Delivery window"
+    ],
+    "decision_rule": "Run these two arms against ad_158 in an eligible scope. If one arm reaches a cost per unique confirmed download close to ad_158's $4.45 and its failed guide delivery rate is at or below 8%, credit that element and reuse it. If neither does, credit the combination only."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_77",
+    "detail": "Two elements changed together (opening line and CTA), so a single-edit claim is unsupported; ad_158 had 162 vs 78 downloads at equal spend and the same 7.14% failure rate."
+   },
+   {
+    "source_id": "outcome-report_1224",
+    "detail": "ad_46: 78 confirmed downloads at $720.12 spend."
+   },
+   {
+    "source_id": "outcome-report_1226",
+    "detail": "ad_158: 162 confirmed downloads at $720.12 spend."
+   },
+   {
+    "source_id": "secondary-report_675",
+    "detail": "ad_46 failed delivery 36/504 = 7.14%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_676",
+    "detail": "ad_158 failed delivery 48/672 = 7.14%, within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_158 in scope_167 at $120, the scope's max_spend_usd cap. It has the lowest confirmed cost per download there ($4.45 vs $9.23 for ad_46), and its failed delivery rate of 7.14% is within the 8% limit. scope_168 gets nothing because it is flagged ineligible, even though ad_47 has a lower cost per outcome ($3.19) and also meets the limit. The A/B test changed both the opening line and the CTA, so we can claim only that the combined edit improved results, not a single edit. Repeating it in scope_168 is not possible while that scope is ineligible, and ad_47 differs in image, copy and CTA, so it is not a repeat of this test. A follow-up test that separates the two elements would show which one to repeat."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_77",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "spend_usd": 720.12,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "spend_usd": 720.12,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_77",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line 'Start here if you are planning AI factory infrastructure.' to the ad copy",
+     "CTA button changed from 'Learn more' to 'See Details'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Facebook feed placement in Northeast",
+     "Delivery date 2026-03-30",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_46, control, delivery_584) spent $720.12 for 78 unique confirmed guide downloads, about $9.23 each. Arm B (ad_158, delivery_585) spent $720.12 for 162 downloads, about $4.45 each. Arm B's cost per outcome was roughly half, and it delivered about twice the outcomes at equal spend. The secondary result is the same for both arms: failed guide delivery rate was 36/504 = 7.14% for A and 48/672 = 7.14% for B, both within the 8% limit. Nothing is pending. The test changed two things at once, the opening line and the CTA, so the improvement cannot be credited to a single creative edit. What can be claimed is that the combined change (opening line plus 'See Details' CTA) outperformed the control in this Northeast mobile iOS scope with no cost to delivery reliability. This supports keeping ad_158 funded. It does not show which element drove the lift."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Opening line only (keep 'Learn more')",
+     "CTA only ('See Details', no opening line)"
+    ],
+    "varied": [
+     "Which single element is added: the opening line or the CTA change"
+    ],
+    "held_fixed": [
+     "Image (ai-factory-build asset)",
+     "Body copy",
+     "Audience",
+     "Placement",
+     "Spend per arm",
+     "Delivery window"
+    ],
+    "decision_rule": "Run these two arms against ad_158 in an eligible scope. If one arm reaches a cost per unique confirmed download close to ad_158's $4.45 and its failed guide delivery rate is at or below 8%, credit that element and reuse it. If neither does, credit the combination only."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_77",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-22."
+   },
+   {
+    "source_id": "scope_167",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "scope_168",
+    "detail": "West Coast (Infrastructure leads planning their first AI factory build, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1224",
+    "detail": "ad_46 in scope_167: 78 qualifying outcomes on $720.12 spend."
+   },
+   {
+    "source_id": "secondary-report_675",
+    "detail": "ad_46 in scope_167: 36 of 504 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1226",
+    "detail": "ad_158 in scope_167: 162 qualifying outcomes on $720.12 spend."
+   },
+   {
+    "source_id": "secondary-report_676",
+    "detail": "ad_158 in scope_167: 48 of 672 over 3 days."
+   },
+   {
+    "source_id": "delivery_585",
+    "detail": "ad_158 ran on 2026-03-30: $720.12 spent, 56279 impressions, 2182 clicks."
+   },
+   {
+    "source_id": "outcome-report_1228",
+    "detail": "ad_47 in scope_168: 192 qualifying outcomes on $612.12 spend."
+   },
+   {
+    "source_id": "secondary-report_677",
+    "detail": "ad_47 in scope_168: 42 of 594 over 3 days."
+   },
+   {
+    "source_id": "ab-test_77",
+    "detail": "Two elements changed together (opening line and CTA), so a single-edit claim is unsupported; ad_158 had 162 vs 78 downloads at equal spend and the same 7.14% failure rate."
+   }
+  ],
+  "rationale": "Fund ad_158 in scope_167 at $120, the scope's max_spend_usd cap. It has the lowest confirmed cost per download there ($4.45 vs $9.23 for ad_46), and its failed delivery rate of 7.14% is within the 8% limit. scope_168 gets nothing because it is flagged ineligible, even though ad_47 has a lower cost per outcome ($3.19) and also meets the limit. The A/B test changed both the opening line and the CTA, so we can claim only that the combined edit improved results, not a single edit. Repeating it in scope_168 is not possible while that scope is ineligible, and ad_47 differs in image, copy and CTA, so it is not a repeat of this test. A follow-up test that separates the two elements would show which one to repeat."
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "case_id": "case_479",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope_id": "scope_227",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_479",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: arm_02 (ad_181) adds \"See how the clip sits around your ear before choosing a pair.\" ahead of the original caption"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Instagram feed placement in California",
+     "Delivery date 2026-05-10",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA \"Shop now\"",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_117, delivery_675) spent $1,109.88 for 108 retained eligible Soundgear Clips orders, or $10.28 per order. Treatment arm_02 (ad_181, delivery_676) spent $1,109.88 for 189 orders, or $5.87 per order. Return rate, the secondary result against the 10% limit, was 44/472 = 9.32% for arm_01 and 54/618 = 8.74% for arm_02. Both arms pass the limit. Nothing is pending. Arm_02 delivers about 75% more retained orders for the same spend, with no worse return rate. The only difference is the added opening line, so the edit can be credited for the gain, though it is a single-day, single-delivery test. The result supports applying the edit in California and matches the funded plan."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_479",
+    "detail": "Randomized control vs. added-opening-line treatment in California (scope_227); the same video and CTA were used in both arms."
+   },
+   {
+    "source_id": "outcome-report_1408",
+    "detail": "189 confirmed retained orders for ad_181 at $1,109.88 spend."
+   },
+   {
+    "source_id": "outcome-report_1406",
+    "detail": "108 confirmed retained orders for ad_117 at $1,109.88 spend."
+   },
+   {
+    "source_id": "secondary-report_771",
+    "detail": "ad_181 return rate 54/618 = 8.74%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_770",
+    "detail": "ad_117 return rate 44/472 = 9.32%, within the 10% limit."
+   }
+  ],
+  "rationale": "Yes, the team can apply the edit in California. The added opening line (ad_181) beat the control (ad_117) with the same spend, media and CTA: $5.87 vs $10.28 per retained order, with return rates of 8.74% vs 9.32%, both within the 10% limit. I fund ad_181 in scope_227 at $150, which is the scope's max spend and also binds the plan, with no ad limits published. Scope_228 (Florida) gets nothing because it is flagged ineligible, even though ad_118 looks cheaper there. The Anker peer ads run in different scopes and for a different product, so they are not benchmarks. The test is a single-day delivery, so recheck if later reports change the return rate."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_479",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "spend_usd": 1109.88,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 9.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "spend_usd": 1109.88,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_479",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: arm_02 (ad_181) adds \"See how the clip sits around your ear before choosing a pair.\" ahead of the original caption"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Instagram feed placement in California",
+     "Delivery date 2026-05-10",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA \"Shop now\"",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_117, delivery_675) spent $1,109.88 for 108 retained eligible Soundgear Clips orders, or $10.28 per order. Treatment arm_02 (ad_181, delivery_676) spent $1,109.88 for 189 orders, or $5.87 per order. Return rate, the secondary result against the 10% limit, was 44/472 = 9.32% for arm_01 and 54/618 = 8.74% for arm_02. Both arms pass the limit. Nothing is pending. Arm_02 delivers about 75% more retained orders for the same spend, with no worse return rate. The only difference is the added opening line, so the edit can be credited for the gain, though it is a single-day, single-delivery test. The result supports applying the edit in California and matches the funded plan."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_479",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17."
+   },
+   {
+    "source_id": "scope_227",
+    "detail": "Eligible placement in California. Spend cap $150."
+   },
+   {
+    "source_id": "scope_228",
+    "detail": "Florida (Shoppers comparing open-ear clips for daily use, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1406",
+    "detail": "ad_117 in scope_227: 108 qualifying outcomes on $1109.88 spend."
+   },
+   {
+    "source_id": "secondary-report_770",
+    "detail": "ad_117 in scope_227: 44 of 472 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1408",
+    "detail": "ad_181 in scope_227: 189 qualifying outcomes on $1109.88 spend."
+   },
+   {
+    "source_id": "secondary-report_771",
+    "detail": "ad_181 in scope_227: 54 of 618 over 7 days."
+   },
+   {
+    "source_id": "delivery_676",
+    "detail": "ad_181 ran on 2026-05-10: $1109.88 spent, 71878 impressions, 2895 clicks."
+   },
+   {
+    "source_id": "outcome-report_1410",
+    "detail": "ad_118 in scope_228: 234 qualifying outcomes on $943.38 spend."
+   },
+   {
+    "source_id": "secondary-report_772",
+    "detail": "ad_118 in scope_228: 64 of 704 over 7 days."
+   },
+   {
+    "source_id": "ab-test_479",
+    "detail": "Randomized control vs. added-opening-line treatment in California (scope_227); the same video and CTA were used in both arms."
+   }
+  ],
+  "rationale": "Yes, the team can apply the edit in California. The added opening line (ad_181) beat the control (ad_117) with the same spend, media and CTA: $5.87 vs $10.28 per retained order, with return rates of 8.74% vs 9.32%, both within the 10% limit. I fund ad_181 in scope_227 at $150, which is the scope's max spend and also binds the plan, with no ad limits published. Scope_228 (Florida) gets nothing because it is flagged ineligible, even though ad_118 looks cheaper there. The Anker peer ads run in different scopes and for a different product, so they are not benchmarks. The test is a single-day delivery, so recheck if later reports change the return rate."
+ }
+}

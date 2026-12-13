@@ -1,0 +1,190 @@
+{
+ "case_id": "case_60",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_343"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_343",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "address text vs. ad copy location",
+    "reference": "Ad copy says \"In Panchvati, Nashik?\" but the on-image address reads \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136\"",
+    "proposed_change": "Make the on-image address match the Nashik parlour named in the copy, or change the copy to the parlour shown. Add a clear CTA such as \"Show your campaign code at the counter\", and enlarge the address text for mobile.",
+    "reason": "The copy and image point to different locations, which could send shoppers to the wrong store. The media description also notes there is no explicit CTA and that the address is small and hard to read on mobile. Fixing these should help people complete a code-verified purchase, but this is a hypothesis, not a measured result.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_904",
+    "detail": "ad_71 in scope_343: invalid campaign code rate 32/400 = 8%, which meets the 10% limit"
+   },
+   {
+    "source_id": "outcome-report_1675",
+    "detail": "ad_71 in scope_343: 40 verified eligible in-store purchases on $373.48 spend, $9.34 per outcome"
+   },
+   {
+    "source_id": "secondary-report_903",
+    "detail": "ad_72 in scope_342: invalid campaign code rate 44/400 = 11%, which fails the 10% limit"
+   },
+   {
+    "source_id": "secondary-report_905",
+    "detail": "ad_72 in scope_344: invalid code rate 9% passes the limit, but the scope is flagged ineligible"
+   }
+  ],
+  "rationale": "The full $150 goes to ad_71 in scope_343, the only eligible scope with an ad that has a confirmed outcome result and meets the limit: $9.34 per verified purchase and an 8% invalid-code rate against the 10% cap. The $150 scope cap and the $150 request budget both allow this amount, and no ad-specific limits were published. ad_72 in scope_342 is cheaper at $6.22 per outcome but fails the limit at 11%, so it gets nothing. ad_72 in scope_344 has the best cost ($5.56) and passes the limit, but the scope is ineligible (eligible = 0), so it gets nothing. Re-test ad_72 if its invalid-code rate in scope_342 falls to 10% or below, or if scope_344 becomes eligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_60",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_343"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_342"
+    },
+    "spend_usd": 373.48,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_343"
+    },
+    "spend_usd": 373.48,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "address text vs. ad copy location",
+    "reference": "Ad copy says \"In Panchvati, Nashik?\" but the on-image address reads \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136\"",
+    "proposed_change": "Make the on-image address match the Nashik parlour named in the copy, or change the copy to the parlour shown. Add a clear CTA such as \"Show your campaign code at the counter\", and enlarge the address text for mobile.",
+    "reason": "The copy and image point to different locations, which could send shoppers to the wrong store. The media description also notes there is no explicit CTA and that the address is small and hard to read on mobile. Fixing these should help people complete a code-verified purchase, but this is a hypothesis, not a measured result.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_60",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-23."
+   },
+   {
+    "source_id": "scope_342",
+    "detail": "Eligible placement in Parbhani."
+   },
+   {
+    "source_id": "scope_343",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "scope_344",
+    "detail": "Nashik (People searching for directions to a participating parlour, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1673",
+    "detail": "ad_72 in scope_342: 60 qualifying outcomes on $373.48 spend."
+   },
+   {
+    "source_id": "secondary-report_903",
+    "detail": "ad_72 in scope_342: 44 of 400 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1675",
+    "detail": "ad_71 in scope_343: 40 qualifying outcomes on $373.48 spend."
+   },
+   {
+    "source_id": "secondary-report_904",
+    "detail": "ad_71 in scope_343: 32 of 400 over 3 days."
+   },
+   {
+    "source_id": "delivery_835",
+    "detail": "ad_71 ran on 2026-03-30: $373.48 spent, 91348 impressions, 1737 clicks."
+   },
+   {
+    "source_id": "outcome-report_1677",
+    "detail": "ad_72 in scope_344: 84 qualifying outcomes on $466.84 spend."
+   },
+   {
+    "source_id": "secondary-report_905",
+    "detail": "ad_72 in scope_344: 27 of 300 over 3 days."
+   }
+  ],
+  "rationale": "The full $150 goes to ad_71 in scope_343, the only eligible scope with an ad that has a confirmed outcome result and meets the limit: $9.34 per verified purchase and an 8% invalid-code rate against the 10% cap. The $150 scope cap and the $150 request budget both allow this amount, and no ad-specific limits were published. ad_72 in scope_342 is cheaper at $6.22 per outcome but fails the limit at 11%, so it gets nothing. ad_72 in scope_344 has the best cost ($5.56) and passes the limit, but the scope is ineligible (eligible = 0), so it gets nothing. Re-test ad_72 if its invalid-code rate in scope_342 falls to 10% or below, or if scope_344 becomes eligible."
+ }
+}

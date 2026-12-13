@@ -1,0 +1,263 @@
+{
+ "case_id": "case_82",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "allocation_usd": 53
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_1381",
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_1382",
+    "allocation_usd": 38
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "video opening and on-screen text",
+    "reference": "00:00-00:03 shows a wide shot of the man at the desk with no on-screen text, and no on-screen text appears anywhere before the 00:24 end card. The copy line 'Check that the assigned change passes the exercise tests before submitting your first review' is not shown visually.",
+    "proposed_change": "For the test variant only, add a passing-test result card (for example, 'All exercise tests passed') at 00:00-00:03, then show the demo preview. Keep the copy, CTA, audience and the rest of the video unchanged.",
+    "reason": "The question asks whether a passing test result should come before the demo preview. Neither current ad shows a passing result on screen, so this has not been tested.",
+    "source_id": "ad_136"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "passing result first",
+     "demo preview first"
+    ],
+    "varied": [
+     "order of the passing test result card and the demo preview in the opening seconds"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA",
+     "audience and scope",
+     "platform and device",
+     "budget per arm",
+     "delivery dates",
+     "success event and 3-day verification window"
+    ],
+    "decision_rule": "Switch the plan to the passing-result-first version only if its cost per first_submitted_review_of_passing_agent_change is lower than the demo-first version and its first_exercise_test_failure_rate is 12% or lower. Otherwise keep the current plan.",
+    "finding": "The test is awaiting approval. ad_135 (80 outcomes, $407.45, $5.09 each, 9.09% failure rate) and ad_136 (50 outcomes, $407.45, $8.15 each, 10.47% failure rate) differ in copy, CTA, video and region. They therefore cannot show whether the order of the passing result matters. A clean test needs the two arms to differ only in the order of the opening elements."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_490",
+    "detail": "ad_135 in scope_1381 is limited to $72, effective 2026-10-05."
+   },
+   {
+    "source_id": "ad-limit_491",
+    "detail": "ad_136 in scope_1382 is limited to $53, effective 2026-10-05."
+   },
+   {
+    "source_id": "outcome-report_4988",
+    "detail": "ad_135 has 80 confirmed first submitted reviews of a passing change."
+   },
+   {
+    "source_id": "outcome-report_4990",
+    "detail": "ad_136 has 50 confirmed first submitted reviews of a passing change."
+   },
+   {
+    "source_id": "secondary-report_2387",
+    "detail": "ad_135 failure rate is 60/660 = 9.09%, which meets the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_2388",
+    "detail": "ad_136 failure rate is 36/344 = 10.47%, which meets the 12% limit."
+   }
+  ],
+  "rationale": "The shared cap effective 2026-10-05 is $110 (it replaced the $133 cap from 2026-09-29), and it binds below the $125 budget and the $72 + $53 ad limits. ad_135 has the lowest confirmed cost per outcome ($5.09 versus $8.15) and meets the failure-rate limit, so it receives its full $72 limit. ad_136 also meets the limit and receives the remaining $38 of the shared cap, for $110 in total. The other $15 stays unallocated because the shared cap does not support it. The proposed test varies only the order of the passing result and the demo preview, and the plan does not depend on its outcome."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_82",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "allocation_usd": 38
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "spend_usd": 407.45,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "spend_usd": 407.45,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "video opening and on-screen text",
+    "reference": "00:00-00:03 shows a wide shot of the man at the desk with no on-screen text, and no on-screen text appears anywhere before the 00:24 end card. The copy line 'Check that the assigned change passes the exercise tests before submitting your first review' is not shown visually.",
+    "proposed_change": "For the test variant only, add a passing-test result card (for example, 'All exercise tests passed') at 00:00-00:03, then show the demo preview. Keep the copy, CTA, audience and the rest of the video unchanged.",
+    "reason": "The question asks whether a passing test result should come before the demo preview. Neither current ad shows a passing result on screen, so this has not been tested.",
+    "source_id": "ad_136"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "passing result first",
+     "demo preview first"
+    ],
+    "varied": [
+     "order of the passing test result card and the demo preview in the opening seconds"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "CTA",
+     "audience and scope",
+     "platform and device",
+     "budget per arm",
+     "delivery dates",
+     "success event and 3-day verification window"
+    ],
+    "decision_rule": "Switch the plan to the passing-result-first version only if its cost per first_submitted_review_of_passing_agent_change is lower than the demo-first version and its first_exercise_test_failure_rate is 12% or lower. Otherwise keep the current plan.",
+    "finding": "The test is awaiting approval. ad_135 (80 outcomes, $407.45, $5.09 each, 9.09% failure rate) and ad_136 (50 outcomes, $407.45, $8.15 each, 10.47% failure rate) differ in copy, CTA, video and region. They therefore cannot show whether the order of the passing result matters. A clean test needs the two arms to differ only in the order of the opening elements."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_82",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06."
+   },
+   {
+    "source_id": "scope_1381",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1382",
+    "detail": "Eligible placement in West Coast. Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_4988",
+    "detail": "ad_135 in scope_1381: 80 qualifying outcomes on $407.45 spend."
+   },
+   {
+    "source_id": "secondary-report_2387",
+    "detail": "ad_135 in scope_1381: 60 of 660 over 3 days."
+   },
+   {
+    "source_id": "delivery_2376",
+    "detail": "ad_135 ran on 2026-09-09: $407.45 spent, 39662 impressions, 1125 clicks."
+   },
+   {
+    "source_id": "outcome-report_4990",
+    "detail": "ad_136 in scope_1382: 50 qualifying outcomes on $407.45 spend."
+   },
+   {
+    "source_id": "secondary-report_2388",
+    "detail": "ad_136 in scope_1382: 36 of 344 over 3 days."
+   },
+   {
+    "source_id": "delivery_2377",
+    "detail": "ad_136 ran on 2026-09-09: $407.45 spent, 21668 impressions, 632 clicks."
+   },
+   {
+    "source_id": "ad-limit_490",
+    "detail": "ad_135 in scope_1381: max $72. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_491",
+    "detail": "ad_136 in scope_1382: max $53. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "The shared cap effective 2026-10-05 is $110 (it replaced the $133 cap from 2026-09-29), and it binds below the $125 budget and the $72 + $53 ad limits. ad_135 has the lowest confirmed cost per outcome ($5.09 versus $8.15) and meets the failure-rate limit, so it receives its full $72 limit. ad_136 also meets the limit and receives the remaining $38 of the shared cap, for $110 in total. The other $15 stays unallocated because the shared cap does not support it. The proposed test varies only the order of the passing result and the demo preview, and the plan does not depend on its outcome."
+ }
+}

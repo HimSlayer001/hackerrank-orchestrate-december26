@@ -1,0 +1,262 @@
+{
+ "case_id": "case_117",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_706",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_1393",
+    "detail": "ad_21 in scope_706 (London, Facebook feed, mobile iOS): $627.75 spend, 153 confirmed eligible gift claims, $4.10 per claim, rejected-area rate 24/488 = 4.92%."
+   },
+   {
+    "source_id": "delivery_1394",
+    "detail": "ad_23 in scope_706: $627.75 spend, 81 confirmed claims, $7.75 per claim, rejected-area rate 9/261 = 3.45%. It passes the limit but costs more per claim."
+   },
+   {
+    "source_id": "delivery_1396",
+    "detail": "ad_23 in scope_707 (London, desktop): $627.75 spend, 189 confirmed claims, $3.32 per claim, rejected-area rate 3.51%. This is the lowest cost per claim, but scope_707 has a $0 cap."
+   },
+   {
+    "source_id": "delivery_1395",
+    "detail": "ad_21 in scope_707: 72 claims, $8.72 per claim. This shows the best ad reverses between mobile iOS and desktop."
+   },
+   {
+    "source_id": "delivery_1397",
+    "detail": "scope_708 (West Midlands) is flagged eligible = 0, so none of its results can be funded."
+   }
+  ],
+  "rationale": "All $135 goes to ad_21 in scope_706 (London, Facebook feed, mobile iOS). That is the cheapest confirmed cost per claim in a scope that is eligible and has spend room: $4.10 versus $7.75 for ad_23, with a rejected-area rate of 4.92% against the 8% limit. The scope's $135 cap binds and exactly matches the request budget; no ad-level limits were published. The breakdown that matters is device/OS: ad_23 is cheapest overall on desktop (scope_707, $3.32 per claim), but that scope has a $0 cap, so it gets nothing. scope_708 (West Midlands) is ineligible. The plan would change if scope_707 were given a spend cap, because ad_23 there would beat ad_21 in scope_706. The Lindt peer ads are a different goal and outcome, so they are not used as benchmarks."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_117",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 81,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_707"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_707"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_117",
+    "detail": "Budget $135, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12."
+   },
+   {
+    "source_id": "scope_706",
+    "detail": "Eligible placement in Greater London. Spend cap $135."
+   },
+   {
+    "source_id": "scope_707",
+    "detail": "Eligible placement in Greater London. Spend cap $0."
+   },
+   {
+    "source_id": "scope_708",
+    "detail": "West Midlands (Gift shoppers who opened the Secret Santa poster map, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2934",
+    "detail": "ad_21 in scope_706: 153 qualifying outcomes on $627.75 spend."
+   },
+   {
+    "source_id": "secondary-report_1462",
+    "detail": "ad_21 in scope_706: 24 of 488 over 3 days."
+   },
+   {
+    "source_id": "delivery_1393",
+    "detail": "ad_21 ran on 2026-11-22: $627.75 spent, 47788 impressions, 1258 clicks."
+   },
+   {
+    "source_id": "outcome-report_2936",
+    "detail": "ad_23 in scope_706: 81 qualifying outcomes on $627.75 spend."
+   },
+   {
+    "source_id": "secondary-report_1463",
+    "detail": "ad_23 in scope_706: 9 of 261 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2938",
+    "detail": "ad_21 in scope_707: 72 qualifying outcomes on $627.75 spend."
+   },
+   {
+    "source_id": "secondary-report_1464",
+    "detail": "ad_21 in scope_707: 30 of 534 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2940",
+    "detail": "ad_23 in scope_707: 189 qualifying outcomes on $627.75 spend."
+   },
+   {
+    "source_id": "secondary-report_1465",
+    "detail": "ad_23 in scope_707: 18 of 513 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2942",
+    "detail": "ad_21 in scope_708: 180 qualifying outcomes on $1673.82 spend."
+   },
+   {
+    "source_id": "secondary-report_1466",
+    "detail": "ad_21 in scope_708: 27 of 576 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2944",
+    "detail": "ad_23 in scope_708: 261 qualifying outcomes on $1185.57 spend."
+   },
+   {
+    "source_id": "secondary-report_1467",
+    "detail": "ad_23 in scope_708: 36 of 720 over 3 days."
+   },
+   {
+    "source_id": "delivery_1394",
+    "detail": "ad_23 in scope_706: $627.75 spend, 81 confirmed claims, $7.75 per claim, rejected-area rate 9/261 = 3.45%. It passes the limit but costs more per claim."
+   },
+   {
+    "source_id": "delivery_1396",
+    "detail": "ad_23 in scope_707 (London, desktop): $627.75 spend, 189 confirmed claims, $3.32 per claim, rejected-area rate 3.51%. This is the lowest cost per claim, but scope_707 has a $0 cap."
+   },
+   {
+    "source_id": "delivery_1395",
+    "detail": "ad_21 in scope_707: 72 claims, $8.72 per claim. This shows the best ad reverses between mobile iOS and desktop."
+   },
+   {
+    "source_id": "delivery_1397",
+    "detail": "scope_708 (West Midlands) is flagged eligible = 0, so none of its results can be funded."
+   }
+  ],
+  "rationale": "All $135 goes to ad_21 in scope_706 (London, Facebook feed, mobile iOS). That is the cheapest confirmed cost per claim in a scope that is eligible and has spend room: $4.10 versus $7.75 for ad_23, with a rejected-area rate of 4.92% against the 8% limit. The scope's $135 cap binds and exactly matches the request budget; no ad-level limits were published. The breakdown that matters is device/OS: ad_23 is cheapest overall on desktop (scope_707, $3.32 per claim), but that scope has a $0 cap, so it gets nothing. scope_708 (West Midlands) is ineligible. The plan would change if scope_707 were given a spend cap, because ad_23 there would beat ad_21 in scope_706. The Lindt peer ads are a different goal and outcome, so they are not used as benchmarks."
+ }
+}

@@ -1,0 +1,226 @@
+{
+ "case_id": "case_123",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_176",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_176",
+    "scope_id": "scope_217",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_123",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening caption line 'Picking up one tiramisu tea? Check which drinks your shop has available.'",
+     "CTA changed from no label to 'Learn More'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Instagram feed placement in Los Angeles",
+     "Delivery date 2026-07-12",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_102, delivery_660) spent $606.06 for 78 confirmed fulfilled paid featured-drink orders ($7.77 each); its 3-day paid pickup cancellation rate was 28/424 = 6.6%, within the 8% limit. Treatment arm_02 (ad_176, delivery_661) spent $606.06 for 162 confirmed orders ($3.74 each); cancellation was 36/480 = 7.5%, also within the limit. Nothing is pending. The treatment roughly halved cost per order, but the test changed two things together: the added opening line and the CTA (none to 'Learn More'). So the improvement cannot be credited to a single creative edit; only the combined change (opening line + CTA) can be claimed. The treatment also has a higher cancellation rate (7.5% vs 6.6%), closer to the limit. This is one test in one scope on one day. It supports funding ad_176 now."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_123",
+    "detail": "Randomized LA test where two elements (opening caption line and Learn More CTA) changed together, so the gain is attributable only to the combined change."
+   },
+   {
+    "source_id": "outcome-report_1378",
+    "detail": "ad_176 had 162 confirmed fulfilled paid featured-drink orders on $606.06 spend."
+   },
+   {
+    "source_id": "outcome-report_1376",
+    "detail": "ad_102 had 78 confirmed fulfilled paid featured-drink orders on $606.06 spend."
+   },
+   {
+    "source_id": "secondary-report_756",
+    "detail": "ad_176 cancellation 36/480 = 7.5%, meets the <=8% limit."
+   },
+   {
+    "source_id": "secondary-report_755",
+    "detail": "ad_102 cancellation 28/424 = 6.6%, meets the limit."
+   },
+   {
+    "source_id": "scope_218",
+    "detail": "Orange County is flagged ineligible, so ad_101's lower $2.68 cost per order cannot be funded there."
+   }
+  ],
+  "rationale": "Fund ad_176 in Los Angeles (scope_217) with the full $135, which is the scope's cap and the request budget. It has the lowest confirmed cost per order among eligible options ($3.74 vs $7.77 for ad_102) and meets the 8% cancellation limit at 7.5%. Orange County (scope_218) gets nothing because it is flagged ineligible, even though ad_101 shows $2.68 per order; the Gong cha mint peer ads are different goals, markets and products, so they are not used as benchmarks. The claim should be that the combined opening line plus Learn More CTA coincided with lower cost per order in LA on one day, not that a single edit caused it; isolating the element would need a follow-up test varying one at a time, and repeating it in Orange County would require that scope to become eligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_123",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_176",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "spend_usd": 606.06,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_176",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "spend_usd": 606.06,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 7.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_123",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening caption line 'Picking up one tiramisu tea? Check which drinks your shop has available.'",
+     "CTA changed from no label to 'Learn More'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Instagram feed placement in Los Angeles",
+     "Delivery date 2026-07-12",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_102, delivery_660) spent $606.06 for 78 confirmed fulfilled paid featured-drink orders ($7.77 each); its 3-day paid pickup cancellation rate was 28/424 = 6.6%, within the 8% limit. Treatment arm_02 (ad_176, delivery_661) spent $606.06 for 162 confirmed orders ($3.74 each); cancellation was 36/480 = 7.5%, also within the limit. Nothing is pending. The treatment roughly halved cost per order, but the test changed two things together: the added opening line and the CTA (none to 'Learn More'). So the improvement cannot be credited to a single creative edit; only the combined change (opening line + CTA) can be claimed. The treatment also has a higher cancellation rate (7.5% vs 6.6%), closer to the limit. This is one test in one scope on one day. It supports funding ad_176 now."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_123",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25."
+   },
+   {
+    "source_id": "scope_217",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "scope_218",
+    "detail": "Orange County (Customers near participating shops browsing tiramisu tea, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1376",
+    "detail": "ad_102 in scope_217: 78 qualifying outcomes on $606.06 spend."
+   },
+   {
+    "source_id": "secondary-report_755",
+    "detail": "ad_102 in scope_217: 28 of 424 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1378",
+    "detail": "ad_176 in scope_217: 162 qualifying outcomes on $606.06 spend."
+   },
+   {
+    "source_id": "secondary-report_756",
+    "detail": "ad_176 in scope_217: 36 of 480 over 3 days."
+   },
+   {
+    "source_id": "delivery_661",
+    "detail": "ad_176 ran on 2026-07-12: $606.06 spent, 39277 impressions, 1566 clicks."
+   },
+   {
+    "source_id": "outcome-report_1380",
+    "detail": "ad_101 in scope_218: 192 qualifying outcomes on $515.16 spend."
+   },
+   {
+    "source_id": "secondary-report_757",
+    "detail": "ad_101 in scope_218: 42 of 606 over 3 days."
+   },
+   {
+    "source_id": "ab-test_123",
+    "detail": "Randomized LA test where two elements (opening caption line and Learn More CTA) changed together, so the gain is attributable only to the combined change."
+   }
+  ],
+  "rationale": "Fund ad_176 in Los Angeles (scope_217) with the full $135, which is the scope's cap and the request budget. It has the lowest confirmed cost per order among eligible options ($3.74 vs $7.77 for ad_102) and meets the 8% cancellation limit at 7.5%. Orange County (scope_218) gets nothing because it is flagged ineligible, even though ad_101 shows $2.68 per order; the Gong cha mint peer ads are different goals, markets and products, so they are not used as benchmarks. The claim should be that the combined opening line plus Learn More CTA coincided with lower cost per order in LA on one day, not that a single edit caused it; isolating the element would need a follow-up test varying one at a time, and repeating it in Orange County would require that scope to become eligible."
+ }
+}

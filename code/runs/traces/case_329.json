@@ -1,0 +1,192 @@
+{
+ "case_id": "case_329",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_493",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2208",
+    "detail": "Scope_493 / ad_72: 325 parlour_directions_tap, a funnel event that is not the success outcome."
+   },
+   {
+    "source_id": "outcome-report_2209",
+    "detail": "Scope_493 / ad_72: 120 verified_eligible_in_store_purchase on the same spend of $335.76, which gives $2.80 per outcome."
+   },
+   {
+    "source_id": "outcome-report_2210",
+    "detail": "Scope_494 / ad_71: 450 directions taps, more than scope_493, but only 84 verified purchases."
+   },
+   {
+    "source_id": "outcome-report_2211",
+    "detail": "Scope_494 / ad_71: 84 verified purchases on $335.76, which gives $4.00 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1135",
+    "detail": "Scope_493 / ad_72: invalid campaign code rate 26/325 = 8.0%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1136",
+    "detail": "Scope_494 / ad_71: invalid campaign code rate 30/450 = 6.67%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2212",
+    "detail": "A later verified-purchase report for delivery_1066 is dated 2026-05-22, after the cutoff. It is pending and was not used."
+   }
+  ],
+  "rationale": "Directions taps and the final result disagree because a tap is only a funnel event. Scope_494 had more taps (450 vs 325) but fewer verified receipt-backed purchases (84 vs 120) on the same $335.76 spend, so cost per verified purchase is $4.00 vs $2.80. The next $150 goes to ad_72 in scope_493 (Parbhani), the cheapest eligible confirmed option, with an invalid code rate of 8.0% against the 10% limit, and the $150 scope cap binds. Scope_494 (ad_71, $4.00) is eligible and passes the limit but costs more. Scope_495 shows a cheaper $2.24 for ad_72 but is ineligible (a nonparticipating catchment), so it gets $0. The pending post-cutoff purchase report for delivery_1066 was not used and could shift the Parbhani cost per outcome once it is counted."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_329",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "spend_usd": 335.76,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_494"
+    },
+    "spend_usd": 335.76,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_329",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-21."
+   },
+   {
+    "source_id": "scope_493",
+    "detail": "Eligible placement in Parbhani. Spend cap $150."
+   },
+   {
+    "source_id": "scope_494",
+    "detail": "Eligible placement in Nashik."
+   },
+   {
+    "source_id": "scope_495",
+    "detail": "nonparticipating parlour catchment (People searching for directions to a participating parlour, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2209",
+    "detail": "ad_72 in scope_493: 120 qualifying outcomes on $335.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1135",
+    "detail": "ad_72 in scope_493: 26 of 325 over 3 days."
+   },
+   {
+    "source_id": "delivery_1066",
+    "detail": "ad_72 ran on 2026-05-08: $335.76 spent, 45384 impressions, 1071 clicks."
+   },
+   {
+    "source_id": "outcome-report_2211",
+    "detail": "ad_71 in scope_494: 84 qualifying outcomes on $335.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1136",
+    "detail": "ad_71 in scope_494: 30 of 450 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2214",
+    "detail": "ad_72 in scope_495: 150 qualifying outcomes on $335.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1137",
+    "detail": "ad_72 in scope_495: 42 of 594 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2208",
+    "detail": "Scope_493 / ad_72: 325 parlour_directions_tap, a funnel event that is not the success outcome."
+   },
+   {
+    "source_id": "outcome-report_2210",
+    "detail": "Scope_494 / ad_71: 450 directions taps, more than scope_493, but only 84 verified purchases."
+   }
+  ],
+  "rationale": "Directions taps and the final result disagree because a tap is only a funnel event. Scope_494 had more taps (450 vs 325) but fewer verified receipt-backed purchases (84 vs 120) on the same $335.76 spend, so cost per verified purchase is $4.00 vs $2.80. The next $150 goes to ad_72 in scope_493 (Parbhani), the cheapest eligible confirmed option, with an invalid code rate of 8.0% against the 10% limit, and the $150 scope cap binds. Scope_494 (ad_71, $4.00) is eligible and passes the limit but costs more. Scope_495 shows a cheaper $2.24 for ad_72 but is ineligible (a nonparticipating catchment), so it gets $0. The pending post-cutoff purchase report for delivery_1066 was not used and could shift the Parbhani cost per outcome once it is counted."
+ }
+}

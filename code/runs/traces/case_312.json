@@ -1,0 +1,176 @@
+{
+ "case_id": "case_312",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_838",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_269",
+    "detail": "Caps ad_67 in scope_838 at $145, effective 2026-12-16. The limit says availability is local and cannot be transferred to other scopes."
+   },
+   {
+    "source_id": "ad-limit_271",
+    "detail": "Caps ad_68 in scope_839 at $72, effective 2026-12-16. It is not used because the budget is already fully allocated to the cheaper ad."
+   },
+   {
+    "source_id": "outcome-report_3369",
+    "detail": "ad_67 has 198 confirmed fulfilled featured multipack orders on $941.05 spend, a cost of $4.75 per order."
+   },
+   {
+    "source_id": "secondary-report_1671",
+    "detail": "ad_67 stock-related cancellation rate is 44/792 = 5.56%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3371",
+    "detail": "ad_68 has 132 confirmed fulfilled orders on $941.05 spend, a cost of $7.13 per order."
+   },
+   {
+    "source_id": "secondary-report_1672",
+    "detail": "ad_68 stock-related cancellation rate is 44/693 = 6.35%, within the 8% limit."
+   }
+  ],
+  "rationale": "The full $145 budget goes to ad_67 in scope_838 (Greater London). It has the lowest confirmed cost per fulfilled multipack order ($4.75 vs $7.13), and its 5.56% stock-related cancellation rate is within the 8% limit. The $145 ad limit exactly matches the request budget, so nothing is left for ad_68 in scope_839 (West Midlands). That ad is confirmed and passes the limit at 6.35%, but it is costlier, and the ad_67 limit says availability cannot be transferred between scopes. The plan would change only if the budget grew; ad_68 could then take up to its $72 cap."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_312",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "spend_usd": 941.05,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_839"
+    },
+    "spend_usd": 941.05,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_312",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_838",
+    "detail": "Eligible placement in Greater London."
+   },
+   {
+    "source_id": "scope_839",
+    "detail": "Eligible placement in West Midlands."
+   },
+   {
+    "source_id": "outcome-report_3369",
+    "detail": "ad_67 in scope_838: 198 qualifying outcomes on $941.05 spend."
+   },
+   {
+    "source_id": "secondary-report_1671",
+    "detail": "ad_67 in scope_838: 44 of 792 over 3 days."
+   },
+   {
+    "source_id": "delivery_1602",
+    "detail": "ad_67 ran on 2026-11-14: $941.05 spent, 126585 impressions, 2272 clicks."
+   },
+   {
+    "source_id": "outcome-report_3371",
+    "detail": "ad_68 in scope_839: 132 qualifying outcomes on $941.05 spend."
+   },
+   {
+    "source_id": "secondary-report_1672",
+    "detail": "ad_68 in scope_839: 44 of 693 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_269",
+    "detail": "ad_67 in scope_838: max $145. Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_271",
+    "detail": "Caps ad_68 in scope_839 at $72, effective 2026-12-16. It is not used because the budget is already fully allocated to the cheaper ad."
+   }
+  ],
+  "rationale": "The full $145 budget goes to ad_67 in scope_838 (Greater London). It has the lowest confirmed cost per fulfilled multipack order ($4.75 vs $7.13), and its 5.56% stock-related cancellation rate is within the 8% limit. The $145 ad limit exactly matches the request budget, so nothing is left for ad_68 in scope_839 (West Midlands). That ad is confirmed and passes the limit at 6.35%, but it is costlier, and the ad_67 limit says availability cannot be transferred between scopes. The plan would change only if the budget grew; ad_68 could then take up to its $72 cap."
+ }
+}

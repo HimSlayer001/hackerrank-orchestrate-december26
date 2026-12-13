@@ -1,0 +1,160 @@
+{
+ "case_id": "case_87",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated": 65.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_360",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1737",
+    "detail": "ad_12 has 13 confirmed first fulfilled attributed app orders, which meets the 11-outcome minimum. Cost per outcome is $5.99 on $77.87 spend."
+   },
+   {
+    "source_id": "secondary-report_931",
+    "detail": "ad_12 seven-day uninstall rate is 8/102 = 7.84%, within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_77",
+    "detail": "The latest approved ceiling for ad_12 in scope_360 is $65, effective 2026-06-01. This is the binding cap."
+   },
+   {
+    "source_id": "outcome-report_1738",
+    "detail": "ad_13's primary outcome is still pending (qualification review open, settles 2026-06-05), so it gets no funding."
+   }
+  ],
+  "rationale": "Fund $65 to ad_12 in scope_360. It is the only ad with a confirmed primary result (13 orders at $5.99 each, above the 11-order minimum) and a confirmed uninstall rate of 7.84% against the 10% limit. The $65 ad limit is below both the $130 request budget and the $130 scope cap, so the other $65 stays unallocated and the full $130 cannot be committed today. ad_13 is rejected because its order count is pending until 2026-06-05, after the 2026-06-04 decision deadline, even though its uninstall rate (7.38%) passes. The Dunkin' peer ads sit in other scopes and have no confirmed uninstall rate for this campaign, so they are not used. A higher ad_12 limit, or ad_13 settling with a lower cost per order, would change the plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_87",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_87",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-02."
+   },
+   {
+    "source_id": "scope_360",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "outcome-report_1738",
+    "detail": "ad_13 in scope_360: outcome count pending until 2026-06-05."
+   },
+   {
+    "source_id": "secondary-report_930",
+    "detail": "ad_13 in scope_360: 9 of 122 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1737",
+    "detail": "ad_12 in scope_360: 13 qualifying outcomes on $77.87 spend."
+   },
+   {
+    "source_id": "secondary-report_931",
+    "detail": "ad_12 in scope_360: 8 of 102 over 7 days."
+   },
+   {
+    "source_id": "delivery_862",
+    "detail": "ad_12 ran on 2026-05-22: $77.87 spent, 6585 impressions, 300 clicks."
+   },
+   {
+    "source_id": "ad-limit_77",
+    "detail": "ad_12 in scope_360: max $65. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Fund $65 to ad_12 in scope_360. It is the only ad with a confirmed primary result (13 orders at $5.99 each, above the 11-order minimum) and a confirmed uninstall rate of 7.84% against the 10% limit. The $65 ad limit is below both the $130 request budget and the $130 scope cap, so the other $65 stays unallocated and the full $130 cannot be committed today. ad_13 is rejected because its order count is pending until 2026-06-05, after the 2026-06-04 decision deadline, even though its uninstall rate (7.38%) passes. The Dunkin' peer ads sit in other scopes and have no confirmed uninstall rate for this campaign, so they are not used. A higher ad_12 limit, or ad_13 settling with a lower cost per order, would change the plan."
+ }
+}

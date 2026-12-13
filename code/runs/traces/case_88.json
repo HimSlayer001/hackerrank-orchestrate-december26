@@ -1,0 +1,278 @@
+{
+ "case_id": "case_88",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "allocation_usd": 81
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated": 17.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope_id": "scope_289",
+    "allocation_usd": 81
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope_id": "scope_290",
+    "allocation_usd": 68
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "model-check opening"
+    ],
+    "varied": [
+     "ad opening: current opening vs a model-check opening"
+    ],
+    "held_fixed": [
+     "New York City scope_289",
+     "eligible dresser owners",
+     "Facebook feed mobile iOS en-US",
+     "18+",
+     "same offer and CTA",
+     "test slot January 28",
+     "15 distinct eligible recipients per arm"
+    ],
+    "decision_rule": "Switch the New York City rollout to the model-check opening only if its cost per confirmed eligible kit request is below the current opening's and its kit_eligibility_rejection_rate is 12% or lower. Otherwise keep ad_01.",
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 17,
+    "fits_budget": false,
+    "fits_deadline": true
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_13",
+    "detail": "Caps ad_01 in scope_289 at $81. States the test terms: $22 media floor per arm, $6 one-time setup, 15 recipients per arm, 18 per arm per day, two review days after delivery."
+   },
+   {
+    "source_id": "outcome-report_1505",
+    "detail": "ad_01 in New York City: 21 confirmed eligible requests on $91, or $4.33 each."
+   },
+   {
+    "source_id": "secondary-report_822",
+    "detail": "ad_01 rejection rate is 4/48 = 8.33%, within the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_824",
+    "detail": "ad_05 in New York City has a rejection rate of 8/56 = 14.29%, above the limit, so it gets nothing there despite the lower cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_1507",
+    "detail": "ad_05 in Chicago: 15 confirmed eligible requests on $91, or $6.07 each."
+   },
+   {
+    "source_id": "secondary-report_823",
+    "detail": "ad_05 rejection rate in Chicago is 4/45 = 8.89%, within the limit."
+   }
+  ],
+  "rationale": "Funded ad_01 in New York City at $81 (ad-limit_13 cap; $4.33 per outcome, 8.33% rejection) and ad_05 in Chicago at $68 (scope cap; $6.07 per outcome, 8.89% rejection), $149 in total. ad_05 in New York City is cheaper per outcome but fails the 12% limit at 14.29%, so it gets nothing. The $17 balance cannot buy the model-check opening test: 2 arms × $22 floor + $6 setup = $50. The deadline is not the problem: starting January 28, 15 recipients per arm at 18 per day takes 1 delivery day, plus 2 review days, so the result lands January 31. Because the test does not fit the budget, do not run it, keep the $17 unallocated, and revisit if at least $33 more becomes available."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_88",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "allocation_usd": 81
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated_budget_usd": 17,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "model-check opening"
+    ],
+    "varied": [
+     "ad opening: current opening vs a model-check opening"
+    ],
+    "held_fixed": [
+     "New York City scope_289",
+     "eligible dresser owners",
+     "Facebook feed mobile iOS en-US",
+     "18+",
+     "same offer and CTA",
+     "test slot January 28",
+     "15 distinct eligible recipients per arm"
+    ],
+    "decision_rule": "Switch the New York City rollout to the model-check opening only if its cost per confirmed eligible kit request is below the current opening's and its kit_eligibility_rejection_rate is 12% or lower. Otherwise keep ad_01.",
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 17,
+    "fits_budget": false,
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_88",
+    "detail": "Budget $166, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-27."
+   },
+   {
+    "source_id": "scope_289",
+    "detail": "Eligible placement in New York City. Spend cap $99."
+   },
+   {
+    "source_id": "scope_290",
+    "detail": "Eligible placement in Chicago. Spend cap $68."
+   },
+   {
+    "source_id": "outcome-report_1505",
+    "detail": "ad_01 in scope_289: 21 qualifying outcomes on $91 spend."
+   },
+   {
+    "source_id": "secondary-report_822",
+    "detail": "ad_01 in scope_289: 4 of 48 over 3 days."
+   },
+   {
+    "source_id": "delivery_753",
+    "detail": "ad_01 ran on 2026-01-16: $91 spent, 5365 impressions, 174 clicks."
+   },
+   {
+    "source_id": "outcome-report_1509",
+    "detail": "ad_05 in scope_289: 28 qualifying outcomes on $91 spend."
+   },
+   {
+    "source_id": "secondary-report_824",
+    "detail": "ad_05 in scope_289: 8 of 56 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1507",
+    "detail": "ad_05 in scope_290: 15 qualifying outcomes on $91 spend."
+   },
+   {
+    "source_id": "secondary-report_823",
+    "detail": "ad_05 in scope_290: 4 of 45 over 3 days."
+   },
+   {
+    "source_id": "delivery_754",
+    "detail": "ad_05 ran on 2026-01-16: $91 spent, 5775 impressions, 213 clicks."
+   },
+   {
+    "source_id": "ad-limit_13",
+    "detail": "ad_01 in scope_289: max $81. Signed placement clearance for the current rollout. The separate New York test slot is January 28. The agreed media floor is $22 for each arm and the experiment readout setup is $6 once. Each arm must book 15 distinct eligible recipients, with 34 available per arm in total and 18 assigned per arm per day. Allow two days after delivery for fulfillment and eligibility reports. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero."
+   }
+  ],
+  "rationale": "Funded ad_01 in New York City at $81 (ad-limit_13 cap; $4.33 per outcome, 8.33% rejection) and ad_05 in Chicago at $68 (scope cap; $6.07 per outcome, 8.89% rejection), $149 in total. ad_05 in New York City is cheaper per outcome but fails the 12% limit at 14.29%, so it gets nothing. The $17 balance cannot buy the model-check opening test: 2 arms × $22 floor + $6 setup = $50. The deadline is not the problem: starting January 28, 15 recipients per arm at 18 per day takes 1 delivery day, plus 2 review days, so the result lands January 31. Because the test does not fit the budget, do not run it, keep the $17 unallocated, and revisit if at least $33 more becomes available."
+ }
+}

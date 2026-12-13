@@ -1,0 +1,258 @@
+{
+ "case_id": "case_407",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope_id": "scope_1279",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_51",
+    "element": "Country Home play footage (keep visible)",
+    "reference": "00:03 girl lies next to the dollhouse; 00:06-00:07 wide shot of a child playing with the full dollhouse and furniture; 00:08-00:11 hands moving figures inside the house",
+    "proposed_change": "Keep these play scenes unchanged and in the shipped cut. They are what makes the creative Country Home play-focused for placement approval. Keep the copy line 'Set the scene for a new story with the Calico Critters Country Home playset' as is.",
+    "reason": "Placement approval requires Country Home play-focused creative. These timestamps and the copy are the evidence that ad_51 meets it.",
+    "source_id": "ad_51"
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "element": "End packshot and required disclaimers (keep visible)",
+    "reference": "00:28-00:30 packshot 'Red Roof Country Home Gift Set - Secret Attic Playroom'; 00:06 'Each set sold separately.'; 00:10 'Batteries not included.'",
+    "proposed_change": "Keep the Country Home packshot and both disclaimers on screen. Do not trim the ending.",
+    "reason": "The packshot names the Country Home set explicitly, and the disclaimers set accurate expectations for gift buyers, which can reduce returns.",
+    "source_id": "ad_51"
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "element": "Delivery promise callout (test only)",
+    "reference": "00:28-00:30 end card; cta_or_offer_shown is currently null",
+    "proposed_change": "Test a short text line on the end card, such as 'Order by [verified cutoff date] for gift delivery', next to the Shop Now CTA. Use it only with a date Barnes & Noble can confirm.",
+    "reason": "No ad in the pack shows a delivery promise, so there is no evidence yet that it helps late gift shoppers. The late-delivery rate is already under the limit, so an unverified promise could add risk.",
+    "source_id": "ad_51"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_51 as shipped",
+     "ad_51 + delivery callout"
+    ],
+    "varied": [
+     "delivery promise text on the 00:28-00:30 end card"
+    ],
+    "held_fixed": [
+     "video footage",
+     "ad copy",
+     "CTA",
+     "scope_1279 audience and placement",
+     "budget split"
+    ],
+    "decision_rule": "Switch to the callout version only if its retained_eligible_playset_order cost per outcome is no worse than the control's and its late_gift_delivery_rate stays <= 8%. Otherwise keep the control."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_4699",
+    "detail": "ad_51 has 77 confirmed retained eligible playset orders on $686.49 spend (cost per outcome $8.92)."
+   },
+   {
+    "source_id": "secondary-report_2264",
+    "detail": "ad_51 late gift delivery rate is 21/427 = 4.92%, which meets the <= 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4697",
+    "detail": "ad_50 has the same 77 outcomes and the same $8.92 cost per outcome, so it is not better on cost. Its Cozy Cottage creative does not meet the Country Home requirement."
+   },
+   {
+    "source_id": "scope_1280",
+    "detail": "scope_1280 is flagged eligible = 0, so ad_53 gets nothing despite its $6.37 cost per outcome."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_51 in scope_1279, which is the scope's $125 cap and also the request budget. ad_51 and ad_50 tie on cost per outcome ($8.92, about $2.91 of contribution per dollar at $26 per outcome), and both meet the late-delivery limit (ad_51 4.92%, ad_50 5.77%). I switched from the baseline's ad_50 because ad_50 shows the Cozy Cottage and placement approval requires Country Home play-focused creative. ad_53 is Country Home but sits only in scope_1280, which is ineligible, so it gets nothing. A delivery callout is untested, so the plan does not depend on it; run the proposed test with a verified delivery date before adopting it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_407",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "spend_usd": 686.49,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 1315.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "spend_usd": 686.49,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 1315.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "element": "Country Home play footage (keep visible)",
+    "reference": "00:03 girl lies next to the dollhouse; 00:06-00:07 wide shot of a child playing with the full dollhouse and furniture; 00:08-00:11 hands moving figures inside the house",
+    "proposed_change": "Keep these play scenes unchanged and in the shipped cut. They are what makes the creative Country Home play-focused for placement approval. Keep the copy line 'Set the scene for a new story with the Calico Critters Country Home playset' as is.",
+    "reason": "Placement approval requires Country Home play-focused creative. These timestamps and the copy are the evidence that ad_51 meets it.",
+    "source_id": "ad_51"
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "element": "End packshot and required disclaimers (keep visible)",
+    "reference": "00:28-00:30 packshot 'Red Roof Country Home Gift Set - Secret Attic Playroom'; 00:06 'Each set sold separately.'; 00:10 'Batteries not included.'",
+    "proposed_change": "Keep the Country Home packshot and both disclaimers on screen. Do not trim the ending.",
+    "reason": "The packshot names the Country Home set explicitly, and the disclaimers set accurate expectations for gift buyers, which can reduce returns.",
+    "source_id": "ad_51"
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "element": "Delivery promise callout (test only)",
+    "reference": "00:28-00:30 end card; cta_or_offer_shown is currently null",
+    "proposed_change": "Test a short text line on the end card, such as 'Order by [verified cutoff date] for gift delivery', next to the Shop Now CTA. Use it only with a date Barnes & Noble can confirm.",
+    "reason": "No ad in the pack shows a delivery promise, so there is no evidence yet that it helps late gift shoppers. The late-delivery rate is already under the limit, so an unverified promise could add risk.",
+    "source_id": "ad_51"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_51 as shipped",
+     "ad_51 + delivery callout"
+    ],
+    "varied": [
+     "delivery promise text on the 00:28-00:30 end card"
+    ],
+    "held_fixed": [
+     "video footage",
+     "ad copy",
+     "CTA",
+     "scope_1279 audience and placement",
+     "budget split"
+    ],
+    "decision_rule": "Switch to the callout version only if its retained_eligible_playset_order cost per outcome is no worse than the control's and its late_gift_delivery_rate stays <= 8%. Otherwise keep the control."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_407",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_1279",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1280",
+    "detail": "Midwest (Adults comparing Cozy Cottage and Country Home as gifts, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4697",
+    "detail": "ad_50 in scope_1279: 77 qualifying outcomes on $686.49 spend."
+   },
+   {
+    "source_id": "secondary-report_2263",
+    "detail": "ad_50 in scope_1279: 21 of 364 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4699",
+    "detail": "ad_51 in scope_1279: 77 qualifying outcomes on $686.49 spend."
+   },
+   {
+    "source_id": "secondary-report_2264",
+    "detail": "ad_51 in scope_1279: 21 of 427 over 3 days."
+   },
+   {
+    "source_id": "delivery_2236",
+    "detail": "ad_51 ran on 2026-12-05: $686.49 spent, 43875 impressions, 1160 clicks."
+   },
+   {
+    "source_id": "outcome-report_4701",
+    "detail": "ad_53 in scope_1280: 119 qualifying outcomes on $758.31 spend."
+   },
+   {
+    "source_id": "secondary-report_2265",
+    "detail": "ad_53 in scope_1280: 49 of 805 over 3 days."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_51 in scope_1279, which is the scope's $125 cap and also the request budget. ad_51 and ad_50 tie on cost per outcome ($8.92, about $2.91 of contribution per dollar at $26 per outcome), and both meet the late-delivery limit (ad_51 4.92%, ad_50 5.77%). I switched from the baseline's ad_50 because ad_50 shows the Cozy Cottage and placement approval requires Country Home play-focused creative. ad_53 is Country Home but sits only in scope_1280, which is ineligible, so it gets nothing. A delivery callout is untested, so the plan does not depend on it; run the proposed test with a verified delivery date before adopting it."
+ }
+}

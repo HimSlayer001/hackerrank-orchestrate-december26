@@ -1,0 +1,222 @@
+{
+ "case_id": "case_561",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_187",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_561",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: control (ad_67) has no added line and opens 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'; treatment (ad_166) adds 'Check participating retailers for the featured multipack before the holidays.' above it"
+    ],
+    "held_fixed": [
+     "Audience (shoppers adding drinks to a festive grocery order)",
+     "Instagram feed in Greater London",
+     "Delivery date 2026-12-05",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Learn more'",
+     "Total arm spend ($641.41 each)"
+    ],
+    "finding": "Arm A (control, ad_67, delivery_614) spent $641.41 and had 98 fulfilled featured multipack orders, a cost per outcome of $6.54. Its stock-related cancellation rate is 49/672 = 7.29%, which meets the <=8% limit. Arm B (treatment, ad_166, delivery_615) spent $641.41 and had 161 fulfilled orders, a cost per outcome of $3.98, which is cheaper. Its cancellation rate is still pending: the numerator is null, the denominator is 636, and it settles on 2026-12-23, after the 2026-12-22 decision deadline. Arm B's secondary result is therefore unconfirmed and cannot be shown to meet the limit. The edit cannot be applied in Greater London before the next flight, so the plan does not change. Because the test isolated only the added opening line, the outcome gap can be credited to that line, but only once the cancellation rate confirms. If the line pushes shoppers toward items that then go out of stock, the cancellation rate is the risk."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_561",
+    "detail": "Randomized control vs treatment in scope_187 differing only in the added opening copy line"
+   },
+   {
+    "source_id": "outcome-report_1284",
+    "detail": "ad_67: 98 fulfilled orders"
+   },
+   {
+    "source_id": "outcome-report_1286",
+    "detail": "ad_166: 161 fulfilled orders"
+   },
+   {
+    "source_id": "secondary-report_706",
+    "detail": "ad_67 cancellation rate 49/672 = 7.29%, meets <=8%"
+   },
+   {
+    "source_id": "secondary-report_707",
+    "detail": "ad_166 cancellation numerator pending until 2026-12-23, after the decision deadline"
+   }
+  ],
+  "rationale": "Not yet: the proposed edit (ad_166) has the cheaper cost per fulfilled order ($3.98 vs $6.54), but its stock-related cancellation rate is pending until 2026-12-23, after the 2026-12-22 decision deadline, so it cannot be shown to meet the <=8% limit. The full $145 goes to ad_67 in Greater London (scope_187), which is confirmed on both measures (7.29% cancellations), and this is capped by the scope maximum and the request budget; no ad-level limits are published. West Midlands (scope_188) gets nothing because it is flagged ineligible, even though ad_68 looks good. Revisit ad_166 once the cancellation rate settles, since it could beat ad_67 if it passes."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_561",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "spend_usd": 641.41,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 7.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "spend_usd": 641.41,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_561",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: control (ad_67) has no added line and opens 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'; treatment (ad_166) adds 'Check participating retailers for the featured multipack before the holidays.' above it"
+    ],
+    "held_fixed": [
+     "Audience (shoppers adding drinks to a festive grocery order)",
+     "Instagram feed in Greater London",
+     "Delivery date 2026-12-05",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Learn more'",
+     "Total arm spend ($641.41 each)"
+    ],
+    "finding": "Arm A (control, ad_67, delivery_614) spent $641.41 and had 98 fulfilled featured multipack orders, a cost per outcome of $6.54. Its stock-related cancellation rate is 49/672 = 7.29%, which meets the <=8% limit. Arm B (treatment, ad_166, delivery_615) spent $641.41 and had 161 fulfilled orders, a cost per outcome of $3.98, which is cheaper. Its cancellation rate is still pending: the numerator is null, the denominator is 636, and it settles on 2026-12-23, after the 2026-12-22 decision deadline. Arm B's secondary result is therefore unconfirmed and cannot be shown to meet the limit. The edit cannot be applied in Greater London before the next flight, so the plan does not change. Because the test isolated only the added opening line, the outcome gap can be credited to that line, but only once the cancellation rate confirms. If the line pushes shoppers toward items that then go out of stock, the cancellation rate is the risk."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_561",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_187",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "scope_188",
+    "detail": "West Midlands (Shoppers adding drinks to a festive grocery order, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1284",
+    "detail": "ad_67 in scope_187: 98 qualifying outcomes on $641.41 spend."
+   },
+   {
+    "source_id": "secondary-report_706",
+    "detail": "ad_67 in scope_187: 49 of 672 over 3 days."
+   },
+   {
+    "source_id": "delivery_614",
+    "detail": "ad_67 ran on 2026-12-05: $641.41 spent, 53365 impressions, 2048 clicks."
+   },
+   {
+    "source_id": "outcome-report_1286",
+    "detail": "ad_166 in scope_187: 161 qualifying outcomes on $641.41 spend."
+   },
+   {
+    "source_id": "secondary-report_707",
+    "detail": "ad_166 in scope_187: pending, expected 2026-12-23."
+   },
+   {
+    "source_id": "outcome-report_1288",
+    "detail": "ad_68 in scope_188: 196 qualifying outcomes on $545.16 spend."
+   },
+   {
+    "source_id": "secondary-report_709",
+    "detail": "ad_68 in scope_188: 49 of 749 over 3 days."
+   },
+   {
+    "source_id": "ab-test_561",
+    "detail": "Randomized control vs treatment in scope_187 differing only in the added opening copy line"
+   }
+  ],
+  "rationale": "Not yet: the proposed edit (ad_166) has the cheaper cost per fulfilled order ($3.98 vs $6.54), but its stock-related cancellation rate is pending until 2026-12-23, after the 2026-12-22 decision deadline, so it cannot be shown to meet the <=8% limit. The full $145 goes to ad_67 in Greater London (scope_187), which is confirmed on both measures (7.29% cancellations), and this is capped by the scope maximum and the request budget; no ad-level limits are published. West Midlands (scope_188) gets nothing because it is flagged ineligible, even though ad_68 looks good. Revisit ad_166 once the cancellation rate settles, since it could beat ad_67 if it passes."
+ }
+}

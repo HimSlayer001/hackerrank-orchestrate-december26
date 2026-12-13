@@ -1,0 +1,225 @@
+{
+ "case_id": "case_169",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_733"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_733",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "All $120 goes to ad_47 in scope_733 (Northeast desktop), which has the lowest confirmed cost per unique confirmed guide download among funded-eligible cells ($3.68, 63 outcomes on $231.81) and a failed delivery rate of 6.29%, within the 8% limit. The scope's $120 max_spend_usd cap binds, so the full request budget of $120 is used. The breakdown that matters is device/OS within scope: in Northeast mobile iOS (scope_732) ad_46 costs $4.55 but the scope has a $0 cap, so it receives nothing. ad_46 in scope_733 costs $9.66. The same ad's cost differs sharply by scope, so ranking should be done per scope and ad, not by ad alone. scope_734 (West Coast Android) is ineligible (eligible = 0), so its $5.03 for ad_47 cannot be funded. Nothing is pending, so no result is expected to change this plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_169",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_733"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_732"
+    },
+    "spend_usd": 231.81,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_732"
+    },
+    "spend_usd": 231.81,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_733"
+    },
+    "spend_usd": 231.81,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_733"
+    },
+    "spend_usd": 231.81,
+    "qualifying_outcomes": 63,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_169",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-22."
+   },
+   {
+    "source_id": "scope_732",
+    "detail": "Eligible placement in Northeast. Spend cap $0."
+   },
+   {
+    "source_id": "scope_733",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "scope_734",
+    "detail": "West Coast (Infrastructure teams pricing their first DGX deployment, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3007",
+    "detail": "ad_46 in scope_732: 51 qualifying outcomes on $231.81 spend."
+   },
+   {
+    "source_id": "secondary-report_1497",
+    "detail": "ad_46 in scope_732: 9 of 189 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3009",
+    "detail": "ad_47 in scope_732: 27 qualifying outcomes on $231.81 spend."
+   },
+   {
+    "source_id": "secondary-report_1498",
+    "detail": "ad_47 in scope_732: 9 of 144 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3011",
+    "detail": "ad_46 in scope_733: 24 qualifying outcomes on $231.81 spend."
+   },
+   {
+    "source_id": "secondary-report_1499",
+    "detail": "ad_46 in scope_733: 24 of 426 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3013",
+    "detail": "ad_47 in scope_733: 63 qualifying outcomes on $231.81 spend."
+   },
+   {
+    "source_id": "secondary-report_1500",
+    "detail": "ad_47 in scope_733: 27 of 429 over 3 days."
+   },
+   {
+    "source_id": "delivery_1431",
+    "detail": "ad_47 ran on 2026-06-08: $231.81 spent, 19404 impressions, 1023 clicks."
+   },
+   {
+    "source_id": "outcome-report_3015",
+    "detail": "ad_46 in scope_734: 60 qualifying outcomes on $618.21 spend."
+   },
+   {
+    "source_id": "secondary-report_1501",
+    "detail": "ad_46 in scope_734: 9 of 129 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3017",
+    "detail": "ad_47 in scope_734: 87 qualifying outcomes on $437.88 spend."
+   },
+   {
+    "source_id": "secondary-report_1502",
+    "detail": "ad_47 in scope_734: 18 of 324 over 3 days."
+   }
+  ],
+  "rationale": "All $120 goes to ad_47 in scope_733 (Northeast desktop), which has the lowest confirmed cost per unique confirmed guide download among funded-eligible cells ($3.68, 63 outcomes on $231.81) and a failed delivery rate of 6.29%, within the 8% limit. The scope's $120 max_spend_usd cap binds, so the full request budget of $120 is used. The breakdown that matters is device/OS within scope: in Northeast mobile iOS (scope_732) ad_46 costs $4.55 but the scope has a $0 cap, so it receives nothing. ad_46 in scope_733 costs $9.66. The same ad's cost differs sharply by scope, so ranking should be done per scope and ad, not by ad alone. scope_734 (West Coast Android) is ineligible (eligible = 0), so its $5.03 for ad_47 cannot be funded. Nothing is pending, so no result is expected to change this plan."
+ }
+}

@@ -1,0 +1,330 @@
+{
+ "case_id": "case_249",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope_id": "scope_792",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_192",
+    "element": "order-ahead message inside the 4-second slot",
+    "reference": "00:03-00:04 on-screen text 'Order ahead in the app' (hand holding phone); played footage ended at 3900 ms",
+    "proposed_change": "Run ad_192 as delivered, trimmed to the played 0-3.9s cut. Keep the 00:01-00:02 headline 'Coffee break? We've got you.' and the 00:03-00:04 'Order ahead in the app' card. Do not add the 00:05-00:07 pickup-time selector or the 00:08 end card, because they fall outside the sold slot.",
+    "reason": "The signed handoff (ad-limit_771) allows a maximum 4-second slot, and the played portion must show the order-ahead message. Playbacks held at 5,462 of 9,931 starts by 3.9s, and the 2768-3900 ms segment drew 45 CTA clicks.",
+    "source_id": "video-segment_509"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_249",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation: the played window (arm_01 ad_192 played 0-3.9s; arm_02 ad_193 played 0-10.0s)",
+     "CTA label (Learn More vs Install Now)"
+    ],
+    "held_fixed": [
+     "same randomized audience",
+     "placement (scope_792, Facebook feed, Seattle)",
+     "delivery dates",
+     "qualifying cohort",
+     "offer",
+     "destination",
+     "ad copy",
+     "source video file"
+    ],
+    "finding": "Arm_01 (ad_192, delivery_1531) spent $593.44 for 28 first fulfilled attributed app orders, or $21.19 per order. Its seven-day uninstall rate was 16/312 = 5.13%, within the 10% limit. Arm_02 (ad_193, delivery_1532) spent $593.44 for 38 orders, or $15.62 per order, with uninstalls of 35/535 = 6.54%, also within the limit. Nothing is pending, since both final outcomes were reported 2026-06-05. Arm_02 is cheaper per order, but the test changed two things at once: the played length and the CTA. It therefore cannot credit either the CTA or the trim. Arm_02 played out to 10,005 ms, well past the 4-second slot in the signed handoff, so it cannot go live in this placement. Arm_01's played footage stopped at 3,900 ms and includes 'Order ahead in the app' at 00:03-00:04, so it fits. The result does not change the plan, which funds ad_192 and not the cheaper ad_193."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_192 CTA 'Learn More'",
+     "ad_192 CTA 'Install Now'"
+    ],
+    "varied": [
+     "CTA button label only"
+    ],
+    "held_fixed": [
+     "same 0-3.9s cut with the 'Order ahead in the app' card at 00:03-00:04",
+     "ad copy",
+     "audience",
+     "placement (scope_792, Seattle Facebook feed)",
+     "offer",
+     "destination",
+     "delivery dates",
+     "attribution window"
+    ],
+    "decision_rule": "Switch the rollout CTA to 'Install Now' only if its cost per first fulfilled attributed app order is lower than 'Learn More' and its seven-day uninstall rate is at or below 10%. Otherwise keep 'Learn More'."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_249",
+    "detail": "Both arms changed presentation and CTA together, so only whole-ad comparison is supported."
+   },
+   {
+    "source_id": "ad-limit_771",
+    "detail": "4-second slot; the limit applies to footage actually played; $130 cap for ad_192 in scope_792."
+   },
+   {
+    "source_id": "ad-limit_772",
+    "detail": "Same 4-second condition for ad_193, which played 10s, so it is not rollout-ready."
+   },
+   {
+    "source_id": "video-segment_509",
+    "detail": "ad_192 played to 3900 ms and includes the 00:03-00:04 order-ahead card."
+   },
+   {
+    "source_id": "video-segment_512",
+    "detail": "ad_193 played to 10005 ms, beyond the 4-second slot."
+   }
+  ],
+  "rationale": "Fund ad_192 in scope_792 with $130, the binding scope and ad cap. It has a confirmed $21.19 per order, a 5.13% uninstall rate that meets the 10% limit, and its played footage (0-3.9s) fits the sold 4-second slot and shows the order-ahead message. The baseline pick, ad_193, is cheaper at $15.62 per order, but it played 10 seconds, which exceeds the slot, so it gets nothing. Scopes 793 and 794 are ineligible. The comparison confounded length and CTA, so neither can be credited alone, and the proposed follow-up isolates the CTA. The plan would change if ad_193 were re-cut to fit 4 seconds and cleared by the publisher."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_249",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 21.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 38,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_192",
+    "element": "order-ahead message inside the 4-second slot",
+    "reference": "00:03-00:04 on-screen text 'Order ahead in the app' (hand holding phone); played footage ended at 3900 ms",
+    "proposed_change": "Run ad_192 as delivered, trimmed to the played 0-3.9s cut. Keep the 00:01-00:02 headline 'Coffee break? We've got you.' and the 00:03-00:04 'Order ahead in the app' card. Do not add the 00:05-00:07 pickup-time selector or the 00:08 end card, because they fall outside the sold slot.",
+    "reason": "The signed handoff (ad-limit_771) allows a maximum 4-second slot, and the played portion must show the order-ahead message. Playbacks held at 5,462 of 9,931 starts by 3.9s, and the 2768-3900 ms segment drew 45 CTA clicks.",
+    "source_id": "video-segment_509"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_249",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "presentation: the played window (arm_01 ad_192 played 0-3.9s; arm_02 ad_193 played 0-10.0s)",
+     "CTA label (Learn More vs Install Now)"
+    ],
+    "held_fixed": [
+     "same randomized audience",
+     "placement (scope_792, Facebook feed, Seattle)",
+     "delivery dates",
+     "qualifying cohort",
+     "offer",
+     "destination",
+     "ad copy",
+     "source video file"
+    ],
+    "finding": "Arm_01 (ad_192, delivery_1531) spent $593.44 for 28 first fulfilled attributed app orders, or $21.19 per order. Its seven-day uninstall rate was 16/312 = 5.13%, within the 10% limit. Arm_02 (ad_193, delivery_1532) spent $593.44 for 38 orders, or $15.62 per order, with uninstalls of 35/535 = 6.54%, also within the limit. Nothing is pending, since both final outcomes were reported 2026-06-05. Arm_02 is cheaper per order, but the test changed two things at once: the played length and the CTA. It therefore cannot credit either the CTA or the trim. Arm_02 played out to 10,005 ms, well past the 4-second slot in the signed handoff, so it cannot go live in this placement. Arm_01's played footage stopped at 3,900 ms and includes 'Order ahead in the app' at 00:03-00:04, so it fits. The result does not change the plan, which funds ad_192 and not the cheaper ad_193."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_192 CTA 'Learn More'",
+     "ad_192 CTA 'Install Now'"
+    ],
+    "varied": [
+     "CTA button label only"
+    ],
+    "held_fixed": [
+     "same 0-3.9s cut with the 'Order ahead in the app' card at 00:03-00:04",
+     "ad copy",
+     "audience",
+     "placement (scope_792, Seattle Facebook feed)",
+     "offer",
+     "destination",
+     "delivery dates",
+     "attribution window"
+    ],
+    "decision_rule": "Switch the rollout CTA to 'Install Now' only if its cost per first fulfilled attributed app order is lower than 'Learn More' and its seven-day uninstall rate is at or below 10%. Otherwise keep 'Learn More'."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_249",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-05."
+   },
+   {
+    "source_id": "scope_792",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "scope_793",
+    "detail": "Seattle (iPhone users who viewed the pickup menu near work, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_794",
+    "detail": "Boston (iPhone users who viewed the pickup menu near work, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5218",
+    "detail": "ad_192 in scope_792: 28 qualifying outcomes on $593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1600",
+    "detail": "ad_192 in scope_792: 16 of 312 over 7 days."
+   },
+   {
+    "source_id": "delivery_1531",
+    "detail": "ad_192 ran on 2026-05-18: $593.44 spent, 43178 impressions, 1149 clicks."
+   },
+   {
+    "source_id": "outcome-report_5219",
+    "detail": "ad_193 in scope_792: 38 qualifying outcomes on $593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1601",
+    "detail": "ad_193 in scope_792: 35 of 535 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3224",
+    "detail": "ad_13 in scope_793: 80 qualifying outcomes on $593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1602",
+    "detail": "ad_13 in scope_793: 84 of 1043 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3226",
+    "detail": "ad_12 in scope_793: 184 qualifying outcomes on $593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1603",
+    "detail": "ad_12 in scope_793: 35 of 462 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3228",
+    "detail": "ad_13 in scope_794: 176 qualifying outcomes on $1582.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1604",
+    "detail": "ad_13 in scope_794: 56 of 760 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3230",
+    "detail": "ad_12 in scope_794: 248 qualifying outcomes on $1121.04 spend."
+   },
+   {
+    "source_id": "secondary-report_1605",
+    "detail": "ad_12 in scope_794: 24 of 400 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_771",
+    "detail": "ad_192 in scope_792: max $130. Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ab-test_249",
+    "detail": "Both arms changed presentation and CTA together, so only whole-ad comparison is supported."
+   },
+   {
+    "source_id": "ad-limit_772",
+    "detail": "Same 4-second condition for ad_193, which played 10s, so it is not rollout-ready."
+   },
+   {
+    "source_id": "video-segment_509",
+    "detail": "ad_192 played to 3900 ms and includes the 00:03-00:04 order-ahead card."
+   },
+   {
+    "source_id": "video-segment_512",
+    "detail": "ad_193 played to 10005 ms, beyond the 4-second slot."
+   }
+  ],
+  "rationale": "Fund ad_192 in scope_792 with $130, the binding scope and ad cap. It has a confirmed $21.19 per order, a 5.13% uninstall rate that meets the 10% limit, and its played footage (0-3.9s) fits the sold 4-second slot and shows the order-ahead message. The baseline pick, ad_193, is cheaper at $15.62 per order, but it played 10 seconds, which exceeds the slot, so it gets nothing. Scopes 793 and 794 are ineligible. The comparison confounded length and CTA, so neither can be credited alone, and the proposed follow-up isolates the CTA. The plan would change if ad_193 were re-cut to fit 4 seconds and cleared by the publisher."
+ }
+}

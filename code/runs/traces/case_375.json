@@ -1,0 +1,259 @@
+{
+ "case_id": "case_375",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "allocation_usd": 63
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_1415",
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_1416",
+    "allocation_usd": 48
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "workflow check placement in the video",
+    "reference": "00:06-00:10 app demo (Check in / Approve clicks); 00:13 end card 'Build what you need with Lovable' with no explicit CTA",
+    "proposed_change": "For the test arm, add an on-screen 'Verify the workflow, then publish' step right after the app demo at about 00:10. The control keeps the check only in the ad copy, with nothing in the video.",
+    "reason": "The ad copy asks viewers to verify the workflow, but the video never shows a check and ends on a tagline with no CTA. Where the check appears is the open creative question.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "check_early",
+     "check_late"
+    ],
+    "varied": [
+     "timing of the workflow check in the ad: early (before the app demo, about 00:02) vs late (after the demo, about 00:10)"
+    ],
+    "held_fixed": [
+     "same video footage and length",
+     "same scope (region, OS, audience, en-US language)",
+     "same budget per arm",
+     "same success event and verification rules",
+     "same 3-day verification window"
+    ],
+    "decision_rule": "Switch the plan to the arm with the lower cost per verified first published working project, but only if its post-publish verification failure rate is also at or below 10% and its outcomes have settled. Otherwise keep the current allocation.",
+    "finding": "The test is awaiting approval and is not part of today's allocation. The existing ads cannot answer the timing question because ad_113 (Northeast, iOS) and ad_114 (West Coast, Android) differ in copy, region and OS, and neither shows a workflow check at any particular time in the video. The test should run in one scope so timing is the only difference."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_113",
+    "detail": "Confirmed 102 outcomes on $664.20 (about $6.51 each) with a 7.69% failure rate (42/546), which meets the 10% limit."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "Confirmed 66 outcomes on $664.20 (about $10.06 each) with a 7.45% failure rate (42/564), which meets the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_554",
+    "detail": "ad_113 is capped at $82 in scope_1415, effective 2026-02-03."
+   },
+   {
+    "source_id": "ad-limit_555",
+    "detail": "ad_114 is capped at $63 in scope_1416, effective 2026-02-03."
+   }
+  ],
+  "rationale": "Both ads have confirmed results and meet the 10% failure limit, so both are fundable. The shared cap in effect on 2026-02-03 is $130, which replaces the earlier $153 and is below the $145 budget and the $145 sum of the two ad limits. I funded ad_113 first at its $82 limit because its cost per outcome ($6.51) is lower than ad_114's ($10.06). I gave the remaining $48 to ad_114, which is under its $63 limit. $15 of the $145 stays unallocated because of the shared cap. The timing test is proposed only and does not change today's allocation. It should run in a single scope so timing is the only difference, and the plan would change only if the winning arm also keeps its failure rate at or below 10%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_375",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "allocation_usd": 48
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "spend_usd": 664.2,
+    "qualifying_outcomes": 102,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "spend_usd": 664.2,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "workflow check placement in the video",
+    "reference": "00:06-00:10 app demo (Check in / Approve clicks); 00:13 end card 'Build what you need with Lovable' with no explicit CTA",
+    "proposed_change": "For the test arm, add an on-screen 'Verify the workflow, then publish' step right after the app demo at about 00:10. The control keeps the check only in the ad copy, with nothing in the video.",
+    "reason": "The ad copy asks viewers to verify the workflow, but the video never shows a check and ends on a tagline with no CTA. Where the check appears is the open creative question.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "check_early",
+     "check_late"
+    ],
+    "varied": [
+     "timing of the workflow check in the ad: early (before the app demo, about 00:02) vs late (after the demo, about 00:10)"
+    ],
+    "held_fixed": [
+     "same video footage and length",
+     "same scope (region, OS, audience, en-US language)",
+     "same budget per arm",
+     "same success event and verification rules",
+     "same 3-day verification window"
+    ],
+    "decision_rule": "Switch the plan to the arm with the lower cost per verified first published working project, but only if its post-publish verification failure rate is also at or below 10% and its outcomes have settled. Otherwise keep the current allocation.",
+    "finding": "The test is awaiting approval and is not part of today's allocation. The existing ads cannot answer the timing question because ad_113 (Northeast, iOS) and ad_114 (West Coast, Android) differ in copy, region and OS, and neither shows a workflow check at any particular time in the video. The test should run in one scope so timing is the only difference."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_375",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04."
+   },
+   {
+    "source_id": "scope_1415",
+    "detail": "Eligible placement in Northeast. Spend cap $110."
+   },
+   {
+    "source_id": "scope_1416",
+    "detail": "Eligible placement in West Coast. Spend cap $90."
+   },
+   {
+    "source_id": "outcome-report_5076",
+    "detail": "ad_113 in scope_1415: 102 qualifying outcomes on $664.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2431",
+    "detail": "ad_113 in scope_1415: 42 of 546 over 3 days."
+   },
+   {
+    "source_id": "delivery_2420",
+    "detail": "ad_113 ran on 2025-09-30: $664.2 spent, 65461 impressions, 1385 clicks."
+   },
+   {
+    "source_id": "outcome-report_5078",
+    "detail": "ad_114 in scope_1416: 66 qualifying outcomes on $664.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2432",
+    "detail": "ad_114 in scope_1416: 42 of 564 over 3 days."
+   },
+   {
+    "source_id": "delivery_2421",
+    "detail": "ad_114 ran on 2025-09-30: $664.2 spent, 66515 impressions, 2474 clicks."
+   },
+   {
+    "source_id": "ad-limit_554",
+    "detail": "ad_113 in scope_1415: max $82. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_555",
+    "detail": "ad_114 in scope_1416: max $63. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Confirmed 102 outcomes on $664.20 (about $6.51 each) with a 7.69% failure rate (42/546), which meets the 10% limit."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "Confirmed 66 outcomes on $664.20 (about $10.06 each) with a 7.45% failure rate (42/564), which meets the 10% limit."
+   }
+  ],
+  "rationale": "Both ads have confirmed results and meet the 10% failure limit, so both are fundable. The shared cap in effect on 2026-02-03 is $130, which replaces the earlier $153 and is below the $145 budget and the $145 sum of the two ad limits. I funded ad_113 first at its $82 limit because its cost per outcome ($6.51) is lower than ad_114's ($10.06). I gave the remaining $48 to ad_114, which is under its $63 limit. $15 of the $145 stays unallocated because of the shared cap. The timing test is proposed only and does not change today's allocation. It should run in a single scope so timing is the only difference, and the plan would change only if the winning arm also keeps its failure rate at or below 10%."
+ }
+}

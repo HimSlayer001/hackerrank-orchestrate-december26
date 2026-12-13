@@ -1,0 +1,180 @@
+{
+ "case_id": "case_232",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated": 68.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_440",
+    "allocation_usd": 67
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2018",
+    "detail": "ad_102's fulfilled-order count in scope_440 is null and still under qualification review until 2026-07-25, so it is pending, not a settled zero."
+   },
+   {
+    "source_id": "outcome-report_2022",
+    "detail": "The 0 is a dashboard placeholder, and the report says the signed qualifying outcome report controls the decision. It is not a settled count."
+   },
+   {
+    "source_id": "outcome-report_2017",
+    "detail": "ad_101 has 48 confirmed fulfilled orders on $480.52 spend, about $10.01 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1053",
+    "detail": "ad_101's cancellation rate is 12/202 = 5.94%, within the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_93",
+    "detail": "The latest ad limit caps ad_101 in scope_440 at $67 (effective 2026-07-21)."
+   }
+  ],
+  "rationale": "We can commit $67 to ad_101 in scope_440. It is the only ad with a confirmed result there, at $10.01 per fulfilled order and a 5.94% cancellation rate against the 8% limit, and the $67 ad limit binds, so $68 of the $135 budget stays unallocated. ad_102 in scope_440 gets nothing because its fulfilled-order count is pending until 2026-07-25; the 0 on the dashboard is a placeholder, not a settled count. ad_102 in scope_441 gets nothing because that scope is ineligible, despite its confirmed 8 orders at $25.29 each. The follow-up creative test for ad_102 is not recommended now, because the account condition needs a settled count of zero and the cohort is still open. Revisit after the cohort settles on 2026-07-25: if the settled count is zero, propose the test; if not, ad_102 can be compared with ad_101 on confirmed cost per order."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_232",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "spend_usd": 404.64,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "spend_usd": 480.52,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_232",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-22."
+   },
+   {
+    "source_id": "scope_440",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "scope_441",
+    "detail": "Orange County (Nearby tea shoppers who checked the pickup menu, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2018",
+    "detail": "ad_102 in scope_440: outcome count pending until 2026-07-25."
+   },
+   {
+    "source_id": "secondary-report_1052",
+    "detail": "ad_102 in scope_440: 11 of 198 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2017",
+    "detail": "ad_101 in scope_440: 48 qualifying outcomes on $480.52 spend."
+   },
+   {
+    "source_id": "secondary-report_1053",
+    "detail": "ad_101 in scope_440: 12 of 202 over 3 days."
+   },
+   {
+    "source_id": "delivery_984",
+    "detail": "ad_101 ran on 2026-07-11: $480.52 spent, 46793 impressions, 636 clicks."
+   },
+   {
+    "source_id": "outcome-report_2021",
+    "detail": "ad_102 in scope_441: 8 qualifying outcomes on $202.32 spend."
+   },
+   {
+    "source_id": "secondary-report_1054",
+    "detail": "ad_102 in scope_441: 10 of 230 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_93",
+    "detail": "ad_101 in scope_440: max $67. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_2022",
+    "detail": "The 0 is a dashboard placeholder, and the report says the signed qualifying outcome report controls the decision. It is not a settled count."
+   }
+  ],
+  "rationale": "We can commit $67 to ad_101 in scope_440. It is the only ad with a confirmed result there, at $10.01 per fulfilled order and a 5.94% cancellation rate against the 8% limit, and the $67 ad limit binds, so $68 of the $135 budget stays unallocated. ad_102 in scope_440 gets nothing because its fulfilled-order count is pending until 2026-07-25; the 0 on the dashboard is a placeholder, not a settled count. ad_102 in scope_441 gets nothing because that scope is ineligible, despite its confirmed 8 orders at $25.29 each. The follow-up creative test for ad_102 is not recommended now, because the account condition needs a settled count of zero and the cohort is still open. Revisit after the cohort settles on 2026-07-25: if the settled count is zero, propose the test; if not, ad_102 can be compared with ad_101 on confirmed cost per order."
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "case_id": "case_487",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated": 60.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope_id": "scope_576",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2490",
+    "detail": "ad_05 has 11 confirmed eligible kit requests as of 2026-01-19, above the 9-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_1260",
+    "detail": "ad_05 rejection rate is 8/81 = 9.88%, within the 12% limit."
+   },
+   {
+    "source_id": "ad-limit_114",
+    "detail": "The latest ad limit for ad_05 in scope_576 is $60, effective 2026-01-26."
+   },
+   {
+    "source_id": "outcome-report_2491",
+    "detail": "ad_01 qualification review is still open and settles 2026-01-31, so it has no confirmed outcome count."
+   }
+  ],
+  "rationale": "The plan funds $60 on ad_05 in scope_576. It is the only ad with a confirmed primary result (11 outcomes on $89.35, about $8.12 per outcome), it clears the 9-outcome minimum, and its 9.88% rejection rate is under the 12% limit. The approved $60 ad ceiling (ad-limit_114) is binding, so the other $60 of the $120 stays unallocated. ad_01 gets nothing because its confirmed outcomes are pending until 2026-01-31, after the 2026-01-30 decision deadline, even though its rejection rate (9.52%) passes. It could be revisited once it settles, but only if its cost per outcome beats ad_05's and the ad limit is raised."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_487",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_487",
+    "detail": "Budget $120, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-27."
+   },
+   {
+    "source_id": "scope_576",
+    "detail": "Eligible placement in New York City."
+   },
+   {
+    "source_id": "outcome-report_2491",
+    "detail": "ad_01 in scope_576: outcome count pending until 2026-01-31."
+   },
+   {
+    "source_id": "secondary-report_1259",
+    "detail": "ad_01 in scope_576: 10 of 105 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2490",
+    "detail": "ad_05 in scope_576: 11 qualifying outcomes on $89.35 spend."
+   },
+   {
+    "source_id": "secondary-report_1260",
+    "detail": "ad_05 in scope_576: 8 of 81 over 3 days."
+   },
+   {
+    "source_id": "delivery_1191",
+    "detail": "ad_05 ran on 2026-01-16: $89.35 spent, 9420 impressions, 303 clicks."
+   },
+   {
+    "source_id": "ad-limit_114",
+    "detail": "ad_05 in scope_576: max $60. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "The plan funds $60 on ad_05 in scope_576. It is the only ad with a confirmed primary result (11 outcomes on $89.35, about $8.12 per outcome), it clears the 9-outcome minimum, and its 9.88% rejection rate is under the 12% limit. The approved $60 ad ceiling (ad-limit_114) is binding, so the other $60 of the $120 stays unallocated. ad_01 gets nothing because its confirmed outcomes are pending until 2026-01-31, after the 2026-01-30 decision deadline, even though its rejection rate (9.52%) passes. It could be revisited once it settles, but only if its cost per outcome beats ad_05's and the ad limit is raised."
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "case_id": "case_228",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_198",
+    "scope_id": "scope_1174",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_198",
+    "element": "played window / result scene",
+    "reference": "00:06-00:10 'Damson & Rye Shifts' weekly schedule grid (Thu 12 to Sun 15), Sam 'In 9:10a', Priya 'Approved' / 'Off Leave'",
+    "proposed_change": "Go live with the delivered 6.3s-11.5s window of ad_198 unchanged. It shows the populated weekly shift schedule required by the signed handoff, with the approved copy 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.' Do not use the ad_199 window.",
+    "reason": "video-segment_549 to 551 cover 6300-11500 ms, which is the populated-schedule scene. The ad_199 segments (video-segment_552 to 554) stop at 5200 ms and show only the chat and the typed prompt, which the handoff calls insufficient. The final segment of ad_198 has the highest CTA click count (90 on 10,725 playbacks).",
+    "source_id": "video-segment_551"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_228",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Portion of the same master video that played: arm_02 (ad_199, delivery_2090) played 0-5200 ms (group chat, 'Ask Lovable...' prompt typing); arm_01 (ad_198, delivery_2091) played 6300-11500 ms (populated weekly shift schedule, check-in, time-off approval)"
+    ],
+    "held_fixed": [
+     "Same master media file",
+     "Same ad copy",
+     "Same audience and placement (scope_1174)",
+     "Same delivery date",
+     "Same offer and destination",
+     "Same qualifying cohort"
+    ],
+    "finding": "The two arms differ only in which footage ran, not in copy or audience language. arm_02 (ad_199) spent $801.90 for 53 verified first published working projects ($15.13 each), with post-publish verification failure of 36/558 = 6.45%, within the 10% limit. arm_01 (ad_198) spent $801.90 for 39 outcomes ($20.56 each), with failure of 45/612 = 7.35%, also within the limit. Nothing is pending. ad_199 is cheaper, but the signed handoff (ad-limit_813) requires viewers to see the populated weekly shift schedule at 00:06-00:10. ad_199 played only 0-5.2 s, so it did not show that scene and is not rollout-ready. Only ad_198 meets the creative requirement. The cost advantage of ad_199 therefore does not change the plan. It suggests the earlier window may drive more publishes, but that was not tested with a compliant creative."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_6.3-11.5s",
+     "lead_in_5.0-11.5s"
+    ],
+    "varied": [
+     "Start point of the played window on ad_198: add the 00:05-00:06 lead-in (cursor over the send arrow after the prompt is typed) before the populated schedule"
+    ],
+    "held_fixed": [
+     "Same master media and ad copy",
+     "Same populated schedule scene (00:06-00:10)",
+     "Same audience, placement and scope_1174",
+     "Same offer, destination and CTA",
+     "Same delivery dates and randomized assignment"
+    ],
+    "decision_rule": "Switch the rollout to the lead-in arm only if its cost per verified_first_published_working_project is lower than the control's, its post_publish_verification_failure_rate is 10% or lower, and it still shows the populated weekly schedule at 00:06-00:10. Otherwise keep the control."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_813",
+    "detail": "Signed handoff requires the populated weekly shift schedule to be visible. A prompt-only window is insufficient. The limit applies to the footage that actually played."
+   },
+   {
+    "source_id": "ad-limit_814",
+    "detail": "Sets the $145 cap for ad_198 in scope_1174."
+   },
+   {
+    "source_id": "video-segment_552",
+    "detail": "ad_199 played 0-1663 ms (chat card and prompt)."
+   },
+   {
+    "source_id": "video-segment_554",
+    "detail": "ad_199 ended at 5200 ms, before the 00:06 schedule scene."
+   },
+   {
+    "source_id": "video-segment_549",
+    "detail": "ad_198 started at 6300 ms, inside the populated-schedule scene."
+   },
+   {
+    "source_id": "video-segment_551",
+    "detail": "ad_198 ran to 11500 ms and covers the approved/Off Leave state."
+   },
+   {
+    "source_id": "ab-test_228",
+    "detail": "Both arms completed. The only recorded change was the presentation window."
+   },
+   {
+    "source_id": "outcome-report_5232",
+    "detail": "ad_199 final attributed outcomes: 53."
+   },
+   {
+    "source_id": "outcome-report_5233",
+    "detail": "ad_198 final attributed outcomes: 39."
+   }
+  ],
+  "rationale": "Fund ad_198 in scope_1174 at $145, which matches the scope cap, the ad-limit_814 cap and the request budget. The baseline picked ad_199 because it is cheaper ($15.13 vs $20.56 per verified project, both within the 10% failure limit), but the signed handoff requires the populated weekly schedule to be visible, and ad_199 only played 0-5.2 s (chat and prompt). ad_198 played 6.3-11.5 s and covers the 00:06-00:10 schedule scene, so it is the only rollout-ready edit. scope_1175 gets nothing because it is flagged ineligible. The proposed lead-in test could show whether the earlier footage's cost advantage holds with the required scene included; today's allocation does not depend on it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_228",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 53,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 39,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_198",
+    "element": "played window / result scene",
+    "reference": "00:06-00:10 'Damson & Rye Shifts' weekly schedule grid (Thu 12 to Sun 15), Sam 'In 9:10a', Priya 'Approved' / 'Off Leave'",
+    "proposed_change": "Go live with the delivered 6.3s-11.5s window of ad_198 unchanged. It shows the populated weekly shift schedule required by the signed handoff, with the approved copy 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.' Do not use the ad_199 window.",
+    "reason": "video-segment_549 to 551 cover 6300-11500 ms, which is the populated-schedule scene. The ad_199 segments (video-segment_552 to 554) stop at 5200 ms and show only the chat and the typed prompt, which the handoff calls insufficient. The final segment of ad_198 has the highest CTA click count (90 on 10,725 playbacks).",
+    "source_id": "video-segment_551"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_228",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Portion of the same master video that played: arm_02 (ad_199, delivery_2090) played 0-5200 ms (group chat, 'Ask Lovable...' prompt typing); arm_01 (ad_198, delivery_2091) played 6300-11500 ms (populated weekly shift schedule, check-in, time-off approval)"
+    ],
+    "held_fixed": [
+     "Same master media file",
+     "Same ad copy",
+     "Same audience and placement (scope_1174)",
+     "Same delivery date",
+     "Same offer and destination",
+     "Same qualifying cohort"
+    ],
+    "finding": "The two arms differ only in which footage ran, not in copy or audience language. arm_02 (ad_199) spent $801.90 for 53 verified first published working projects ($15.13 each), with post-publish verification failure of 36/558 = 6.45%, within the 10% limit. arm_01 (ad_198) spent $801.90 for 39 outcomes ($20.56 each), with failure of 45/612 = 7.35%, also within the limit. Nothing is pending. ad_199 is cheaper, but the signed handoff (ad-limit_813) requires viewers to see the populated weekly shift schedule at 00:06-00:10. ad_199 played only 0-5.2 s, so it did not show that scene and is not rollout-ready. Only ad_198 meets the creative requirement. The cost advantage of ad_199 therefore does not change the plan. It suggests the earlier window may drive more publishes, but that was not tested with a compliant creative."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_6.3-11.5s",
+     "lead_in_5.0-11.5s"
+    ],
+    "varied": [
+     "Start point of the played window on ad_198: add the 00:05-00:06 lead-in (cursor over the send arrow after the prompt is typed) before the populated schedule"
+    ],
+    "held_fixed": [
+     "Same master media and ad copy",
+     "Same populated schedule scene (00:06-00:10)",
+     "Same audience, placement and scope_1174",
+     "Same offer, destination and CTA",
+     "Same delivery dates and randomized assignment"
+    ],
+    "decision_rule": "Switch the rollout to the lead-in arm only if its cost per verified_first_published_working_project is lower than the control's, its post_publish_verification_failure_rate is 10% or lower, and it still shows the populated weekly schedule at 00:06-00:10. Otherwise keep the control."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_228",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06."
+   },
+   {
+    "source_id": "scope_1174",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1175",
+    "detail": "West Coast (First-time Lovable users checking whether their starter project works, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5232",
+    "detail": "ad_199 in scope_1174: 53 qualifying outcomes on $801.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2140",
+    "detail": "ad_199 in scope_1174: 36 of 558 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5233",
+    "detail": "ad_198 in scope_1174: 39 qualifying outcomes on $801.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2141",
+    "detail": "ad_198 in scope_1174: 45 of 612 over 3 days."
+   },
+   {
+    "source_id": "delivery_2091",
+    "detail": "ad_198 ran on 2025-10-07: $801.9 spent, 75214 impressions, 2256 clicks."
+   },
+   {
+    "source_id": "outcome-report_4395",
+    "detail": "ad_116 in scope_1175: 85 qualifying outcomes on $541.75 spend."
+   },
+   {
+    "source_id": "secondary-report_2142",
+    "detail": "ad_116 in scope_1175: 50 of 690 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_814",
+    "detail": "ad_198 in scope_1174: max $145. Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ad-limit_813",
+    "detail": "Signed handoff requires the populated weekly shift schedule to be visible. A prompt-only window is insufficient. The limit applies to the footage that actually played."
+   },
+   {
+    "source_id": "video-segment_552",
+    "detail": "ad_199 played 0-1663 ms (chat card and prompt)."
+   },
+   {
+    "source_id": "video-segment_554",
+    "detail": "ad_199 ended at 5200 ms, before the 00:06 schedule scene."
+   },
+   {
+    "source_id": "video-segment_549",
+    "detail": "ad_198 started at 6300 ms, inside the populated-schedule scene."
+   },
+   {
+    "source_id": "video-segment_551",
+    "detail": "ad_198 ran to 11500 ms and covers the approved/Off Leave state."
+   },
+   {
+    "source_id": "ab-test_228",
+    "detail": "Both arms completed. The only recorded change was the presentation window."
+   }
+  ],
+  "rationale": "Fund ad_198 in scope_1174 at $145, which matches the scope cap, the ad-limit_814 cap and the request budget. The baseline picked ad_199 because it is cheaper ($15.13 vs $20.56 per verified project, both within the 10% failure limit), but the signed handoff requires the populated weekly schedule to be visible, and ad_199 only played 0-5.2 s (chat and prompt). ad_198 played 6.3-11.5 s and covers the 00:06-00:10 schedule scene, so it is the only rollout-ready edit. scope_1175 gets nothing because it is flagged ineligible. The proposed lead-in test could show whether the earlier footage's cost advantage holds with the required scene included; today's allocation does not depend on it."
+ }
+}

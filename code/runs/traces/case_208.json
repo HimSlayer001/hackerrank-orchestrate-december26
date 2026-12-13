@@ -1,0 +1,250 @@
+{
+ "case_id": "case_208",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_766",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_1484",
+    "detail": "ad_28 in scope_766 (DFW, mobile iOS): $737.16 spend and 132 confirmed qualifying households, $5.58 each. Number-transfer failure rate is 10/175 = 5.71%, within the 10% limit."
+   },
+   {
+    "source_id": "delivery_1485",
+    "detail": "ad_29 in scope_766: $737.16 spend and 84 qualifying households, $8.78 each. Failure rate is 25/345 = 7.25%, which passes the limit but costs more per household than ad_28."
+   },
+   {
+    "source_id": "delivery_1487",
+    "detail": "ad_29 in scope_767 (DFW desktop) is the cheapest cell at $4.73 per household (156 outcomes), but scope_767 has a $0 max spend, so it cannot be funded."
+   },
+   {
+    "source_id": "scope_768",
+    "detail": "Houston Android is flagged eligible = 0, so it gets nothing despite ad_29 costing $6.83 per household there."
+   }
+  ],
+  "rationale": "The full $145 goes to ad_28 in scope_766 (DFW, Facebook feed, mobile iOS). It is the cheapest confirmed cost per household in the only scope that is both eligible and has spend capacity ($5.58, against $8.78 for ad_29), and its 5.71% number-transfer failure rate is within the 10% limit. The breakdown that matters is device and OS: the ad ranking flips between scopes, with ad_28 cheaper on mobile iOS and ad_29 cheaper on desktop ($4.73 vs $9.45). The desktop scope_767 has a $0 cap and Houston scope_768 is ineligible, so ad_29's better results there cannot be funded. If scope_767 gets a spend cap, ad_29 there would be the most efficient place for the next dollars. All figures come from a single delivery date (2025-10-04) with closed seven-day windows, and no limits or pending reports changed the baseline plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_208",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 5.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_767"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_767"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_208",
+    "detail": "Budget $145, objective cost_per_outcome, number_transfer_failure_rate <= 10%, cutoff 2026-03-14."
+   },
+   {
+    "source_id": "scope_766",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $145."
+   },
+   {
+    "source_id": "scope_767",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $0."
+   },
+   {
+    "source_id": "scope_768",
+    "detail": "Houston (Households pricing a switch while keeping their four phones, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3123",
+    "detail": "ad_28 in scope_766: 132 qualifying outcomes on $737.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1553",
+    "detail": "ad_28 in scope_766: 10 of 175 over 3 days."
+   },
+   {
+    "source_id": "delivery_1484",
+    "detail": "ad_28 ran on 2025-10-04: $737.16 spent, 33601 impressions, 546 clicks."
+   },
+   {
+    "source_id": "outcome-report_3125",
+    "detail": "ad_29 in scope_766: 84 qualifying outcomes on $737.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1554",
+    "detail": "ad_29 in scope_766: 25 of 345 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3127",
+    "detail": "ad_28 in scope_767: 78 qualifying outcomes on $737.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1555",
+    "detail": "ad_28 in scope_767: 9 of 135 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3129",
+    "detail": "ad_29 in scope_767: 156 qualifying outcomes on $737.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1556",
+    "detail": "ad_29 in scope_767: 39 of 522 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3131",
+    "detail": "ad_28 in scope_768: 150 qualifying outcomes on $1965.72 spend."
+   },
+   {
+    "source_id": "secondary-report_1557",
+    "detail": "ad_28 in scope_768: 28 of 392 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3133",
+    "detail": "ad_29 in scope_768: 204 qualifying outcomes on $1392.36 spend."
+   },
+   {
+    "source_id": "secondary-report_1558",
+    "detail": "ad_29 in scope_768: 58 of 783 over 3 days."
+   },
+   {
+    "source_id": "delivery_1485",
+    "detail": "ad_29 in scope_766: $737.16 spend and 84 qualifying households, $8.78 each. Failure rate is 25/345 = 7.25%, which passes the limit but costs more per household than ad_28."
+   },
+   {
+    "source_id": "delivery_1487",
+    "detail": "ad_29 in scope_767 (DFW desktop) is the cheapest cell at $4.73 per household (156 outcomes), but scope_767 has a $0 max spend, so it cannot be funded."
+   }
+  ],
+  "rationale": "The full $145 goes to ad_28 in scope_766 (DFW, Facebook feed, mobile iOS). It is the cheapest confirmed cost per household in the only scope that is both eligible and has spend capacity ($5.58, against $8.78 for ad_29), and its 5.71% number-transfer failure rate is within the 10% limit. The breakdown that matters is device and OS: the ad ranking flips between scopes, with ad_28 cheaper on mobile iOS and ad_29 cheaper on desktop ($4.73 vs $9.45). The desktop scope_767 has a $0 cap and Houston scope_768 is ineligible, so ad_29's better results there cannot be funded. If scope_767 gets a spend cap, ad_29 there would be the most efficient place for the next dollars. All figures come from a single delivery date (2025-10-04) with closed seven-day windows, and no limits or pending reports changed the baseline plan."
+ }
+}

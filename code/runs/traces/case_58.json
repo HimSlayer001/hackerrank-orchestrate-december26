@@ -1,0 +1,250 @@
+{
+ "case_id": "case_58",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_241",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_58",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: arm_02 (ad_184) adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence; arm_01 (ad_131) keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Learn More)",
+     "Same media image",
+     "Original body copy",
+     "Texas scope_241",
+     "LinkedIn feed channel",
+     "Delivery date 2026-05-25",
+     "Mutually exclusive assignment roster",
+     "Matched audit window"
+    ],
+    "finding": "Arm_01 (ad_131, delivery_697) spent $615.90 and has 55 verified first sandbox campaigns published, which is $11.20 per outcome. Its failure rate is 28/315 = 8.89%, within the 10% limit. Arm_02 (ad_184, deliveries 698 and 699, pooled because the delivery date, scope and creative are the same) also spent $615.90 ($369.55 + $246.35) on the same 35,519 impressions. Its failure rate is 50/570 = 8.77%, within the limit, but its verified-publication count is still pending. Both outcome reports (outcome-report_5213 and outcome-report_5215) have a null count and settle on 2026-09-01, after the 2026-08-31 decision deadline, with migration reconciliation open. The 110 'completion dashboard rows' (25 + 85) are provisional browser-session counts that can include duplicate previews and migrated drafts. The 570 drafts created are a funnel event. Neither is a qualifying outcome. The publisher check for both treatment batches is still open, so nothing has passed first-publication verification for arm_02. Because the caption is the only change, any difference can be attributed to the caption once the data settle. The comparison cannot be called now, so it does not change the plan. To revise it, count outcomes by verified sandbox campaign ID, one per eligible marketer, with migrated draft IDs deduplicated, and compare arm_02 verified cost per outcome with $11.20 once the 2026-09-01 report lands. Do not use dashboard rows or draft counts."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_58",
+    "detail": "Assigned-arm design: caption-only change, with the publisher check open for both treatment batches"
+   },
+   {
+    "source_id": "outcome-report_1450",
+    "detail": "ad_131 has 55 verified first sandbox campaigns published, reported 2026-05-29"
+   },
+   {
+    "source_id": "secondary-report_795",
+    "detail": "ad_131 failure rate 28/315 = 8.89%"
+   },
+   {
+    "source_id": "outcome-report_5213",
+    "detail": "ad_184 delivery_698 verified publications pending until 2026-09-01"
+   },
+   {
+    "source_id": "outcome-report_5215",
+    "detail": "ad_184 delivery_699 verified publications pending until 2026-09-01"
+   },
+   {
+    "source_id": "outcome-report_1452",
+    "detail": "Provisional browser-session dashboard rows, not a qualifying outcome"
+   },
+   {
+    "source_id": "outcome-report_1454",
+    "detail": "Provisional browser-session dashboard rows, not a qualifying outcome"
+   }
+  ],
+  "rationale": "Texas (scope_241) is eligible with a $120 cap, so the full $120 budget goes to ad_131, the baseline plan. It has 55 confirmed verified first-publication outcomes at $11.20 each and an 8.89% failure rate, within the 10% limit. The newer ad_184 gets nothing because its verified-publication count is pending until 2026-09-01, after the 2026-08-31 deadline, and dashboard completion rows and draft counts are not qualifying outcomes. New York (scope_242) and the reserve audience (scope_243) are ineligible, so ad_132's $3.88 cost per outcome cannot be funded. If the 2026-09-01 report shows ad_184 verified cost per outcome below $11.20 with failure at or below 10%, switch Texas to it for the next enrollment."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_58",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_58",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: arm_02 (ad_184) adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence; arm_01 (ad_131) keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Learn More)",
+     "Same media image",
+     "Original body copy",
+     "Texas scope_241",
+     "LinkedIn feed channel",
+     "Delivery date 2026-05-25",
+     "Mutually exclusive assignment roster",
+     "Matched audit window"
+    ],
+    "finding": "Arm_01 (ad_131, delivery_697) spent $615.90 and has 55 verified first sandbox campaigns published, which is $11.20 per outcome. Its failure rate is 28/315 = 8.89%, within the 10% limit. Arm_02 (ad_184, deliveries 698 and 699, pooled because the delivery date, scope and creative are the same) also spent $615.90 ($369.55 + $246.35) on the same 35,519 impressions. Its failure rate is 50/570 = 8.77%, within the limit, but its verified-publication count is still pending. Both outcome reports (outcome-report_5213 and outcome-report_5215) have a null count and settle on 2026-09-01, after the 2026-08-31 decision deadline, with migration reconciliation open. The 110 'completion dashboard rows' (25 + 85) are provisional browser-session counts that can include duplicate previews and migrated drafts. The 570 drafts created are a funnel event. Neither is a qualifying outcome. The publisher check for both treatment batches is still open, so nothing has passed first-publication verification for arm_02. Because the caption is the only change, any difference can be attributed to the caption once the data settle. The comparison cannot be called now, so it does not change the plan. To revise it, count outcomes by verified sandbox campaign ID, one per eligible marketer, with migrated draft IDs deduplicated, and compare arm_02 verified cost per outcome with $11.20 once the 2026-09-01 report lands. Do not use dashboard rows or draft counts."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_58",
+    "detail": "Budget $120, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28."
+   },
+   {
+    "source_id": "scope_241",
+    "detail": "Eligible placement in Texas. Spend cap $120."
+   },
+   {
+    "source_id": "scope_242",
+    "detail": "New York (B2B marketers building their first Campaign Manager draft, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_243",
+    "detail": "Texas (Unbooked reserve audience, excluded from this placement, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1450",
+    "detail": "ad_131 in scope_241: 55 qualifying outcomes on $615.9 spend."
+   },
+   {
+    "source_id": "secondary-report_795",
+    "detail": "ad_131 in scope_241: 28 of 315 over 3 days."
+   },
+   {
+    "source_id": "delivery_697",
+    "detail": "ad_131 ran on 2026-05-25: $615.9 spent, 35519 impressions, 1096 clicks."
+   },
+   {
+    "source_id": "outcome-report_5213",
+    "detail": "ad_184 in scope_241: outcome count pending until 2026-09-01."
+   },
+   {
+    "source_id": "secondary-report_796",
+    "detail": "ad_184 in scope_241: 30 of 355 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5215",
+    "detail": "ad_184 in scope_241: outcome count pending until 2026-09-01."
+   },
+   {
+    "source_id": "secondary-report_797",
+    "detail": "ad_184 in scope_241: 20 of 215 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1456",
+    "detail": "ad_132 in scope_242: 135 qualifying outcomes on $523.5 spend."
+   },
+   {
+    "source_id": "secondary-report_798",
+    "detail": "ad_132 in scope_242: 35 of 410 over 3 days."
+   },
+   {
+    "source_id": "ab-test_58",
+    "detail": "Assigned-arm design: caption-only change, with the publisher check open for both treatment batches"
+   },
+   {
+    "source_id": "outcome-report_1452",
+    "detail": "Provisional browser-session dashboard rows, not a qualifying outcome"
+   },
+   {
+    "source_id": "outcome-report_1454",
+    "detail": "Provisional browser-session dashboard rows, not a qualifying outcome"
+   }
+  ],
+  "rationale": "Texas (scope_241) is eligible with a $120 cap, so the full $120 budget goes to ad_131, the baseline plan. It has 55 confirmed verified first-publication outcomes at $11.20 each and an 8.89% failure rate, within the 10% limit. The newer ad_184 gets nothing because its verified-publication count is pending until 2026-09-01, after the 2026-08-31 deadline, and dashboard completion rows and draft counts are not qualifying outcomes. New York (scope_242) and the reserve audience (scope_243) are ineligible, so ad_132's $3.88 cost per outcome cannot be funded. If the 2026-09-01 report shows ad_184 verified cost per outcome below $11.20 with failure at or below 10%, switch Texas to it for the next enrollment."
+ }
+}

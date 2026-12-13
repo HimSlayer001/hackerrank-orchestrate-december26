@@ -1,0 +1,294 @@
+{
+ "case_id": "case_414",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_321"
+    },
+    "allocation_usd": 73
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_322"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated": 41.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope_id": "scope_321",
+    "allocation_usd": 73
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope_id": "scope_322",
+    "allocation_usd": 70
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "image and headline (size cue)",
+    "reference": "Image is a plain white-background side-profile packshot with on-image text only 'AIR' and no size information; copy line 'See available sizes for the Nike Air Monarch IV.'",
+    "proposed_change": "For the test arm, keep the same shoe photo and add an overlay such as 'Check your size before you buy: true to size, see the fit guide'. Lead the copy with that cue and use a CTA such as 'See size guide' instead of 'Shop Now'.",
+    "reason": "The current image has no size or fit information, so buyers get no size cue before purchase. An earlier cue is the stated way to reduce returns, and the return rate is the secondary limit (<=10%).",
+    "source_id": "ad_92"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_ad_92_creative",
+     "ad_92_with_early_size_cue"
+    ],
+    "varied": [
+     "size or fit cue shown in the image overlay and first copy line, plus the CTA wording"
+    ],
+    "held_fixed": [
+     "same shoe photo",
+     "same Air Monarch IV product",
+     "California scope_321 (Facebook feed, mobile, iOS, en-US, 18+)",
+     "equal media per arm",
+     "same delivery dates",
+     "same return-window measurement"
+    ],
+    "decision_rule": "Switch the California rollout to the size-cue arm only if its settled cost per retained eligible Air Monarch IV order is at or below the control's and its eligible return rate is <=10%. Otherwise keep the current creative.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 41,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_61",
+    "detail": "Caps ad_92 in scope_321 at $73, effective 2026-09-22, below the $91 scope cap."
+   },
+   {
+    "source_id": "secondary-report_870",
+    "detail": "ad_92 in California: 4 returns on 53 orders (7.55%), which meets the <=10% limit."
+   },
+   {
+    "source_id": "secondary-report_872",
+    "detail": "ad_93 in California: 8 returns on 61 orders (13.11%), which fails the limit, so it is not funded there despite a lower cost per outcome."
+   },
+   {
+    "source_id": "secondary-report_871",
+    "detail": "ad_93 in New York: 4 returns on 49 orders (8.16%), which meets the limit."
+   },
+   {
+    "source_id": "outcome-report_1601",
+    "detail": "ad_92 in California: 26 retained orders on $92 spend ($3.54 each)."
+   },
+   {
+    "source_id": "outcome-report_1603",
+    "detail": "ad_93 in New York: 19 retained orders on $92 spend ($4.84 each)."
+   }
+  ],
+  "rationale": "The rollout funds ad_92 in California at $73, the latest signed ad limit, which is below the $91 scope cap. It also funds ad_93 in New York at $70, the scope cap. Both have confirmed retained-order results and return rates within the 10% limit. ad_93 is cheaper in California ($2.79 per outcome) but its 13.11% return rate fails the limit. That leaves $41 of the $184 budget, but the size-cue test needs 2 x $27 + $6 = $60, so it does not fit. The decision date of 2026-09-26 is also too close: a new test needs delivery time plus a return-window settlement, and the existing deliveries took about a week to report. The test should run once at least $60 is free and a later decision date allows settled returns."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_414",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_321"
+    },
+    "allocation_usd": 73
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_322"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 41,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_321"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_321"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 13.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_322"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 8.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "image and headline (size cue)",
+    "reference": "Image is a plain white-background side-profile packshot with on-image text only 'AIR' and no size information; copy line 'See available sizes for the Nike Air Monarch IV.'",
+    "proposed_change": "For the test arm, keep the same shoe photo and add an overlay such as 'Check your size before you buy: true to size, see the fit guide'. Lead the copy with that cue and use a CTA such as 'See size guide' instead of 'Shop Now'.",
+    "reason": "The current image has no size or fit information, so buyers get no size cue before purchase. An earlier cue is the stated way to reduce returns, and the return rate is the secondary limit (<=10%).",
+    "source_id": "ad_92"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_ad_92_creative",
+     "ad_92_with_early_size_cue"
+    ],
+    "varied": [
+     "size or fit cue shown in the image overlay and first copy line, plus the CTA wording"
+    ],
+    "held_fixed": [
+     "same shoe photo",
+     "same Air Monarch IV product",
+     "California scope_321 (Facebook feed, mobile, iOS, en-US, 18+)",
+     "equal media per arm",
+     "same delivery dates",
+     "same return-window measurement"
+    ],
+    "decision_rule": "Switch the California rollout to the size-cue arm only if its settled cost per retained eligible Air Monarch IV order is at or below the control's and its eligible return rate is <=10%. Otherwise keep the current creative.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 41,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_414",
+    "detail": "Budget $184, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-23."
+   },
+   {
+    "source_id": "scope_321",
+    "detail": "Eligible placement in California. Spend cap $91."
+   },
+   {
+    "source_id": "scope_322",
+    "detail": "Eligible placement in New York. Spend cap $70."
+   },
+   {
+    "source_id": "outcome-report_1601",
+    "detail": "ad_92 in scope_321: 26 qualifying outcomes on $92 spend."
+   },
+   {
+    "source_id": "secondary-report_870",
+    "detail": "ad_92 in scope_321: 4 of 53 over 7 days."
+   },
+   {
+    "source_id": "delivery_801",
+    "detail": "ad_92 ran on 2026-09-11: $92 spent, 9450 impressions, 250 clicks."
+   },
+   {
+    "source_id": "outcome-report_1605",
+    "detail": "ad_93 in scope_321: 33 qualifying outcomes on $92 spend."
+   },
+   {
+    "source_id": "secondary-report_872",
+    "detail": "ad_93 in scope_321: 8 of 61 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1603",
+    "detail": "ad_93 in scope_322: 19 qualifying outcomes on $92 spend."
+   },
+   {
+    "source_id": "secondary-report_871",
+    "detail": "ad_93 in scope_322: 4 of 49 over 7 days."
+   },
+   {
+    "source_id": "delivery_802",
+    "detail": "ad_93 ran on 2026-09-11: $92 spent, 9860 impressions, 289 clicks."
+   },
+   {
+    "source_id": "ad-limit_61",
+    "detail": "ad_92 in scope_321: max $73. Signed placement clearance for the current rollout."
+   }
+  ],
+  "rationale": "The rollout funds ad_92 in California at $73, the latest signed ad limit, which is below the $91 scope cap. It also funds ad_93 in New York at $70, the scope cap. Both have confirmed retained-order results and return rates within the 10% limit. ad_93 is cheaper in California ($2.79 per outcome) but its 13.11% return rate fails the limit. That leaves $41 of the $184 budget, but the size-cue test needs 2 x $27 + $6 = $60, so it does not fit. The decision date of 2026-09-26 is also too close: a new test needs delivery time plus a return-window settlement, and the existing deliveries took about a week to report. The test should run once at least $60 is free and a later decision date allows settled returns."
+ }
+}

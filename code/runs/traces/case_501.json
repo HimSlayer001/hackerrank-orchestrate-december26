@@ -1,0 +1,226 @@
+{
+ "case_id": "case_501",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope_id": "scope_181",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_501",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the ad copy: 'Eligible adults can open the fantasy app to see the Battle Royale format.'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement (Facebook feed, designated area A, iOS)",
+     "Delivery date (2026-08-30)",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (Install Now)",
+     "Total arm spend ($516.84 each)"
+    ],
+    "finding": "Both arms ran in designated area A on 2026-08-30 with $516.84 spend each. Arm A (control, ad_63, no opening line) had 78 confirmed eligible attributed first app opens, a cost of $6.63 per open, and a rejection rate of 12/328 = 3.66%, which is within the 5% limit. Arm B (ad_164, with the added opening line) had 162 confirmed opens, a cost of $3.19 per open, and a rejection rate of 12/321 = 3.74%, which is also within the limit. Nothing is pending. The test isolated one element, the added opening line, because the image, body copy, CTA, audience, placement, date and spend were identical. So the claim is supported: adding that opening line is associated with about 2.1x as many eligible first app opens at the same spend (162 vs 78), with no meaningful change in the rejection rate (3.74% vs 3.66%). The claim is limited to this one test: one delivery day, one scope (iOS, area A, Facebook feed), and no repeat. It supports repeating the line only in comparable placements. Nothing in the pack shows that it carries over to Android or area B, or to other creative."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_501",
+    "detail": "Randomized single-element test (added opening line) in scope_181: ad_164 had 162 opens at $3.19 each vs ad_63 with 78 at $6.63, and both met the rejection limit."
+   },
+   {
+    "source_id": "outcome-report_1266",
+    "detail": "ad_63 had 78 confirmed eligible attributed first app opens."
+   },
+   {
+    "source_id": "outcome-report_1268",
+    "detail": "ad_164 had 162 confirmed eligible attributed first app opens."
+   },
+   {
+    "source_id": "secondary-report_697",
+    "detail": "ad_63 rejection rate was 12/328 = 3.66%, which meets the 5% limit."
+   },
+   {
+    "source_id": "secondary-report_698",
+    "detail": "ad_164 rejection rate was 12/321 = 3.74%, which meets the 5% limit."
+   },
+   {
+    "source_id": "scope_182",
+    "detail": "scope_182 is flagged eligible = 0 with no spend cap, so it gets nothing even though ad_64 shows $2.29 per open there."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_164 in scope_181, which matches the baseline. It has the lowest confirmed cost per eligible first app open ($3.19) of the ads in the one eligible scope and meets the rejection limit (3.74% vs 5%), and the $140 scope cap is the binding limit. ad_63 is dearer ($6.63), and ad_64 is cheaper ($2.29) but sits in scope_182, which is ineligible, so it is not funded. The account team's claim holds only narrowly: in this one randomized test the added opening line roughly doubled eligible first app opens at equal spend, but it covers one day and one iOS scope. Repeating the line in other scopes is untested, and those scopes would need to become eligible and be checked with their own test."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_501",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "spend_usd": 516.84,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 3.66,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "spend_usd": 516.84,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 3.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_501",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the ad copy: 'Eligible adults can open the fantasy app to see the Battle Royale format.'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement (Facebook feed, designated area A, iOS)",
+     "Delivery date (2026-08-30)",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (Install Now)",
+     "Total arm spend ($516.84 each)"
+    ],
+    "finding": "Both arms ran in designated area A on 2026-08-30 with $516.84 spend each. Arm A (control, ad_63, no opening line) had 78 confirmed eligible attributed first app opens, a cost of $6.63 per open, and a rejection rate of 12/328 = 3.66%, which is within the 5% limit. Arm B (ad_164, with the added opening line) had 162 confirmed opens, a cost of $3.19 per open, and a rejection rate of 12/321 = 3.74%, which is also within the limit. Nothing is pending. The test isolated one element, the added opening line, because the image, body copy, CTA, audience, placement, date and spend were identical. So the claim is supported: adding that opening line is associated with about 2.1x as many eligible first app opens at the same spend (162 vs 78), with no meaningful change in the rejection rate (3.74% vs 3.66%). The claim is limited to this one test: one delivery day, one scope (iOS, area A, Facebook feed), and no repeat. It supports repeating the line only in comparable placements. Nothing in the pack shows that it carries over to Android or area B, or to other creative."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_501",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-18."
+   },
+   {
+    "source_id": "scope_181",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "scope_182",
+    "detail": "designated area B (Eligible adults exploring their first fantasy football app, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1266",
+    "detail": "ad_63 in scope_181: 78 qualifying outcomes on $516.84 spend."
+   },
+   {
+    "source_id": "secondary-report_697",
+    "detail": "ad_63 in scope_181: 12 of 328 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1268",
+    "detail": "ad_164 in scope_181: 162 qualifying outcomes on $516.84 spend."
+   },
+   {
+    "source_id": "secondary-report_698",
+    "detail": "ad_164 in scope_181: 12 of 321 over 3 days."
+   },
+   {
+    "source_id": "delivery_606",
+    "detail": "ad_164 ran on 2026-08-30: $516.84 spent, 32430 impressions, 1500 clicks."
+   },
+   {
+    "source_id": "outcome-report_1270",
+    "detail": "ad_64 in scope_182: 192 qualifying outcomes on $439.32 spend."
+   },
+   {
+    "source_id": "secondary-report_699",
+    "detail": "ad_64 in scope_182: 18 of 522 over 3 days."
+   },
+   {
+    "source_id": "ab-test_501",
+    "detail": "Randomized single-element test (added opening line) in scope_181: ad_164 had 162 opens at $3.19 each vs ad_63 with 78 at $6.63, and both met the rejection limit."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_164 in scope_181, which matches the baseline. It has the lowest confirmed cost per eligible first app open ($3.19) of the ads in the one eligible scope and meets the rejection limit (3.74% vs 5%), and the $140 scope cap is the binding limit. ad_63 is dearer ($6.63), and ad_64 is cheaper ($2.29) but sits in scope_182, which is ineligible, so it is not funded. The account team's claim holds only narrowly: in this one randomized test the added opening line roughly doubled eligible first app opens at equal spend, but it covers one day and one iOS scope. Repeating the line in other scopes is untested, and those scopes would need to become eligible and be checked with their own test."
+ }
+}

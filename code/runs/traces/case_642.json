@@ -1,0 +1,222 @@
+{
+ "case_id": "case_642",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1462"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_191",
+    "scope_id": "scope_1462",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_642",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language (English in ad_107, Spanish in ad_191)"
+    ],
+    "held_fixed": [
+     "Audience (Spanish-preferred eligible small merchants)",
+     "Platform and placement (Facebook feed, US Eastern)",
+     "Delivery date 2026-10-13",
+     "Video asset",
+     "Offer and destination",
+     "CTA label 'Sign Up'",
+     "Arm spend"
+    ],
+    "finding": "Arm A (ad_107, English copy, delivery_2482) spent $112.70 for 14 first completed test-mode checkouts, $8.05 each. Its live-mode misrouting rate is 1/101 = 0.99%, which meets the 2% limit. Arm B (ad_191, Spanish copy, delivery_2483) spent $112.70 for 28 checkouts, $4.03 each. Arm B's audit covers a fixed 100-checkout cohort. 98 are adjudicated with 0 misroutes (per the audit handoff in the question) and 2 are unresolved, each adding at most one misroute. That gives a best case of 0/100 = 0.0% and a worst case of 2/100 = 2.0%. The worst case sits exactly at the limit, and the limit is inclusive (<=), so it passes. The settlement due 2026-10-26 cannot push the rate above 2%, so it does not change the plan. The test varied only copy language and kept the audience language fixed, so the doubling in outcomes can be credited to the Spanish copy."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_642",
+    "detail": "Same-video, same-spend test isolating copy language: Spanish copy gave 28 vs 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2494",
+    "detail": "ad_191 audit has denominator 100 and numerator pending until 2026-10-26. The question's handoff gives 0 misroutes in 98 adjudicated checkouts, with at most 2 more possible."
+   },
+   {
+    "source_id": "secondary-report_2493",
+    "detail": "ad_107 misrouting 1/101 = 0.99%, which meets the limit."
+   },
+   {
+    "source_id": "outcome-report_5202",
+    "detail": "ad_191 has 28 confirmed first_completed_assigned_test_mode_checkout outcomes."
+   },
+   {
+    "source_id": "outcome-report_5200",
+    "detail": "ad_107 has 14 confirmed first_completed_assigned_test_mode_checkout outcomes."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_191 in scope_1462, the only eligible scope and the one with a $140 cap and no ad limits. Spanish copy gives $4.03 per confirmed outcome against $8.05 for ad_107. The question's worst-case rule is met: best case 0/100 = 0%, worst case 2/100 = 2%, which equals the inclusive 2% limit. The option can tolerate at most 2 additional misroutes, which is exactly the two unresolved checkouts. This replaces the baseline's ad_107 pick. scope_1463 gets $0 because it is ineligible (eligible = 0). The decision would change only if evidence shows more than 2 misroutes in the cohort, for example a reclassified adjudicated checkout, a larger-than-stated misroute contribution from an unresolved one, or a denominator below 100. Any of these would push the rate above 2%, and the plan would fall back to ad_107."
+ },
+ "verifier_problems": [
+  "ad_191/scope_1462 lacks a confirmed primary result that meets the secondary limit"
+ ],
+ "final_source": "baseline",
+ "row": {
+  "case_id": "case_642",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1462"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1462"
+    },
+    "spend_usd": 112.7,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.99,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_191",
+    "scope": {
+     "scope_id": "scope_1462"
+    },
+    "spend_usd": 112.7,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_642",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language (English in ad_107, Spanish in ad_191)"
+    ],
+    "held_fixed": [
+     "Audience (Spanish-preferred eligible small merchants)",
+     "Platform and placement (Facebook feed, US Eastern)",
+     "Delivery date 2026-10-13",
+     "Video asset",
+     "Offer and destination",
+     "CTA label 'Sign Up'",
+     "Arm spend"
+    ],
+    "finding": "Arm A (ad_107, English copy, delivery_2482) spent $112.70 for 14 first completed test-mode checkouts, $8.05 each. Its live-mode misrouting rate is 1/101 = 0.99%, which meets the 2% limit. Arm B (ad_191, Spanish copy, delivery_2483) spent $112.70 for 28 checkouts, $4.03 each. Arm B's audit covers a fixed 100-checkout cohort. 98 are adjudicated with 0 misroutes (per the audit handoff in the question) and 2 are unresolved, each adding at most one misroute. That gives a best case of 0/100 = 0.0% and a worst case of 2/100 = 2.0%. The worst case sits exactly at the limit, and the limit is inclusive (<=), so it passes. The settlement due 2026-10-26 cannot push the rate above 2%, so it does not change the plan. The test varied only copy language and kept the audience language fixed, so the doubling in outcomes can be credited to the Spanish copy."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_642",
+    "detail": "Budget $140, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, cutoff 2026-10-24."
+   },
+   {
+    "source_id": "scope_1462",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1463",
+    "detail": "US Pacific (eligible small merchants in the test exercise, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5200",
+    "detail": "ad_107 in scope_1462: 14 qualifying outcomes on $112.7 spend."
+   },
+   {
+    "source_id": "secondary-report_2493",
+    "detail": "ad_107 in scope_1462: 1 of 101 over 3 days."
+   },
+   {
+    "source_id": "delivery_2482",
+    "detail": "ad_107 ran on 2026-10-13: $112.7 spent, 6061 impressions, 263 clicks."
+   },
+   {
+    "source_id": "outcome-report_5202",
+    "detail": "ad_191 in scope_1462: 28 qualifying outcomes on $112.7 spend."
+   },
+   {
+    "source_id": "secondary-report_2494",
+    "detail": "ad_191 in scope_1462: pending, expected 2026-10-26."
+   },
+   {
+    "source_id": "outcome-report_5204",
+    "detail": "ad_108 in scope_1463: 33 qualifying outcomes on $95.79 spend."
+   },
+   {
+    "source_id": "secondary-report_2495",
+    "detail": "ad_108 in scope_1463: 1 of 89 over 3 days."
+   },
+   {
+    "source_id": "ab-test_642",
+    "detail": "Same-video, same-spend test isolating copy language: Spanish copy gave 28 vs 14 outcomes."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_191 in scope_1462, the only eligible scope and the one with a $140 cap and no ad limits. Spanish copy gives $4.03 per confirmed outcome against $8.05 for ad_107. The question's worst-case rule is met: best case 0/100 = 0%, worst case 2/100 = 2%, which equals the inclusive 2% limit. The option can tolerate at most 2 additional misroutes, which is exactly the two unresolved checkouts. This replaces the baseline's ad_107 pick. scope_1463 gets $0 because it is ineligible (eligible = 0). The decision would change only if evidence shows more than 2 misroutes in the cohort, for example a reclassified adjudicated checkout, a larger-than-stated misroute contribution from an unresolved one, or a denominator below 100. Any of these would push the rate above 2%, and the plan would fall back to ad_107."
+ }
+}

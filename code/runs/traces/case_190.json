@@ -1,0 +1,202 @@
+{
+ "case_id": "case_190",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope_id": "scope_1159",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "headline legibility (on-image text)",
+    "reference": "Peer ad_105 on_image_text: a single large blue cursive 'Mint' headline at top center. Own ad_102 notable_details: 'The script text is small and may be hard to read on mobile'.",
+    "proposed_change": "In the next creative test, replace the small handwritten callouts on the ad_102 polaroid with one oversized headline, \"tea'ramisu\", at top center. Keep the Da Hong Pao cup and the cocoa-dusted cap as the hero. Add an explicit CTA such as \"Order for pickup\", since the ad has no CTA or offer.",
+    "reason": "The peer ad carries its message with one large readable word, while the CHAGEE ad's small script is flagged as hard to read on mobile. This is an idea to test, not a benchmark, because the peer sells a different product and runs in a different market, language and measurement window.",
+    "source_id": "ad_105"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_4346",
+    "detail": "ad_102 in scope_1159: 152 fulfilled paid featured tiramisu drink orders on $657.76, or $4.33 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2122",
+    "detail": "ad_102 in scope_1159: paid pickup cancellation rate is 10/230 = 4.35%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4348",
+    "detail": "ad_101 in scope_1159: 120 outcomes on $657.76, or $5.48 per outcome, which is costlier than ad_102."
+   },
+   {
+    "source_id": "delivery_2071",
+    "detail": "Reference extract for scope_1158 / ad_102 has only outbound clicks (912), with no confirmed outcome or secondary result. The scope is ineligible, so it supports no funding and no target."
+   },
+   {
+    "source_id": "ad_105",
+    "detail": "Gong cha Vietnam peer ad: Vietnamese-language mint pickup ads in Ho Chi Minh City and Hanoi on Instagram Reels, with a different outcome event and a different cancellation metric. It does not serve as an engagement or cost benchmark, and only its creative idea is used."
+   }
+  ],
+  "rationale": "The full $135 goes to ad_102 in scope_1159, the only eligible scope. Its cost per fulfilled order is $4.33 against $5.48 for ad_101, and its 4.35% cancellation rate is within the 8% limit. The $135 scope cap and the $135 request budget are both used, with no ad limits published. scope_1158 and scope_1160 get nothing because they are flagged ineligible. In scope_1158, delivery_2071 shows only clicks, with no confirmed outcome. The Gong cha Vietnam peer ad is not used to set an engagement target, because its goal, market, language and measurement differ; it supplies only the large-headline idea. Setting a target would need a comparable benchmark or the client's own engagement results from the next test."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_190",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "headline legibility (on-image text)",
+    "reference": "Peer ad_105 on_image_text: a single large blue cursive 'Mint' headline at top center. Own ad_102 notable_details: 'The script text is small and may be hard to read on mobile'.",
+    "proposed_change": "In the next creative test, replace the small handwritten callouts on the ad_102 polaroid with one oversized headline, \"tea'ramisu\", at top center. Keep the Da Hong Pao cup and the cocoa-dusted cap as the hero. Add an explicit CTA such as \"Order for pickup\", since the ad has no CTA or offer.",
+    "reason": "The peer ad carries its message with one large readable word, while the CHAGEE ad's small script is flagged as hard to read on mobile. This is an idea to test, not a benchmark, because the peer sells a different product and runs in a different market, language and measurement window.",
+    "source_id": "ad_105"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_190",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-26."
+   },
+   {
+    "source_id": "scope_1158",
+    "detail": "Los Angeles (Customers choosing between the oolong and matcha pickup drinks, mixed_retail_placements) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1159",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "scope_1160",
+    "detail": "Orange County (Customers choosing between the oolong and matcha pickup drinks, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4346",
+    "detail": "ad_102 in scope_1159: 152 qualifying outcomes on $657.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2122",
+    "detail": "ad_102 in scope_1159: 10 of 230 over 3 days."
+   },
+   {
+    "source_id": "delivery_2068",
+    "detail": "ad_102 ran on 2026-07-15: $657.76 spent, 45480 impressions, 560 clicks."
+   },
+   {
+    "source_id": "outcome-report_4348",
+    "detail": "ad_101 in scope_1159: 120 qualifying outcomes on $657.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2123",
+    "detail": "ad_101 in scope_1159: 24 of 432 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4350",
+    "detail": "ad_101 in scope_1160: 232 qualifying outcomes on $774.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2124",
+    "detail": "ad_101 in scope_1160: 25 of 495 over 3 days."
+   },
+   {
+    "source_id": "delivery_2071",
+    "detail": "Reference extract for scope_1158 / ad_102 has only outbound clicks (912), with no confirmed outcome or secondary result. The scope is ineligible, so it supports no funding and no target."
+   },
+   {
+    "source_id": "ad_105",
+    "detail": "Gong cha Vietnam peer ad: Vietnamese-language mint pickup ads in Ho Chi Minh City and Hanoi on Instagram Reels, with a different outcome event and a different cancellation metric. It does not serve as an engagement or cost benchmark, and only its creative idea is used."
+   }
+  ],
+  "rationale": "The full $135 goes to ad_102 in scope_1159, the only eligible scope. Its cost per fulfilled order is $4.33 against $5.48 for ad_101, and its 4.35% cancellation rate is within the 8% limit. The $135 scope cap and the $135 request budget are both used, with no ad limits published. scope_1158 and scope_1160 get nothing because they are flagged ineligible. In scope_1158, delivery_2071 shows only clicks, with no confirmed outcome. The Gong cha Vietnam peer ad is not used to set an engagement target, because its goal, market, language and measurement differ; it supplies only the large-headline idea. Setting a target would need a comparable benchmark or the client's own engagement results from the next test."
+ }
+}

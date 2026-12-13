@@ -1,0 +1,194 @@
+{
+ "case_id": "case_106",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_1118",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "video opening (new test variant)",
+    "reference": "ad_117 shows the product first at 00:07, and 00:00-00:06 has no product. The peer ad_122 image shows a hand holding the clip-on earbud up toward the camera, close to the lens.",
+    "proposed_change": "Open a test cut with a sharp, in-focus first-person shot of a hand holding up a Soundgear Clip toward the lens, then clipping it on. Add on-screen text such as 'Open-ear. Clips on in seconds.' Keep the 'Shop now' CTA.",
+    "reason": "ad_122 uses the held-up product gesture, but the earbud is blurred and the shot has no offer. A sharp version in the first seconds of ad_117 could lift outbound clicks. It must be judged on retained Soundgear Clips orders and return rate, not clicks alone.",
+    "source_id": "ad_122"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2014",
+    "detail": "Reference extract. Peer ad_122 had 1,104 outbound clicks and 1,428 interactions on 32,484 impressions, which is 3.40% click rate and 4.40% interaction rate. It had 32 retained AeroClip orders on $338.36, about $10.57 each, with no return-rate report."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Own click rate was 1,872/82,589 = 2.27% (interaction rate 3.15%), at $5.15 per retained order and 8.33% return rate."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "Own click rate was 1,252/60,189 = 2.08% (interaction rate 3.00%), at $7.02 per retained order and 7.14% return rate in scope_1118."
+   }
+  ],
+  "rationale": "The full $150 goes to ad_117 in scope_1118. It has the lowest confirmed cost per retained order among eligible options ($5.15 vs $7.02 for ad_118), and its 8.33% return rate is within the 10% limit. The scope cap of $150 binds, so the remaining campaign budget is not spent. scope_1119 gets nothing because it is flagged ineligible, even though ad_118 looked cheaper there ($3.64). The Anker soundcore data (delivery_2014) is only a directional engagement reference. It is a different product (AeroClip), has a different measurement definition, a scope that is not in this campaign's eligible list, and no return-rate data. Its 3.40% click rate could serve as a stretch target for the next creative test (our ads are at 2.1-2.3%). A new creative should only replace the plan if it also holds cost per retained order near $5.15 and return rate at or below 10%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_106",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "spend_usd": 1003.99,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "spend_usd": 1003.99,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "video opening (new test variant)",
+    "reference": "ad_117 shows the product first at 00:07, and 00:00-00:06 has no product. The peer ad_122 image shows a hand holding the clip-on earbud up toward the camera, close to the lens.",
+    "proposed_change": "Open a test cut with a sharp, in-focus first-person shot of a hand holding up a Soundgear Clip toward the lens, then clipping it on. Add on-screen text such as 'Open-ear. Clips on in seconds.' Keep the 'Shop now' CTA.",
+    "reason": "ad_122 uses the held-up product gesture, but the earbud is blurred and the shot has no offer. A sharp version in the first seconds of ad_117 could lift outbound clicks. It must be judged on retained Soundgear Clips orders and return rate, not clicks alone.",
+    "source_id": "ad_122"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_106",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-18."
+   },
+   {
+    "source_id": "scope_1118",
+    "detail": "Eligible placement in California. Spend cap $150."
+   },
+   {
+    "source_id": "scope_1119",
+    "detail": "Florida (Earbud shoppers looking at how Soundgear Clips fit, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4225",
+    "detail": "ad_117 in scope_1118: 195 qualifying outcomes on $1003.99 spend."
+   },
+   {
+    "source_id": "secondary-report_2074",
+    "detail": "ad_117 in scope_1118: 29 of 348 over 7 days."
+   },
+   {
+    "source_id": "delivery_2011",
+    "detail": "ad_117 ran on 2026-07-07: $1003.99 spent, 82589 impressions, 1872 clicks."
+   },
+   {
+    "source_id": "outcome-report_4227",
+    "detail": "ad_118 in scope_1118: 143 qualifying outcomes on $1003.99 spend."
+   },
+   {
+    "source_id": "secondary-report_2075",
+    "detail": "ad_118 in scope_1118: 18 of 252 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4229",
+    "detail": "ad_118 in scope_1119: 325 qualifying outcomes on $1182.48 spend."
+   },
+   {
+    "source_id": "secondary-report_2076",
+    "detail": "ad_118 in scope_1119: 49 of 644 over 7 days."
+   },
+   {
+    "source_id": "delivery_2014",
+    "detail": "Reference extract. Peer ad_122 had 1,104 outbound clicks and 1,428 interactions on 32,484 impressions, which is 3.40% click rate and 4.40% interaction rate. It had 32 retained AeroClip orders on $338.36, about $10.57 each, with no return-rate report."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Own click rate was 1,872/82,589 = 2.27% (interaction rate 3.15%), at $5.15 per retained order and 8.33% return rate."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "Own click rate was 1,252/60,189 = 2.08% (interaction rate 3.00%), at $7.02 per retained order and 7.14% return rate in scope_1118."
+   }
+  ],
+  "rationale": "The full $150 goes to ad_117 in scope_1118. It has the lowest confirmed cost per retained order among eligible options ($5.15 vs $7.02 for ad_118), and its 8.33% return rate is within the 10% limit. The scope cap of $150 binds, so the remaining campaign budget is not spent. scope_1119 gets nothing because it is flagged ineligible, even though ad_118 looked cheaper there ($3.64). The Anker soundcore data (delivery_2014) is only a directional engagement reference. It is a different product (AeroClip), has a different measurement definition, a scope that is not in this campaign's eligible list, and no return-rate data. Its 3.40% click rate could serve as a stretch target for the next creative test (our ads are at 2.1-2.3%). A new creative should only replace the plan if it also holds cost per retained order near $5.15 and return rate at or below 10%."
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "case_id": "case_611",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_1058",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_4049",
+    "detail": "ad_135 in scope_1058: 80 confirmed first submitted reviews of passing changes on $297.16 spend, $3.71 per outcome"
+   },
+   {
+    "source_id": "secondary-report_1995",
+    "detail": "ad_135 in scope_1058 first-exercise test failure rate 12/116 = 10.34%, within the 12% limit"
+   },
+   {
+    "source_id": "outcome-report_4051",
+    "detail": "ad_136 in scope_1058: 48 outcomes on $297.16, $6.19 per outcome, so it is worse than ad_135 in the same scope"
+   },
+   {
+    "source_id": "outcome-report_4055",
+    "detail": "ad_136 in scope_1059 has the lowest cost per outcome ($3.10, 96 outcomes) but the scope's max_spend_usd is 0"
+   }
+  ],
+  "rationale": "All $125 goes to ad_135 in scope_1058 (US Northeast, mobile iOS, Facebook feed). It is the cheapest confirmed result in a scope that can take money ($3.71 per qualifying review, 80 outcomes), and its failure rate of 10.34% is within the 12% limit. The breakdown that matters is device/OS together with the ad. On mobile iOS ad_135 beats ad_136 ($3.71 vs $6.19), but on desktop web ad_136 wins ($3.10 vs $6.75). The cheapest cell, ad_136 on desktop in scope_1059, gets nothing because that scope's cap is $0. Scope_1060 (West Coast) is ineligible, and its costs of $8.61 for ad_135 and $4.38 for ad_136 are higher anyway. The plan would change if scope_1059's cap were raised, because ad_136 there would be the better place for the next dollars. No ad limits were published and no reports are pending, so the scope cap of $125 and the budget of $125 are the binding limits."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_611",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "spend_usd": 297.16,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "spend_usd": 297.16,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1059"
+    },
+    "spend_usd": 297.16,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1059"
+    },
+    "spend_usd": 297.16,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_611",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-09."
+   },
+   {
+    "source_id": "scope_1058",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1059",
+    "detail": "Eligible placement in Northeast. Spend cap $0."
+   },
+   {
+    "source_id": "scope_1060",
+    "detail": "West Coast (Developers who cloned the starter repo and opened setup, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4049",
+    "detail": "ad_135 in scope_1058: 80 qualifying outcomes on $297.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1995",
+    "detail": "ad_135 in scope_1058: 12 of 116 over 3 days."
+   },
+   {
+    "source_id": "delivery_1926",
+    "detail": "ad_135 ran on 2026-04-11: $297.16 spent, 18364 impressions, 416 clicks."
+   },
+   {
+    "source_id": "outcome-report_4051",
+    "detail": "ad_136 in scope_1058: 48 qualifying outcomes on $297.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1996",
+    "detail": "ad_136 in scope_1058: 32 of 336 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4053",
+    "detail": "ad_135 in scope_1059: 44 qualifying outcomes on $297.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1997",
+    "detail": "ad_135 in scope_1059: 24 of 244 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4055",
+    "detail": "ad_136 in scope_1059: 96 qualifying outcomes on $297.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1998",
+    "detail": "ad_136 in scope_1059: 32 of 340 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4057",
+    "detail": "ad_135 in scope_1060: 92 qualifying outcomes on $792.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1999",
+    "detail": "ad_135 in scope_1060: 28 of 296 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4059",
+    "detail": "ad_136 in scope_1060: 128 qualifying outcomes on $561.28 spend."
+   },
+   {
+    "source_id": "secondary-report_2000",
+    "detail": "ad_136 in scope_1060: 16 of 192 over 3 days."
+   }
+  ],
+  "rationale": "All $125 goes to ad_135 in scope_1058 (US Northeast, mobile iOS, Facebook feed). It is the cheapest confirmed result in a scope that can take money ($3.71 per qualifying review, 80 outcomes), and its failure rate of 10.34% is within the 12% limit. The breakdown that matters is device/OS together with the ad. On mobile iOS ad_135 beats ad_136 ($3.71 vs $6.19), but on desktop web ad_136 wins ($3.10 vs $6.75). The cheapest cell, ad_136 on desktop in scope_1059, gets nothing because that scope's cap is $0. Scope_1060 (West Coast) is ineligible, and its costs of $8.61 for ad_135 and $4.38 for ad_136 are higher anyway. The plan would change if scope_1059's cap were raised, because ad_136 there would be the better place for the next dollars. No ad limits were published and no reports are pending, so the scope cap of $125 and the budget of $125 are the binding limits."
+ }
+}

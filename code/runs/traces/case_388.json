@@ -1,0 +1,292 @@
+{
+ "case_id": "case_388",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope_id": "scope_1273",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "English caption, opening line (follow-up test arm only; not for today's release)",
+    "reference": "ad_copy: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\" The image has on_image_text [] and cta_or_offer null.",
+    "proposed_change": "For the test arm only, reorder the same English copy so the PIN-code delivery check comes first: \"Shop styles that can be delivered to your PIN code. New to Flipkart? Check the first-order offer in the app.\" Keep the image, the Shop Now CTA, the offer wording and the destination unchanged. The partner has signed off only the current English body copy, so the reordered line needs sign-off before it runs.",
+    "reason": "The image carries no text or offer, so the caption is the only place the offer and serviceability message appear. The completed test showed that caption wording affects first-order cost. Delivery failure is already about 7.5%, under the 10% limit, so leading with serviceability is a low-risk single change to test.",
+    "source_id": "ad_216"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_388",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Caption language: English (arm_02, ad_216) vs Telugu (arm_01, ad_217)"
+    ],
+    "held_fixed": [
+     "Same image (media/flipkart/apparel-first-order-2747340085716616.jpg: black Nike polo on a white background, no on-image text)",
+     "Shop Now CTA",
+     "First-order offer and destination",
+     "Randomized eligible audience, with scope language en-IN for both arms",
+     "Placement (Facebook feed, Hyderabad, iOS, mobile) and delivery dates"
+    ],
+    "finding": "Arm_02 (ad_216, English) spent $509.04 for 93 confirmed first paid delivered eligible app orders, or $5.47 per order. Its delivery failure rate was 35/469 = 7.46%, within the 10% limit. Arm_01 (ad_217, Telugu) spent $509.04 for 69 orders, or $7.38 per order, with a failure rate of 35/448 = 7.81%, also within the limit. Both arms are fully confirmed and nothing is pending. Because only the caption language changed, English gave about 35% more orders per dollar in this en-IN audience, and the failure rates were similar. The test cannot say which wording within the caption drove this. The English result supports the baseline. The placement handoff (ad-limit_915/916) also approves only English body copy, so the Telugu arm cannot go live regardless of its result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "English current copy (ad_216)",
+     "English copy with the PIN-code delivery line first"
+    ],
+    "varied": [
+     "Order of the English caption lines: offer-first vs PIN-code-delivery-first"
+    ],
+    "held_fixed": [
+     "Image",
+     "Shop Now CTA",
+     "First-order offer wording",
+     "Destination",
+     "Audience (Hyderabad iOS, en-IN, 35-44)",
+     "Placement (Facebook feed)",
+     "English language and the qualifying outcome rule"
+    ],
+    "decision_rule": "Switch the rollout to the reordered copy only if its cost per confirmed first paid delivered eligible app order is lower than ad_216's and its first_order_delivery_failure_rate is 10% or below. Otherwise keep ad_216. The reordered copy needs partner sign-off before it runs."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_388",
+    "detail": "Randomized pilot in which only the caption language differed, English (arm_02) vs Telugu (arm_01)."
+   },
+   {
+    "source_id": "outcome-report_5266",
+    "detail": "ad_216: 93 final qualifying orders."
+   },
+   {
+    "source_id": "outcome-report_5267",
+    "detail": "ad_217: 69 final qualifying orders."
+   },
+   {
+    "source_id": "secondary-report_2254",
+    "detail": "ad_216 delivery failure 35/469 = 7.46%."
+   },
+   {
+    "source_id": "secondary-report_2255",
+    "detail": "ad_217 delivery failure 35/448 = 7.81%."
+   },
+   {
+    "source_id": "ad-limit_915",
+    "detail": "Signed handoff: $120 cap for ad_216 in scope_1273, English body copy only, offer and button as served."
+   },
+   {
+    "source_id": "ad-limit_916",
+    "detail": "Same handoff for ad_217: Telugu copy is not signed off, so it cannot be placed."
+   }
+  ],
+  "rationale": "Fund ad_216 at $120 in scope_1273, which is the full ad cap and the request budget. It has the lowest confirmed cost per order ($5.47 vs $7.38 for ad_217) and a 7.46% failure rate against the 10% limit. The signed placement handoff approves only English body copy, so the Telugu ad_217 gets nothing even though it also passes the limit. Scope_1274 (Pune) is ineligible, so ad_90 gets nothing despite its $3.57 cost. The proposed English-only reorder test can run only if the partner signs off the new line. It would change the plan only if it beats ad_216's cost per order while staying within the 10% failure limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_388",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "English caption, opening line (follow-up test arm only; not for today's release)",
+    "reference": "ad_copy: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\" The image has on_image_text [] and cta_or_offer null.",
+    "proposed_change": "For the test arm only, reorder the same English copy so the PIN-code delivery check comes first: \"Shop styles that can be delivered to your PIN code. New to Flipkart? Check the first-order offer in the app.\" Keep the image, the Shop Now CTA, the offer wording and the destination unchanged. The partner has signed off only the current English body copy, so the reordered line needs sign-off before it runs.",
+    "reason": "The image carries no text or offer, so the caption is the only place the offer and serviceability message appear. The completed test showed that caption wording affects first-order cost. Delivery failure is already about 7.5%, under the 10% limit, so leading with serviceability is a low-risk single change to test.",
+    "source_id": "ad_216"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_388",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Caption language: English (arm_02, ad_216) vs Telugu (arm_01, ad_217)"
+    ],
+    "held_fixed": [
+     "Same image (media/flipkart/apparel-first-order-2747340085716616.jpg: black Nike polo on a white background, no on-image text)",
+     "Shop Now CTA",
+     "First-order offer and destination",
+     "Randomized eligible audience, with scope language en-IN for both arms",
+     "Placement (Facebook feed, Hyderabad, iOS, mobile) and delivery dates"
+    ],
+    "finding": "Arm_02 (ad_216, English) spent $509.04 for 93 confirmed first paid delivered eligible app orders, or $5.47 per order. Its delivery failure rate was 35/469 = 7.46%, within the 10% limit. Arm_01 (ad_217, Telugu) spent $509.04 for 69 orders, or $7.38 per order, with a failure rate of 35/448 = 7.81%, also within the limit. Both arms are fully confirmed and nothing is pending. Because only the caption language changed, English gave about 35% more orders per dollar in this en-IN audience, and the failure rates were similar. The test cannot say which wording within the caption drove this. The English result supports the baseline. The placement handoff (ad-limit_915/916) also approves only English body copy, so the Telugu arm cannot go live regardless of its result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "English current copy (ad_216)",
+     "English copy with the PIN-code delivery line first"
+    ],
+    "varied": [
+     "Order of the English caption lines: offer-first vs PIN-code-delivery-first"
+    ],
+    "held_fixed": [
+     "Image",
+     "Shop Now CTA",
+     "First-order offer wording",
+     "Destination",
+     "Audience (Hyderabad iOS, en-IN, 35-44)",
+     "Placement (Facebook feed)",
+     "English language and the qualifying outcome rule"
+    ],
+    "decision_rule": "Switch the rollout to the reordered copy only if its cost per confirmed first paid delivered eligible app order is lower than ad_216's and its first_order_delivery_failure_rate is 10% or below. Otherwise keep ad_216. The reordered copy needs partner sign-off before it runs."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_388",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-19."
+   },
+   {
+    "source_id": "scope_1273",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1274",
+    "detail": "Pune (Shoppers comparing styles eligible for their first Flipkart order, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5266",
+    "detail": "ad_216 in scope_1273: 93 qualifying outcomes on $509.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2254",
+    "detail": "ad_216 in scope_1273: 35 of 469 over 3 days."
+   },
+   {
+    "source_id": "delivery_2226",
+    "detail": "ad_216 ran on 2026-04-02: $509.04 spent, 83940 impressions, 1897 clicks."
+   },
+   {
+    "source_id": "outcome-report_5267",
+    "detail": "ad_217 in scope_1273: 69 qualifying outcomes on $509.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2255",
+    "detail": "ad_217 in scope_1273: 35 of 448 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4683",
+    "detail": "ad_90 in scope_1274: 154 qualifying outcomes on $549.57 spend."
+   },
+   {
+    "source_id": "secondary-report_2256",
+    "detail": "ad_90 in scope_1274: 49 of 665 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_915",
+    "detail": "ad_216 in scope_1273: max $120. Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ab-test_388",
+    "detail": "Randomized pilot in which only the caption language differed, English (arm_02) vs Telugu (arm_01)."
+   },
+   {
+    "source_id": "ad-limit_916",
+    "detail": "Same handoff for ad_217: Telugu copy is not signed off, so it cannot be placed."
+   }
+  ],
+  "rationale": "Fund ad_216 at $120 in scope_1273, which is the full ad cap and the request budget. It has the lowest confirmed cost per order ($5.47 vs $7.38 for ad_217) and a 7.46% failure rate against the 10% limit. The signed placement handoff approves only English body copy, so the Telugu ad_217 gets nothing even though it also passes the limit. Scope_1274 (Pune) is ineligible, so ad_90 gets nothing despite its $3.57 cost. The proposed English-only reorder test can run only if the partner signs off the new line. It would change the plan only if it beats ad_216's cost per order while staying within the 10% failure limit."
+ }
+}

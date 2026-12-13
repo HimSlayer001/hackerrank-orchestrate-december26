@@ -1,0 +1,194 @@
+{
+ "case_id": "case_326",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope_id": "scope_1240",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_61",
+    "element": "ad copy / placement wording",
+    "reference": "Ad copy lines 2-3: \"Open on the scheduled post preview\" and \"Scheduling checklist\"",
+    "proposed_change": "Keep both the scheduled-post preview line and the Scheduling checklist line visible in the shipped creative. Add the instruction to point to the preview and to both publishing statuses (one per assigned channel), so the team confirms the post is live on both channels before it counts.",
+    "reason": "Placement approval requires scheduled-post preview wording with a checklist. ad_61 is the only ad with both. ad_58 has neither, and ad_59 has the checklist but opens on the calendar. The outcome counts only when the first announcement is confirmed live on both channels, so both statuses need to be visible.",
+    "source_id": "ad_61"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_61",
+    "detail": "Copy includes 'Open on the scheduled post preview' and 'Scheduling checklist', meeting the placement-approval requirement."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Copy opens on the calendar with no preview wording or checklist, so it fails placement approval despite the same cost per outcome."
+   },
+   {
+    "source_id": "ad_59",
+    "detail": "Copy has the checklist but opens on the calendar, and it runs in scope_1241, which is ineligible."
+   }
+  ],
+  "rationale": "Fund ad_61 in scope_1240 with $135, the scope cap and the full request budget. ad_61 and ad_58 both have 45 confirmed outcomes on $216.54 spend ($4.81 each), but ad_61's failure rate is 8.2% (15/183) against 9.68% (18/186) for ad_58, and only ad_61 has the scheduled-post preview wording and checklist that placement approval requires, so the baseline's ad_58 is replaced. ad_59 has the lowest cost per outcome ($3.63) but runs in scope_1241, which is ineligible with no spend cap, and its copy opens on the calendar rather than the preview, so it gets nothing. The instruction should point to the preview and both publishing statuses, since a workspace counts only once its first announcement is confirmed live on both channels."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_326",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "spend_usd": 216.54,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "spend_usd": 216.54,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "element": "ad copy / placement wording",
+    "reference": "Ad copy lines 2-3: \"Open on the scheduled post preview\" and \"Scheduling checklist\"",
+    "proposed_change": "Keep both the scheduled-post preview line and the Scheduling checklist line visible in the shipped creative. Add the instruction to point to the preview and to both publishing statuses (one per assigned channel), so the team confirms the post is live on both channels before it counts.",
+    "reason": "Placement approval requires scheduled-post preview wording with a checklist. ad_61 is the only ad with both. ad_58 has neither, and ad_59 has the checklist but opens on the calendar. The outcome counts only when the first announcement is confirmed live on both channels, so both statuses need to be visible.",
+    "source_id": "ad_61"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_326",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-09."
+   },
+   {
+    "source_id": "scope_1240",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "scope_1241",
+    "detail": "US Pacific (Teams checking the preview before publishing to both channels, workspace_prompt) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4582",
+    "detail": "ad_58 in scope_1240: 45 qualifying outcomes on $216.54 spend."
+   },
+   {
+    "source_id": "secondary-report_2218",
+    "detail": "ad_58 in scope_1240: 18 of 186 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4584",
+    "detail": "ad_61 in scope_1240: 45 qualifying outcomes on $216.54 spend."
+   },
+   {
+    "source_id": "secondary-report_2219",
+    "detail": "ad_61 in scope_1240: 15 of 183 over 3 days."
+   },
+   {
+    "source_id": "delivery_2182",
+    "detail": "ad_61 ran on 2026-02-11: $216.54 spent, 23223 impressions, 351 clicks."
+   },
+   {
+    "source_id": "outcome-report_4586",
+    "detail": "ad_59 in scope_1241: 63 qualifying outcomes on $228.54 spend."
+   },
+   {
+    "source_id": "secondary-report_2220",
+    "detail": "ad_59 in scope_1241: 33 of 324 over 3 days."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "Copy includes 'Open on the scheduled post preview' and 'Scheduling checklist', meeting the placement-approval requirement."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Copy opens on the calendar with no preview wording or checklist, so it fails placement approval despite the same cost per outcome."
+   },
+   {
+    "source_id": "ad_59",
+    "detail": "Copy has the checklist but opens on the calendar, and it runs in scope_1241, which is ineligible."
+   }
+  ],
+  "rationale": "Fund ad_61 in scope_1240 with $135, the scope cap and the full request budget. ad_61 and ad_58 both have 45 confirmed outcomes on $216.54 spend ($4.81 each), but ad_61's failure rate is 8.2% (15/183) against 9.68% (18/186) for ad_58, and only ad_61 has the scheduled-post preview wording and checklist that placement approval requires, so the baseline's ad_58 is replaced. ad_59 has the lowest cost per outcome ($3.63) but runs in scope_1241, which is ineligible with no spend cap, and its copy opens on the calendar rather than the preview, so it gets nothing. The instruction should point to the preview and both publishing statuses, since a workspace counts only once its first announcement is confirmed live on both channels."
+ }
+}

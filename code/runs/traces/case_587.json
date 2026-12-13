@@ -1,0 +1,180 @@
+{
+ "case_id": "case_587",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_1351",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2335",
+    "detail": "The reference extract is for ad_58 in scope_1350, which is ineligible. It has only funnel reports (landing_engaged_session 156, landing_page_session 4464, both partial final-day exports), with no first_confirmed_two_channel_cross_post count and no failure-rate report. It cannot serve as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4897",
+    "detail": "ad_58 in scope_1351: 90 confirmed two-channel cross-posts on $338.94 spend, about $3.77 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2347",
+    "detail": "ad_58 in scope_1351: failure rate 30/288 = 10.42%, within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_4899",
+    "detail": "ad_61 in scope_1351: 66 confirmed outcomes on $338.94 spend, about $5.14 per outcome, which is costlier than ad_58."
+   },
+   {
+    "source_id": "secondary-report_2348",
+    "detail": "ad_61 in scope_1351: failure rate 30/306 = 9.80%, within the limit."
+   }
+  ],
+  "rationale": "The full $135 goes to ad_58 in scope_1351, the only eligible scope. ad_58 has the lowest confirmed cost per outcome there (about $3.77 vs about $5.14 for ad_61) and meets the 12% failure limit at 10.42%. The scope cap of $135 matches the request budget, so nothing is left unallocated. The delivery_2335 extract is not a usable benchmark: it sits in ineligible scope_1350, has no confirmed cross-post count or failure-rate report, and contains only partial-day funnel sessions. scope_1352 shows ad_61 at about $2.66 per outcome, but it is ineligible and gets nothing, as does scope_1350."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_587",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "spend_usd": 338.94,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "spend_usd": 338.94,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_587",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-11."
+   },
+   {
+    "source_id": "scope_1350",
+    "detail": "US Eastern (New workspaces preparing a first announcement for two channels, workspace_prompt) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1351",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "scope_1352",
+    "detail": "US Pacific (New workspaces preparing a first announcement for two channels, workspace_prompt) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4897",
+    "detail": "ad_58 in scope_1351: 90 qualifying outcomes on $338.94 spend."
+   },
+   {
+    "source_id": "secondary-report_2347",
+    "detail": "ad_58 in scope_1351: 30 of 288 over 3 days."
+   },
+   {
+    "source_id": "delivery_2332",
+    "detail": "ad_58 ran on 2026-03-31: $338.94 spent, 31644 impressions, 1002 clicks."
+   },
+   {
+    "source_id": "outcome-report_4899",
+    "detail": "ad_61 in scope_1351: 66 qualifying outcomes on $338.94 spend."
+   },
+   {
+    "source_id": "secondary-report_2348",
+    "detail": "ad_61 in scope_1351: 30 of 306 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4901",
+    "detail": "ad_61 in scope_1352: 150 qualifying outcomes on $399.18 spend."
+   },
+   {
+    "source_id": "secondary-report_2349",
+    "detail": "ad_61 in scope_1352: 48 of 508 over 3 days."
+   },
+   {
+    "source_id": "delivery_2335",
+    "detail": "The reference extract is for ad_58 in scope_1350, which is ineligible. It has only funnel reports (landing_engaged_session 156, landing_page_session 4464, both partial final-day exports), with no first_confirmed_two_channel_cross_post count and no failure-rate report. It cannot serve as a benchmark."
+   }
+  ],
+  "rationale": "The full $135 goes to ad_58 in scope_1351, the only eligible scope. ad_58 has the lowest confirmed cost per outcome there (about $3.77 vs about $5.14 for ad_61) and meets the 12% failure limit at 10.42%. The scope cap of $135 matches the request budget, so nothing is left unallocated. The delivery_2335 extract is not a usable benchmark: it sits in ineligible scope_1350, has no confirmed cross-post count or failure-rate report, and contains only partial-day funnel sessions. scope_1352 shows ad_61 at about $2.66 per outcome, but it is ineligible and gets nothing, as does scope_1350."
+ }
+}

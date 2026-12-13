@@ -1,0 +1,180 @@
+{
+ "case_id": "case_448",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1292",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2255",
+    "detail": "Reference extract: ad_97 in scope_1291 (Colorado, ineligible), delivered 2026-09-16 with $777.20 spend. It has no confirmed fulfilled-order or uninstall data, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4739",
+    "detail": "The only report for delivery_2255 is 2,980 paid outbound clicks (window 2026-09-10 to 2026-09-16). Clicks are a funnel event, not the success event."
+   },
+   {
+    "source_id": "outcome-report_4733",
+    "detail": "ad_97 in scope_1292: 140 fulfilled first app orders on $822.90 spend, about $5.88 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2278",
+    "detail": "ad_97 in scope_1292: seven-day uninstall rate 40/470 = 8.51%, within the 10% limit."
+   }
+  ],
+  "rationale": "The past report (delivery_2255) is not a usable benchmark. It sits in scope_1291, which is flagged ineligible, and it reports only outbound clicks. It has no installs, fulfilled first orders or uninstall rate, so its $777.20 of spend has no confirmed cost per outcome. The full $130 goes to ad_97 in scope_1292, the only eligible scope. There ad_97 has the lowest confirmed cost per fulfilled first order ($5.88 vs $8.23 for ad_98), and its 8.51% uninstall rate is within the 10% limit. The $130 scope cap, which equals the request budget, binds, and no ad limits were published. ad_98 in scope_1293 has the cheapest cost per outcome ($4.04), but that scope is ineligible, so it gets nothing. Whole-ad differences between ad_97 and ad_98 are not an isolated test, so no creative change is credited. The plan would change if scope_1291 or scope_1293 became eligible, or if confirmed order and uninstall data came in for the reference delivery."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_448",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "spend_usd": 822.9,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "spend_usd": 822.9,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_448",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-18."
+   },
+   {
+    "source_id": "scope_1291",
+    "detail": "Colorado (PUMA app users who have yet to place their first order, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1292",
+    "detail": "Eligible placement in Colorado. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1293",
+    "detail": "Texas (PUMA app users who have yet to place their first order, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4733",
+    "detail": "ad_97 in scope_1292: 140 qualifying outcomes on $822.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2278",
+    "detail": "ad_97 in scope_1292: 40 of 470 over 7 days."
+   },
+   {
+    "source_id": "delivery_2252",
+    "detail": "ad_97 ran on 2026-10-07: $822.9 spent, 71260 impressions, 1550 clicks."
+   },
+   {
+    "source_id": "outcome-report_4735",
+    "detail": "ad_98 in scope_1292: 100 qualifying outcomes on $822.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2279",
+    "detail": "ad_98 in scope_1292: 28 of 357 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4737",
+    "detail": "ad_98 in scope_1293: 240 qualifying outcomes on $969.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2280",
+    "detail": "ad_98 in scope_1293: 60 of 800 over 7 days."
+   },
+   {
+    "source_id": "delivery_2255",
+    "detail": "Reference extract: ad_97 in scope_1291 (Colorado, ineligible), delivered 2026-09-16 with $777.20 spend. It has no confirmed fulfilled-order or uninstall data, so it cannot serve as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4739",
+    "detail": "The only report for delivery_2255 is 2,980 paid outbound clicks (window 2026-09-10 to 2026-09-16). Clicks are a funnel event, not the success event."
+   }
+  ],
+  "rationale": "The past report (delivery_2255) is not a usable benchmark. It sits in scope_1291, which is flagged ineligible, and it reports only outbound clicks. It has no installs, fulfilled first orders or uninstall rate, so its $777.20 of spend has no confirmed cost per outcome. The full $130 goes to ad_97 in scope_1292, the only eligible scope. There ad_97 has the lowest confirmed cost per fulfilled first order ($5.88 vs $8.23 for ad_98), and its 8.51% uninstall rate is within the 10% limit. The $130 scope cap, which equals the request budget, binds, and no ad limits were published. ad_98 in scope_1293 has the cheapest cost per outcome ($4.04), but that scope is ineligible, so it gets nothing. Whole-ad differences between ad_97 and ad_98 are not an isolated test, so no creative change is credited. The plan would change if scope_1291 or scope_1293 became eligible, or if confirmed order and uninstall data came in for the reference delivery."
+ }
+}

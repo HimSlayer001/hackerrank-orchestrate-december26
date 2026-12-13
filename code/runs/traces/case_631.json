@@ -1,0 +1,260 @@
+{
+ "case_id": "case_631",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1452"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1451",
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_1452",
+    "allocation_usd": 50
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "cue_early",
+     "cue_late"
+    ],
+    "varied": [
+     "position of the first-order cue in the ad copy (opening line vs. closing line)"
+    ],
+    "held_fixed": [
+     "image",
+     "CTA (Install Now)",
+     "scope (same region, OS, language, age band)",
+     "budget per arm",
+     "delivery dates",
+     "success event and 7-day window"
+    ],
+    "decision_rule": "Switch the plan to the early-cue version only if its seven_day_uninstall_rate is lower than the late-cue arm and at or below 10%, and its cost per fulfilled first app order is no higher than the late-cue arm. Otherwise keep the current allocation. Awaiting approval; today's allocation does not depend on this test."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_622",
+    "detail": "Caps ad_97 in scope_1451 at $80, effective 2026-10-13."
+   },
+   {
+    "source_id": "ad-limit_623",
+    "detail": "Caps ad_98 in scope_1452 at $75, effective 2026-10-13."
+   },
+   {
+    "source_id": "secondary-report_2478",
+    "detail": "ad_99 seven-day uninstall rate is 60/400 = 15%, which fails the 10% limit despite the lowest cost per outcome."
+   }
+  ],
+  "rationale": "ad_97 in Colorado is funded first at its $80 signed cap: it has the lowest cost per outcome among passing ads ($5.36, 120 confirmed orders) and a 7.69% uninstall rate. The remaining $50 goes to ad_98 in Texas ($8.24 per order, 6.76% uninstall), which is under both its $75 ad cap and the $110 scope cap, so the full $130 is allocated. ad_99 is the cheapest at $3.83 but gets nothing because its 15% uninstall rate fails the 10% limit. The proposed cue-placement test should not change today's spend. No test has run, and the existing ads differ in image, copy, OS and region, so they cannot show the effect of cue position. The test is worth running with only the cue position varied; it would change the plan only if the early-cue version shows a lower uninstall rate within the limit and no higher cost per order."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_631",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1452"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 15.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1452"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "cue_early",
+     "cue_late"
+    ],
+    "varied": [
+     "position of the first-order cue in the ad copy (opening line vs. closing line)"
+    ],
+    "held_fixed": [
+     "image",
+     "CTA (Install Now)",
+     "scope (same region, OS, language, age band)",
+     "budget per arm",
+     "delivery dates",
+     "success event and 7-day window"
+    ],
+    "decision_rule": "Switch the plan to the early-cue version only if its seven_day_uninstall_rate is lower than the late-cue arm and at or below 10%, and its cost per fulfilled first app order is no higher than the late-cue arm. Otherwise keep the current allocation. Awaiting approval; today's allocation does not depend on this test."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_631",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-14."
+   },
+   {
+    "source_id": "scope_1451",
+    "detail": "Eligible placement in Colorado."
+   },
+   {
+    "source_id": "scope_1452",
+    "detail": "Eligible placement in Texas. Spend cap $110."
+   },
+   {
+    "source_id": "outcome-report_5166",
+    "detail": "ad_97 in scope_1451: 120 qualifying outcomes on $642.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2476",
+    "detail": "ad_97 in scope_1451: 18 of 234 over 7 days."
+   },
+   {
+    "source_id": "delivery_2465",
+    "detail": "ad_97 ran on 2026-10-03: $642.6 spent, 45585 impressions, 863 clicks."
+   },
+   {
+    "source_id": "outcome-report_5170",
+    "detail": "ad_99 in scope_1451: 168 qualifying outcomes on $642.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2478",
+    "detail": "ad_99 in scope_1451: 60 of 400 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5168",
+    "detail": "ad_98 in scope_1452: 78 qualifying outcomes on $642.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2477",
+    "detail": "ad_98 in scope_1452: 30 of 444 over 7 days."
+   },
+   {
+    "source_id": "delivery_2466",
+    "detail": "ad_98 ran on 2026-10-03: $642.6 spent, 37600 impressions, 1456 clicks."
+   },
+   {
+    "source_id": "ad-limit_622",
+    "detail": "ad_97 in scope_1451: max $80. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_623",
+    "detail": "ad_98 in scope_1452: max $75. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "ad_97 in Colorado is funded first at its $80 signed cap: it has the lowest cost per outcome among passing ads ($5.36, 120 confirmed orders) and a 7.69% uninstall rate. The remaining $50 goes to ad_98 in Texas ($8.24 per order, 6.76% uninstall), which is under both its $75 ad cap and the $110 scope cap, so the full $130 is allocated. ad_99 is the cheapest at $3.83 but gets nothing because its 15% uninstall rate fails the 10% limit. The proposed cue-placement test should not change today's spend. No test has run, and the existing ads differ in image, copy, OS and region, so they cannot show the effect of cue position. The test is worth running with only the cue position varied; it would change the plan only if the early-cue version shows a lower uninstall rate within the limit and no higher cost per order."
+ }
+}

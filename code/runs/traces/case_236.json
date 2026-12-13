@@ -1,0 +1,267 @@
+{
+ "case_id": "case_236",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 105
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 25
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_1179",
+    "allocation_usd": 105
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening (test variant only; the booked version stays unchanged)",
+    "reference": "00:03-00:04 'Order ahead in the app' phone close-up (segment 3000-4000 ms), with the 00:05-00:07 pickup-time selector",
+    "proposed_change": "In a later test variant, replace the blurry dark 00:00-00:02 shot of the woman holding the drink with the phone-in-hand 'Order ahead in the app' shot. Then go straight to the pickup-time dropdown ('ASAP in 3-6 mins', '11:10-11:15', '11:15-11:20'). Keep the Starbucks Rewards header and the 'Download the app and join' end card.",
+    "reason": "The 3000-4000 ms segment kept 6,772 of 7,739 playbacks (about 88%) and drew 70 CTA clicks in one second. The 0-3000 ms segment lost 4,997 of 12,736 playbacks (about 39%) and drew 114 clicks over three seconds. The 4000-7800 ms segment, which holds the selector, drew 244 clicks. The 7800-10005 ms end card drew only 47. The strongest moments are the phone and pickup-time shots, and they currently come after the weakest-retaining opening.",
+    "source_id": "video-segment_450"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "phone-first opening"
+    ],
+    "varied": [
+     "first 3 seconds of the video: woman with drink and headline vs phone order-ahead shot followed by the pickup-time selector"
+    ],
+    "held_fixed": [
+     "Seattle scope_1179 audience, placement and language",
+     "ad copy",
+     "Install Now CTA",
+     "destination",
+     "end card",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch the plan to the phone-first opening if it has a lower cost per first_fulfilled_attributed_app_order than the current opening and its seven_day_uninstall_rate stays at or below 10%. Otherwise keep the current opening. Judge on settled first fulfilled orders, not on clicks or installs."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_626",
+    "detail": "Latest Seattle mobile video clearance for ad_13: cap of $105, requires a working pickup-time choice in the video, with caption and destination unchanged."
+   },
+   {
+    "source_id": "ad-limit_629",
+    "detail": "Same clearance for ad_12 (cap $130), but ad_12 has no media on file, so the in-video pickup-time requirement cannot be confirmed."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Video shows the pickup-time dropdown and selection at 00:05-00:07, meeting the placement requirement; caption is the same as ad_12's."
+   },
+   {
+    "source_id": "video-segment_449",
+    "detail": "0-3000 ms: playbacks fell from 12,736 to 7,739 with 114 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_451",
+    "detail": "4000-7800 ms: 244 CTA clicks during the pickup-time selector."
+   },
+   {
+    "source_id": "outcome-report_4406",
+    "detail": "ad_13 had 104 confirmed first fulfilled orders on $666.32 spend ($6.41 each)."
+   },
+   {
+    "source_id": "secondary-report_2146",
+    "detail": "ad_13 seven-day uninstall rate was 32/408 = 7.84%, within the 10% limit."
+   }
+  ],
+  "rationale": "Only one Seattle pickup slot is left, so I fund one ad: ad_13 at $105, its latest ad cap, in eligible scope_1179. ad_13 and ad_12 tie on confirmed cost per outcome ($6.41, 104 orders) and both pass the uninstall limit (7.84% and 6.52%). However, the latest placement approval requires a working pickup-time choice inside the video, and only ad_13 has a video on file that shows it (00:05-00:07). The baseline's extra $25 on ad_12 is dropped because of the one-slot limit and because ad_12 has no media to verify. The other $25 of the $130 budget stays unallocated because ad_13's cap binds. Boston (scope_1180) is ineligible, so ad_146 gets nothing. The phone-first opening should be tested later, and it does not change today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_236",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 105
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video opening (test variant only; the booked version stays unchanged)",
+    "reference": "00:03-00:04 'Order ahead in the app' phone close-up (segment 3000-4000 ms), with the 00:05-00:07 pickup-time selector",
+    "proposed_change": "In a later test variant, replace the blurry dark 00:00-00:02 shot of the woman holding the drink with the phone-in-hand 'Order ahead in the app' shot. Then go straight to the pickup-time dropdown ('ASAP in 3-6 mins', '11:10-11:15', '11:15-11:20'). Keep the Starbucks Rewards header and the 'Download the app and join' end card.",
+    "reason": "The 3000-4000 ms segment kept 6,772 of 7,739 playbacks (about 88%) and drew 70 CTA clicks in one second. The 0-3000 ms segment lost 4,997 of 12,736 playbacks (about 39%) and drew 114 clicks over three seconds. The 4000-7800 ms segment, which holds the selector, drew 244 clicks. The 7800-10005 ms end card drew only 47. The strongest moments are the phone and pickup-time shots, and they currently come after the weakest-retaining opening.",
+    "source_id": "video-segment_450"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening",
+     "phone-first opening"
+    ],
+    "varied": [
+     "first 3 seconds of the video: woman with drink and headline vs phone order-ahead shot followed by the pickup-time selector"
+    ],
+    "held_fixed": [
+     "Seattle scope_1179 audience, placement and language",
+     "ad copy",
+     "Install Now CTA",
+     "destination",
+     "end card",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch the plan to the phone-first opening if it has a lower cost per first_fulfilled_attributed_app_order than the current opening and its seven_day_uninstall_rate stays at or below 10%. Otherwise keep the current opening. Judge on settled first fulfilled orders, not on clicks or installs."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_236",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-04."
+   },
+   {
+    "source_id": "scope_1179",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1180",
+    "detail": "Boston (iPhone users looking for coffee they can order ahead, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4406",
+    "detail": "ad_13 in scope_1179: 104 qualifying outcomes on $666.32 spend."
+   },
+   {
+    "source_id": "secondary-report_2146",
+    "detail": "ad_13 in scope_1179: 32 of 408 over 7 days."
+   },
+   {
+    "source_id": "delivery_2097",
+    "detail": "ad_13 ran on 2026-04-21: $666.32 spent, 54207 impressions, 1683 clicks."
+   },
+   {
+    "source_id": "outcome-report_4408",
+    "detail": "ad_12 in scope_1179: 104 qualifying outcomes on $666.32 spend."
+   },
+   {
+    "source_id": "secondary-report_2147",
+    "detail": "ad_12 in scope_1179: 24 of 368 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4410",
+    "detail": "ad_146 in scope_1180: 152 qualifying outcomes on $753.52 spend."
+   },
+   {
+    "source_id": "secondary-report_2148",
+    "detail": "ad_146 in scope_1180: 55 of 750 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_626",
+    "detail": "ad_13 in scope_1179: max $105. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged."
+   },
+   {
+    "source_id": "ad-limit_629",
+    "detail": "Same clearance for ad_12 (cap $130), but ad_12 has no media on file, so the in-video pickup-time requirement cannot be confirmed."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Video shows the pickup-time dropdown and selection at 00:05-00:07, meeting the placement requirement; caption is the same as ad_12's."
+   },
+   {
+    "source_id": "video-segment_449",
+    "detail": "0-3000 ms: playbacks fell from 12,736 to 7,739 with 114 CTA clicks."
+   },
+   {
+    "source_id": "video-segment_451",
+    "detail": "4000-7800 ms: 244 CTA clicks during the pickup-time selector."
+   }
+  ],
+  "rationale": "Only one Seattle pickup slot is left, so I fund one ad: ad_13 at $105, its latest ad cap, in eligible scope_1179. ad_13 and ad_12 tie on confirmed cost per outcome ($6.41, 104 orders) and both pass the uninstall limit (7.84% and 6.52%). However, the latest placement approval requires a working pickup-time choice inside the video, and only ad_13 has a video on file that shows it (00:05-00:07). The baseline's extra $25 on ad_12 is dropped because of the one-slot limit and because ad_12 has no media to verify. The other $25 of the $130 budget stays unallocated because ad_13's cap binds. Boston (scope_1180) is ineligible, so ad_146 gets nothing. The phone-first opening should be tested later, and it does not change today's allocation."
+ }
+}

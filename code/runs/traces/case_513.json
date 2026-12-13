@@ -1,0 +1,212 @@
+{
+ "case_id": "case_513",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_101",
+    "element": "product pairing and hero image",
+    "reference": "Polaroid photo with ① tea'ramisu Matcha Latte (open-top, bright green matcha foam top, left cup) beside ② tea'ramisu Matcha Latte with Cap (cocoa-dusted cap, right cup)",
+    "proposed_change": "Keep both matcha cups side by side in one frame, with the green-topped open-top cup clearly visible. Do not swap in the single-serve Da Hong Pao oolong artwork used in ad_102.",
+    "reason": "The placement sign-off (ad-limit_656, ad-limit_659) requires both matcha presentations together, including the green-topped cup, and excludes single-serve oolong artwork. ad_101 is the only image that meets this.",
+    "source_id": "ad_101"
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "element": "numbered labels and callouts",
+    "reference": "On-image text: '① tea'ramisu Matcha Latte', '② tea'ramisu Matcha Latte with Cap', 'tiramisu base', 'Matcha tea base', 'Silky cap'",
+    "proposed_change": "Preserve the ①/② numbering and the layer callouts. Raise the contrast and size of the small gray descriptors '(earthy, creamy, smooth)' and '(layered, creamy, indulgent)'.",
+    "reason": "The numbers help viewers tell the two cups apart. The descriptors are low contrast and may be hard to read on mobile.",
+    "source_id": "ad_101"
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "element": "ad copy and CTA",
+    "reference": "Copy: 'Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.' CTA: none",
+    "proposed_change": "For the matcha-only card, use matcha-specific copy such as 'Pick up a tea'ramisu Matcha Latte at your nearby CHAGEE.' Add a pickup CTA such as 'Order for pickup'.",
+    "reason": "The current copy offers oolong, which the approved image no longer shows. The ad has no explicit CTA or pickup prompt.",
+    "source_id": "ad_101"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_2499",
+    "detail": "Latest closed cancellation cohort for ad_101 in scope_1323: 31 of 348 paid pickups cancelled (8.91%), above the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4823",
+    "detail": "ad_101 has 138 fulfilled paid featured-drink orders. Cancelled pickups were never credited, so the cancellation review covers the full paid cohort."
+   },
+   {
+    "source_id": "ad-limit_656",
+    "detail": "The pickup card must show both matcha presentations including the green-topped cup, which identifies ad_101 as the matching image."
+   },
+   {
+    "source_id": "ad-limit_659",
+    "detail": "ad_102 shows single-serve oolong artwork, which is excluded from this placement, even though its cancellation rate (18/306, 5.88%) meets the limit."
+   },
+   {
+    "source_id": "secondary-report_2314",
+    "detail": "ad_102 cancellation rate of 5.88% passes the limit, but the creative does not match the placement."
+   }
+  ],
+  "rationale": "Nothing can be reserved today. The inventory-approved image is ad_101 (both matcha cups, including the green-topped one), but its latest closed cancellation cohort is 31/348 = 8.91%, above the 8% limit. ad_102 passes the limit at 5.88% but shows single-serve oolong artwork that the placement sign-off excludes, so the baseline plan's $135 for ad_102 is dropped. scope_1324 is ineligible, and ad_106 has no media description, so the full $135 stays unallocated. The plan would change if a later cancellation cohort for ad_101 comes in at 8% or below, in which case up to its $135 cap could go to ad_101 in scope_1323."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_513",
+  "allocations_json": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 8.91,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "element": "product pairing and hero image",
+    "reference": "Polaroid photo with ① tea'ramisu Matcha Latte (open-top, bright green matcha foam top, left cup) beside ② tea'ramisu Matcha Latte with Cap (cocoa-dusted cap, right cup)",
+    "proposed_change": "Keep both matcha cups side by side in one frame, with the green-topped open-top cup clearly visible. Do not swap in the single-serve Da Hong Pao oolong artwork used in ad_102.",
+    "reason": "The placement sign-off (ad-limit_656, ad-limit_659) requires both matcha presentations together, including the green-topped cup, and excludes single-serve oolong artwork. ad_101 is the only image that meets this.",
+    "source_id": "ad_101"
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "element": "numbered labels and callouts",
+    "reference": "On-image text: '① tea'ramisu Matcha Latte', '② tea'ramisu Matcha Latte with Cap', 'tiramisu base', 'Matcha tea base', 'Silky cap'",
+    "proposed_change": "Preserve the ①/② numbering and the layer callouts. Raise the contrast and size of the small gray descriptors '(earthy, creamy, smooth)' and '(layered, creamy, indulgent)'.",
+    "reason": "The numbers help viewers tell the two cups apart. The descriptors are low contrast and may be hard to read on mobile.",
+    "source_id": "ad_101"
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "element": "ad copy and CTA",
+    "reference": "Copy: 'Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.' CTA: none",
+    "proposed_change": "For the matcha-only card, use matcha-specific copy such as 'Pick up a tea'ramisu Matcha Latte at your nearby CHAGEE.' Add a pickup CTA such as 'Order for pickup'.",
+    "reason": "The current copy offers oolong, which the approved image no longer shows. The ad has no explicit CTA or pickup prompt.",
+    "source_id": "ad_101"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_513",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24."
+   },
+   {
+    "source_id": "scope_1323",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "scope_1324",
+    "detail": "Orange County (Local tea shoppers checking what they can order for pickup, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4821",
+    "detail": "ad_102 in scope_1323: 138 qualifying outcomes on $736.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2314",
+    "detail": "ad_102 in scope_1323: 18 of 306 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4823",
+    "detail": "ad_101 in scope_1323: 138 qualifying outcomes on $736.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2499",
+    "detail": "ad_101 in scope_1323: 31 of 348 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4825",
+    "detail": "ad_106 in scope_1324: 174 qualifying outcomes on $874.14 spend."
+   },
+   {
+    "source_id": "secondary-report_2316",
+    "detail": "ad_106 in scope_1324: 42 of 768 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_656",
+    "detail": "The pickup card must show both matcha presentations including the green-topped cup, which identifies ad_101 as the matching image."
+   },
+   {
+    "source_id": "ad-limit_659",
+    "detail": "ad_102 shows single-serve oolong artwork, which is excluded from this placement, even though its cancellation rate (18/306, 5.88%) meets the limit."
+   }
+  ],
+  "rationale": "Nothing can be reserved today. The inventory-approved image is ad_101 (both matcha cups, including the green-topped one), but its latest closed cancellation cohort is 31/348 = 8.91%, above the 8% limit. ad_102 passes the limit at 5.88% but shows single-serve oolong artwork that the placement sign-off excludes, so the baseline plan's $135 for ad_102 is dropped. scope_1324 is ineligible, and ad_106 has no media description, so the full $135 stays unallocated. The plan would change if a later cancellation cohort for ad_101 comes in at 8% or below, in which case up to its $135 cap could go to ad_101 in scope_1323."
+ }
+}

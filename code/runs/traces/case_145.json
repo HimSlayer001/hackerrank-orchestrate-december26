@@ -1,0 +1,187 @@
+{
+ "case_id": "case_145",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope_id": "scope_389",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {
+   "ad_92": 28,
+   "ad_93": 18
+  },
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_749",
+    "detail": "Signed terms for the full $125 ad_92 booking: $28.00 contribution per qualifying order before incentive."
+   },
+   {
+    "source_id": "ad-limit_751",
+    "detail": "Signed terms for the full $125 ad_93 booking: $18.00 contribution per qualifying order before incentive."
+   },
+   {
+    "source_id": "outcome-report_1844",
+    "detail": "ad_92 signed review: 221 retained eligible orders on $1,480.87 spend, replacing the cumulative snapshot."
+   },
+   {
+    "source_id": "outcome-report_1843",
+    "detail": "ad_93: 289 retained eligible orders on $1,480.87 spend."
+   },
+   {
+    "source_id": "secondary-report_975",
+    "detail": "ad_92 return rate 102/1428 = 7.14%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_976",
+    "detail": "ad_93 return rate 119/1700 = 7.00%, within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_92 in scope_389 with the full $125, and leave nothing unallocated. Projected outcomes are floor(125 × 221/1480.87) = 18 orders for ad_92 and floor(125 × 289/1480.87) = 24 for ad_93. Net value is 18 × ($28 − $2) − $125 = $343 for ad_92, against 24 × ($18 − $2) − $125 = $259 for ad_93. Both ads meet the 10% return limit (7.14% and 7.00%), and both caps are $125. The baseline picked ad_93 for its lower cost per outcome, but the signed per-order contributions make ad_92 worth more net, so the plan departs from it. scope_390 is ineligible, and at most one reservation is used."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_145",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "spend_usd": 1480.87,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "net_value",
+     "value": 4707.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "spend_usd": 1480.87,
+    "qualifying_outcomes": 289,
+    "primary": {
+     "name": "net_value",
+     "value": 3721.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_145",
+    "detail": "Budget $125, objective net_value, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25."
+   },
+   {
+    "source_id": "scope_389",
+    "detail": "Eligible placement in California. Spend cap $125."
+   },
+   {
+    "source_id": "scope_390",
+    "detail": "São Paulo (Shoppers comparing everyday trainers for long shifts, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1844",
+    "detail": "ad_92 in scope_389: 221 qualifying outcomes on $1480.87 spend."
+   },
+   {
+    "source_id": "secondary-report_975",
+    "detail": "ad_92 in scope_389: 102 of 1428 over 7 days."
+   },
+   {
+    "source_id": "delivery_906",
+    "detail": "ad_92 ran on 2026-05-14: $1480.87 spent, 122039 impressions, 6753 clicks."
+   },
+   {
+    "source_id": "outcome-report_1843",
+    "detail": "ad_93 in scope_389: 289 qualifying outcomes on $1480.87 spend."
+   },
+   {
+    "source_id": "secondary-report_976",
+    "detail": "ad_93 in scope_389: 119 of 1700 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1846",
+    "detail": "ad_92 in scope_390: 476 qualifying outcomes on $1480.87 spend."
+   },
+   {
+    "source_id": "secondary-report_977",
+    "detail": "ad_92 in scope_390: 170 of 2227 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_749",
+    "detail": "ad_92 in scope_389: max $125. Signed account finance terms for this full $125 booking. Contribution is $28.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+   },
+   {
+    "source_id": "ad-limit_751",
+    "detail": "Signed terms for the full $125 ad_93 booking: $18.00 contribution per qualifying order before incentive."
+   }
+  ],
+  "rationale": "Fund ad_92 in scope_389 with the full $125, and leave nothing unallocated. Projected outcomes are floor(125 × 221/1480.87) = 18 orders for ad_92 and floor(125 × 289/1480.87) = 24 for ad_93. Net value is 18 × ($28 − $2) − $125 = $343 for ad_92, against 24 × ($18 − $2) − $125 = $259 for ad_93. Both ads meet the 10% return limit (7.14% and 7.00%), and both caps are $125. The baseline picked ad_93 for its lower cost per outcome, but the signed per-order contributions make ad_92 worth more net, so the plan departs from it. scope_390 is ineligible, and at most one reservation is used."
+ }
+}

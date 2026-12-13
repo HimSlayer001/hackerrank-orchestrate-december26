@@ -1,0 +1,179 @@
+{
+ "case_id": "case_387",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_892"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_892",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "Only scope_892 (Atlanta, iOS mobile) is eligible; scope_893 (desktop) and scope_894 (Chicago Android) have eligible=0 and no cap, so they get nothing even though ad_82 in scope_893 shows $3.77 per order. In scope_892, ad_81 has the lowest confirmed cost per fulfilled first order ($4.57, 152 outcomes on $694.16) versus ad_82 at $7.89, and its substitution rate of 7.27% is within the 10% limit, so the full $160 budget goes to ad_81, which is exactly the scope cap of $160. The breakdown that matters is scope (device/OS and region): the same ads rank differently across scopes (ad_82 beats ad_81 in desktop and Chicago, but ad_81 wins in the only eligible scope), so efficiency from ineligible scopes cannot be used. No ad limits were published and nothing is pending; the plan would change only if the other scopes become eligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_387",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_892"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_892"
+    },
+    "spend_usd": 694.16,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_892"
+    },
+    "spend_usd": 694.16,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_387",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-04."
+   },
+   {
+    "source_id": "scope_892",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "scope_893",
+    "detail": "Atlanta (Shoppers checking available slots for a first grocery order, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_894",
+    "detail": "Chicago (Shoppers checking available slots for a first grocery order, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3534",
+    "detail": "ad_81 in scope_892: 152 qualifying outcomes on $694.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1750",
+    "detail": "ad_81 in scope_892: 48 of 660 over 3 days."
+   },
+   {
+    "source_id": "delivery_1681",
+    "detail": "ad_81 ran on 2026-06-19: $694.16 spent, 48428 impressions, 1735 clicks."
+   },
+   {
+    "source_id": "outcome-report_3536",
+    "detail": "ad_82 in scope_892: 88 qualifying outcomes on $694.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1751",
+    "detail": "ad_82 in scope_892: 60 of 756 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3538",
+    "detail": "ad_81 in scope_893: 80 qualifying outcomes on $694.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1752",
+    "detail": "ad_81 in scope_893: 24 of 328 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3540",
+    "detail": "ad_82 in scope_893: 184 qualifying outcomes on $694.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1753",
+    "detail": "ad_82 in scope_893: 32 of 424 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3542",
+    "detail": "ad_81 in scope_894: 176 qualifying outcomes on $1851.28 spend."
+   },
+   {
+    "source_id": "secondary-report_1754",
+    "detail": "ad_81 in scope_894: 96 of 1240 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3544",
+    "detail": "ad_82 in scope_894: 248 qualifying outcomes on $1311.28 spend."
+   },
+   {
+    "source_id": "secondary-report_1755",
+    "detail": "ad_82 in scope_894: 88 of 1136 over 3 days."
+   }
+  ],
+  "rationale": "Only scope_892 (Atlanta, iOS mobile) is eligible; scope_893 (desktop) and scope_894 (Chicago Android) have eligible=0 and no cap, so they get nothing even though ad_82 in scope_893 shows $3.77 per order. In scope_892, ad_81 has the lowest confirmed cost per fulfilled first order ($4.57, 152 outcomes on $694.16) versus ad_82 at $7.89, and its substitution rate of 7.27% is within the 10% limit, so the full $160 budget goes to ad_81, which is exactly the scope cap of $160. The breakdown that matters is scope (device/OS and region): the same ads rank differently across scopes (ad_82 beats ad_81 in desktop and Chicago, but ad_81 wins in the only eligible scope), so efficiency from ineligible scopes cannot be used. No ad limits were published and nothing is pending; the plan would change only if the other scopes become eligible."
+ }
+}

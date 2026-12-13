@@ -1,0 +1,192 @@
+{
+ "case_id": "case_217",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_1172",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2089",
+    "detail": "Reference extract: ad_131 in scope_1171, delivered 2026-07-28. Scope_1171 is ineligible (eligible=0), and the delivery has no verified-publish report, so there is no outcome count or cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4389",
+    "detail": "Reports only 1,012 paid outbound clicks (funnel, window 2026-07-22 to 2026-07-28), which is not the success event. The pooled cell for ad_131 in scope_1171 is marked unavailable."
+   },
+   {
+    "source_id": "outcome-report_4383",
+    "detail": "ad_131 in scope_1172: 72 verified first sandbox campaigns published on $516.88 spend, a cost per outcome of $7.18."
+   },
+   {
+    "source_id": "secondary-report_2137",
+    "detail": "ad_131 in scope_1172: failure rate 16/192 = 8.33%, which meets the limit of 10% or less."
+   },
+   {
+    "source_id": "outcome-report_4385",
+    "detail": "ad_132 in scope_1172: 56 outcomes on $516.88 spend, a cost per outcome of $9.23. This is higher than ad_131 in the same scope."
+   },
+   {
+    "source_id": "secondary-report_2138",
+    "detail": "ad_132 in scope_1172: failure rate 16/208 = 7.69%, which meets the limit."
+   },
+   {
+    "source_id": "outcome-report_4387",
+    "detail": "ad_132 in scope_1173: 112 outcomes at $5.44 each, the cheapest result in the pack. Scope_1173 is ineligible, so it gets no money."
+   }
+  ],
+  "rationale": "The past campaign report (delivery_2089) is not a usable benchmark. It ran in scope_1171, which is ineligible. It has only outbound-click funnel data and no verified publish count, no cost per outcome and no failure rate, and it ran in a different window (July 22–28). The full $120 goes to ad_131 in scope_1172, the only eligible scope. Its $7.18 cost per outcome beats ad_132's $9.23 in the same scope, and its 8.33% failure rate is within the 10% limit. The scope cap of $120 and the request budget of $120 are both used in full, and no ad limits were published by the cutoff. Scopes 1171 and 1173 get nothing because both are ineligible, even though ad_132 in scope_1173 was cheaper at $5.44. The plan would change if scope_1173 became eligible or if verified-publish results arrive for scope_1171."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_217",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "spend_usd": 516.88,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "spend_usd": 516.88,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_217",
+    "detail": "Budget $120, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-29."
+   },
+   {
+    "source_id": "scope_1171",
+    "detail": "Texas (New advertiser teams preparing a first sandbox campaign, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1172",
+    "detail": "Eligible placement in Texas. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1173",
+    "detail": "New York (New advertiser teams preparing a first sandbox campaign, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4383",
+    "detail": "ad_131 in scope_1172: 72 qualifying outcomes on $516.88 spend."
+   },
+   {
+    "source_id": "secondary-report_2137",
+    "detail": "ad_131 in scope_1172: 16 of 192 over 3 days."
+   },
+   {
+    "source_id": "delivery_2086",
+    "detail": "ad_131 ran on 2026-08-18: $516.88 spent, 41460 impressions, 576 clicks."
+   },
+   {
+    "source_id": "outcome-report_4385",
+    "detail": "ad_132 in scope_1172: 56 qualifying outcomes on $516.88 spend."
+   },
+   {
+    "source_id": "secondary-report_2138",
+    "detail": "ad_132 in scope_1172: 16 of 208 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4387",
+    "detail": "ad_132 in scope_1173: 112 qualifying outcomes on $608.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2139",
+    "detail": "ad_132 in scope_1173: 32 of 400 over 3 days."
+   },
+   {
+    "source_id": "delivery_2089",
+    "detail": "Reference extract: ad_131 in scope_1171, delivered 2026-07-28. Scope_1171 is ineligible (eligible=0), and the delivery has no verified-publish report, so there is no outcome count or cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4389",
+    "detail": "Reports only 1,012 paid outbound clicks (funnel, window 2026-07-22 to 2026-07-28), which is not the success event. The pooled cell for ad_131 in scope_1171 is marked unavailable."
+   }
+  ],
+  "rationale": "The past campaign report (delivery_2089) is not a usable benchmark. It ran in scope_1171, which is ineligible. It has only outbound-click funnel data and no verified publish count, no cost per outcome and no failure rate, and it ran in a different window (July 22–28). The full $120 goes to ad_131 in scope_1172, the only eligible scope. Its $7.18 cost per outcome beats ad_132's $9.23 in the same scope, and its 8.33% failure rate is within the 10% limit. The scope cap of $120 and the request budget of $120 are both used in full, and no ad limits were published by the cutoff. Scopes 1171 and 1173 get nothing because both are ineligible, even though ad_132 in scope_1173 was cheaper at $5.44. The plan would change if scope_1173 became eligible or if verified-publish results arrive for scope_1171."
+ }
+}

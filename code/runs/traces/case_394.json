@@ -1,0 +1,352 @@
+{
+ "case_id": "case_394",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope_id": "scope_896",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "pickup-time selector scene",
+    "reference": "00:05-00:07: dark green 'Pickup time' dropdown showing '3-6 mins or schedule', with '11:10-11:15' highlighted by 00:07",
+    "proposed_change": "Keep the full 10s cut live as delivered, with the selector scene and the 00:08 'Download the app and join' end card intact. Do not trim before 00:07.",
+    "reason": "The signed handoff (ad-limit_778) requires a visible working pickup-time selector. ad_193's played footage runs to 10,005 ms and covers this scene. The 3.2-7.1s segment also drew the most CTA clicks (78).",
+    "source_id": "video-segment_514"
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "delivered cut length",
+    "reference": "Playback ended at 3,900 ms, before the 00:05 selector scene",
+    "proposed_change": "Do not run ad_192 in this placement as delivered. The footage that played never reaches the pickup-time selector.",
+    "reason": "The handoff says to apply the limit to the footage that actually played. Only 5,462 of 9,931 starts reached 3.9s, and the selector is at 00:05-00:07.",
+    "source_id": "video-segment_518"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_394",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered presentation: arm_01 (ad_193) played the full ~10s cut, arm_02 (ad_192) played only the first 3.9s",
+     "CTA button: 'Install Now' (arm_01) vs 'Learn More' (arm_02), per the traffic handoff and the ad catalog"
+    ],
+    "held_fixed": [
+     "Randomized eligible audience",
+     "Placement (scope_896, Instagram feed)",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer and destination",
+     "Underlying video asset and near-identical copy"
+    ],
+    "finding": "arm_01 (ad_193, delivery_1690) spent $593.44 for 38 first fulfilled attributed app orders, or $15.62 each. Its seven-day uninstall rate was 35/535 = 6.54%, which meets the <=10% limit. arm_02 (ad_192, delivery_1689) spent $593.44 for 28 orders, or $21.19 each, with uninstalls of 16/312 = 5.13%, which also meets the limit. Both arms are confirmed and nothing is pending. Spend was equal, so arm_01 produced 10 more orders. The test changed two things at once, the length of footage that played and the CTA, so it cannot credit either one alone. It establishes that the whole ad_193 package beat the whole ad_192 package. Only ad_193's played footage includes the pickup-time selector required for clearance, so ad_193 is the only cut that can go live. This matches the baseline plan."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_193 current copy",
+     "ad_193 with 'On a tight break?' opener"
+    ],
+    "varied": [
+     "Ad copy first line only: 'Order in the Starbucks app and choose a pickup time at a participating store.' vs 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.'"
+    ],
+    "held_fixed": [
+     "Full 10s video with the 00:05-00:07 pickup-time selector",
+     "'Install Now' CTA",
+     "Seattle iPhone pickup-menu audience",
+     "Instagram feed placement (scope_896)",
+     "Offer and destination"
+    ],
+    "decision_rule": "Switch to the new opener only if its cost per first fulfilled attributed app order is lower than the control's on settled cohorts and its seven-day uninstall rate stays <=10%. Otherwise keep the current copy."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_394",
+    "detail": "Completed two-arm pilot: ad_193 (arm_01) vs ad_192 (arm_02), with presentation and CTA both differing."
+   },
+   {
+    "source_id": "outcome-report_5221",
+    "detail": "ad_193 final outcome of 38 orders on $593.44 spend."
+   },
+   {
+    "source_id": "outcome-report_5220",
+    "detail": "ad_192 final outcome of 28 orders on $593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1759",
+    "detail": "ad_193 uninstall rate of 35/535 = 6.54%, which meets the limit."
+   },
+   {
+    "source_id": "secondary-report_1758",
+    "detail": "ad_192 uninstall rate of 16/312 = 5.13%, which meets the limit."
+   },
+   {
+    "source_id": "ad-limit_778",
+    "detail": "$130 cap for ad_193 in scope_896, with a visible working pickup-time selector required."
+   },
+   {
+    "source_id": "ad-limit_777",
+    "detail": "$130 cap for ad_192, applied to the footage that actually played (3.9s, no selector)."
+   },
+   {
+    "source_id": "video-segment_518",
+    "detail": "ad_192 playback ends at 3,900 ms, before the selector appears at 00:05."
+   },
+   {
+    "source_id": "video-segment_515",
+    "detail": "ad_193 playback reaches 10,005 ms, covering the selector scene and end card."
+   }
+  ],
+  "rationale": "Only scope_896 (Instagram feed, Seattle) is eligible, since scopes 895 and 897 are flagged ineligible and get $0. The full $130 goes to ad_193, which has the lowest confirmed cost per order ($15.62 vs $21.19) and a 6.54% uninstall rate, within the 10% limit. The $130 cap in ad-limit_778 binds, so the remaining $450 of the $580 campaign budget is unallocated, and the request budget of $130 is fully used. ad_192 also meets the uninstall limit but is more expensive, and its played footage ended at 3.9s without the pickup-time selector that clearance requires. The A/B test changed both the delivered cut and the CTA, so the plan rests on the whole-ad result, and the proposed follow-up isolates a single copy change."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_394",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 21.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 38,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "pickup-time selector scene",
+    "reference": "00:05-00:07: dark green 'Pickup time' dropdown showing '3-6 mins or schedule', with '11:10-11:15' highlighted by 00:07",
+    "proposed_change": "Keep the full 10s cut live as delivered, with the selector scene and the 00:08 'Download the app and join' end card intact. Do not trim before 00:07.",
+    "reason": "The signed handoff (ad-limit_778) requires a visible working pickup-time selector. ad_193's played footage runs to 10,005 ms and covers this scene. The 3.2-7.1s segment also drew the most CTA clicks (78).",
+    "source_id": "video-segment_514"
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "delivered cut length",
+    "reference": "Playback ended at 3,900 ms, before the 00:05 selector scene",
+    "proposed_change": "Do not run ad_192 in this placement as delivered. The footage that played never reaches the pickup-time selector.",
+    "reason": "The handoff says to apply the limit to the footage that actually played. Only 5,462 of 9,931 starts reached 3.9s, and the selector is at 00:05-00:07.",
+    "source_id": "video-segment_518"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_394",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered presentation: arm_01 (ad_193) played the full ~10s cut, arm_02 (ad_192) played only the first 3.9s",
+     "CTA button: 'Install Now' (arm_01) vs 'Learn More' (arm_02), per the traffic handoff and the ad catalog"
+    ],
+    "held_fixed": [
+     "Randomized eligible audience",
+     "Placement (scope_896, Instagram feed)",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer and destination",
+     "Underlying video asset and near-identical copy"
+    ],
+    "finding": "arm_01 (ad_193, delivery_1690) spent $593.44 for 38 first fulfilled attributed app orders, or $15.62 each. Its seven-day uninstall rate was 35/535 = 6.54%, which meets the <=10% limit. arm_02 (ad_192, delivery_1689) spent $593.44 for 28 orders, or $21.19 each, with uninstalls of 16/312 = 5.13%, which also meets the limit. Both arms are confirmed and nothing is pending. Spend was equal, so arm_01 produced 10 more orders. The test changed two things at once, the length of footage that played and the CTA, so it cannot credit either one alone. It establishes that the whole ad_193 package beat the whole ad_192 package. Only ad_193's played footage includes the pickup-time selector required for clearance, so ad_193 is the only cut that can go live. This matches the baseline plan."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_193 current copy",
+     "ad_193 with 'On a tight break?' opener"
+    ],
+    "varied": [
+     "Ad copy first line only: 'Order in the Starbucks app and choose a pickup time at a participating store.' vs 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.'"
+    ],
+    "held_fixed": [
+     "Full 10s video with the 00:05-00:07 pickup-time selector",
+     "'Install Now' CTA",
+     "Seattle iPhone pickup-menu audience",
+     "Instagram feed placement (scope_896)",
+     "Offer and destination"
+    ],
+    "decision_rule": "Switch to the new opener only if its cost per first fulfilled attributed app order is lower than the control's on settled cohorts and its seven-day uninstall rate stays <=10%. Otherwise keep the current copy."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_394",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-05."
+   },
+   {
+    "source_id": "scope_895",
+    "detail": "Seattle (iPhone users who viewed the pickup menu near work, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_896",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "scope_897",
+    "detail": "Boston (iPhone users who viewed the pickup menu near work, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3546",
+    "detail": "ad_13 in scope_895: 76 qualifying outcomes on $312.12 spend."
+   },
+   {
+    "source_id": "secondary-report_1756",
+    "detail": "ad_13 in scope_895: 8 of 156 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3548",
+    "detail": "ad_12 in scope_895: 44 qualifying outcomes on $312.12 spend."
+   },
+   {
+    "source_id": "secondary-report_1757",
+    "detail": "ad_12 in scope_895: 21 of 321 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5220",
+    "detail": "ad_192 in scope_896: 28 qualifying outcomes on $593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1758",
+    "detail": "ad_192 in scope_896: 16 of 312 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5221",
+    "detail": "ad_193 in scope_896: 38 qualifying outcomes on $593.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1759",
+    "detail": "ad_193 in scope_896: 35 of 535 over 7 days."
+   },
+   {
+    "source_id": "delivery_1690",
+    "detail": "ad_193 ran on 2026-05-18: $593.44 spent, 45672 impressions, 1561 clicks."
+   },
+   {
+    "source_id": "outcome-report_3554",
+    "detail": "ad_13 in scope_897: 88 qualifying outcomes on $832.32 spend."
+   },
+   {
+    "source_id": "secondary-report_1760",
+    "detail": "ad_13 in scope_897: 28 of 380 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3556",
+    "detail": "ad_12 in scope_897: 124 qualifying outcomes on $589.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1761",
+    "detail": "ad_12 in scope_897: 12 of 200 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_778",
+    "detail": "ad_193 in scope_896: max $130. Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ab-test_394",
+    "detail": "Completed two-arm pilot: ad_193 (arm_01) vs ad_192 (arm_02), with presentation and CTA both differing."
+   },
+   {
+    "source_id": "ad-limit_777",
+    "detail": "$130 cap for ad_192, applied to the footage that actually played (3.9s, no selector)."
+   },
+   {
+    "source_id": "video-segment_518",
+    "detail": "ad_192 playback ends at 3,900 ms, before the selector appears at 00:05."
+   },
+   {
+    "source_id": "video-segment_515",
+    "detail": "ad_193 playback reaches 10,005 ms, covering the selector scene and end card."
+   }
+  ],
+  "rationale": "Only scope_896 (Instagram feed, Seattle) is eligible, since scopes 895 and 897 are flagged ineligible and get $0. The full $130 goes to ad_193, which has the lowest confirmed cost per order ($15.62 vs $21.19) and a 6.54% uninstall rate, within the 10% limit. The $130 cap in ad-limit_778 binds, so the remaining $450 of the $580 campaign budget is unallocated, and the request budget of $130 is fully used. ad_192 also meets the uninstall limit but is more expensive, and its played footage ended at 3.9s without the pickup-time selector that clearance requires. The A/B test changed both the delivered cut and the CTA, so the plan rests on the whole-ad result, and the proposed follow-up isolates a single copy change."
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "case_id": "case_307",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "allocation_usd": 85
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_480",
+    "allocation_usd": 151
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_716",
+    "detail": "ad_41 signed indivisible block of $75 in scope_480; projected 75/1041.5 x 190 = 13.68, rounded down to 13 outcomes."
+   },
+   {
+    "source_id": "ad-limit_718",
+    "detail": "ad_42 signed indivisible block of $151 in scope_480; projected 151/1041.5 x 130 = 18.85, rounded down to 18 outcomes."
+   },
+   {
+    "source_id": "outcome-report_2163",
+    "detail": "130 retained eligible Fold8 switcher orders on delivery_1046 (ad_42), reported 2026-03-23, before the cutoff."
+   },
+   {
+    "source_id": "outcome-report_2161",
+    "detail": "190 retained eligible Fold8 switcher orders on delivery_1045 (ad_41), reported 2026-03-23, before the cutoff."
+   },
+   {
+    "source_id": "secondary-report_1115",
+    "detail": "ad_42 return rate is 60/810 = 7.41%, which is within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1114",
+    "detail": "ad_41 return rate is 81/1062 = 7.63%, which is within the 10% limit."
+   }
+  ],
+  "rationale": "Book the single $151 ad_42 block in scope_480. It projects 18 retained eligible Fold8 switcher orders, against 13 for the $75 ad_41 block. Both ads pass the return-rate check (ad_42 7.41%, ad_41 7.63%, limit 10%), and $151 fits the $160 budget and the scope cap. Only one complete block can be booked, so the baseline's $75 + $85 split is replaced: the $85 would be a partial block, and booking both would cost $226, over budget. scope_481 is ineligible, so its ad_41 results are not used. ad_41's pending post-cutoff report (outcome-report_2164) is ignored and cannot change this result."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_307",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "allocation_usd": 151
+   }
+  ],
+  "unallocated_budget_usd": 9,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "spend_usd": 1041.5,
+    "qualifying_outcomes": 190,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 190,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "spend_usd": 1041.5,
+    "qualifying_outcomes": 130,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 130,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_307",
+    "detail": "Budget $160, objective max_confirmed_outcomes, eligible_fold8_return_rate <= 10%, cutoff 2026-03-26."
+   },
+   {
+    "source_id": "scope_480",
+    "detail": "Eligible placement in California. Spend cap $160."
+   },
+   {
+    "source_id": "scope_481",
+    "detail": "Seoul (Phone switchers checking whether their chats and photos will transfer, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2161",
+    "detail": "ad_41 in scope_480: 190 qualifying outcomes on $1041.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1114",
+    "detail": "ad_41 in scope_480: 81 of 1062 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2163",
+    "detail": "ad_42 in scope_480: 130 qualifying outcomes on $1041.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1115",
+    "detail": "ad_42 in scope_480: 60 of 810 over 7 days."
+   },
+   {
+    "source_id": "delivery_1046",
+    "detail": "ad_42 ran on 2026-03-12: $1041.5 spent, 94006 impressions, 3290 clicks."
+   },
+   {
+    "source_id": "outcome-report_2166",
+    "detail": "ad_41 in scope_481: 240 qualifying outcomes on $1041.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1116",
+    "detail": "ad_41 in scope_481: 52 of 741 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_718",
+    "detail": "ad_42 in scope_480: max $151. Signed indivisible booking for the next flight: $151 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "ad-limit_716",
+    "detail": "ad_41 signed indivisible block of $75 in scope_480; projected 75/1041.5 x 190 = 13.68, rounded down to 13 outcomes."
+   }
+  ],
+  "rationale": "Book the single $151 ad_42 block in scope_480. It projects 18 retained eligible Fold8 switcher orders, against 13 for the $75 ad_41 block. Both ads pass the return-rate check (ad_42 7.41%, ad_41 7.63%, limit 10%), and $151 fits the $160 budget and the scope cap. Only one complete block can be booked, so the baseline's $75 + $85 split is replaced: the $85 would be a partial block, and booking both would cost $226, over budget. scope_481 is ineligible, so its ad_41 results are not used. ad_41's pending post-cutoff report (outcome-report_2164) is ignored and cannot change this result."
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "case_id": "case_81",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_355",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1720",
+    "detail": "ad_123 has 21 final reconciled retained eligible Coastal Collection orders, above the 10-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_922",
+    "detail": "ad_123 return rate is 4/72 = 5.56%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1718",
+    "detail": "ad_124 has 12 confirmed outcomes, which also meets the 10-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_923",
+    "detail": "ad_124 return rate is 6/103 = 5.83%, within the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_75",
+    "detail": "ad_124 is capped at $77 in scope_355. This does not bind the plan because ad_124 gets nothing."
+   }
+  ],
+  "rationale": "Yes, commit the full $155 to ad_123 in scope_355. It has 21 confirmed outcomes at $4.58 each and a 5.56% return rate, within the 8% limit. At $42 per outcome with no incentive, its contribution per dollar is about 9.2, against about 5.2 for ad_124 ($8.01 per outcome, 12 outcomes, 5.83% return rate), so ad_123 comes first. No ad limit applies to ad_123, and the $155 scope cap equals the request budget, so nothing is left unallocated and ad_124 gets $0 (its $77 cap does not bind). The plan assumes ad_123 holds its cost per outcome at the higher spend; it would change if ad_123's results weaken or a new cap is published."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_81",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "spend_usd": 96.14,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "net_value",
+     "value": 785.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "spend_usd": 96.14,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "value": 407.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_81",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-17."
+   },
+   {
+    "source_id": "scope_355",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "outcome-report_1720",
+    "detail": "ad_123 in scope_355: 21 qualifying outcomes on $96.14 spend."
+   },
+   {
+    "source_id": "secondary-report_922",
+    "detail": "ad_123 in scope_355: 4 of 72 over 7 days."
+   },
+   {
+    "source_id": "delivery_853",
+    "detail": "ad_123 ran on 2026-06-06: $96.14 spent, 5749 impressions, 231 clicks."
+   },
+   {
+    "source_id": "outcome-report_1718",
+    "detail": "ad_124 in scope_355: 12 qualifying outcomes on $96.14 spend."
+   },
+   {
+    "source_id": "secondary-report_923",
+    "detail": "ad_124 in scope_355: 6 of 103 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_75",
+    "detail": "ad_124 is capped at $77 in scope_355. This does not bind the plan because ad_124 gets nothing."
+   }
+  ],
+  "rationale": "Yes, commit the full $155 to ad_123 in scope_355. It has 21 confirmed outcomes at $4.58 each and a 5.56% return rate, within the 8% limit. At $42 per outcome with no incentive, its contribution per dollar is about 9.2, against about 5.2 for ad_124 ($8.01 per outcome, 12 outcomes, 5.83% return rate), so ad_123 comes first. No ad limit applies to ad_123, and the $155 scope cap equals the request budget, so nothing is left unallocated and ad_124 gets $0 (its $77 cap does not bind). The plan assumes ad_123 holds its cost per outcome at the higher spend; it would change if ad_123's results weaken or a new cap is published."
+ }
+}

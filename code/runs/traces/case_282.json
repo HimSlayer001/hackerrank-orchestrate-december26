@@ -1,0 +1,187 @@
+{
+ "case_id": "case_282",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope_id": "scope_471",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {
+   "ad_33": 6.0,
+   "ad_34": 9.4
+  },
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_748",
+    "detail": "Signed $150 reservation for ad_34 in scope_471 with contribution of $9.40 per qualifying order before incentive."
+   },
+   {
+    "source_id": "ad-limit_746",
+    "detail": "Signed $150 reservation for ad_33 in scope_471 with contribution of $6.00 per qualifying order before incentive."
+   },
+   {
+    "source_id": "secondary-report_1101",
+    "detail": "ad_34 return rate 35/483 = 7.25%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_1100",
+    "detail": "ad_33 return rate 63/826 = 7.63%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_2132",
+    "detail": "ad_34 had 154 retained eligible orders on $904.12 spend."
+   },
+   {
+    "source_id": "outcome-report_2130",
+    "detail": "ad_33 had 196 retained eligible orders on $904.12 spend."
+   }
+  ],
+  "rationale": "Fund ad_34 with the full $150 in scope_471 and leave ad_33 unfunded, since the reservations are full-budget alternatives and only one may be used. ad_34 projects 25 orders (154/904.12 × 150 = 25.55, rounded down) at $9.40 − $0.65 = $8.75 each, which is $218.75 less $150 = $68.75 net. ad_33 projects 32 orders (196/904.12 × 150 = 32.52, rounded down) at $6.00 − $0.65 = $5.35 each, which is $171.20 less $150 = $21.20 net. Both pass the 10% return ceiling (ad_34 at 7.25%, ad_33 at 7.63%). This changes the baseline, which picked ad_33 on lowest cost per outcome, because the signed contribution terms favor ad_34. scope_472 (Dubai) gets nothing because it is flagged ineligible, and ad_33's pending later report (2026-05-16) is after the cutoff and was not used."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_282",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "spend_usd": 904.12,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "net_value",
+     "value": 271.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "spend_usd": 904.12,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "net_value",
+     "value": 543.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_282",
+    "detail": "Budget $150, objective net_value, eligible_case_return_rate <= 10%, cutoff 2026-05-15."
+   },
+   {
+    "source_id": "scope_471",
+    "detail": "Eligible placement in Mumbai. Spend cap $150."
+   },
+   {
+    "source_id": "scope_472",
+    "detail": "Dubai (DailyObjects visitors comparing Stack case finishes, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2130",
+    "detail": "ad_33 in scope_471: 196 qualifying outcomes on $904.12 spend."
+   },
+   {
+    "source_id": "secondary-report_1100",
+    "detail": "ad_33 in scope_471: 63 of 826 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2132",
+    "detail": "ad_34 in scope_471: 154 qualifying outcomes on $904.12 spend."
+   },
+   {
+    "source_id": "secondary-report_1101",
+    "detail": "ad_34 in scope_471: 35 of 483 over 7 days."
+   },
+   {
+    "source_id": "delivery_1032",
+    "detail": "ad_34 ran on 2026-05-04: $904.12 spent, 128939 impressions, 4128 clicks."
+   },
+   {
+    "source_id": "outcome-report_2135",
+    "detail": "ad_33 in scope_472: 231 qualifying outcomes on $904.12 spend."
+   },
+   {
+    "source_id": "secondary-report_1102",
+    "detail": "ad_33 in scope_472: 63 of 889 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_748",
+    "detail": "ad_34 in scope_471: max $150. Signed account finance terms for this full $150 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+   },
+   {
+    "source_id": "ad-limit_746",
+    "detail": "Signed $150 reservation for ad_33 in scope_471 with contribution of $6.00 per qualifying order before incentive."
+   }
+  ],
+  "rationale": "Fund ad_34 with the full $150 in scope_471 and leave ad_33 unfunded, since the reservations are full-budget alternatives and only one may be used. ad_34 projects 25 orders (154/904.12 × 150 = 25.55, rounded down) at $9.40 − $0.65 = $8.75 each, which is $218.75 less $150 = $68.75 net. ad_33 projects 32 orders (196/904.12 × 150 = 32.52, rounded down) at $6.00 − $0.65 = $5.35 each, which is $171.20 less $150 = $21.20 net. Both pass the 10% return ceiling (ad_34 at 7.25%, ad_33 at 7.63%). This changes the baseline, which picked ad_33 on lowest cost per outcome, because the signed contribution terms favor ad_34. scope_472 (Dubai) gets nothing because it is flagged ineligible, and ad_33's pending later report (2026-05-16) is after the cutoff and was not used."
+ }
+}

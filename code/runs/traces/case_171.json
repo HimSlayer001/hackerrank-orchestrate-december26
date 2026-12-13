@@ -1,0 +1,264 @@
+{
+ "case_id": "case_171",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope_id": "scope_1151",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_68",
+    "element": "video opening (retailer availability before the montage)",
+    "reference": "00:00-00:02 illustrated party scene with no on-screen text",
+    "proposed_change": "Yes, put retailer availability first. Add a short overlay or title card at 00:00 reading 'Weekend drinks? Check the featured Red Bull multipack is available at your retailer'. Keep it visible through the first party scene (00:00-00:02) before the reindeer and dancing montage carries on. Keep the ad copy line 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.' unchanged.",
+    "reason": "Placement approval needs the shipped creative to be a weekend retailer availability multipack video. The ad_68 copy says this, but the video's first 2 seconds have no text and the multipack is never named or shown. Only the tagline appears, at 00:05, with no explicit offer.",
+    "source_id": "ad_68"
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "element": "partial on-screen text at 00:04",
+    "reference": "00:03-00:04 'Red Bull g' (partial), hidden by the reindeer tail",
+    "proposed_change": "Do not rely on this text. Keep the availability message on screen through 00:03-00:04, or hold it as a persistent lower-third, so it is never cut off or covered by the tail.",
+    "reason": "The only text in the middle of the video is truncated, so the approval-relevant message could be missed.",
+    "source_id": "ad_68"
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "element": "end card",
+    "reference": "00:05-00:06 'Red Bull gives you wiiings.' with the Zero and Pink Edition cans in the sleigh",
+    "proposed_change": "Keep the tagline, and add 'Featured multipack: check weekend availability at participating retailers' under it.",
+    "reason": "The end card shows only the tagline, and the cans shown are Zero and Pink Edition. Nothing links to the featured multipack that counts as the outcome.",
+    "source_id": "ad_68"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "availability_first",
+     "montage_first"
+    ],
+    "varied": [
+     "order of the retailer availability message (at 00:00 vs at the 00:05 end card)"
+    ],
+    "held_fixed": [
+     "ad_68 copy",
+     "CTA Learn more",
+     "scope_1151 audience, channel and device",
+     "budget window"
+    ],
+    "decision_rule": "Switch to availability-first only if its cost per fulfilled_featured_multipack_order is at or below the montage-first cost and its stock_related_cancellation_rate stays at or below 8%. Otherwise keep the montage-first version, provided it passes placement review."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_68",
+    "detail": "Copy 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.' is the only campaign ad copy that matches the weekend retailer availability multipack requirement."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Copy has no weekend or availability-check language, so it does not meet the placement requirement despite an identical cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4327",
+    "detail": "ad_68 had 119 fulfilled featured multipack orders on 546.98 USD spend, which is 4.60 USD per outcome."
+   },
+   {
+    "source_id": "secondary-report_2114",
+    "detail": "ad_68 stock-related cancellation rate was 21/350 = 6.0%, within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_68 in scope_1151 with the full 145 USD, which is the scope cap and also the request budget. ad_68 and ad_67 tie on cost per outcome (about 4.60 USD per outcome, 119 outcomes each) and both meet the 8% cancellation limit, at 6.0% and 5.0%. The baseline picked ad_67, but only ad_68's copy is a weekend retailer availability multipack message, which placement approval requires, so ad_68 replaces it. ad_70 is not funded because scope_1152 is ineligible (eligible = 0, no spend cap). The ad_68 video itself shows no availability text before the montage, so add it at 00:00 as recommended; a test of the ordering is proposed and does not affect today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_171",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "spend_usd": 546.98,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1151"
+    },
+    "spend_usd": 546.98,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "element": "video opening (retailer availability before the montage)",
+    "reference": "00:00-00:02 illustrated party scene with no on-screen text",
+    "proposed_change": "Yes, put retailer availability first. Add a short overlay or title card at 00:00 reading 'Weekend drinks? Check the featured Red Bull multipack is available at your retailer'. Keep it visible through the first party scene (00:00-00:02) before the reindeer and dancing montage carries on. Keep the ad copy line 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.' unchanged.",
+    "reason": "Placement approval needs the shipped creative to be a weekend retailer availability multipack video. The ad_68 copy says this, but the video's first 2 seconds have no text and the multipack is never named or shown. Only the tagline appears, at 00:05, with no explicit offer.",
+    "source_id": "ad_68"
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "element": "partial on-screen text at 00:04",
+    "reference": "00:03-00:04 'Red Bull g' (partial), hidden by the reindeer tail",
+    "proposed_change": "Do not rely on this text. Keep the availability message on screen through 00:03-00:04, or hold it as a persistent lower-third, so it is never cut off or covered by the tail.",
+    "reason": "The only text in the middle of the video is truncated, so the approval-relevant message could be missed.",
+    "source_id": "ad_68"
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "element": "end card",
+    "reference": "00:05-00:06 'Red Bull gives you wiiings.' with the Zero and Pink Edition cans in the sleigh",
+    "proposed_change": "Keep the tagline, and add 'Featured multipack: check weekend availability at participating retailers' under it.",
+    "reason": "The end card shows only the tagline, and the cans shown are Zero and Pink Edition. Nothing links to the featured multipack that counts as the outcome.",
+    "source_id": "ad_68"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "availability_first",
+     "montage_first"
+    ],
+    "varied": [
+     "order of the retailer availability message (at 00:00 vs at the 00:05 end card)"
+    ],
+    "held_fixed": [
+     "ad_68 copy",
+     "CTA Learn more",
+     "scope_1151 audience, channel and device",
+     "budget window"
+    ],
+    "decision_rule": "Switch to availability-first only if its cost per fulfilled_featured_multipack_order is at or below the montage-first cost and its stock_related_cancellation_rate stays at or below 8%. Otherwise keep the montage-first version, provided it passes placement review."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_171",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_1151",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1152",
+    "detail": "West Midlands (Adults planning drinks for a holiday gathering, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4325",
+    "detail": "ad_67 in scope_1151: 119 qualifying outcomes on $546.98 spend."
+   },
+   {
+    "source_id": "secondary-report_2113",
+    "detail": "ad_67 in scope_1151: 21 of 420 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4327",
+    "detail": "ad_68 in scope_1151: 119 qualifying outcomes on $546.98 spend."
+   },
+   {
+    "source_id": "secondary-report_2114",
+    "detail": "ad_68 in scope_1151: 21 of 350 over 3 days."
+   },
+   {
+    "source_id": "delivery_2059",
+    "detail": "ad_68 ran on 2026-12-04: $546.98 spent, 40784 impressions, 1469 clicks."
+   },
+   {
+    "source_id": "outcome-report_4329",
+    "detail": "ad_70 in scope_1152: 161 qualifying outcomes on $649.53 spend."
+   },
+   {
+    "source_id": "secondary-report_2115",
+    "detail": "ad_70 in scope_1152: 49 of 847 over 3 days."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Copy 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.' is the only campaign ad copy that matches the weekend retailer availability multipack requirement."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Copy has no weekend or availability-check language, so it does not meet the placement requirement despite an identical cost per outcome."
+   }
+  ],
+  "rationale": "Fund ad_68 in scope_1151 with the full 145 USD, which is the scope cap and also the request budget. ad_68 and ad_67 tie on cost per outcome (about 4.60 USD per outcome, 119 outcomes each) and both meet the 8% cancellation limit, at 6.0% and 5.0%. The baseline picked ad_67, but only ad_68's copy is a weekend retailer availability multipack message, which placement approval requires, so ad_68 replaces it. ad_70 is not funded because scope_1152 is ineligible (eligible = 0, no spend cap). The ad_68 video itself shows no availability text before the montage, so add it at 00:00 as recommended; a test of the ordering is proposed and does not affect today's allocation."
+ }
+}

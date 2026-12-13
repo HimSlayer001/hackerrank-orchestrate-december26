@@ -1,0 +1,160 @@
+{
+ "case_id": "case_421",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope_id": "scope_546",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2388",
+    "detail": "ad_24 has 20 confirmed unique intended guide downloads, a final reconciled count reported 2026-02-17. This clears the 9-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_1213",
+    "detail": "ad_24 failed guide delivery was 7 of 120 (5.83%), within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_2386",
+    "detail": "ad_25 has 11 confirmed downloads at $9.79 each, so it costs more per outcome than ad_24."
+   },
+   {
+    "source_id": "ad-limit_110",
+    "detail": "ad_25 is capped at $70 in scope_546, effective 2026-02-17. There is no ad-level limit for ad_24."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_24 in scope_546. It has the lowest confirmed cost per outcome ($5.38 vs $9.79 for ad_25: 20 downloads on $107.67), its failed-delivery rate of 5.83% is within the 8% limit, and its 20 confirmed outcomes clear the 9-outcome minimum. The $140 scope cap is what limits the spend; it matches the request budget, and no ad-level limit applies to ad_24. ad_25 also meets the limit (5.83%) but is costlier per outcome and is capped at $70, so it gets nothing. Nothing would be left unallocated, and the plan would only change if ad_24's cost per outcome rose above ad_25's."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_421",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "spend_usd": 107.67,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "spend_usd": 107.67,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_421",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-18."
+   },
+   {
+    "source_id": "scope_546",
+    "detail": "Eligible placement in United States. Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_2388",
+    "detail": "ad_24 in scope_546: 20 qualifying outcomes on $107.67 spend."
+   },
+   {
+    "source_id": "secondary-report_1213",
+    "detail": "ad_24 in scope_546: 7 of 120 over 3 days."
+   },
+   {
+    "source_id": "delivery_1144",
+    "detail": "ad_24 ran on 2026-02-07: $107.67 spent, 9596 impressions, 181 clicks."
+   },
+   {
+    "source_id": "outcome-report_2386",
+    "detail": "ad_25 in scope_546: 11 qualifying outcomes on $107.67 spend."
+   },
+   {
+    "source_id": "secondary-report_1214",
+    "detail": "ad_25 in scope_546: 6 of 103 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_110",
+    "detail": "ad_25 is capped at $70 in scope_546, effective 2026-02-17. There is no ad-level limit for ad_24."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_24 in scope_546. It has the lowest confirmed cost per outcome ($5.38 vs $9.79 for ad_25: 20 downloads on $107.67), its failed-delivery rate of 5.83% is within the 8% limit, and its 20 confirmed outcomes clear the 9-outcome minimum. The $140 scope cap is what limits the spend; it matches the request budget, and no ad-level limit applies to ad_24. ad_25 also meets the limit (5.83%) but is costlier per outcome and is capped at $70, so it gets nothing. Nothing would be left unallocated, and the plan would only change if ad_24's cost per outcome rose above ad_25's."
+ }
+}

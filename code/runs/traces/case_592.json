@@ -1,0 +1,290 @@
+{
+ "case_id": "case_592",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated": 57.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_315",
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_316",
+    "allocation_usd": 78
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "CTA and on-image booking cue",
+    "reference": "CTA 'Learn More'; copy line 'Get a closer look at the van before you book a test drive'; image has no CTA or offer (cta_or_offer null)",
+    "proposed_change": "For the test arm, keep the studio image and audience. Change the CTA to 'Book Now'. Change the copy to 'Book a Kangoo E-Tech test drive with a participating Renault dealer.' Add a small on-image line such as 'Book your test drive'.",
+    "reason": "Neither the ad copy nor the image says a booking is the next step; the copy only mentions booking as a later step. A clearer booking cue is the single element to isolate.",
+    "source_id": "ad_75"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current cue (ad_75)",
+     "Clear booking cue (ad_75 variant)"
+    ],
+    "varied": [
+     "booking cue: CTA 'Learn More' vs 'Book Now', plus booking-led copy and an on-image booking line"
+    ],
+    "held_fixed": [
+     "studio image",
+     "Greater London scope_315 (Facebook feed, iOS mobile, en-GB)",
+     "audience",
+     "budget per arm",
+     "flight dates",
+     "attended-test-drive definition"
+    ],
+    "decision_rule": "Switch scope_315 to the booking-cue arm only if its confirmed cost per attended eligible Kangoo E-Tech test drive is lower than the current arm's AND its dealer no-show rate is <= 18%. Otherwise keep the current ad_75 arm. ad_76 is not a clean comparator, because its image, copy and CTA all differ from ad_75, and it failed the no-show limit in London at 20.69%.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 57,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_52",
+    "detail": "Caps ad_75 in scope_315 at $69, effective 2026-04-21."
+   },
+   {
+    "source_id": "secondary-report_861",
+    "detail": "ad_75 London no-show rate is 8/50 = 16%, which meets the <=18% limit."
+   },
+   {
+    "source_id": "secondary-report_863",
+    "detail": "ad_76 London no-show rate is 12/58 = 20.69%, which fails the limit despite the cheaper $3.47 cost per outcome."
+   },
+   {
+    "source_id": "secondary-report_862",
+    "detail": "ad_76 West Midlands no-show rate is 7/46 = 15.22%, which meets the limit; cost per outcome is $6.50."
+   },
+   {
+    "source_id": "outcome-report_1583",
+    "detail": "ad_75 London attended outcomes (23), reported 2026-04-17, six days after delivery. This sets the reporting lag used for the deadline check."
+   }
+  ],
+  "rationale": "Funded ad_75 in Greater London at $69 (the ad limit, below the $103 scope cap) because it is the only London ad meeting the 18% no-show limit, and ad_76 in West Midlands at $78 (the scope cap) because it is the only ad there and passes at 15.22%. That leaves $57 of the $204 budget unallocated. The proposed booking-cue test is not funded. The $57 balance covers two $28 arms ($56 of media), but Greater London has only $34 of its $103 cap left after the $69 rollout, so two arms do not fit. It also cannot report by the 2026-04-26 decision date: past outcome and no-show reports arrived about six days after delivery. The test would become viable if the London cap were raised or the review date moved back."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_592",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 57,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 20.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "CTA and on-image booking cue",
+    "reference": "CTA 'Learn More'; copy line 'Get a closer look at the van before you book a test drive'; image has no CTA or offer (cta_or_offer null)",
+    "proposed_change": "For the test arm, keep the studio image and audience. Change the CTA to 'Book Now'. Change the copy to 'Book a Kangoo E-Tech test drive with a participating Renault dealer.' Add a small on-image line such as 'Book your test drive'.",
+    "reason": "Neither the ad copy nor the image says a booking is the next step; the copy only mentions booking as a later step. A clearer booking cue is the single element to isolate.",
+    "source_id": "ad_75"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current cue (ad_75)",
+     "Clear booking cue (ad_75 variant)"
+    ],
+    "varied": [
+     "booking cue: CTA 'Learn More' vs 'Book Now', plus booking-led copy and an on-image booking line"
+    ],
+    "held_fixed": [
+     "studio image",
+     "Greater London scope_315 (Facebook feed, iOS mobile, en-GB)",
+     "audience",
+     "budget per arm",
+     "flight dates",
+     "attended-test-drive definition"
+    ],
+    "decision_rule": "Switch scope_315 to the booking-cue arm only if its confirmed cost per attended eligible Kangoo E-Tech test drive is lower than the current arm's AND its dealer no-show rate is <= 18%. Otherwise keep the current ad_75 arm. ad_76 is not a clean comparator, because its image, copy and CTA all differ from ad_75, and it failed the no-show limit in London at 20.69%.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 57,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_592",
+    "detail": "Budget $204, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-22."
+   },
+   {
+    "source_id": "scope_315",
+    "detail": "Eligible placement in Greater London. Spend cap $103."
+   },
+   {
+    "source_id": "scope_316",
+    "detail": "Eligible placement in West Midlands. Spend cap $78."
+   },
+   {
+    "source_id": "outcome-report_1583",
+    "detail": "ad_75 in scope_315: 23 qualifying outcomes on $104 spend."
+   },
+   {
+    "source_id": "secondary-report_861",
+    "detail": "ad_75 in scope_315: 8 of 50 over 6 days."
+   },
+   {
+    "source_id": "delivery_792",
+    "detail": "ad_75 ran on 2026-04-11: $104 spent, 8805 impressions, 238 clicks."
+   },
+   {
+    "source_id": "outcome-report_1587",
+    "detail": "ad_76 in scope_315: 30 qualifying outcomes on $104 spend."
+   },
+   {
+    "source_id": "secondary-report_863",
+    "detail": "ad_76 in scope_315: 12 of 58 over 6 days."
+   },
+   {
+    "source_id": "outcome-report_1585",
+    "detail": "ad_76 in scope_316: 16 qualifying outcomes on $104 spend."
+   },
+   {
+    "source_id": "secondary-report_862",
+    "detail": "ad_76 in scope_316: 7 of 46 over 6 days."
+   },
+   {
+    "source_id": "delivery_793",
+    "detail": "ad_76 ran on 2026-04-11: $104 spent, 9215 impressions, 277 clicks."
+   },
+   {
+    "source_id": "ad-limit_52",
+    "detail": "ad_75 in scope_315: max $69. Signed placement clearance for the current rollout."
+   }
+  ],
+  "rationale": "Funded ad_75 in Greater London at $69 (the ad limit, below the $103 scope cap) because it is the only London ad meeting the 18% no-show limit, and ad_76 in West Midlands at $78 (the scope cap) because it is the only ad there and passes at 15.22%. That leaves $57 of the $204 budget unallocated. The proposed booking-cue test is not funded. The $57 balance covers two $28 arms ($56 of media), but Greater London has only $34 of its $103 cap left after the $69 rollout, so two arms do not fit. It also cannot report by the 2026-04-26 decision date: past outcome and no-show reports arrived about six days after delivery. The test would become viable if the London cap were raised or the review date moved back."
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "case_id": "case_75",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_1102",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "ownership breakdown cue in artwork",
+    "reference": "Subhead 'See spend by team, project or key where available.' under the headline 'AI costs. Clearer ownership.'; dashboard cards show total weekly spend ($884K), model spend (Opus 4.6, $598,400) and tokens (984M), with no team, project or key rows",
+    "proposed_change": "Keep the 'See spend by team, project or key' line and the 'Clearer ownership.' headline through any refresh. Make the line more legible (higher contrast, drop or soften 'where available'). Ideally add a small team/project/key breakdown row to the dashboard card so the cue is visual as well as in text. Keep the Learn More CTA.",
+    "reason": "The signed placement note (ad-limit_638) requires artwork showing a team, project or key-level ownership breakdown and the low-commitment Learn More action. Today the only ownership cue is the low-contrast, hedged subhead, and the cards show spend by model instead.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_638",
+    "detail": "Caps ad_54 at $130 in scope_1102 and requires an ownership breakdown in the artwork plus the Learn More action."
+   },
+   {
+    "source_id": "ad-limit_641",
+    "detail": "Applies the same placement sign-off to ad_55. Its artwork shows provider and model changes (Cursor $1,090, $106K total) with no team/project/key breakdown, and its CTA is Request a demo."
+   },
+   {
+    "source_id": "outcome-report_4180",
+    "detail": "ad_54: 40 attended qualified demos on $503.20, $12.58 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2053",
+    "detail": "ad_54 no-show rate 22/124 = 17.74%, within the 20% limit."
+   }
+  ],
+  "rationale": "Fund ad_54 in scope_1102 with $130, which is both the scope cap and the ad limit. ad_54 and ad_55 tie on confirmed cost per attended demo ($12.58, 40 outcomes each) and both meet the no-show limit (17.74% and 16.98%). ad_54 is the one that matches the signed placement note: its artwork carries the 'team, project or key' ownership line and it keeps the Learn More CTA, whereas ad_55's artwork shows provider and model changes with no ownership breakdown and it uses Request a demo. scope_1103 gets nothing because it is ineligible (eligible = 0, no spend cap), so ad_161 is excluded despite its $7.76 cost per outcome. The plan would change if the placement requirements are revised or if the refresh drops the ownership cue, which would disqualify ad_54 as well."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_75",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 16.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "ownership breakdown cue in artwork",
+    "reference": "Subhead 'See spend by team, project or key where available.' under the headline 'AI costs. Clearer ownership.'; dashboard cards show total weekly spend ($884K), model spend (Opus 4.6, $598,400) and tokens (984M), with no team, project or key rows",
+    "proposed_change": "Keep the 'See spend by team, project or key' line and the 'Clearer ownership.' headline through any refresh. Make the line more legible (higher contrast, drop or soften 'where available'). Ideally add a small team/project/key breakdown row to the dashboard card so the cue is visual as well as in text. Keep the Learn More CTA.",
+    "reason": "The signed placement note (ad-limit_638) requires artwork showing a team, project or key-level ownership breakdown and the low-commitment Learn More action. Today the only ownership cue is the low-contrast, hedged subhead, and the cards show spend by model instead.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_75",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-15."
+   },
+   {
+    "source_id": "scope_1102",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1103",
+    "detail": "West Coast (Finance teams looking for a demo before their next spend review, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4180",
+    "detail": "ad_54 in scope_1102: 40 qualifying outcomes on $503.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2053",
+    "detail": "ad_54 in scope_1102: 22 of 124 over 3 days."
+   },
+   {
+    "source_id": "delivery_1989",
+    "detail": "ad_54 ran on 2025-07-17: $503.2 spent, 32179 impressions, 625 clicks."
+   },
+   {
+    "source_id": "outcome-report_4182",
+    "detail": "ad_55 in scope_1102: 40 qualifying outcomes on $503.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2054",
+    "detail": "ad_55 in scope_1102: 27 of 159 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4184",
+    "detail": "ad_161 in scope_1103: 70 qualifying outcomes on $543.25 spend."
+   },
+   {
+    "source_id": "secondary-report_2055",
+    "detail": "ad_161 in scope_1103: 34 of 196 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_638",
+    "detail": "ad_54 in scope_1102: max $130. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action."
+   },
+   {
+    "source_id": "ad-limit_641",
+    "detail": "Applies the same placement sign-off to ad_55. Its artwork shows provider and model changes (Cursor $1,090, $106K total) with no team/project/key breakdown, and its CTA is Request a demo."
+   }
+  ],
+  "rationale": "Fund ad_54 in scope_1102 with $130, which is both the scope cap and the ad limit. ad_54 and ad_55 tie on confirmed cost per attended demo ($12.58, 40 outcomes each) and both meet the no-show limit (17.74% and 16.98%). ad_54 is the one that matches the signed placement note: its artwork carries the 'team, project or key' ownership line and it keeps the Learn More CTA, whereas ad_55's artwork shows provider and model changes with no ownership breakdown and it uses Request a demo. scope_1103 gets nothing because it is ineligible (eligible = 0, no spend cap), so ad_161 is excluded despite its $7.76 cost per outcome. The plan would change if the placement requirements are revised or if the refresh drops the ownership cue, which would disqualify ad_54 as well."
+ }
+}

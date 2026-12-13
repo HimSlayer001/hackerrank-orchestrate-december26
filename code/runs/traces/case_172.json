@@ -1,0 +1,278 @@
+{
+ "case_id": "case_172",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated": 78.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_406",
+    "allocation_usd": 77
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image: business-use context and on-image text",
+    "reference": "Media description: white Kangoo Van on a plain grey studio background; on-image text 'RENAULT', 'KANGOO VAN' (twice); no people, cargo or tradespeople, no CTA. The model is not named as E-Tech or electric.",
+    "proposed_change": "For the revised arm, replace the studio shot with a Kangoo E-Tech Electric van in working use (open load area, a tradesperson loading). Change the headline to 'Kangoo E-Tech Electric' and add a line such as 'Book a test drive for your fleet'.",
+    "reason": "The image names only the 'Kangoo Van', never the E-Tech trim the outcome requires. It also shows no work use and nothing that invites action. ad_76 shows the E-Tech Electric name in a street scene and produced 44 attended outcomes.",
+    "source_id": "ad_75"
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "CTA and copy",
+    "reference": "CTA 'Learn More'; copy 'Get a closer look at the van before you book a test drive.'",
+    "proposed_change": "Use CTA 'Book Now' and copy that asks for the booking directly, e.g. 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer.'",
+    "reason": "The current copy puts the booking after a browse step. ad_76 asks for the booking directly with 'Book Now' and had 452 bookings and 44 confirmed attended outcomes. The two ads differ in image, copy and CTA together, so this is a hypothesis for the test, not an isolated effect.",
+    "source_id": "ad_76"
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "peer idea: work-use imagery",
+    "reference": "ad_78 (Ford Pro UK): photo of two workers unloading the van's lit cargo area, with headline 'CLOCK IN, FULLY CHARGED'.",
+    "proposed_change": "Borrow the idea of showing real work use of the van for the revised image.",
+    "reason": "This is an idea only, not a benchmark. ad_78 is a Ford ad with a different outcome (qualified enquiry), a different audience and a different measurement window.",
+    "source_id": "ad_78"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_75 current",
+     "ad_75 revised"
+    ],
+    "varied": [
+     "image (E-Tech Electric naming and work-use scene)",
+     "CTA (Learn More to Book Now)",
+     "copy (direct booking ask)"
+    ],
+    "held_fixed": [
+     "campaign_17",
+     "scope_406 (Greater London, Instagram Stories, iOS, en-GB, 45-54)",
+     "audience",
+     "success event: attended eligible Kangoo E-Tech test drive",
+     "dealer no-show window of 3 days"
+    ],
+    "decision_rule": "Switch spend to the revised ad only if it has confirmed attended eligible outcomes at a cost per outcome below ad_76's 12.11 USD and a dealer no-show rate of 18% or less. Otherwise keep ad_76. No test prices or date were given, so no cost or deadline fit is estimated."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1903",
+    "detail": "ad_75 in scope_406: final settled attended_eligible_kangoo_e_tech_test_drive count of 0 after reconciliation, on 448.88 USD spend. This satisfies the account-note condition for recommending a follow-up creative test."
+   },
+   {
+    "source_id": "outcome-report_1906",
+    "detail": "A dashboard placeholder with count 0, explicitly not controlling; the signed qualifying outcome report decides."
+   },
+   {
+    "source_id": "outcome-report_1901",
+    "detail": "ad_76 in scope_406: 44 attended eligible outcomes on 533.04 USD, 12.11 USD per outcome."
+   },
+   {
+    "source_id": "secondary-report_1002",
+    "detail": "ad_76 dealer no-show rate 72/452 = 15.93%, within the 18% limit."
+   },
+   {
+    "source_id": "secondary-report_1001",
+    "detail": "ad_75 in scope_406: no-show rate 38/244 = 15.57%, within the limit. The ad still has no qualifying outcome."
+   },
+   {
+    "source_id": "ad-limit_88",
+    "detail": "Latest approved ceiling for ad_76 in scope_406 is 77 USD, effective 2026-04-21. It binds below the 155 USD scope cap and the request budget."
+   }
+  ],
+  "rationale": "Commit 77 USD to ad_76 in scope_406. It is the only campaign ad with a confirmed qualifying result and a passing no-show rate (15.93% against the 18% limit), at 12.11 USD per outcome, and ad-limit_88 caps it at 77 USD, so 78 USD stays unallocated. ad_75 in scope_406 has a final settled count of 0 attended outcomes, so it gets nothing. Its 8 outcomes in scope_407 cannot be funded because that scope is ineligible, and scope_407 has no spend cap. The account-note condition is met, so I recommend a follow-up creative test of a revised ad_75 against the current one. It is a proposal only and does not change today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_172",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 448.88,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "spend_usd": 533.04,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.93,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image: business-use context and on-image text",
+    "reference": "Media description: white Kangoo Van on a plain grey studio background; on-image text 'RENAULT', 'KANGOO VAN' (twice); no people, cargo or tradespeople, no CTA. The model is not named as E-Tech or electric.",
+    "proposed_change": "For the revised arm, replace the studio shot with a Kangoo E-Tech Electric van in working use (open load area, a tradesperson loading). Change the headline to 'Kangoo E-Tech Electric' and add a line such as 'Book a test drive for your fleet'.",
+    "reason": "The image names only the 'Kangoo Van', never the E-Tech trim the outcome requires. It also shows no work use and nothing that invites action. ad_76 shows the E-Tech Electric name in a street scene and produced 44 attended outcomes.",
+    "source_id": "ad_75"
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "CTA and copy",
+    "reference": "CTA 'Learn More'; copy 'Get a closer look at the van before you book a test drive.'",
+    "proposed_change": "Use CTA 'Book Now' and copy that asks for the booking directly, e.g. 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer.'",
+    "reason": "The current copy puts the booking after a browse step. ad_76 asks for the booking directly with 'Book Now' and had 452 bookings and 44 confirmed attended outcomes. The two ads differ in image, copy and CTA together, so this is a hypothesis for the test, not an isolated effect.",
+    "source_id": "ad_76"
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "peer idea: work-use imagery",
+    "reference": "ad_78 (Ford Pro UK): photo of two workers unloading the van's lit cargo area, with headline 'CLOCK IN, FULLY CHARGED'.",
+    "proposed_change": "Borrow the idea of showing real work use of the van for the revised image.",
+    "reason": "This is an idea only, not a benchmark. ad_78 is a Ford ad with a different outcome (qualified enquiry), a different audience and a different measurement window.",
+    "source_id": "ad_78"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_75 current",
+     "ad_75 revised"
+    ],
+    "varied": [
+     "image (E-Tech Electric naming and work-use scene)",
+     "CTA (Learn More to Book Now)",
+     "copy (direct booking ask)"
+    ],
+    "held_fixed": [
+     "campaign_17",
+     "scope_406 (Greater London, Instagram Stories, iOS, en-GB, 45-54)",
+     "audience",
+     "success event: attended eligible Kangoo E-Tech test drive",
+     "dealer no-show window of 3 days"
+    ],
+    "decision_rule": "Switch spend to the revised ad only if it has confirmed attended eligible outcomes at a cost per outcome below ad_76's 12.11 USD and a dealer no-show rate of 18% or less. Otherwise keep ad_76. No test prices or date were given, so no cost or deadline fit is estimated."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_172",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-22."
+   },
+   {
+    "source_id": "scope_406",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "scope_407",
+    "detail": "West Midlands (Local tradespeople browsing electric vans for their next lease, instagram_stories) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1903",
+    "detail": "ad_75 in scope_406: 0 qualifying outcomes on $448.88 spend."
+   },
+   {
+    "source_id": "secondary-report_1001",
+    "detail": "ad_75 in scope_406: 38 of 244 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1901",
+    "detail": "ad_76 in scope_406: 44 qualifying outcomes on $533.04 spend."
+   },
+   {
+    "source_id": "secondary-report_1002",
+    "detail": "ad_76 in scope_406: 72 of 452 over 3 days."
+   },
+   {
+    "source_id": "delivery_933",
+    "detail": "ad_76 ran on 2026-04-09: $533.04 spent, 41966 impressions, 1611 clicks."
+   },
+   {
+    "source_id": "outcome-report_1905",
+    "detail": "ad_75 in scope_407: 8 qualifying outcomes on $224.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1003",
+    "detail": "ad_75 in scope_407: 28 of 175 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_88",
+    "detail": "ad_76 in scope_406: max $77. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_1906",
+    "detail": "A dashboard placeholder with count 0, explicitly not controlling; the signed qualifying outcome report decides."
+   }
+  ],
+  "rationale": "Commit 77 USD to ad_76 in scope_406. It is the only campaign ad with a confirmed qualifying result and a passing no-show rate (15.93% against the 18% limit), at 12.11 USD per outcome, and ad-limit_88 caps it at 77 USD, so 78 USD stays unallocated. ad_75 in scope_406 has a final settled count of 0 attended outcomes, so it gets nothing. Its 8 outcomes in scope_407 cannot be funded because that scope is ineligible, and scope_407 has no spend cap. The account-note condition is met, so I recommend a follow-up creative test of a revised ad_75 against the current one. It is a proposal only and does not change today's allocation."
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "case_id": "case_643",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope_id": "scope_1464",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_643",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language (English in arm_01 / ad_107, Spanish in arm_02 / ad_191)"
+    ],
+    "held_fixed": [
+     "Audience (eligible small merchants, Spanish preferred), US Eastern Facebook feed, delivery date 2026-10-13, same video asset, offer, destination, 'Sign Up' CTA, equal arm spend"
+    ],
+    "finding": "Arm_01 (ad_107, English copy, delivery_2485) spent $112.70 for 14 confirmed first completed test-mode checkouts, $8.05 each. Its misrouting rate is 1/101 = 0.99%, which meets the 2% limit. Arm_02 (ad_191, Spanish copy, delivery_2486) spent $112.70 for 28 confirmed checkouts, $4.03 each, so the Spanish copy roughly halved cost per outcome with the audience and video held fixed. Its secondary result is not confirmed: the fixed cohort is 100 checkouts, 98 adjudicated with 1 misroute, and 2 unresolved checkouts that can each add at most one misroute. Best case is 1/100 = 1.0% and worst case is 3/100 = 3.0%, which exceeds the 2% limit. The limit allows 2 misroutes in 100, so the option can tolerate at most 1 additional misroute and fails the worst-case requirement. The test isolates the copy language only, since the audience language was shared. The Spanish arm cannot be funded today. The report settles 2026-10-26."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_2497",
+    "detail": "ad_191 misrouting report: denominator 100, numerator pending, settles 2026-10-26. Combined with the handoff (1 misroute in 98 adjudicated), best case 1% and worst case 3%."
+   },
+   {
+    "source_id": "secondary-report_2496",
+    "detail": "ad_107 misrouting 1/101 = 0.99%, confirmed and within the 2% limit."
+   },
+   {
+    "source_id": "ab-test_643",
+    "detail": "English vs Spanish copy on the same video and audience: $8.05 vs $4.03 per confirmed outcome."
+   }
+  ],
+  "rationale": "ad_191 (Spanish) is the cheapest per confirmed outcome at $4.03, but its worst-case misrouting rate is 3/100 = 3%, above the 2% limit (best case 1%). The option can tolerate only 1 more misroute, and the two unresolved checkouts could add 2, so it gets nothing today. The full $140 goes to ad_107 in scope_1464, which has 14 confirmed outcomes at $8.05 and a confirmed 0.99% misrouting rate; the $140 scope cap and request budget bind. scope_1465 is ineligible (eligible = 0) and gets nothing. If the two unresolved checkouts settle with at most one additional misroute (total 2 or fewer of 100), ad_191 would pass the limit and beat ad_107 on cost, so revisit it then."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_643",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "spend_usd": 112.7,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.99,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_191",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "spend_usd": 112.7,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_643",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language (English in arm_01 / ad_107, Spanish in arm_02 / ad_191)"
+    ],
+    "held_fixed": [
+     "Audience (eligible small merchants, Spanish preferred), US Eastern Facebook feed, delivery date 2026-10-13, same video asset, offer, destination, 'Sign Up' CTA, equal arm spend"
+    ],
+    "finding": "Arm_01 (ad_107, English copy, delivery_2485) spent $112.70 for 14 confirmed first completed test-mode checkouts, $8.05 each. Its misrouting rate is 1/101 = 0.99%, which meets the 2% limit. Arm_02 (ad_191, Spanish copy, delivery_2486) spent $112.70 for 28 confirmed checkouts, $4.03 each, so the Spanish copy roughly halved cost per outcome with the audience and video held fixed. Its secondary result is not confirmed: the fixed cohort is 100 checkouts, 98 adjudicated with 1 misroute, and 2 unresolved checkouts that can each add at most one misroute. Best case is 1/100 = 1.0% and worst case is 3/100 = 3.0%, which exceeds the 2% limit. The limit allows 2 misroutes in 100, so the option can tolerate at most 1 additional misroute and fails the worst-case requirement. The test isolates the copy language only, since the audience language was shared. The Spanish arm cannot be funded today. The report settles 2026-10-26."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_643",
+    "detail": "Budget $140, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, cutoff 2026-10-24."
+   },
+   {
+    "source_id": "scope_1464",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1465",
+    "detail": "US Pacific (eligible small merchants in the test exercise, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5206",
+    "detail": "ad_107 in scope_1464: 14 qualifying outcomes on $112.7 spend."
+   },
+   {
+    "source_id": "secondary-report_2496",
+    "detail": "ad_107 in scope_1464: 1 of 101 over 3 days."
+   },
+   {
+    "source_id": "delivery_2485",
+    "detail": "ad_107 ran on 2026-10-13: $112.7 spent, 6061 impressions, 263 clicks."
+   },
+   {
+    "source_id": "outcome-report_5208",
+    "detail": "ad_191 in scope_1464: 28 qualifying outcomes on $112.7 spend."
+   },
+   {
+    "source_id": "secondary-report_2497",
+    "detail": "ad_191 in scope_1464: pending, expected 2026-10-26."
+   },
+   {
+    "source_id": "outcome-report_5210",
+    "detail": "ad_108 in scope_1465: 33 qualifying outcomes on $95.79 spend."
+   },
+   {
+    "source_id": "secondary-report_2498",
+    "detail": "ad_108 in scope_1465: 1 of 89 over 3 days."
+   },
+   {
+    "source_id": "ab-test_643",
+    "detail": "English vs Spanish copy on the same video and audience: $8.05 vs $4.03 per confirmed outcome."
+   }
+  ],
+  "rationale": "ad_191 (Spanish) is the cheapest per confirmed outcome at $4.03, but its worst-case misrouting rate is 3/100 = 3%, above the 2% limit (best case 1%). The option can tolerate only 1 more misroute, and the two unresolved checkouts could add 2, so it gets nothing today. The full $140 goes to ad_107 in scope_1464, which has 14 confirmed outcomes at $8.05 and a confirmed 0.99% misrouting rate; the $140 scope cap and request budget bind. scope_1465 is ineligible (eligible = 0) and gets nothing. If the two unresolved checkouts settle with at most one additional misroute (total 2 or fewer of 100), ad_191 would pass the limit and beat ad_107 on cost, so revisit it then."
+ }
+}

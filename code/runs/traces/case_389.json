@@ -1,0 +1,160 @@
+{
+ "case_id": "case_389",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_527",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_2509",
+    "detail": "ad_54 in scope_527: 60 of 80 audited bookings were from target companies (75.0%), which meets the >=75% limit exactly."
+   },
+   {
+    "source_id": "outcome-report_2327",
+    "detail": "ad_54 has 45 attended qualified demos after the signed review replaced the cumulative snapshot, at $4.17 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2510",
+    "detail": "ad_55 in scope_527: 72 of 100 audited bookings were from target companies (72.0%), which fails the 75% limit."
+   }
+  ],
+  "rationale": "All $130 goes to ad_54 in scope_527 (Northeast). It has 45 confirmed attended qualified demos at $4.17 each, and its audited target-company share is 60/80 = 75.0%, which passes because the limit is inclusive. ad_55 is cheaper at $3.29 per outcome but its audited share is 72/100 = 72%, below the 75% minimum, so it gets nothing. scope_528 (Singapore) is ineligible (eligible = 0) and its ad_54 cell has no confirmed secondary value, so its lower cost per outcome cannot be used. The $130 equals the scope_527 cap and the request budget, and no ad-level limit was published. Nothing is left unallocated."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_389",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "spend_usd": 187.77,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 75.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 75.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "spend_usd": 187.77,
+    "qualifying_outcomes": 57,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "value": 72.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 75.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_389",
+    "detail": "Budget $130, objective cost_per_outcome, target_company_share_of_booked_demos >= 75%, cutoff 2026-01-15."
+   },
+   {
+    "source_id": "scope_527",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_528",
+    "detail": "Singapore (Controllers looking for a way to assign AI spend by team, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2327",
+    "detail": "ad_54 in scope_527: 45 qualifying outcomes on $187.77 spend."
+   },
+   {
+    "source_id": "secondary-report_2509",
+    "detail": "ad_54 in scope_527: 60 of 80 over 7 days."
+   },
+   {
+    "source_id": "delivery_1116",
+    "detail": "ad_54 ran on 2026-01-01: $187.77 spent, 13352 impressions, 381 clicks."
+   },
+   {
+    "source_id": "outcome-report_2326",
+    "detail": "ad_55 in scope_527: 57 qualifying outcomes on $187.77 spend."
+   },
+   {
+    "source_id": "secondary-report_2510",
+    "detail": "ad_55 in scope_527: 72 of 100 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2329",
+    "detail": "ad_54 in scope_528: 90 qualifying outcomes on $187.77 spend."
+   }
+  ],
+  "rationale": "All $130 goes to ad_54 in scope_527 (Northeast). It has 45 confirmed attended qualified demos at $4.17 each, and its audited target-company share is 60/80 = 75.0%, which passes because the limit is inclusive. ad_55 is cheaper at $3.29 per outcome but its audited share is 72/100 = 72%, below the 75% minimum, so it gets nothing. scope_528 (Singapore) is ineligible (eligible = 0) and its ad_54 cell has no confirmed secondary value, so its lower cost per outcome cannot be used. The $130 equals the scope_527 cap and the request budget, and no ad-level limit was published. Nothing is left unallocated."
+ }
+}

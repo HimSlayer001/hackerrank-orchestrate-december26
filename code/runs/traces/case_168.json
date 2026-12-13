@@ -1,0 +1,238 @@
+{
+ "case_id": "case_168",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated": 73.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_404",
+    "allocation_usd": 72
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "image CTA and offer text",
+    "reference": "On-image text 'Learn how to get AT&T unlimited starting at $25 mo per line for 4 lines' (soft CTA, no button); ad copy ends 'Review the terms before transferring your numbers.'",
+    "proposed_change": "Test a revised ad_28 that keeps the $25 per line for 4 lines offer. Add a clear line such as 'Keep your 4 phones and numbers. We help you transfer.' and a CTA that matches the 'Learn More' wording used by ad_29, in place of the unlabelled 'Learn how to get'.",
+    "reason": "ad_28 had 0 settled qualifying households in scope_404 on $470.70 of spend. ad_29 had 60 on $558.95 with a copy line about checking which unlocked phones work. The two ads differ in several ways, so this is a hypothesis to test and not an isolated cause.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_28 current",
+     "ad_28 revised"
+    ],
+    "varied": [
+     "image text and CTA wording about keeping phones and transferring numbers",
+     "ad copy"
+    ],
+    "held_fixed": [
+     "scope_404 audience, placement, device and language",
+     "$25 per line for 4 lines offer",
+     "7-day qualifying outcome definition",
+     "equal budget per arm"
+    ],
+    "decision_rule": "Switch spend toward the revised ad_28 only if its settled cost per qualifying household is below ad_29's $9.32 and its number transfer failure rate is 10% or lower. Otherwise keep ad_29."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1895",
+    "detail": "Final reconciled count of 0 qualifying households for ad_28 in scope_404 (delivery_929). This satisfies the account note's condition for a follow-up test."
+   },
+   {
+    "source_id": "outcome-report_1898",
+    "detail": "Dashboard placeholder of 0. It is not the controlling report, and the signed report gives the same count."
+   },
+   {
+    "source_id": "outcome-report_1893",
+    "detail": "ad_29 had 60 qualifying households in scope_404."
+   },
+   {
+    "source_id": "ad-limit_87",
+    "detail": "ad_29 in scope_404 is capped at $72, effective 2026-03-10."
+   },
+   {
+    "source_id": "secondary-report_999",
+    "detail": "ad_29 transfer failure rate was 24/318 = 7.55%, within the 10% limit."
+   }
+  ],
+  "rationale": "We can commit $72 to ad_29 in scope_404. It has 60 confirmed households at $9.32 each and a 7.55% transfer failure rate, within the 10% limit. The latest ad limit (ad-limit_87) caps it at $72, so $73 of the $145 budget stays unallocated. ad_28 gets nothing in scope_404 because it has 0 settled outcomes on $470.70, and scope_405 is ineligible (eligible = 0), so its 10 outcomes at $23.54 are not fundable. Because ad_28's settled count is zero, the account note applies and a follow-up creative test for ad_28 is proposed. The test does not affect today's allocation. The revised ad would need to beat $9.32 per household with a failure rate of 10% or lower before it gets money."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_168",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "spend_usd": 470.7,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "spend_usd": 558.95,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "image CTA and offer text",
+    "reference": "On-image text 'Learn how to get AT&T unlimited starting at $25 mo per line for 4 lines' (soft CTA, no button); ad copy ends 'Review the terms before transferring your numbers.'",
+    "proposed_change": "Test a revised ad_28 that keeps the $25 per line for 4 lines offer. Add a clear line such as 'Keep your 4 phones and numbers. We help you transfer.' and a CTA that matches the 'Learn More' wording used by ad_29, in place of the unlabelled 'Learn how to get'.",
+    "reason": "ad_28 had 0 settled qualifying households in scope_404 on $470.70 of spend. ad_29 had 60 on $558.95 with a copy line about checking which unlocked phones work. The two ads differ in several ways, so this is a hypothesis to test and not an isolated cause.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_28 current",
+     "ad_28 revised"
+    ],
+    "varied": [
+     "image text and CTA wording about keeping phones and transferring numbers",
+     "ad copy"
+    ],
+    "held_fixed": [
+     "scope_404 audience, placement, device and language",
+     "$25 per line for 4 lines offer",
+     "7-day qualifying outcome definition",
+     "equal budget per arm"
+    ],
+    "decision_rule": "Switch spend toward the revised ad_28 only if its settled cost per qualifying household is below ad_29's $9.32 and its number transfer failure rate is 10% or lower. Otherwise keep ad_29."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_168",
+    "detail": "Budget $145, objective cost_per_outcome, number_transfer_failure_rate <= 10%, cutoff 2026-03-11."
+   },
+   {
+    "source_id": "scope_404",
+    "detail": "Eligible placement in Dallas–Fort Worth."
+   },
+   {
+    "source_id": "scope_405",
+    "detail": "Houston (Households that priced four lines on the plan calculator, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1895",
+    "detail": "ad_28 in scope_404: 0 qualifying outcomes on $470.7 spend."
+   },
+   {
+    "source_id": "secondary-report_998",
+    "detail": "ad_28 in scope_404: 20 of 254 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1893",
+    "detail": "ad_29 in scope_404: 60 qualifying outcomes on $558.95 spend."
+   },
+   {
+    "source_id": "secondary-report_999",
+    "detail": "ad_29 in scope_404: 24 of 318 over 3 days."
+   },
+   {
+    "source_id": "delivery_930",
+    "detail": "ad_29 ran on 2026-02-25: $558.95 spent, 38631 impressions, 1601 clicks."
+   },
+   {
+    "source_id": "outcome-report_1897",
+    "detail": "ad_28 in scope_405: 10 qualifying outcomes on $235.35 spend."
+   },
+   {
+    "source_id": "secondary-report_1000",
+    "detail": "ad_28 in scope_405: 12 of 146 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_87",
+    "detail": "ad_29 in scope_404: max $72. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_1898",
+    "detail": "Dashboard placeholder of 0. It is not the controlling report, and the signed report gives the same count."
+   }
+  ],
+  "rationale": "We can commit $72 to ad_29 in scope_404. It has 60 confirmed households at $9.32 each and a 7.55% transfer failure rate, within the 10% limit. The latest ad limit (ad-limit_87) caps it at $72, so $73 of the $145 budget stays unallocated. ad_28 gets nothing in scope_404 because it has 0 settled outcomes on $470.70, and scope_405 is ineligible (eligible = 0), so its 10 outcomes at $23.54 are not fundable. Because ad_28's settled count is zero, the account note applies and a follow-up creative test for ad_28 is proposed. The test does not affect today's allocation. The revised ad would need to beat $9.32 per household with a failure rate of 10% or lower before it gets money."
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "case_id": "case_161",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope_id": "scope_208",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_161",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: arm_02 (ad_173) adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence; arm_01 (ad_92) keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Shop Now)",
+     "Same image and original body copy",
+     "Same market (California, scope_208), channel and delivery dates",
+     "Mutually exclusive assignment roster, matched audit window"
+    ],
+    "finding": "Arm_01 (ad_92, delivery_647) spent $638.85 for 65 retained eligible orders ($9.83 each). Its return rate was 50/535 = 9.35%, within the 10% limit. Arm_02 (ad_173, deliveries 648 and 649) spent $638.85 for 113 retained orders ($5.65 each): 30 from delivery_648 and 83 from delivery_649. Its return rate was 57/545 = 10.46% (27/215 in delivery_649 plus 30/330 in delivery_648), which fails the 10% limit by about 0.46 points. The latest signed return reconciliation (outcome-report_5217) removed 7 returned orders from delivery_649, and the pooled figures use it in place of the earlier 90. Nothing is pending. The test isolated the added size sentence. It supports that the sentence produced about 74% more retained orders at the same spend, with a higher return rate. Because the return rate fails the limit, arm_02 cannot go live and the plan stays on ad_92."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_173 as tested",
+     "ad_173 plus a size-guide pointer"
+    ],
+    "varied": [
+     "A short line directing shoppers to the size guide or fit information, added right after the size-check sentence"
+    ],
+    "held_fixed": [
+     "Image",
+     "Original body copy",
+     "CTA",
+     "Market and channel (California Instagram feed)",
+     "Delivery dates",
+     "Return window and audit window",
+     "Mutually exclusive rosters"
+    ],
+    "decision_rule": "Switch to the size-sentence ad only if the variant's eligible return rate is at or below 10% and its cost per retained order is below ad_92's $9.83. Otherwise keep ad_92."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_161",
+    "detail": "Completed comparison: the size sentence is the only element varied between ad_92 and ad_173."
+   },
+   {
+    "source_id": "outcome-report_5217",
+    "detail": "Signed return reconciliation: 83 retained orders in delivery_649 after 7 returns were removed."
+   },
+   {
+    "source_id": "secondary-report_2500",
+    "detail": "Delivery_649 return rate of 27/215, which pushes the ad_173 pool to 57/545 = 10.46%, above the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_741",
+    "detail": "ad_92 return rate of 50/535 = 9.35%, within the limit."
+   }
+  ],
+  "rationale": "Fund ad_92 in scope_208 at $125, the scope cap, which is also the full request budget. It has a confirmed $9.83 cost per retained order and a 9.35% return rate, within the 10% limit. Ad_173 is cheaper at $5.65, but its 10.46% return rate fails the limit after the signed reconciliation, so it gets nothing. Scope_209 and scope_210 are flagged ineligible, so ad_93 gets nothing even though its numbers look good. The test shows the size sentence raised retained orders at equal spend but also raised returns, so the plan changes only if a follow-up gets the return rate to 10% or below."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_161",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 9.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_173",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "spend_usd": 638.85,
+    "qualifying_outcomes": 113,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 10.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_161",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: arm_02 (ad_173) adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence; arm_01 (ad_92) keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Shop Now)",
+     "Same image and original body copy",
+     "Same market (California, scope_208), channel and delivery dates",
+     "Mutually exclusive assignment roster, matched audit window"
+    ],
+    "finding": "Arm_01 (ad_92, delivery_647) spent $638.85 for 65 retained eligible orders ($9.83 each). Its return rate was 50/535 = 9.35%, within the 10% limit. Arm_02 (ad_173, deliveries 648 and 649) spent $638.85 for 113 retained orders ($5.65 each): 30 from delivery_648 and 83 from delivery_649. Its return rate was 57/545 = 10.46% (27/215 in delivery_649 plus 30/330 in delivery_648), which fails the 10% limit by about 0.46 points. The latest signed return reconciliation (outcome-report_5217) removed 7 returned orders from delivery_649, and the pooled figures use it in place of the earlier 90. Nothing is pending. The test isolated the added size sentence. It supports that the sentence produced about 74% more retained orders at the same spend, with a higher return rate. Because the return rate fails the limit, arm_02 cannot go live and the plan stays on ad_92."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_173 as tested",
+     "ad_173 plus a size-guide pointer"
+    ],
+    "varied": [
+     "A short line directing shoppers to the size guide or fit information, added right after the size-check sentence"
+    ],
+    "held_fixed": [
+     "Image",
+     "Original body copy",
+     "CTA",
+     "Market and channel (California Instagram feed)",
+     "Delivery dates",
+     "Return window and audit window",
+     "Mutually exclusive rosters"
+    ],
+    "decision_rule": "Switch to the size-sentence ad only if the variant's eligible return rate is at or below 10% and its cost per retained order is below ad_92's $9.83. Otherwise keep ad_92."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_161",
+    "detail": "Budget $125, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-26."
+   },
+   {
+    "source_id": "scope_208",
+    "detail": "Eligible placement in California. Spend cap $125."
+   },
+   {
+    "source_id": "scope_209",
+    "detail": "New York (People shopping for Air Monarch IV everyday trainers, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_210",
+    "detail": "California (Unbooked reserve audience, excluded from this placement, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1350",
+    "detail": "ad_92 in scope_208: 65 qualifying outcomes on $638.85 spend."
+   },
+   {
+    "source_id": "secondary-report_741",
+    "detail": "ad_92 in scope_208: 50 of 535 over 7 days."
+   },
+   {
+    "source_id": "delivery_647",
+    "detail": "ad_92 ran on 2026-09-06: $638.85 spent, 46312 impressions, 2643 clicks."
+   },
+   {
+    "source_id": "outcome-report_1352",
+    "detail": "ad_173 in scope_208: 30 qualifying outcomes on $383.35 spend."
+   },
+   {
+    "source_id": "secondary-report_742",
+    "detail": "ad_173 in scope_208: 30 of 330 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5217",
+    "detail": "ad_173 in scope_208: 83 qualifying outcomes on $255.5 spend."
+   },
+   {
+    "source_id": "secondary-report_2500",
+    "detail": "ad_173 in scope_208: 27 of 215 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1356",
+    "detail": "ad_93 in scope_209: 145 qualifying outcomes on $543 spend."
+   },
+   {
+    "source_id": "secondary-report_744",
+    "detail": "ad_93 in scope_209: 45 of 475 over 7 days."
+   },
+   {
+    "source_id": "ab-test_161",
+    "detail": "Completed comparison: the size sentence is the only element varied between ad_92 and ad_173."
+   }
+  ],
+  "rationale": "Fund ad_92 in scope_208 at $125, the scope cap, which is also the full request budget. It has a confirmed $9.83 cost per retained order and a 9.35% return rate, within the 10% limit. Ad_173 is cheaper at $5.65, but its 10.46% return rate fails the limit after the signed reconciliation, so it gets nothing. Scope_209 and scope_210 are flagged ineligible, so ad_93 gets nothing even though its numbers look good. The test shows the size sentence raised retained orders at equal spend but also raised returns, so the plan changes only if a follow-up gets the return rate to 10% or below."
+ }
+}

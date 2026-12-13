@@ -1,0 +1,241 @@
+{
+ "case_id": "case_221",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1396"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1397"
+    },
+    "allocation_usd": 55
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_1396",
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope_id": "scope_1397",
+    "allocation_usd": 40
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_copy",
+     "verification_cue"
+    ],
+    "varied": [
+     "a result verification cue in the ad copy and in the closing on-screen frame (e.g. 'check your output matches the expected result')"
+    ],
+    "held_fixed": [
+     "scope (same region, OS and audience)",
+     "video demo",
+     "CTA 'Download'",
+     "budget per arm",
+     "flight dates",
+     "success event and 3-day verification window"
+    ],
+    "decision_rule": "Switch the plan to the verification-cue ad if its cost per first verified assigned workflow is lower than the current copy's and its workflow_verification_failure_rate is at or below 12%. Otherwise keep the current ad. Both arms must be confirmed, not pending, before deciding."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_518",
+    "detail": "ad_139 in scope_1396 is limited to $75 as of 2026-11-10."
+   },
+   {
+    "source_id": "ad-limit_519",
+    "detail": "ad_140 in scope_1397 is limited to $55 as of 2026-11-10."
+   },
+   {
+    "source_id": "outcome-report_5026",
+    "detail": "ad_139 has 120 confirmed verified workflows on $717 spend, $5.97 each."
+   },
+   {
+    "source_id": "outcome-report_5028",
+    "detail": "ad_140 has 90 confirmed verified workflows on $717 spend, $7.97 each."
+   },
+   {
+    "source_id": "secondary-report_2406",
+    "detail": "ad_139 failure rate is 70/765 = 9.15%, within the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_2407",
+    "detail": "ad_140 failure rate is 25/280 = 8.93%, within the 12% limit."
+   }
+  ],
+  "rationale": "The shared cap in effect at the cutoff is $115 (published 2026-11-10; the earlier $138 is superseded), and it binds below the $130 budget and the $130 sum of the two ad limits. ad_139 has the lower cost per outcome ($5.97 vs $7.97), so it gets its full $75 limit first. ad_140 gets the remaining $40 of the shared cap. Both ads meet the 12% failure limit and both scopes are eligible, so $15 stays unallocated. A test of the verification cue would use two arms in the same scope with only the cue changed, because the two current ads differ in region, OS, video and copy and cannot isolate the cue. The test is awaiting approval and no test prices were given, so cost and deadline fit are not assessed, and today's allocation does not depend on it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_221",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1396"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1397"
+    },
+    "allocation_usd": 40
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1396"
+    },
+    "spend_usd": 717.0,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.15,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1397"
+    },
+    "spend_usd": 717.0,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.93,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_copy",
+     "verification_cue"
+    ],
+    "varied": [
+     "a result verification cue in the ad copy and in the closing on-screen frame (e.g. 'check your output matches the expected result')"
+    ],
+    "held_fixed": [
+     "scope (same region, OS and audience)",
+     "video demo",
+     "CTA 'Download'",
+     "budget per arm",
+     "flight dates",
+     "success event and 3-day verification window"
+    ],
+    "decision_rule": "Switch the plan to the verification-cue ad if its cost per first verified assigned workflow is lower than the current copy's and its workflow_verification_failure_rate is at or below 12%. Otherwise keep the current ad. Both arms must be confirmed, not pending, before deciding."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_221",
+    "detail": "Budget $130, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, cutoff 2026-11-11."
+   },
+   {
+    "source_id": "scope_1396",
+    "detail": "Eligible placement in Northeast. Spend cap $90."
+   },
+   {
+    "source_id": "scope_1397",
+    "detail": "Eligible placement in West Coast. Spend cap $75."
+   },
+   {
+    "source_id": "outcome-report_5026",
+    "detail": "ad_139 in scope_1396: 120 qualifying outcomes on $717 spend."
+   },
+   {
+    "source_id": "secondary-report_2406",
+    "detail": "ad_139 in scope_1396: 70 of 765 over 3 days."
+   },
+   {
+    "source_id": "delivery_2395",
+    "detail": "ad_139 ran on 2026-10-26: $717 spent, 59339 impressions, 2177 clicks."
+   },
+   {
+    "source_id": "outcome-report_5028",
+    "detail": "ad_140 in scope_1397: 90 qualifying outcomes on $717 spend."
+   },
+   {
+    "source_id": "secondary-report_2407",
+    "detail": "ad_140 in scope_1397: 25 of 280 over 3 days."
+   },
+   {
+    "source_id": "delivery_2396",
+    "detail": "ad_140 ran on 2026-10-26: $717 spent, 55640 impressions, 1612 clicks."
+   },
+   {
+    "source_id": "ad-limit_518",
+    "detail": "ad_139 in scope_1396: max $75. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_519",
+    "detail": "ad_140 in scope_1397: max $55. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "The shared cap in effect at the cutoff is $115 (published 2026-11-10; the earlier $138 is superseded), and it binds below the $130 budget and the $130 sum of the two ad limits. ad_139 has the lower cost per outcome ($5.97 vs $7.97), so it gets its full $75 limit first. ad_140 gets the remaining $40 of the shared cap. Both ads meet the 12% failure limit and both scopes are eligible, so $15 stays unallocated. A test of the verification cue would use two arms in the same scope with only the cue changed, because the two current ads differ in region, OS, video and copy and cannot isolate the cue. The test is awaiting approval and no test prices were given, so cost and deadline fit are not assessed, and today's allocation does not depend on it."
+ }
+}

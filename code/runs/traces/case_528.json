@@ -1,0 +1,222 @@
+{
+ "case_id": "case_528",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope_id": "scope_211",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_528",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy. The control (ad_97) has no added line and opens with “Looking for early-access drops?…”. The treatment (ad_174) adds “Check the PUMA app for products you can order during the drop.” ahead of that same copy."
+    ],
+    "held_fixed": [
+     "Audience (mobile shoppers checking early access in the PUMA app)",
+     "Instagram feed placement in Colorado",
+     "Delivery date 2026-09-04",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label “Install Now”",
+     "Total arm spend ($486.92 each)"
+    ],
+    "finding": "The treatment arm, arm_02 (ad_174, delivery_652), had $486.92 spend and 147 fulfilled first app orders from new installs, which is $3.31 per order. The control arm, arm_01 (ad_97, delivery_651), had $486.92 spend and 84 orders, which is $5.80 per order. Both arms had the same impressions (41,084). Installs were 825 for the treatment and 948 for the control, so the gain comes from more installs turning into fulfilled orders, not from more installs. On the secondary limit (seven-day uninstall rate ≤ 10%), the treatment was 70/791 = 8.85% and the control was 63/665 = 9.47%. Both pass. Nothing is pending. The test isolated one element, the added opening line, with random assignment, so the lift can be credited to that edit. The edit can be applied in Colorado before the next flight, and the plan already funds ad_174. Limits: this is a single delivery day in Colorado only, and Texas was not tested (scope_212 is ineligible)."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_528",
+    "detail": "Randomized one-element test (added opening line) supports applying the ad_174 copy in Colorado."
+   },
+   {
+    "source_id": "outcome-report_1360",
+    "detail": "ad_174: 147 fulfilled first app orders from new installs, reported 2026-09-08."
+   },
+   {
+    "source_id": "outcome-report_1358",
+    "detail": "ad_97 control: 84 fulfilled first app orders, reported 2026-09-08."
+   },
+   {
+    "source_id": "secondary-report_746",
+    "detail": "ad_174 seven-day uninstall rate 70/791 = 8.85%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_745",
+    "detail": "ad_97 seven-day uninstall rate 63/665 = 9.47%, within the 10% limit."
+   }
+  ],
+  "rationale": "Yes, the Colorado edit can be applied: ad_174 (the added opening line) got 147 fulfilled first app orders at $3.31 each against 84 at $5.80 for the control ad_97 on equal spend. Its seven-day uninstall rate of 8.85% is within the 10% limit (the control's was 9.47%). I allocated the full $130 to ad_174 in scope_211, which is the scope cap and the request budget. Texas (scope_212) gets $0 because it is flagged ineligible, even though ad_98 shows a lower cost per order. No ad limits were published by the cutoff, and nothing is pending. Texas results or a repeat Colorado flight would be needed before generalizing beyond this single-day Colorado test."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_528",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "spend_usd": 486.92,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 9.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "spend_usd": 486.92,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_528",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy. The control (ad_97) has no added line and opens with “Looking for early-access drops?…”. The treatment (ad_174) adds “Check the PUMA app for products you can order during the drop.” ahead of that same copy."
+    ],
+    "held_fixed": [
+     "Audience (mobile shoppers checking early access in the PUMA app)",
+     "Instagram feed placement in Colorado",
+     "Delivery date 2026-09-04",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label “Install Now”",
+     "Total arm spend ($486.92 each)"
+    ],
+    "finding": "The treatment arm, arm_02 (ad_174, delivery_652), had $486.92 spend and 147 fulfilled first app orders from new installs, which is $3.31 per order. The control arm, arm_01 (ad_97, delivery_651), had $486.92 spend and 84 orders, which is $5.80 per order. Both arms had the same impressions (41,084). Installs were 825 for the treatment and 948 for the control, so the gain comes from more installs turning into fulfilled orders, not from more installs. On the secondary limit (seven-day uninstall rate ≤ 10%), the treatment was 70/791 = 8.85% and the control was 63/665 = 9.47%. Both pass. Nothing is pending. The test isolated one element, the added opening line, with random assignment, so the lift can be credited to that edit. The edit can be applied in Colorado before the next flight, and the plan already funds ad_174. Limits: this is a single delivery day in Colorado only, and Texas was not tested (scope_212 is ineligible)."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_528",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-17."
+   },
+   {
+    "source_id": "scope_211",
+    "detail": "Eligible placement in Colorado. Spend cap $130."
+   },
+   {
+    "source_id": "scope_212",
+    "detail": "Texas (Mobile shoppers checking early access in the PUMA app, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1358",
+    "detail": "ad_97 in scope_211: 84 qualifying outcomes on $486.92 spend."
+   },
+   {
+    "source_id": "secondary-report_745",
+    "detail": "ad_97 in scope_211: 63 of 665 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1360",
+    "detail": "ad_174 in scope_211: 147 qualifying outcomes on $486.92 spend."
+   },
+   {
+    "source_id": "secondary-report_746",
+    "detail": "ad_174 in scope_211: 70 of 791 over 7 days."
+   },
+   {
+    "source_id": "delivery_652",
+    "detail": "ad_174 ran on 2026-09-04: $486.92 spent, 41084 impressions, 3444 clicks."
+   },
+   {
+    "source_id": "outcome-report_1362",
+    "detail": "ad_98 in scope_212: 182 qualifying outcomes on $413.91 spend."
+   },
+   {
+    "source_id": "secondary-report_747",
+    "detail": "ad_98 in scope_212: 70 of 791 over 7 days."
+   },
+   {
+    "source_id": "ab-test_528",
+    "detail": "Randomized one-element test (added opening line) supports applying the ad_174 copy in Colorado."
+   }
+  ],
+  "rationale": "Yes, the Colorado edit can be applied: ad_174 (the added opening line) got 147 fulfilled first app orders at $3.31 each against 84 at $5.80 for the control ad_97 on equal spend. Its seven-day uninstall rate of 8.85% is within the 10% limit (the control's was 9.47%). I allocated the full $130 to ad_174 in scope_211, which is the scope cap and the request budget. Texas (scope_212) gets $0 because it is flagged ineligible, even though ad_98 shows a lower cost per order. No ad limits were published by the cutoff, and nothing is pending. Texas results or a repeat Colorado flight would be needed before generalizing beyond this single-day Colorado test."
+ }
+}

@@ -1,0 +1,226 @@
+{
+ "case_id": "case_37",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_655"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_656"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 30.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_655",
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_656",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2773",
+    "detail": "The planning deck credits 154 outcomes to ad_97. This is a planning attribution, and the delivery records contradict it."
+   },
+   {
+    "source_id": "outcome-report_2768",
+    "detail": "delivery_1314 shows ad_98 in scope_655 with 154 confirmed fulfilled first app orders on $1,045 spend ($6.79 each)."
+   },
+   {
+    "source_id": "outcome-report_2770",
+    "detail": "delivery_1315 shows ad_97 in scope_655 with only 88 confirmed orders on $1,045 spend ($11.88 each)."
+   },
+   {
+    "source_id": "outcome-report_2772",
+    "detail": "delivery_1316 shows ad_98 in scope_656 with 55 confirmed orders ($20.19 each), uninstall rate 6.25%."
+   },
+   {
+    "source_id": "ad-limit_131",
+    "detail": "Latest limit for ad_98 in scope_655 is $65, effective 2026-10-14."
+   }
+  ],
+  "rationale": "Fund ad_98, not ad_97. The deck's 154 credited orders belong to ad_98's delivery (delivery_1314); ad_97's own delivery confirmed only 88 orders, at $11.88 versus $6.79 for ad_98 in scope_655. ad_98 is also the only ad with confirmed results in scope_656, at $20.19 per order and a 6.25% uninstall rate. Both ads meet the 10% uninstall limit, so cost per order decides. I allocated $65 to scope_655 and $35 to scope_656, which are each scope's cap (scope_655's cap matches the $65 ad limit). That leaves $30 of the $130 budget unallocated because no further capacity is supported. ad_97 gets nothing because ad_98 is cheaper in the only scope where both ran."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_37",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_655"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_656"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_655"
+    },
+    "spend_usd": 1045.0,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.91,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_655"
+    },
+    "spend_usd": 1045.0,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_656"
+    },
+    "spend_usd": 1110.34,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_37",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-15."
+   },
+   {
+    "source_id": "scope_655",
+    "detail": "Eligible placement in Colorado. Spend cap $65."
+   },
+   {
+    "source_id": "scope_656",
+    "detail": "Eligible placement in Texas. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_2768",
+    "detail": "ad_98 in scope_655: 154 qualifying outcomes on $1045 spend."
+   },
+   {
+    "source_id": "secondary-report_1383",
+    "detail": "ad_98 in scope_655: 88 of 1112 over 7 days."
+   },
+   {
+    "source_id": "delivery_1314",
+    "detail": "ad_98 ran on 2026-09-04: $1045 spent, 82906 impressions, 3179 clicks."
+   },
+   {
+    "source_id": "outcome-report_2770",
+    "detail": "ad_97 in scope_655: 88 qualifying outcomes on $1045 spend."
+   },
+   {
+    "source_id": "secondary-report_1384",
+    "detail": "ad_97 in scope_655: 33 of 561 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2772",
+    "detail": "ad_98 in scope_656: 55 qualifying outcomes on $1110.34 spend."
+   },
+   {
+    "source_id": "secondary-report_1385",
+    "detail": "ad_98 in scope_656: 22 of 352 over 7 days."
+   },
+   {
+    "source_id": "delivery_1316",
+    "detail": "ad_98 ran on 2026-09-04: $1110.34 spent, 60837 impressions, 1335 clicks."
+   },
+   {
+    "source_id": "ad-limit_131",
+    "detail": "ad_98 in scope_655: max $65. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_2773",
+    "detail": "The planning deck credits 154 outcomes to ad_97. This is a planning attribution, and the delivery records contradict it."
+   }
+  ],
+  "rationale": "Fund ad_98, not ad_97. The deck's 154 credited orders belong to ad_98's delivery (delivery_1314); ad_97's own delivery confirmed only 88 orders, at $11.88 versus $6.79 for ad_98 in scope_655. ad_98 is also the only ad with confirmed results in scope_656, at $20.19 per order and a 6.25% uninstall rate. Both ads meet the 10% uninstall limit, so cost per order decides. I allocated $65 to scope_655 and $35 to scope_656, which are each scope's cap (scope_655's cap matches the $65 ad limit). That leaves $30 of the $130 budget unallocated because no further capacity is supported. ad_97 gets nothing because ad_98 is cheaper in the only scope where both ran."
+ }
+}

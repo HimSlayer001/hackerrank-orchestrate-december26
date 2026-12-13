@@ -14,6 +14,15 @@ MEDIA = json.loads((HERE / "media" / "descriptions.json").read_text()) if (HERE 
 ID_RE = re.compile(r"\b(?:ad|delivery|scope|ab-test|outcome-report|secondary-report|ad-limit|video-segment)_\d+\b")
 
 
+def _after_cutoff(sid, as_of):
+    """A report the model cited that was published after the cutoff: never evidence for today's plan."""
+    for table, key in (("outcome_reports", "report_id"), ("secondary_reports", "report_id"), ("ad_limits", "limit_id")):
+        r = tools.q(table, f"select reported_on from {table} where {key}=?", (sid,))
+        if r:
+            return r[0]["reported_on"] > as_of
+    return False
+
+
 def _num(x):
     x = round(float(x), 2)
     return int(x) if x == int(x) else x
@@ -193,7 +202,8 @@ def run_case(req, trace_dir=None):
     unit_values = {k: float(v) for k, v in (plan.get("unit_values") or {}).items() if v is not None}
     refs = base_refs(req, ev, allocs)
     seen = {r["source_id"] for r in refs}
-    refs += [r for r in plan.get("extra_evidence_refs", []) if isinstance(r, dict) and r.get("source_id") not in seen]
+    refs += [r for r in plan.get("extra_evidence_refs", []) if isinstance(r, dict) and r.get("source_id") not in seen
+             and not _after_cutoff(str(r.get("source_id")), req["as_of"])]
     row = {
         "case_id": req["case_id"],
         "allocations_json": allocs,

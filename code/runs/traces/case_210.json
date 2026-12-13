@@ -1,0 +1,172 @@
+{
+ "case_id": "case_210",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated": 63.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_427",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1975",
+    "detail": "ad_135 qualifying outcome for scope_427 is still pending (count null, settles 2026-10-10), so the cohort does not have a settled count of zero."
+   },
+   {
+    "source_id": "outcome-report_1979",
+    "detail": "The dashboard display count of 0 is a placeholder. The record says the signed qualifying outcome report controls the decision, so it is not a settled zero."
+   },
+   {
+    "source_id": "ad-limit_90",
+    "detail": "Current approved ceiling of $62 for ad_136 in scope_427, effective 2026-10-05."
+   }
+  ],
+  "rationale": "We can commit $62 to ad_136 in scope_427, which is the only eligible scope with a confirmed result: 55 outcomes at $12.69 each, and a test failure rate of 10.47% against the 12% limit. The $62 ad limit (ad-limit_90) binds well below the $125 budget, so $63 stays unallocated. ad_135 in scope_427 is pending until 2026-10-10 and gets nothing. ad_135 in scope_428 is confirmed at $29.39 per outcome, but that scope is ineligible, so it gets nothing. No follow-up creative test is proposed for ad_135, because its cohort count is pending rather than a settled zero, and the dashboard 0 is only a placeholder. If the signed report settles at zero on 2026-10-10, the test condition would be met and the plan can be revisited."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_210",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "spend_usd": 587.85,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "spend_usd": 698.05,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_210",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06."
+   },
+   {
+    "source_id": "scope_427",
+    "detail": "Eligible placement in Northeast."
+   },
+   {
+    "source_id": "scope_428",
+    "detail": "West Coast (Developers who cloned the starter repo and opened setup, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1975",
+    "detail": "ad_135 in scope_427: outcome count pending until 2026-10-10."
+   },
+   {
+    "source_id": "secondary-report_1033",
+    "detail": "ad_135 in scope_427: 65 of 640 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1974",
+    "detail": "ad_136 in scope_427: 55 qualifying outcomes on $698.05 spend."
+   },
+   {
+    "source_id": "secondary-report_1034",
+    "detail": "ad_136 in scope_427: 45 of 430 over 3 days."
+   },
+   {
+    "source_id": "delivery_965",
+    "detail": "ad_136 ran on 2026-09-24: $698.05 spent, 41566 impressions, 1361 clicks."
+   },
+   {
+    "source_id": "outcome-report_1978",
+    "detail": "ad_135 in scope_428: 10 qualifying outcomes on $293.9 spend."
+   },
+   {
+    "source_id": "secondary-report_1035",
+    "detail": "ad_135 in scope_428: 25 of 295 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_90",
+    "detail": "ad_136 in scope_427: max $62. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_1979",
+    "detail": "The dashboard display count of 0 is a placeholder. The record says the signed qualifying outcome report controls the decision, so it is not a settled zero."
+   }
+  ],
+  "rationale": "We can commit $62 to ad_136 in scope_427, which is the only eligible scope with a confirmed result: 55 outcomes at $12.69 each, and a test failure rate of 10.47% against the 12% limit. The $62 ad limit (ad-limit_90) binds well below the $125 budget, so $63 stays unallocated. ad_135 in scope_427 is pending until 2026-10-10 and gets nothing. ad_135 in scope_428 is confirmed at $29.39 per outcome, but that scope is ineligible, so it gets nothing. No follow-up creative test is proposed for ad_135, because its cohort count is pending rather than a settled zero, and the dashboard 0 is only a placeholder. If the signed report settles at zero on 2026-10-10, the test condition would be met and the plan can be revisited."
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "case_id": "case_116",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_373",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1785",
+    "detail": "ad_72 in scope_373: 90 verified eligible in-store purchases on $586.98 spend, which is $6.52 per outcome."
+   },
+   {
+    "source_id": "secondary-report_951",
+    "detail": "ad_72 in scope_373: invalid campaign-code rate is 60/600 = 10.0%, which meets the <=10% limit because equality passes."
+   },
+   {
+    "source_id": "outcome-report_1787",
+    "detail": "ad_71 in scope_374: 60 outcomes on $586.98 spend, which is $9.78 per outcome and costlier than ad_72."
+   }
+  ],
+  "rationale": "The full $150 goes to ad_72 in scope_373 (Parbhani). It is the cheapest confirmed cost per verified purchase among eligible scopes ($6.52), and its 10.0% invalid-code rate exactly meets the 10% limit. Scope_373 has no spend cap and no ad limit was published, so the whole budget fits there. Ad_72 in scope_375 has a lower cost ($5.82), but that scope is flagged ineligible, so it gets nothing. Ad_71 in scope_374 passes the limit (8.0%) but costs $9.78 per outcome, so it is not funded. Nothing is pending, so the plan would change only if new reports show ad_72 breaching the 10% limit or its cost per outcome rising above ad_71's."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_116",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_374"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_116",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-23."
+   },
+   {
+    "source_id": "scope_373",
+    "detail": "Eligible placement in Parbhani."
+   },
+   {
+    "source_id": "scope_374",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "scope_375",
+    "detail": "Nashik (People searching for directions to a participating parlour, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1785",
+    "detail": "ad_72 in scope_373: 90 qualifying outcomes on $586.98 spend."
+   },
+   {
+    "source_id": "secondary-report_951",
+    "detail": "ad_72 in scope_373: 60 of 600 over 3 days."
+   },
+   {
+    "source_id": "delivery_882",
+    "detail": "ad_72 ran on 2026-04-02: $586.98 spent, 101469 impressions, 3393 clicks."
+   },
+   {
+    "source_id": "outcome-report_1787",
+    "detail": "ad_71 in scope_374: 60 qualifying outcomes on $586.98 spend."
+   },
+   {
+    "source_id": "secondary-report_952",
+    "detail": "ad_71 in scope_374: 48 of 600 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1789",
+    "detail": "ad_72 in scope_375: 126 qualifying outcomes on $733.68 spend."
+   },
+   {
+    "source_id": "secondary-report_953",
+    "detail": "ad_72 in scope_375: 45 of 500 over 3 days."
+   }
+  ],
+  "rationale": "The full $150 goes to ad_72 in scope_373 (Parbhani). It is the cheapest confirmed cost per verified purchase among eligible scopes ($6.52), and its 10.0% invalid-code rate exactly meets the 10% limit. Scope_373 has no spend cap and no ad limit was published, so the whole budget fits there. Ad_72 in scope_375 has a lower cost ($5.82), but that scope is flagged ineligible, so it gets nothing. Ad_71 in scope_374 passes the limit (8.0%) but costs $9.78 per outcome, so it is not funded. Nothing is pending, so the plan would change only if new reports show ad_72 breaching the 10% limit or its cost per outcome rising above ad_71's."
+ }
+}

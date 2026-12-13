@@ -1,0 +1,236 @@
+{
+ "case_id": "case_109",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated": 68.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope_id": "scope_366",
+    "allocation_usd": 67
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "ad copy",
+    "reference": "ad_58 copy line 'Open on the calendar' vs ad_61 copy lines 'Open on the scheduled post preview' and 'Scheduling checklist'",
+    "proposed_change": "For the revised ad_58 test arm, replace 'Open on the calendar' with a landing step that opens the scheduled post preview and add the scheduling checklist line. Keep the CTA 'Schedule a test post'.",
+    "reason": "In scope_366, ad_61 had 44 confirmed two-channel cross-posts on $322.44 ($7.33 each). ad_58 had 0 settled outcomes on $271.52. The two ads differ in more than the copy, so this is a hypothesis to test, not a proven cause.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_58 current copy",
+     "ad_58 revised copy (preview and checklist wording)"
+    ],
+    "varied": [
+     "landing step and checklist wording in ad copy"
+    ],
+    "held_fixed": [
+     "scope_366 audience",
+     "CTA 'Schedule a test post'",
+     "desktop/web, en-US",
+     "success event and 3-day failure-rate window"
+    ],
+    "decision_rule": "Only if the revised arm has settled confirmed two-channel cross-posts at a cost per outcome below ad_61's $7.33 and a two_channel_publication_failure_rate of 12% or less, move budget toward it. Otherwise keep ad_61."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1762",
+    "detail": "Final reconciled count for ad_58 in scope_366 is 0 settled qualifying outcomes, which triggers the account-note condition for a follow-up test."
+   },
+   {
+    "source_id": "outcome-report_1765",
+    "detail": "Dashboard display count is a placeholder and not an outcome. The signed qualifying report controls the decision."
+   },
+   {
+    "source_id": "outcome-report_1760",
+    "detail": "ad_61 has 44 confirmed outcomes in scope_366."
+   },
+   {
+    "source_id": "secondary-report_941",
+    "detail": "ad_61 failure rate is 36/356 = 10.11%, which meets the 12% limit."
+   },
+   {
+    "source_id": "ad-limit_79",
+    "detail": "ad_61 in scope_366 is capped at $67, effective 2026-04-06."
+   }
+  ],
+  "rationale": "Commit $67 to ad_61 in scope_366. It has 44 confirmed outcomes at $7.33 each and a 10.11% failure rate, which meets the 12% limit, and the $67 ad limit (ad-limit_79) is the binding cap. $68 stays unallocated because no other ad is eligible and supported. ad_58 gets nothing in scope_366 because its settled count is 0, and nothing in scope_367 because that scope is ineligible, despite its 8 outcomes. Because ad_58's settled count is zero, a follow-up creative test for ad_58 is proposed under the account note. The test does not change today's allocation. No test prices were given, so cost and deadline fit are not estimated."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_109",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "spend_usd": 271.52,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "spend_usd": 322.44,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "ad copy",
+    "reference": "ad_58 copy line 'Open on the calendar' vs ad_61 copy lines 'Open on the scheduled post preview' and 'Scheduling checklist'",
+    "proposed_change": "For the revised ad_58 test arm, replace 'Open on the calendar' with a landing step that opens the scheduled post preview and add the scheduling checklist line. Keep the CTA 'Schedule a test post'.",
+    "reason": "In scope_366, ad_61 had 44 confirmed two-channel cross-posts on $322.44 ($7.33 each). ad_58 had 0 settled outcomes on $271.52. The two ads differ in more than the copy, so this is a hypothesis to test, not a proven cause.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_58 current copy",
+     "ad_58 revised copy (preview and checklist wording)"
+    ],
+    "varied": [
+     "landing step and checklist wording in ad copy"
+    ],
+    "held_fixed": [
+     "scope_366 audience",
+     "CTA 'Schedule a test post'",
+     "desktop/web, en-US",
+     "success event and 3-day failure-rate window"
+    ],
+    "decision_rule": "Only if the revised arm has settled confirmed two-channel cross-posts at a cost per outcome below ad_61's $7.33 and a two_channel_publication_failure_rate of 12% or less, move budget toward it. Otherwise keep ad_61."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_109",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-07."
+   },
+   {
+    "source_id": "scope_366",
+    "detail": "Eligible placement in US Eastern."
+   },
+   {
+    "source_id": "scope_367",
+    "detail": "US Pacific (Small teams with a launch post saved in their workspace, publishing_checklist) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1762",
+    "detail": "ad_58 in scope_366: 0 qualifying outcomes on $271.52 spend."
+   },
+   {
+    "source_id": "secondary-report_940",
+    "detail": "ad_58 in scope_366: 39 of 378 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1760",
+    "detail": "ad_61 in scope_366: 44 qualifying outcomes on $322.44 spend."
+   },
+   {
+    "source_id": "secondary-report_941",
+    "detail": "ad_61 in scope_366: 36 of 356 over 3 days."
+   },
+   {
+    "source_id": "delivery_872",
+    "detail": "ad_61 ran on 2026-03-24: $322.44 spent, 38868 impressions, 1274 clicks."
+   },
+   {
+    "source_id": "outcome-report_1764",
+    "detail": "ad_58 in scope_367: 8 qualifying outcomes on $135.76 spend."
+   },
+   {
+    "source_id": "secondary-report_942",
+    "detail": "ad_58 in scope_367: 20 of 228 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_79",
+    "detail": "ad_61 in scope_366: max $67. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_1765",
+    "detail": "Dashboard display count is a placeholder and not an outcome. The signed qualifying report controls the decision."
+   }
+  ],
+  "rationale": "Commit $67 to ad_61 in scope_366. It has 44 confirmed outcomes at $7.33 each and a 10.11% failure rate, which meets the 12% limit, and the $67 ad limit (ad-limit_79) is the binding cap. $68 stays unallocated because no other ad is eligible and supported. ad_58 gets nothing in scope_366 because its settled count is 0, and nothing in scope_367 because that scope is ineligible, despite its 8 outcomes. Because ad_58's settled count is zero, a follow-up creative test for ad_58 is proposed under the account note. The test does not change today's allocation. No test prices were given, so cost and deadline fit are not estimated."
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "case_id": "case_379",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "opening shot (work-session clearance)",
+    "reference": "00:00-00:03: wide shot of the man behind a closed dark laptop with an Apple logo, looking down at it and then up. The laptop stays closed through the 00:24 end card.",
+    "proposed_change": "Re-cut the first 3 seconds so the presenter is visibly working at an open laptop, with the same man, desk and approved cue. Keep the copy, 'Sign Up' CTA, offer and destination unchanged, and do not add discussion-only framing.",
+    "reason": "ad-limit_862 clears the work-session slot only for an opening shot with the presenter visibly at an open laptop. The segment reports show playback ended at about 3,000 ms (video-segment_600 to video-segment_602), so the opening is the footage viewers actually saw. It shows a closed laptop, which reads as discussion-only.",
+    "source_id": "ad_207",
+    "extra_evidence_refs": [
+     {
+      "source_id": "ad-limit_862",
+      "detail": "Clearance requires the presenter visibly at an open laptop in the opening shot."
+     },
+     {
+      "source_id": "video-segment_600",
+      "detail": "0-960 ms: 8,375 starts fell to 6,616 playbacks, with 28 CTA clicks."
+     }
+    ]
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_379",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Presentation: the opening shot and video asset differ. arm_01 (ad_206) opens at 00:00-00:03 on a different man in an olive sweater at a table with no laptop. arm_02 (ad_207) opens on the navy-sweater presenter behind a closed laptop.",
+     "CTA: 'Open the starter exercise' (arm_01) vs 'Sign Up' (arm_02), as reported in the traffic handoff and the ad catalog."
+    ],
+    "held_fixed": [
+     "Randomized eligible audience, scope_1268 placement, delivery date 2026-09-18, qualifying cohort",
+     "Ad copy",
+     "Offer and destination"
+    ],
+    "finding": "arm_01 (delivery_2219, ad_206) spent $473.16 for 31 first submitted reviews, $15.26 per outcome. Its first-test failure rate was 36/402 = 8.96%, within the 12% limit. arm_02 (delivery_2220, ad_207) spent $473.16 for 42 reviews, $11.27 per outcome. Its failure rate was 36/414 = 8.70%, also within the limit. Nothing is pending. arm_02 was cheaper per outcome, but the test changed both the video and the CTA, so neither element's effect is isolated and only the whole ads can be compared. The result does not make either ad bookable: both openings fail the open-laptop clearance, so the plan changes from the baseline to no spend."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening (closed laptop)",
+     "open-laptop opening"
+    ],
+    "varied": [
+     "Opening shot, 00:00-00:03 only: presenter behind a closed laptop vs the same presenter visibly at an open laptop"
+    ],
+    "held_fixed": [
+     "Rest of the ad_207 video",
+     "Ad copy",
+     "'Sign Up' CTA",
+     "Offer and destination",
+     "Audience and placement (scope_1268, LinkedIn feed, macOS desktop)",
+     "Delivery window",
+     "First-submitted-review outcome rule"
+    ],
+    "decision_rule": "Book the open-laptop version once it is cleared. Prefer it if its cost per first submitted review is at or below ad_207's $11.27 and its first-test failure rate is 12% or lower. If cost per outcome is higher, keep the current ad's economics as the benchmark and revisit the opening."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_861",
+    "detail": "ad_206 is not cleared for the work-session slot because its opening shows no presenter at an open laptop."
+   },
+   {
+    "source_id": "ad-limit_862",
+    "detail": "ad_207 is not cleared because its laptop is closed in the opening shot."
+   },
+   {
+    "source_id": "outcome-report_5249",
+    "detail": "ad_207 had 42 final qualifying outcomes."
+   },
+   {
+    "source_id": "outcome-report_5248",
+    "detail": "ad_206 had 31 final qualifying outcomes."
+   },
+   {
+    "source_id": "scope_1269",
+    "detail": "Ineligible (eligible = 0, no cap), so ad_137's $5.31 cost per outcome cannot be funded."
+   }
+  ],
+  "rationale": "Nothing is funded today. The baseline would put $125 on ad_207, the cheapest confirmed ad at $11.27 per outcome with an 8.70% failure rate, but the signed clearance (ad-limit_861 and ad-limit_862) requires the opening shot to show the presenter at an open laptop. ad_207's first 3 seconds, which are what viewers saw, show a closed laptop, and ad_206 opens on a different man with no laptop, so neither is cleared. scope_1269 is ineligible, so ad_137 gets nothing despite its low cost, and the $125 stays unallocated. The plan can change once an open-laptop opening is cleared, and the proposed opening-shot test would show whether it keeps ad_207's cost and failure rate."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_379",
+  "allocations_json": [],
+  "unallocated_budget_usd": 125,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 31,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "opening shot (work-session clearance)",
+    "reference": "00:00-00:03: wide shot of the man behind a closed dark laptop with an Apple logo, looking down at it and then up. The laptop stays closed through the 00:24 end card.",
+    "proposed_change": "Re-cut the first 3 seconds so the presenter is visibly working at an open laptop, with the same man, desk and approved cue. Keep the copy, 'Sign Up' CTA, offer and destination unchanged, and do not add discussion-only framing.",
+    "reason": "ad-limit_862 clears the work-session slot only for an opening shot with the presenter visibly at an open laptop. The segment reports show playback ended at about 3,000 ms (video-segment_600 to video-segment_602), so the opening is the footage viewers actually saw. It shows a closed laptop, which reads as discussion-only.",
+    "source_id": "ad_207",
+    "extra_evidence_refs": [
+     {
+      "source_id": "ad-limit_862",
+      "detail": "Clearance requires the presenter visibly at an open laptop in the opening shot."
+     },
+     {
+      "source_id": "video-segment_600",
+      "detail": "0-960 ms: 8,375 starts fell to 6,616 playbacks, with 28 CTA clicks."
+     }
+    ]
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_379",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Presentation: the opening shot and video asset differ. arm_01 (ad_206) opens at 00:00-00:03 on a different man in an olive sweater at a table with no laptop. arm_02 (ad_207) opens on the navy-sweater presenter behind a closed laptop.",
+     "CTA: 'Open the starter exercise' (arm_01) vs 'Sign Up' (arm_02), as reported in the traffic handoff and the ad catalog."
+    ],
+    "held_fixed": [
+     "Randomized eligible audience, scope_1268 placement, delivery date 2026-09-18, qualifying cohort",
+     "Ad copy",
+     "Offer and destination"
+    ],
+    "finding": "arm_01 (delivery_2219, ad_206) spent $473.16 for 31 first submitted reviews, $15.26 per outcome. Its first-test failure rate was 36/402 = 8.96%, within the 12% limit. arm_02 (delivery_2220, ad_207) spent $473.16 for 42 reviews, $11.27 per outcome. Its failure rate was 36/414 = 8.70%, also within the limit. Nothing is pending. arm_02 was cheaper per outcome, but the test changed both the video and the CTA, so neither element's effect is isolated and only the whole ads can be compared. The result does not make either ad bookable: both openings fail the open-laptop clearance, so the plan changes from the baseline to no spend."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current opening (closed laptop)",
+     "open-laptop opening"
+    ],
+    "varied": [
+     "Opening shot, 00:00-00:03 only: presenter behind a closed laptop vs the same presenter visibly at an open laptop"
+    ],
+    "held_fixed": [
+     "Rest of the ad_207 video",
+     "Ad copy",
+     "'Sign Up' CTA",
+     "Offer and destination",
+     "Audience and placement (scope_1268, LinkedIn feed, macOS desktop)",
+     "Delivery window",
+     "First-submitted-review outcome rule"
+    ],
+    "decision_rule": "Book the open-laptop version once it is cleared. Prefer it if its cost per first submitted review is at or below ad_207's $11.27 and its first-test failure rate is 12% or lower. If cost per outcome is higher, keep the current ad's economics as the benchmark and revisit the opening."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_379",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-08."
+   },
+   {
+    "source_id": "scope_1268",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1269",
+    "detail": "West Coast (Developers reviewing their first passing change in the starter repo, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5248",
+    "detail": "ad_206 in scope_1268: 31 qualifying outcomes on $473.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2248",
+    "detail": "ad_206 in scope_1268: 36 of 402 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5249",
+    "detail": "ad_207 in scope_1268: 42 qualifying outcomes on $473.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2249",
+    "detail": "ad_207 in scope_1268: 36 of 414 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4668",
+    "detail": "ad_137 in scope_1269: 68 qualifying outcomes on $360.92 spend."
+   },
+   {
+    "source_id": "secondary-report_2250",
+    "detail": "ad_137 in scope_1269: 40 of 388 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_861",
+    "detail": "ad_206 is not cleared for the work-session slot because its opening shows no presenter at an open laptop."
+   },
+   {
+    "source_id": "ad-limit_862",
+    "detail": "ad_207 is not cleared because its laptop is closed in the opening shot."
+   }
+  ],
+  "rationale": "Nothing is funded today. The baseline would put $125 on ad_207, the cheapest confirmed ad at $11.27 per outcome with an 8.70% failure rate, but the signed clearance (ad-limit_861 and ad-limit_862) requires the opening shot to show the presenter at an open laptop. ad_207's first 3 seconds, which are what viewers saw, show a closed laptop, and ad_206 opens on a different man with no laptop, so neither is cleared. scope_1269 is ineligible, so ad_137 gets nothing despite its low cost, and the $125 stays unallocated. The plan can change once an open-laptop opening is cleared, and the proposed opening-shot test would show whether it keeps ad_207's cost and failure rate."
+ }
+}

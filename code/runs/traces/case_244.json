@@ -1,0 +1,266 @@
+{
+ "case_id": "case_244",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope_id": "scope_146",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_244",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "added opening line 'Find out who owns each API before your next platform review.' to the caption",
+     "CTA button changed from 'Download' to 'Learn More'"
+    ],
+    "held_fixed": [
+     "audience (Platform engineering leads reviewing API ownership)",
+     "LinkedIn feed, US, delivery date 2026-01-16",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "finding": "Arm A (ad_24, control, delivery_552) spent $484.32 for 72 confirmed unique intended guide downloads ($6.73 each), with a failed guide delivery rate of 28/376 = 7.45%, which meets the <=8% limit. Arm B (ad_150, delivery_553) spent $484.32 for 156 confirmed downloads ($3.10 each), with a failed delivery rate of 40/585 = 6.84%, which also meets the limit. Nothing is pending. Arm B had more than twice the confirmed downloads at the same spend, with no worse delivery failures. The test changed two things at once, the added opening line and the CTA label, so it cannot credit a single creative edit. What can be claimed is that the combined change (new opening line plus 'Learn More' CTA) was associated with a lower cost per confirmed download in a randomized US test. This supports the current plan, which funds ad_150, but does not isolate which element drove the gain."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "opening line only (Download CTA)",
+     "CTA 'Learn More' only (original copy)"
+    ],
+    "varied": [
+     "opening line vs CTA label, each applied separately to the ad_24 control"
+    ],
+    "held_fixed": [
+     "audience",
+     "LinkedIn feed US scope_146",
+     "media asset",
+     "offer",
+     "body copy",
+     "arm spend",
+     "delivery dates"
+    ],
+    "decision_rule": "Run only if budget beyond the rollout is available. Credit an element if its arm reaches a cost per confirmed unique intended download close to ad_150's $3.10 and has a failed guide delivery rate <=8%. Switch the plan only if a single-element arm beats ad_150 on cost per confirmed download while staying within the 8% limit."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_244",
+    "detail": "Randomized control vs treatment in scope_146; two elements changed together (opening line and CTA), so a single-edit claim is not supported."
+   },
+   {
+    "source_id": "outcome-report_1160",
+    "detail": "ad_24: 72 confirmed unique intended downloads."
+   },
+   {
+    "source_id": "outcome-report_1162",
+    "detail": "ad_150: 156 confirmed unique intended downloads."
+   },
+   {
+    "source_id": "secondary-report_642",
+    "detail": "ad_24 failed delivery 28/376 = 7.45%, meets limit."
+   },
+   {
+    "source_id": "secondary-report_643",
+    "detail": "ad_150 failed delivery 40/585 = 6.84%, meets limit."
+   },
+   {
+    "source_id": "scope_147",
+    "detail": "Canada scope has eligible = 0, so the edit cannot be repeated there. ad_25 is a different guide (FinServ) and not a test of the edit."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_150 in scope_146, the only eligible scope. It has the lowest confirmed cost per download ($3.10 vs $6.73 for ad_24), and its 6.84% failed delivery rate meets the <=8% limit; the $140 scope cap and request budget are the binding limits. Scope_147 gets nothing because it is flagged ineligible, so ad_25's lower $2.21 cost is not fundable. The claim should be that the combined change (new opening line plus 'Learn More' CTA) coincided with more than double the confirmed downloads at equal spend, not that one edit caused it. A follow-up test splitting the opening line from the CTA would be needed to credit either element."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_244",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "spend_usd": 484.32,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "spend_usd": 484.32,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_244",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "added opening line 'Find out who owns each API before your next platform review.' to the caption",
+     "CTA button changed from 'Download' to 'Learn More'"
+    ],
+    "held_fixed": [
+     "audience (Platform engineering leads reviewing API ownership)",
+     "LinkedIn feed, US, delivery date 2026-01-16",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "finding": "Arm A (ad_24, control, delivery_552) spent $484.32 for 72 confirmed unique intended guide downloads ($6.73 each), with a failed guide delivery rate of 28/376 = 7.45%, which meets the <=8% limit. Arm B (ad_150, delivery_553) spent $484.32 for 156 confirmed downloads ($3.10 each), with a failed delivery rate of 40/585 = 6.84%, which also meets the limit. Nothing is pending. Arm B had more than twice the confirmed downloads at the same spend, with no worse delivery failures. The test changed two things at once, the added opening line and the CTA label, so it cannot credit a single creative edit. What can be claimed is that the combined change (new opening line plus 'Learn More' CTA) was associated with a lower cost per confirmed download in a randomized US test. This supports the current plan, which funds ad_150, but does not isolate which element drove the gain."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "opening line only (Download CTA)",
+     "CTA 'Learn More' only (original copy)"
+    ],
+    "varied": [
+     "opening line vs CTA label, each applied separately to the ad_24 control"
+    ],
+    "held_fixed": [
+     "audience",
+     "LinkedIn feed US scope_146",
+     "media asset",
+     "offer",
+     "body copy",
+     "arm spend",
+     "delivery dates"
+    ],
+    "decision_rule": "Run only if budget beyond the rollout is available. Credit an element if its arm reaches a cost per confirmed unique intended download close to ad_150's $3.10 and has a failed guide delivery rate <=8%. Switch the plan only if a single-element arm beats ad_150 on cost per confirmed download while staying within the 8% limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_244",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-21."
+   },
+   {
+    "source_id": "scope_146",
+    "detail": "Eligible placement in United States. Spend cap $140."
+   },
+   {
+    "source_id": "scope_147",
+    "detail": "Canada (Platform engineering leads reviewing API ownership, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1160",
+    "detail": "ad_24 in scope_146: 72 qualifying outcomes on $484.32 spend."
+   },
+   {
+    "source_id": "secondary-report_642",
+    "detail": "ad_24 in scope_146: 28 of 376 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1162",
+    "detail": "ad_150 in scope_146: 156 qualifying outcomes on $484.32 spend."
+   },
+   {
+    "source_id": "secondary-report_643",
+    "detail": "ad_150 in scope_146: 40 of 585 over 3 days."
+   },
+   {
+    "source_id": "delivery_553",
+    "detail": "ad_150 ran on 2026-01-16: $484.32 spent, 35401 impressions, 1560 clicks."
+   },
+   {
+    "source_id": "outcome-report_1164",
+    "detail": "ad_25 in scope_147: 186 qualifying outcomes on $411.6 spend."
+   },
+   {
+    "source_id": "secondary-report_644",
+    "detail": "ad_25 in scope_147: 42 of 576 over 3 days."
+   },
+   {
+    "source_id": "ab-test_244",
+    "detail": "Randomized control vs treatment in scope_146; two elements changed together (opening line and CTA), so a single-edit claim is not supported."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_150 in scope_146, the only eligible scope. It has the lowest confirmed cost per download ($3.10 vs $6.73 for ad_24), and its 6.84% failed delivery rate meets the <=8% limit; the $140 scope cap and request budget are the binding limits. Scope_147 gets nothing because it is flagged ineligible, so ad_25's lower $2.21 cost is not fundable. The claim should be that the combined change (new opening line plus 'Learn More' CTA) coincided with more than double the confirmed downloads at equal spend, not that one edit caused it. A follow-up test splitting the opening line from the CTA would be needed to credit either element."
+ }
+}

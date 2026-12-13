@@ -1,0 +1,200 @@
+{
+ "case_id": "case_624",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1074"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_1074",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_4097",
+    "detail": "ad_117 in scope_1074: 180 retained eligible Soundgear Clips orders on $1,059.12 spend, about $5.88 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2018",
+    "detail": "ad_117 in scope_1074: return rate 72/945 = 7.62%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4099",
+    "detail": "ad_118 in scope_1074: 84 outcomes on $1,059.12 spend, about $12.61 per outcome, so it costs more than twice as much per outcome as ad_117 in the same scope."
+   },
+   {
+    "source_id": "outcome-report_4103",
+    "detail": "ad_118 is cheaper in scope_1075 ($4.65 per outcome, 228 outcomes), but that scope is ineligible."
+   },
+   {
+    "source_id": "outcome-report_4107",
+    "detail": "ad_118 is cheaper in scope_1076 ($6.17 per outcome, 324 outcomes), but that scope is ineligible."
+   }
+  ],
+  "rationale": "All $150 goes to ad_117 in scope_1074, the only eligible scope (California, Facebook feed, mobile iOS). There ad_117 has the lowest confirmed cost per retained order ($5.88 vs $12.61 for ad_118), and its 7.62% return rate is within the 10% limit. The breakdown that matters is scope, meaning region, device and OS: the better ad flips between scopes (ad_118 wins in scope_1075 at $4.65 and scope_1076 at $6.17), but both are ineligible (eligible = 0, no spend cap), so they get nothing. The scope_1074 cap of $150 equals the request budget, and no ad-level limits were published, so the full budget is allocated. The delivery data is all from 2026-02-01 and nothing is pending, and the Anker AeroClip peer records measure a different product and outcome, so they are not used as benchmarks. Eligibility of scope_1075 or scope_1076 would be the change that could move money to ad_118."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_624",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1074"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1074"
+    },
+    "spend_usd": 1059.12,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1074"
+    },
+    "spend_usd": 1059.12,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.24,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_624",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17."
+   },
+   {
+    "source_id": "scope_1074",
+    "detail": "Eligible placement in California. Spend cap $150."
+   },
+   {
+    "source_id": "scope_1075",
+    "detail": "California (JBL shoppers who opened the clips fit guide, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1076",
+    "detail": "Florida (JBL shoppers who opened the clips fit guide, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4097",
+    "detail": "ad_117 in scope_1074: 180 qualifying outcomes on $1059.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2018",
+    "detail": "ad_117 in scope_1074: 72 of 945 over 7 days."
+   },
+   {
+    "source_id": "delivery_1949",
+    "detail": "ad_117 ran on 2026-02-01: $1059.12 spent, 76533 impressions, 2569 clicks."
+   },
+   {
+    "source_id": "outcome-report_4099",
+    "detail": "ad_118 in scope_1074: 84 qualifying outcomes on $1059.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2019",
+    "detail": "ad_118 in scope_1074: 84 of 1020 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4101",
+    "detail": "ad_117 in scope_1075: 72 qualifying outcomes on $1059.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2020",
+    "detail": "ad_117 in scope_1075: 36 of 444 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4103",
+    "detail": "ad_118 in scope_1075: 228 qualifying outcomes on $1059.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2021",
+    "detail": "ad_118 in scope_1075: 36 of 600 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4105",
+    "detail": "ad_117 in scope_1076: 216 qualifying outcomes on $2824.44 spend."
+   },
+   {
+    "source_id": "secondary-report_2022",
+    "detail": "ad_117 in scope_1076: 24 of 468 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4107",
+    "detail": "ad_118 in scope_1076: 324 qualifying outcomes on $2000.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2023",
+    "detail": "ad_118 in scope_1076: 110 of 1480 over 7 days."
+   }
+  ],
+  "rationale": "All $150 goes to ad_117 in scope_1074, the only eligible scope (California, Facebook feed, mobile iOS). There ad_117 has the lowest confirmed cost per retained order ($5.88 vs $12.61 for ad_118), and its 7.62% return rate is within the 10% limit. The breakdown that matters is scope, meaning region, device and OS: the better ad flips between scopes (ad_118 wins in scope_1075 at $4.65 and scope_1076 at $6.17), but both are ineligible (eligible = 0, no spend cap), so they get nothing. The scope_1074 cap of $150 equals the request budget, and no ad-level limits were published, so the full budget is allocated. The delivery data is all from 2026-02-01 and nothing is pending, and the Anker AeroClip peer records measure a different product and outcome, so they are not used as benchmarks. Eligibility of scope_1075 or scope_1076 would be the change that could move money to ad_118."
+ }
+}

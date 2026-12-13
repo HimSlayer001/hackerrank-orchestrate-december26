@@ -1,0 +1,180 @@
+{
+ "case_id": "case_135",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_384"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope_id": "scope_384",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1825",
+    "detail": "ad_61 in scope_384 has 68 confirmed two-channel cross-posts on $388.88 spend, or $5.72 per outcome, the lowest eligible cost."
+   },
+   {
+    "source_id": "secondary-report_968",
+    "detail": "ad_61 failure rate is 32/344 = 9.3%, within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_1826",
+    "detail": "ad_58 in scope_384 has 52 confirmed outcomes, from a signed review that replaced the cumulative snapshot. Its definition excludes workspaces where one channel never confirms and repeat runs by the same workspace."
+   },
+   {
+    "source_id": "outcome-report_1822",
+    "detail": "384 announcements were scheduled for ad_58 in scope_384, but only 52 became confirmed cross-posts. Scheduling is a funnel event, not the outcome."
+   },
+   {
+    "source_id": "outcome-report_1824",
+    "detail": "344 announcements were scheduled for ad_61 in scope_384, and 68 became confirmed cross-posts."
+   }
+  ],
+  "rationale": "The full $135 goes to ad_61 in scope_384. It has the lowest confirmed cost per first two-channel cross-post among eligible options ($5.72, against $7.48 for ad_58 in the same scope), and its 9.3% failure rate meets the 12% limit. This matches the baseline plan and fits the $135 scope cap; no ad limits were published. Scope_385 gets nothing because it is flagged ineligible, even though ad_58 shows $3.47 per outcome there. Scheduled announcements and the final result disagree because 'announcement_scheduled' is a funnel count (384 and 344 in scope_384), while the qualifying outcome needs confirmed publication on both channels (52 and 68). The signed review for ad_58 also excludes workspaces where one channel never confirms and repeat runs by the same workspace. Nothing is pending, so the plan would change only if scope_385 became eligible or a new ad limit lowered the cap."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_135",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_384"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_384"
+    },
+    "spend_usd": 388.88,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_384"
+    },
+    "spend_usd": 388.88,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.3,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_135",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-09."
+   },
+   {
+    "source_id": "scope_384",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "scope_385",
+    "detail": "Sydney (New workspaces preparing a first announcement for two channels, composer_setup_prompt) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1826",
+    "detail": "ad_58 in scope_384: 52 qualifying outcomes on $388.88 spend."
+   },
+   {
+    "source_id": "secondary-report_967",
+    "detail": "ad_58 in scope_384: 36 of 384 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1825",
+    "detail": "ad_61 in scope_384: 68 qualifying outcomes on $388.88 spend."
+   },
+   {
+    "source_id": "secondary-report_968",
+    "detail": "ad_61 in scope_384: 32 of 344 over 3 days."
+   },
+   {
+    "source_id": "delivery_899",
+    "detail": "ad_61 ran on 2026-02-11: $388.88 spent, 41322 impressions, 1423 clicks."
+   },
+   {
+    "source_id": "outcome-report_1828",
+    "detail": "ad_58 in scope_385: 112 qualifying outcomes on $388.88 spend."
+   },
+   {
+    "source_id": "secondary-report_969",
+    "detail": "ad_58 in scope_385: 44 of 448 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1822",
+    "detail": "384 announcements were scheduled for ad_58 in scope_384, but only 52 became confirmed cross-posts. Scheduling is a funnel event, not the outcome."
+   },
+   {
+    "source_id": "outcome-report_1824",
+    "detail": "344 announcements were scheduled for ad_61 in scope_384, and 68 became confirmed cross-posts."
+   }
+  ],
+  "rationale": "The full $135 goes to ad_61 in scope_384. It has the lowest confirmed cost per first two-channel cross-post among eligible options ($5.72, against $7.48 for ad_58 in the same scope), and its 9.3% failure rate meets the 12% limit. This matches the baseline plan and fits the $135 scope cap; no ad limits were published. Scope_385 gets nothing because it is flagged ineligible, even though ad_58 shows $3.47 per outcome there. Scheduled announcements and the final result disagree because 'announcement_scheduled' is a funnel count (384 and 344 in scope_384), while the qualifying outcome needs confirmed publication on both channels (52 and 68). The signed review for ad_58 also excludes workspaces where one channel never confirms and repeat runs by the same workspace. Nothing is pending, so the plan would change only if scope_385 became eligible or a new ad limit lowered the cap."
+ }
+}

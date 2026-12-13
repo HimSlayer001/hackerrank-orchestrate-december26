@@ -1,0 +1,180 @@
+{
+ "case_id": "case_364",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_1258",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2207",
+    "detail": "Reference extract for ad_123 in scope_1257. It reports only funnel events (landing_engaged_session 728, landing_page_session 13566), has no retained_eligible_coastal_collection_order count and no return rate, and has a partial final day. It is not a usable benchmark."
+   },
+   {
+    "source_id": "outcome-report_4631",
+    "detail": "ad_123 in scope_1258: 266 retained eligible orders on $1,148.28 spend, about $4.32 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2236",
+    "detail": "ad_123 return rate 25/550 = 4.55%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4633",
+    "detail": "ad_124 in scope_1258: 210 retained eligible orders on $1,148.28 spend, about $5.47 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2237",
+    "detail": "ad_124 return rate 40/630 = 6.35%, within the 8% limit."
+   }
+  ],
+  "rationale": "The whole $155 goes to ad_123 in scope_1258, the only eligible scope, and this is also the baseline plan. Both ads in that scope confirm results and meet the 8% return limit, but ad_123 has the lower cost per retained order (about $4.32 vs $5.47). At $42 per outcome with no incentive, that is about $9.72 of contribution per dollar vs $7.68, and the net value is positive. The $155 scope cap and the $155 request budget bind, and no ad-level limits were published. scope_1257 and scope_1259 get nothing because both are flagged ineligible, even though ad_124 looks cheap in scope_1259 (about $3.33 per outcome). The past report (delivery_2207) is not a usable benchmark: it sits in the ineligible scope_1257, covers a different window (May 14-20), has a partial final day, and reports only funnel sessions with no retained orders or return rate. The plan would change if scope_1259 became eligible, since ad_124 there confirms about $3.33 per outcome with a 5.61% return rate."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_364",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "spend_usd": 1148.28,
+    "qualifying_outcomes": 266,
+    "primary": {
+     "name": "net_value",
+     "value": 10023.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "spend_usd": 1148.28,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "net_value",
+     "value": 7671.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_364",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-21."
+   },
+   {
+    "source_id": "scope_1257",
+    "detail": "New York (Audio shoppers comparing available Coastal Collection colors, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1258",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "scope_1259",
+    "detail": "Massachusetts (Audio shoppers comparing available Coastal Collection colors, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4631",
+    "detail": "ad_123 in scope_1258: 266 qualifying outcomes on $1148.28 spend."
+   },
+   {
+    "source_id": "secondary-report_2236",
+    "detail": "ad_123 in scope_1258: 25 of 550 over 7 days."
+   },
+   {
+    "source_id": "delivery_2204",
+    "detail": "ad_123 ran on 2026-06-10: $1148.28 spent, 86590 impressions, 2226 clicks."
+   },
+   {
+    "source_id": "outcome-report_4633",
+    "detail": "ad_124 in scope_1258: 210 qualifying outcomes on $1148.28 spend."
+   },
+   {
+    "source_id": "secondary-report_2237",
+    "detail": "ad_124 in scope_1258: 40 of 630 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4635",
+    "detail": "ad_124 in scope_1259: 406 qualifying outcomes on $1352.4 spend."
+   },
+   {
+    "source_id": "secondary-report_2238",
+    "detail": "ad_124 in scope_1259: 54 of 963 over 7 days."
+   },
+   {
+    "source_id": "delivery_2207",
+    "detail": "Reference extract for ad_123 in scope_1257. It reports only funnel events (landing_engaged_session 728, landing_page_session 13566), has no retained_eligible_coastal_collection_order count and no return rate, and has a partial final day. It is not a usable benchmark."
+   }
+  ],
+  "rationale": "The whole $155 goes to ad_123 in scope_1258, the only eligible scope, and this is also the baseline plan. Both ads in that scope confirm results and meet the 8% return limit, but ad_123 has the lower cost per retained order (about $4.32 vs $5.47). At $42 per outcome with no incentive, that is about $9.72 of contribution per dollar vs $7.68, and the net value is positive. The $155 scope cap and the $155 request budget bind, and no ad-level limits were published. scope_1257 and scope_1259 get nothing because both are flagged ineligible, even though ad_124 looks cheap in scope_1259 (about $3.33 per outcome). The past report (delivery_2207) is not a usable benchmark: it sits in the ineligible scope_1257, covers a different window (May 14-20), has a partial final day, and reports only funnel sessions with no retained orders or return rate. The plan would change if scope_1259 became eligible, since ad_124 there confirms about $3.33 per outcome with a 5.61% return rate."
+ }
+}

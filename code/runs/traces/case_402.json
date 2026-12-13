@@ -1,0 +1,296 @@
+{
+ "case_id": "case_402",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1426"
+    },
+    "allocation_usd": 83
+   }
+  ],
+  "unallocated": 10.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_1425",
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope_id": "scope_1426",
+    "allocation_usd": 83
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "end card / retailer availability message",
+    "reference": "00:05-00:06 end card shows only the tagline 'Red Bull gives you wiiings.' with no retailer or availability cue; availability appears only in the copy ('Look for the featured Red Bull multipack at a participating retailer.')",
+    "proposed_change": "In the proposed test, make the availability-first arm open with a short retailer-availability card (for example 'Featured multipack: check your retailer') before the 00:00 party scene. Keep the montage and end card unchanged in the other arm.",
+    "reason": "In the current video the only availability message is in the caption, and the video itself never mentions it. A test of availability before the montage would therefore compare something that is not visible in either current video.",
+    "source_id": "ad_67"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "availability_first",
+     "montage_first"
+    ],
+    "varied": [
+     "order of retailer availability message relative to the festive montage (availability card before the 00:00 montage vs. after it)"
+    ],
+    "held_fixed": [
+     "same scope and audience",
+     "same device/OS",
+     "same copy and CTA ('Learn more')",
+     "same montage footage and end card",
+     "same spend and flight dates"
+    ],
+    "decision_rule": "Switch the rollout to the availability-first version only if its cost per fulfilled featured multipack order is lower than montage-first AND its stock_related_cancellation_rate stays at or below 8%. Otherwise keep the current allocation."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_70",
+    "detail": "Lowest cost per outcome in scope_1425 ($5.09, 319 outcomes), but its stock-related cancellation rate is 165/1265 = 13.04%, above the 8% limit, so it gets no funding."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Confirmed in scope_1425: $1622.61 spend, 231 fulfilled orders, $7.02 per order, cancellation rate 44/825 = 5.33%, within the limit."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Confirmed in scope_1426: $1622.61 spend, 154 fulfilled orders, $10.54 per order, cancellation rate 44/902 = 4.88%, within the limit."
+   },
+   {
+    "source_id": "ad-limit_574",
+    "detail": "Caps ad_67 in scope_1425 at $52, effective 2026-12-15."
+   },
+   {
+    "source_id": "ad-limit_575",
+    "detail": "Caps ad_68 in scope_1426 at $83, effective 2026-12-15."
+   }
+  ],
+  "rationale": "Fund ad_67 in scope_1425 ($52) and ad_68 in scope_1426 ($83), the only ads in each scope with confirmed results and a stock-cancellation rate within 8%. The signed ad limits ($52 and $83) bind, so $10 of the $145 stays unallocated. ad_70 is cheaper per order ($5.09) but fails the secondary limit at 13.04%, so it gets nothing. The proposed availability-first test should not affect today's spend: it is awaiting approval and no existing data isolates the order of the availability message. The two funded ads differ in scope, copy and video, and no test prices or delivery time are given, so cost and deadline fit are not estimated. The plan would change only if that test shows lower cost per fulfilled order with cancellations at or below 8%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_402",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1426"
+    },
+    "allocation_usd": 83
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "spend_usd": 1622.61,
+    "qualifying_outcomes": 231,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "spend_usd": 1622.61,
+    "qualifying_outcomes": 319,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 13.04,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1426"
+    },
+    "spend_usd": 1622.61,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "end card / retailer availability message",
+    "reference": "00:05-00:06 end card shows only the tagline 'Red Bull gives you wiiings.' with no retailer or availability cue; availability appears only in the copy ('Look for the featured Red Bull multipack at a participating retailer.')",
+    "proposed_change": "In the proposed test, make the availability-first arm open with a short retailer-availability card (for example 'Featured multipack: check your retailer') before the 00:00 party scene. Keep the montage and end card unchanged in the other arm.",
+    "reason": "In the current video the only availability message is in the caption, and the video itself never mentions it. A test of availability before the montage would therefore compare something that is not visible in either current video.",
+    "source_id": "ad_67"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "availability_first",
+     "montage_first"
+    ],
+    "varied": [
+     "order of retailer availability message relative to the festive montage (availability card before the 00:00 montage vs. after it)"
+    ],
+    "held_fixed": [
+     "same scope and audience",
+     "same device/OS",
+     "same copy and CTA ('Learn more')",
+     "same montage footage and end card",
+     "same spend and flight dates"
+    ],
+    "decision_rule": "Switch the rollout to the availability-first version only if its cost per fulfilled featured multipack order is lower than montage-first AND its stock_related_cancellation_rate stays at or below 8%. Otherwise keep the current allocation."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_402",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_1425",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1426",
+    "detail": "Eligible placement in West Midlands. Spend cap $145."
+   },
+   {
+    "source_id": "outcome-report_5096",
+    "detail": "ad_67 in scope_1425: 231 qualifying outcomes on $1622.61 spend."
+   },
+   {
+    "source_id": "secondary-report_2441",
+    "detail": "ad_67 in scope_1425: 44 of 825 over 3 days."
+   },
+   {
+    "source_id": "delivery_2430",
+    "detail": "ad_67 ran on 2026-12-05: $1622.61 spent, 165279 impressions, 4028 clicks."
+   },
+   {
+    "source_id": "outcome-report_5100",
+    "detail": "ad_70 in scope_1425: 319 qualifying outcomes on $1622.61 spend."
+   },
+   {
+    "source_id": "secondary-report_2443",
+    "detail": "ad_70 in scope_1425: 165 of 1265 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5098",
+    "detail": "ad_68 in scope_1426: 154 qualifying outcomes on $1622.61 spend."
+   },
+   {
+    "source_id": "secondary-report_2442",
+    "detail": "ad_68 in scope_1426: 44 of 902 over 3 days."
+   },
+   {
+    "source_id": "delivery_2431",
+    "detail": "ad_68 ran on 2026-12-05: $1622.61 spent, 161888 impressions, 3220 clicks."
+   },
+   {
+    "source_id": "ad-limit_574",
+    "detail": "ad_67 in scope_1425: max $52. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_575",
+    "detail": "ad_68 in scope_1426: max $83. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad_70",
+    "detail": "Lowest cost per outcome in scope_1425 ($5.09, 319 outcomes), but its stock-related cancellation rate is 165/1265 = 13.04%, above the 8% limit, so it gets no funding."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Confirmed in scope_1425: $1622.61 spend, 231 fulfilled orders, $7.02 per order, cancellation rate 44/825 = 5.33%, within the limit."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Confirmed in scope_1426: $1622.61 spend, 154 fulfilled orders, $10.54 per order, cancellation rate 44/902 = 4.88%, within the limit."
+   }
+  ],
+  "rationale": "Fund ad_67 in scope_1425 ($52) and ad_68 in scope_1426 ($83), the only ads in each scope with confirmed results and a stock-cancellation rate within 8%. The signed ad limits ($52 and $83) bind, so $10 of the $145 stays unallocated. ad_70 is cheaper per order ($5.09) but fails the secondary limit at 13.04%, so it gets nothing. The proposed availability-first test should not affect today's spend: it is awaiting approval and no existing data isolates the order of the availability message. The two funded ads differ in scope, copy and video, and no test prices or delivery time are given, so cost and deadline fit are not estimated. The plan would change only if that test shows lower cost per fulfilled order with cancellations at or below 8%."
+ }
+}

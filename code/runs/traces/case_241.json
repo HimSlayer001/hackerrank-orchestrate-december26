@@ -1,0 +1,310 @@
+{
+ "case_id": "case_241",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1186"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_211",
+    "scope_id": "scope_1186",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "guide cover mockup title",
+    "reference": "Cover text line \"Platform Engineering for Financial Services:\" (media media/postman/api-platform-finserv-guide-4126846444292440.jpg)",
+    "proposed_change": "Do not serve this creative in scope_1186. Keep the general-edition cover used by ad_211 (\"API Platform Engineering: From API Sprawl to Governed by Default\") for this flight.",
+    "reason": "The signed handoff (ad-limit_880) requires the visible cover to be the general edition with no \"for Financial Services\" label. The served ad_210 cover shows the Financial Services title, so it fails the placement requirement even though it has the lower cost per download.",
+    "source_id": "ad_210"
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "element": "ad copy line",
+    "reference": "Ad copy \"Download the assigned Postman guide to managing API sprawl.\"",
+    "proposed_change": "Keep the general cover, \"Read the guide\" button and Download CTA unchanged. Test replacing this generic line with one that names the audience, for example \"Engineering managers planning an API governance review: download Postman's guide to managing API sprawl.\"",
+    "reason": "The current line has no audience cue. A copy-only change on the approved cover isolates the audience message, which the completed test could not do.",
+    "source_id": "ad_211"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_241",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Advertised guide edition and cover (general vs Financial Services)",
+     "Download destination, which follows the edition"
+    ],
+    "held_fixed": [
+     "Randomized eligible audience in scope_1186",
+     "Placement (LinkedIn feed)",
+     "Delivery date 2025-11-21",
+     "Ad copy line",
+     "Headline and CTA (\"Download\", \"Read the guide\")",
+     "Qualifying cohort"
+    ],
+    "finding": "Arm_01 (ad_211, delivery_2107, general guide cover) spent $558.46 for 68 confirmed intended guide downloads, or $8.21 each. Its failed delivery rate was 20/360 = 5.56%, within the 8% limit. Arm_02 (ad_210, delivery_2108, Financial Services guide cover) spent $558.46 for 92 confirmed downloads, or $6.07 each. Its failed delivery rate was 17/289 = 5.88%, also within the limit. Nothing is pending, since both final outcome reports are dated 2026-02-20. The test did not isolate a single creative element. The ad copy is identical, but the advertised edition, cover and destination all changed together, so the cost gap cannot be credited to a specific cue or to an audience message. Arm_02's lower cost does not change the plan, because its served cover shows the Financial Services label that the 2026-02-19 handoff prohibits for this flight. Only the general-edition ad_211 can go live."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_211 current copy",
+     "ad_211 audience-named copy"
+    ],
+    "varied": [
+     "Ad copy line: generic wording vs wording that names engineering managers planning an API governance review"
+    ],
+    "held_fixed": [
+     "General-edition cover image",
+     "Headline \"A faster way to tame API sprawl.\"",
+     "\"Read the guide\" button and Download CTA",
+     "Same US scope_1186 audience, LinkedIn feed placement and mobile iOS",
+     "Free general guide offer and destination",
+     "Qualifying outcome definition and randomized assignment"
+    ],
+    "decision_rule": "Switch the rollout to the audience-named copy only if its cost per unique confirmed intended guide download is lower than the current copy's and its failed guide delivery rate is at or below 8%. Otherwise keep the current copy."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_241",
+    "detail": "Both arms changed the guide edition and destination together, so the test is not a clean audience-message test."
+   },
+   {
+    "source_id": "ad-limit_879",
+    "detail": "Signed handoff: the general edition cover is required with no Financial Services label. The $140 cap applies to ad_211 in scope_1186."
+   },
+   {
+    "source_id": "ad-limit_880",
+    "detail": "Same handoff applies to ad_210. Its served cover shows \"Platform Engineering for Financial Services\", so it cannot go live."
+   },
+   {
+    "source_id": "outcome-report_5254",
+    "detail": "ad_211: 68 confirmed downloads (final) on $558.46 spend."
+   },
+   {
+    "source_id": "outcome-report_5255",
+    "detail": "ad_210: 92 confirmed downloads (final) on $558.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2155",
+    "detail": "ad_211 failed delivery 20/360 = 5.56%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2156",
+    "detail": "ad_210 failed delivery 17/289 = 5.88%, within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_211 in scope_1186 with $140, which is both the request budget and the ad-limit cap. It has a confirmed $8.21 cost per download and a 5.56% failed delivery rate against the 8% limit, and its cover is the general edition the signed handoff requires. I changed the baseline, which picked ad_210 for its lower $6.07 cost per download, because ad_210's served cover carries the \"for Financial Services\" title that the handoff forbids. scope_1187 gets nothing because it is flagged ineligible, so ad_26 (also a Financial Services cover) is not funded. The proposed copy-only test on ad_211 is the clean follow-up. The plan would change only if it shows a lower cost per download within the 8% failed-delivery limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_241",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1186"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1186"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1186"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 92,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "guide cover mockup title",
+    "reference": "Cover text line \"Platform Engineering for Financial Services:\" (media media/postman/api-platform-finserv-guide-4126846444292440.jpg)",
+    "proposed_change": "Do not serve this creative in scope_1186. Keep the general-edition cover used by ad_211 (\"API Platform Engineering: From API Sprawl to Governed by Default\") for this flight.",
+    "reason": "The signed handoff (ad-limit_880) requires the visible cover to be the general edition with no \"for Financial Services\" label. The served ad_210 cover shows the Financial Services title, so it fails the placement requirement even though it has the lower cost per download.",
+    "source_id": "ad_210"
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "element": "ad copy line",
+    "reference": "Ad copy \"Download the assigned Postman guide to managing API sprawl.\"",
+    "proposed_change": "Keep the general cover, \"Read the guide\" button and Download CTA unchanged. Test replacing this generic line with one that names the audience, for example \"Engineering managers planning an API governance review: download Postman's guide to managing API sprawl.\"",
+    "reason": "The current line has no audience cue. A copy-only change on the approved cover isolates the audience message, which the completed test could not do.",
+    "source_id": "ad_211"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_241",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Advertised guide edition and cover (general vs Financial Services)",
+     "Download destination, which follows the edition"
+    ],
+    "held_fixed": [
+     "Randomized eligible audience in scope_1186",
+     "Placement (LinkedIn feed)",
+     "Delivery date 2025-11-21",
+     "Ad copy line",
+     "Headline and CTA (\"Download\", \"Read the guide\")",
+     "Qualifying cohort"
+    ],
+    "finding": "Arm_01 (ad_211, delivery_2107, general guide cover) spent $558.46 for 68 confirmed intended guide downloads, or $8.21 each. Its failed delivery rate was 20/360 = 5.56%, within the 8% limit. Arm_02 (ad_210, delivery_2108, Financial Services guide cover) spent $558.46 for 92 confirmed downloads, or $6.07 each. Its failed delivery rate was 17/289 = 5.88%, also within the limit. Nothing is pending, since both final outcome reports are dated 2026-02-20. The test did not isolate a single creative element. The ad copy is identical, but the advertised edition, cover and destination all changed together, so the cost gap cannot be credited to a specific cue or to an audience message. Arm_02's lower cost does not change the plan, because its served cover shows the Financial Services label that the 2026-02-19 handoff prohibits for this flight. Only the general-edition ad_211 can go live."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_211 current copy",
+     "ad_211 audience-named copy"
+    ],
+    "varied": [
+     "Ad copy line: generic wording vs wording that names engineering managers planning an API governance review"
+    ],
+    "held_fixed": [
+     "General-edition cover image",
+     "Headline \"A faster way to tame API sprawl.\"",
+     "\"Read the guide\" button and Download CTA",
+     "Same US scope_1186 audience, LinkedIn feed placement and mobile iOS",
+     "Free general guide offer and destination",
+     "Qualifying outcome definition and randomized assignment"
+    ],
+    "decision_rule": "Switch the rollout to the audience-named copy only if its cost per unique confirmed intended guide download is lower than the current copy's and its failed guide delivery rate is at or below 8%. Otherwise keep the current copy."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_241",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-20."
+   },
+   {
+    "source_id": "scope_1186",
+    "detail": "Eligible placement in United States. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1187",
+    "detail": "Canada (Engineering managers planning an API governance review, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5254",
+    "detail": "ad_211 in scope_1186: 68 qualifying outcomes on $558.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2155",
+    "detail": "ad_211 in scope_1186: 20 of 360 over 3 days."
+   },
+   {
+    "source_id": "delivery_2107",
+    "detail": "ad_211 ran on 2025-11-21: $558.46 spent, 31402 impressions, 821 clicks."
+   },
+   {
+    "source_id": "outcome-report_5255",
+    "detail": "ad_210 in scope_1186: 92 qualifying outcomes on $558.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2156",
+    "detail": "ad_210 in scope_1186: 17 of 289 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4431",
+    "detail": "ad_26 in scope_1187: 175 qualifying outcomes on $602.98 spend."
+   },
+   {
+    "source_id": "secondary-report_2157",
+    "detail": "ad_26 in scope_1187: 56 of 931 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_879",
+    "detail": "ad_211 in scope_1186: max $140. Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ab-test_241",
+    "detail": "Both arms changed the guide edition and destination together, so the test is not a clean audience-message test."
+   },
+   {
+    "source_id": "ad-limit_880",
+    "detail": "Same handoff applies to ad_210. Its served cover shows \"Platform Engineering for Financial Services\", so it cannot go live."
+   }
+  ],
+  "rationale": "Fund ad_211 in scope_1186 with $140, which is both the request budget and the ad-limit cap. It has a confirmed $8.21 cost per download and a 5.56% failed delivery rate against the 8% limit, and its cover is the general edition the signed handoff requires. I changed the baseline, which picked ad_210 for its lower $6.07 cost per download, because ad_210's served cover carries the \"for Financial Services\" title that the handoff forbids. scope_1187 gets nothing because it is flagged ineligible, so ad_26 (also a Financial Services cover) is not funded. The proposed copy-only test on ad_211 is the clean follow-up. The plan would change only if it shows a lower cost per download within the 8% failed-delivery limit."
+ }
+}

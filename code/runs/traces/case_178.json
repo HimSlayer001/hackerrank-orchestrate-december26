@@ -1,0 +1,246 @@
+{
+ "case_id": "case_178",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope_id": "scope_744",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3055",
+    "detail": "ad_46 in scope_744 (Northeast, mobile, iOS): 68 confirmed downloads on $320.44, about $4.71 each."
+   },
+   {
+    "source_id": "outcome-report_3057",
+    "detail": "ad_47 in scope_744: 36 confirmed downloads on $320.44, about $8.90 each."
+   },
+   {
+    "source_id": "secondary-report_1521",
+    "detail": "ad_46 in scope_744 failed delivery rate is 12/252 = 4.76%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3061",
+    "detail": "ad_47 in scope_745 (Northeast, desktop) is cheapest overall at about $3.81, but scope_745 has a $0 spend cap."
+   },
+   {
+    "source_id": "outcome-report_3065",
+    "detail": "ad_47 in scope_746 (West Coast, Android) is about $5.22, but scope_746 is ineligible."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_46 in scope_744 (Northeast, mobile, iOS). It has the lowest confirmed cost per download of any fundable option, about $4.71 versus $8.90 for ad_47 there, and its failed-delivery rate of 4.76% is under the 8% limit. The device/OS breakdown matters most: ad_47 is cheapest on Northeast desktop at about $3.81 and ad_46 is cheapest on mobile iOS, so the better ad flips by scope. Scope_745 is eligible but capped at $0, and scope_746 is ineligible, so neither gets money despite ad_47's $5.22 there. No ad limits were published by the cutoff, so the $120 scope cap is the binding limit; the plan would change only if the scope_745 cap were raised, since ad_47 at $3.81 would then take priority."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_178",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_745"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_745"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_178",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-22."
+   },
+   {
+    "source_id": "scope_744",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "scope_745",
+    "detail": "Eligible placement in Northeast. Spend cap $0."
+   },
+   {
+    "source_id": "scope_746",
+    "detail": "West Coast (Infrastructure teams pricing their first DGX deployment, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3055",
+    "detail": "ad_46 in scope_744: 68 qualifying outcomes on $320.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1521",
+    "detail": "ad_46 in scope_744: 12 of 252 over 3 days."
+   },
+   {
+    "source_id": "delivery_1452",
+    "detail": "ad_46 ran on 2026-06-26: $320.44 spent, 36153 impressions, 909 clicks."
+   },
+   {
+    "source_id": "outcome-report_3057",
+    "detail": "ad_47 in scope_744: 36 qualifying outcomes on $320.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1522",
+    "detail": "ad_47 in scope_744: 12 of 192 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3059",
+    "detail": "ad_46 in scope_745: 32 qualifying outcomes on $320.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1523",
+    "detail": "ad_46 in scope_745: 32 of 568 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3061",
+    "detail": "ad_47 in scope_745: 84 qualifying outcomes on $320.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1524",
+    "detail": "ad_47 in scope_745: 27 of 429 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3063",
+    "detail": "ad_46 in scope_746: 80 qualifying outcomes on $854.48 spend."
+   },
+   {
+    "source_id": "secondary-report_1525",
+    "detail": "ad_46 in scope_746: 12 of 172 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3065",
+    "detail": "ad_47 in scope_746: 116 qualifying outcomes on $605.24 spend."
+   },
+   {
+    "source_id": "secondary-report_1526",
+    "detail": "ad_47 in scope_746: 24 of 432 over 3 days."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_46 in scope_744 (Northeast, mobile, iOS). It has the lowest confirmed cost per download of any fundable option, about $4.71 versus $8.90 for ad_47 there, and its failed-delivery rate of 4.76% is under the 8% limit. The device/OS breakdown matters most: ad_47 is cheapest on Northeast desktop at about $3.81 and ad_46 is cheapest on mobile iOS, so the better ad flips by scope. Scope_745 is eligible but capped at $0, and scope_746 is ineligible, so neither gets money despite ad_47's $5.22 there. No ad limits were published by the cutoff, so the $120 scope cap is the binding limit; the plan would change only if the scope_745 cap were raised, since ad_47 at $3.81 would then take priority."
+ }
+}

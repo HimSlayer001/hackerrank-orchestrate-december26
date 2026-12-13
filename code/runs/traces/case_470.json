@@ -1,0 +1,169 @@
+{
+ "case_id": "case_470",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [],
+  "unit_values": {
+   "ad_101": 5.85,
+   "ad_102": 7.1
+  },
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_740",
+    "detail": "Signed terms for the $135 ad_101 booking: $5.85 contribution per qualifying order before incentive."
+   },
+   {
+    "source_id": "ad-limit_742",
+    "detail": "Signed terms for the $135 ad_102 booking: $7.10 contribution per qualifying order before incentive."
+   },
+   {
+    "source_id": "outcome-report_2452",
+    "detail": "Signed review replaced the cumulative snapshot for ad_102 in scope_564: 108 fulfilled paid orders on $988.47 spend."
+   },
+   {
+    "source_id": "outcome-report_2451",
+    "detail": "ad_101 in scope_564: 144 fulfilled paid orders on $988.47 spend."
+   },
+   {
+    "source_id": "secondary-report_1242",
+    "detail": "ad_101 cancellation rate 54/873 = 6.19%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1241",
+    "detail": "ad_102 cancellation rate 35/595 = 5.88%, within the 8% limit."
+   }
+  ],
+  "rationale": "Neither reservation pays back its media cost, so the $135 budget is left unallocated and the cost-per-outcome baseline (ad_101, $135) is overridden. ad_101 projects floor(135 × 144/988.47) = 19 orders, so 19 × ($5.85 − $0.60) = $99.75 minus $135 gives −$35.25. ad_102 projects floor(135 × 108/988.47) = 14 orders, so 14 × ($7.10 − $0.60) = $91.00 minus $135 gives −$44.00. Both pass the cancellation limit (6.19% and 5.88% against 8%), so eligibility is not the blocker; the net value is negative. scope_565 is ineligible (eligible = 0), so its cheaper ad_102 results are not usable. The plan would change only if the signed contribution per order rose or the reservation price fell enough for projected net value to turn positive."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_470",
+  "allocations_json": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "net_value",
+     "value": -221.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "net_value",
+     "value": -146.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_470",
+    "detail": "Budget $135, objective net_value, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24."
+   },
+   {
+    "source_id": "scope_564",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "scope_565",
+    "detail": "Ho Chi Minh City (Customers choosing between the oolong and matcha pickup drinks, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2452",
+    "detail": "ad_102 in scope_564: 108 qualifying outcomes on $988.47 spend."
+   },
+   {
+    "source_id": "secondary-report_1241",
+    "detail": "ad_102 in scope_564: 35 of 595 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2451",
+    "detail": "ad_101 in scope_564: 144 qualifying outcomes on $988.47 spend."
+   },
+   {
+    "source_id": "secondary-report_1242",
+    "detail": "ad_101 in scope_564: 54 of 873 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2454",
+    "detail": "ad_102 in scope_565: 243 qualifying outcomes on $988.47 spend."
+   },
+   {
+    "source_id": "secondary-report_1243",
+    "detail": "ad_102 in scope_565: 45 of 837 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_740",
+    "detail": "Signed terms for the $135 ad_101 booking: $5.85 contribution per qualifying order before incentive."
+   },
+   {
+    "source_id": "ad-limit_742",
+    "detail": "Signed terms for the $135 ad_102 booking: $7.10 contribution per qualifying order before incentive."
+   }
+  ],
+  "rationale": "Neither reservation pays back its media cost, so the $135 budget is left unallocated and the cost-per-outcome baseline (ad_101, $135) is overridden. ad_101 projects floor(135 × 144/988.47) = 19 orders, so 19 × ($5.85 − $0.60) = $99.75 minus $135 gives −$35.25. ad_102 projects floor(135 × 108/988.47) = 14 orders, so 14 × ($7.10 − $0.60) = $91.00 minus $135 gives −$44.00. Both pass the cancellation limit (6.19% and 5.88% against 8%), so eligibility is not the blocker; the net value is negative. scope_565 is ineligible (eligible = 0), so its cheaper ad_102 results are not usable. The plan would change only if the signed contribution per order rose or the reservation price fell enough for projected net value to turn positive."
+ }
+}

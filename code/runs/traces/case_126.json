@@ -1,0 +1,300 @@
+{
+ "case_id": "case_126",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope_id": "scope_1120",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "opening headline over the group-chat card",
+    "reference": "00:00-00:01: headline 'Still sorting shifts in the group chat?' above the 'Damson & Rye crew · 10' card (Maya: 'Anyone take my Thu close?', Sam: 'Running 10 late', Priya: 'Off Fri–Mon?')",
+    "proposed_change": "Keep the group-chat card visible, since the handoff requires the problem to show before any build workflow. For the follow-up test only, change the headline wording to 'Turn this group chat into a working app'. Leave the copy line, audience, placement, destination and the 00:13 tagline unchanged.",
+    "reason": "The first segment (0-1663 ms) has the largest drop-off: playbacks fall from 13,099 to 10,348 (about 21%) with 39 CTA clicks. The opening is the best place to test one change. The copy line already tells builders to verify the URL, so the headline can stay focused on the build.",
+    "source_id": "video-segment_546"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_126",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Portion of the shared master video that actually played: arm_02 (ad_199, delivery_2015) played 0-5,200 ms, arm_01 (ad_198, delivery_2016) played 6,300-11,500 ms"
+    ],
+    "held_fixed": [
+     "Same master media file",
+     "Same ad copy: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'",
+     "Same eligible randomized audience, placement and delivery date",
+     "Same offer and destination",
+     "No explicit CTA in either ad"
+    ],
+    "finding": "arm_02 (ad_199) had $801.90 spend and 53 verified first published working projects, or $15.13 per outcome. Its post-publish verification failure rate was 36/558 = 6.45%, which meets the ≤10% limit. arm_01 (ad_198) had $801.90 spend and 39 verified projects, or $20.56 per outcome. Its failure rate was 45/612 = 7.35%, which also meets the limit. Both outcome reports are final (2026-02-06) and nothing is pending. The test changed which part of the same video ran, not an isolated element, so it supports a whole-ad comparison only. ad_199's window includes the 00:00-00:01 group-chat card, which the signed handoff requires before any build workflow. ad_198's window (00:06-00:11) starts after the headline and chat are gone and shows only the finished app, so it does not meet the handoff. This confirms the plan: ad_199 is both cheaper and the only compliant ad."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_headline",
+     "build_headline"
+    ],
+    "varied": [
+     "Opening headline text at 00:00-00:01, single change: 'Still sorting shifts in the group chat?' vs 'Turn this group chat into a working app'"
+    ],
+    "held_fixed": [
+     "Same ad_199 master video and played window",
+     "Group-chat card visible first",
+     "Ad copy",
+     "Audience and placement (scope_1120, Northeast, Facebook feed, iOS mobile)",
+     "Offer and destination",
+     "CTA and 00:13 tagline",
+     "Success event and verification rule"
+    ],
+    "decision_rule": "Switch to the new headline only if its cost per verified first published working project is lower than control's and its post-publish verification failure rate stays ≤10%. Otherwise keep the control."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_126",
+    "detail": "Completed pilot comparing ad_199 and ad_198 in scope_1120, with the same asset and different played portions"
+   },
+   {
+    "source_id": "ad-limit_807",
+    "detail": "Signed handoff: $145 cap for ad_199, and the group-chat problem must show before any build workflow"
+   },
+   {
+    "source_id": "ad-limit_808",
+    "detail": "Same $145 cap and requirement for ad_198, applied to the footage that actually played"
+   },
+   {
+    "source_id": "video-segment_546",
+    "detail": "ad_199 played 0-1663 ms, which covers the 00:00-00:01 group-chat card, with 39 CTA clicks"
+   },
+   {
+    "source_id": "video-segment_543",
+    "detail": "ad_198 played from 6300 ms, after the group chat, so the requirement is not met"
+   },
+   {
+    "source_id": "outcome-report_5230",
+    "detail": "ad_199 final outcome: 53 verified projects"
+   },
+   {
+    "source_id": "outcome-report_5231",
+    "detail": "ad_198 final outcome: 39 verified projects"
+   }
+  ],
+  "rationale": "Fund ad_199 in scope_1120 at $145, which is the scope cap, the ad limit and the request budget. It has the lowest confirmed cost per outcome ($15.13 vs $20.56), a 6.45% failure rate within the 10% limit, and the played footage (0-5.2 s) shows the group-chat problem first, as the signed handoff requires. ad_198 is not funded because it costs more per outcome and its played footage (6.3-11.5 s) never shows the group chat. scope_1121 gets nothing because it is flagged ineligible, even though ad_116 looks cheaper there. The proposed headline test would change the plan only if it lowers cost per verified project while failures stay ≤10%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_126",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 53,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 39,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "opening headline over the group-chat card",
+    "reference": "00:00-00:01: headline 'Still sorting shifts in the group chat?' above the 'Damson & Rye crew · 10' card (Maya: 'Anyone take my Thu close?', Sam: 'Running 10 late', Priya: 'Off Fri–Mon?')",
+    "proposed_change": "Keep the group-chat card visible, since the handoff requires the problem to show before any build workflow. For the follow-up test only, change the headline wording to 'Turn this group chat into a working app'. Leave the copy line, audience, placement, destination and the 00:13 tagline unchanged.",
+    "reason": "The first segment (0-1663 ms) has the largest drop-off: playbacks fall from 13,099 to 10,348 (about 21%) with 39 CTA clicks. The opening is the best place to test one change. The copy line already tells builders to verify the URL, so the headline can stay focused on the build.",
+    "source_id": "video-segment_546"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_126",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Portion of the shared master video that actually played: arm_02 (ad_199, delivery_2015) played 0-5,200 ms, arm_01 (ad_198, delivery_2016) played 6,300-11,500 ms"
+    ],
+    "held_fixed": [
+     "Same master media file",
+     "Same ad copy: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'",
+     "Same eligible randomized audience, placement and delivery date",
+     "Same offer and destination",
+     "No explicit CTA in either ad"
+    ],
+    "finding": "arm_02 (ad_199) had $801.90 spend and 53 verified first published working projects, or $15.13 per outcome. Its post-publish verification failure rate was 36/558 = 6.45%, which meets the ≤10% limit. arm_01 (ad_198) had $801.90 spend and 39 verified projects, or $20.56 per outcome. Its failure rate was 45/612 = 7.35%, which also meets the limit. Both outcome reports are final (2026-02-06) and nothing is pending. The test changed which part of the same video ran, not an isolated element, so it supports a whole-ad comparison only. ad_199's window includes the 00:00-00:01 group-chat card, which the signed handoff requires before any build workflow. ad_198's window (00:06-00:11) starts after the headline and chat are gone and shows only the finished app, so it does not meet the handoff. This confirms the plan: ad_199 is both cheaper and the only compliant ad."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control_headline",
+     "build_headline"
+    ],
+    "varied": [
+     "Opening headline text at 00:00-00:01, single change: 'Still sorting shifts in the group chat?' vs 'Turn this group chat into a working app'"
+    ],
+    "held_fixed": [
+     "Same ad_199 master video and played window",
+     "Group-chat card visible first",
+     "Ad copy",
+     "Audience and placement (scope_1120, Northeast, Facebook feed, iOS mobile)",
+     "Offer and destination",
+     "CTA and 00:13 tagline",
+     "Success event and verification rule"
+    ],
+    "decision_rule": "Switch to the new headline only if its cost per verified first published working project is lower than control's and its post-publish verification failure rate stays ≤10%. Otherwise keep the control."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_126",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06."
+   },
+   {
+    "source_id": "scope_1120",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1121",
+    "detail": "West Coast (First-time Lovable users checking whether their starter project works, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5230",
+    "detail": "ad_199 in scope_1120: 53 qualifying outcomes on $801.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2077",
+    "detail": "ad_199 in scope_1120: 36 of 558 over 3 days."
+   },
+   {
+    "source_id": "delivery_2015",
+    "detail": "ad_199 ran on 2025-10-07: $801.9 spent, 56951 impressions, 1323 clicks."
+   },
+   {
+    "source_id": "outcome-report_5231",
+    "detail": "ad_198 in scope_1120: 39 qualifying outcomes on $801.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2078",
+    "detail": "ad_198 in scope_1120: 45 of 612 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4238",
+    "detail": "ad_116 in scope_1121: 153 qualifying outcomes on $906.93 spend."
+   },
+   {
+    "source_id": "secondary-report_2079",
+    "detail": "ad_116 in scope_1121: 85 of 1173 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_807",
+    "detail": "ad_199 in scope_1120: max $145. Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ab-test_126",
+    "detail": "Completed pilot comparing ad_199 and ad_198 in scope_1120, with the same asset and different played portions"
+   },
+   {
+    "source_id": "ad-limit_808",
+    "detail": "Same $145 cap and requirement for ad_198, applied to the footage that actually played"
+   },
+   {
+    "source_id": "video-segment_546",
+    "detail": "ad_199 played 0-1663 ms, which covers the 00:00-00:01 group-chat card, with 39 CTA clicks"
+   },
+   {
+    "source_id": "video-segment_543",
+    "detail": "ad_198 played from 6300 ms, after the group chat, so the requirement is not met"
+   }
+  ],
+  "rationale": "Fund ad_199 in scope_1120 at $145, which is the scope cap, the ad limit and the request budget. It has the lowest confirmed cost per outcome ($15.13 vs $20.56), a 6.45% failure rate within the 10% limit, and the played footage (0-5.2 s) shows the group-chat problem first, as the signed handoff requires. ad_198 is not funded because it costs more per outcome and its played footage (6.3-11.5 s) never shows the group chat. scope_1121 gets nothing because it is flagged ineligible, even though ad_116 looks cheaper there. The proposed headline test would change the plan only if it lowers cost per verified project while failures stay ≤10%."
+ }
+}

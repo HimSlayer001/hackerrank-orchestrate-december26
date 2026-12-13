@@ -1,0 +1,191 @@
+{
+ "case_id": "case_63",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "allocation_usd": 83
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_345",
+    "allocation_usd": 131
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_707",
+    "detail": "Signed indivisible $131 block for ad_28 in scope_345, effective 2026-03-12, no partial placement."
+   },
+   {
+    "source_id": "ad-limit_709",
+    "detail": "Signed indivisible $62 block for ad_29 in scope_345, effective 2026-03-12, no partial placement."
+   },
+   {
+    "source_id": "outcome-report_1682",
+    "detail": "ad_28 signed review: 48 qualifying households on $414.16 spend, replacing the cumulative snapshot."
+   },
+   {
+    "source_id": "outcome-report_1681",
+    "detail": "ad_29: 64 qualifying households on $414.16 spend."
+   },
+   {
+    "source_id": "secondary-report_906",
+    "detail": "ad_28 transfer failure 36/468 = 7.69%, within the 10% ceiling."
+   },
+   {
+    "source_id": "secondary-report_907",
+    "detail": "ad_29 transfer failure 20/268 = 7.46%, within the 10% ceiling."
+   }
+  ],
+  "rationale": "Book only the ad_28 block in Dallas–Fort Worth (scope_345) for $131. Projected outcomes are 131/414.16 × 48 = 15.18, rounded down to 15, against 62/414.16 × 64 = 9.58, rounded down to 9, for the ad_29 $62 block. Both ads meet the 10% transfer-failure ceiling (7.69% and 7.46%). The baseline plan funded both blocks, but the question allows at most one complete block, so ad_29 gets $0 and $14 stays unallocated. Scope_346 (Monterrey) is ineligible, so its ad_28 results are ignored. Both blocks fit the $145 budget individually, but the two together ($193) do not."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_63",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "allocation_usd": 131
+   }
+  ],
+  "unallocated_budget_usd": 14,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "spend_usd": 414.16,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 48,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_345"
+    },
+    "spend_usd": 414.16,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 64,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_63",
+    "detail": "Budget $145, objective max_confirmed_outcomes, number_transfer_failure_rate <= 10%, cutoff 2026-03-13."
+   },
+   {
+    "source_id": "scope_345",
+    "detail": "Eligible placement in Dallas–Fort Worth."
+   },
+   {
+    "source_id": "scope_346",
+    "detail": "Monterrey (Shoppers checking whether all four phones can switch together, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1682",
+    "detail": "ad_28 in scope_345: 48 qualifying outcomes on $414.16 spend."
+   },
+   {
+    "source_id": "secondary-report_906",
+    "detail": "ad_28 in scope_345: 36 of 468 over 3 days."
+   },
+   {
+    "source_id": "delivery_837",
+    "detail": "ad_28 ran on 2026-02-13: $414.16 spent, 31024 impressions, 1242 clicks."
+   },
+   {
+    "source_id": "outcome-report_1681",
+    "detail": "ad_29 in scope_345: 64 qualifying outcomes on $414.16 spend."
+   },
+   {
+    "source_id": "secondary-report_907",
+    "detail": "ad_29 in scope_345: 20 of 268 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1684",
+    "detail": "ad_28 in scope_346: 108 qualifying outcomes on $414.16 spend."
+   },
+   {
+    "source_id": "secondary-report_908",
+    "detail": "ad_28 in scope_346: 27 of 372 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_707",
+    "detail": "ad_28 in scope_345: max $131. Signed indivisible booking for the next flight: $131 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "ad-limit_709",
+    "detail": "Signed indivisible $62 block for ad_29 in scope_345, effective 2026-03-12, no partial placement."
+   }
+  ],
+  "rationale": "Book only the ad_28 block in Dallas–Fort Worth (scope_345) for $131. Projected outcomes are 131/414.16 × 48 = 15.18, rounded down to 15, against 62/414.16 × 64 = 9.58, rounded down to 9, for the ad_29 $62 block. Both ads meet the 10% transfer-failure ceiling (7.69% and 7.46%). The baseline plan funded both blocks, but the question allows at most one complete block, so ad_29 gets $0 and $14 stays unallocated. Scope_346 (Monterrey) is ineligible, so its ad_28 results are ignored. Both blocks fit the $145 budget individually, but the two together ($193) do not."
+ }
+}

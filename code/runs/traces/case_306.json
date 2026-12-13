@@ -1,0 +1,192 @@
+{
+ "case_id": "case_306",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_1232",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2172",
+    "detail": "Reference extract (ad_63, scope_1231, 2026-08-18). It has $1,220.52 spend and 4,900 outbound clicks only. There is no first-app-open count and no rejection-rate report, so it has no cost per qualifying outcome and cannot serve as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4562",
+    "detail": "Outbound clicks are a funnel event, not the success event. The report's window is 2026-08-12 to 2026-08-18."
+   },
+   {
+    "source_id": "outcome-report_4556",
+    "detail": "ad_63 in scope_1232: 266 eligible attributed first app opens on $1,292.20, which is $4.86 each."
+   },
+   {
+    "source_id": "secondary-report_2209",
+    "detail": "ad_63 in scope_1232: install eligibility rejection rate is 14/546 = 2.56%, within the 5% limit."
+   },
+   {
+    "source_id": "outcome-report_4558",
+    "detail": "ad_64 in scope_1232: 210 first app opens on $1,292.20, which is $6.15 each."
+   },
+   {
+    "source_id": "secondary-report_2210",
+    "detail": "ad_64 in scope_1232: rejection rate is 14/672 = 2.08%, within the limit."
+   },
+   {
+    "source_id": "outcome-report_4560",
+    "detail": "ad_64 in scope_1233 (Android, area B): 406 first app opens on $1,521.94, which is $3.75 each. This is the strongest-looking past result, but the scope is ineligible (eligible = 0) and the delivery was in August."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_63 in scope_1232, the only eligible scope. ad_63 has the lowest confirmed cost per first app open there ($4.86 vs $6.15 for ad_64) and meets the 5% rejection limit at 2.56%. The $140 matches both the scope cap and the request budget, and no ad limits were published. The past reports are not a usable benchmark. The delivery_2172 extract has only outbound clicks (a funnel event) and no first-app-open or rejection data, and it sits in ineligible scope_1231. The $3.75 result from ad_64 in scope_1233 is in an ineligible Android scope from a different (August) window, so it cannot be funded or compared directly. The ad_63 vs ad_64 gap in scope_1232 is a comparison of whole ads, not a controlled test, so it supports no claim about any single creative element. The plan would change if scope_1231 or scope_1233 became eligible with confirmed results."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_306",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "spend_usd": 1292.2,
+    "qualifying_outcomes": 266,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "spend_usd": 1292.2,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_306",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-19."
+   },
+   {
+    "source_id": "scope_1231",
+    "detail": "designated area A (Adult football fans checking the fantasy contest format, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1232",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1233",
+    "detail": "designated area B (Adult football fans checking the fantasy contest format, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4556",
+    "detail": "ad_63 in scope_1232: 266 qualifying outcomes on $1292.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2209",
+    "detail": "ad_63 in scope_1232: 14 of 546 over 3 days."
+   },
+   {
+    "source_id": "delivery_2169",
+    "detail": "ad_63 ran on 2026-09-08: $1292.2 spent, 76174 impressions, 2324 clicks."
+   },
+   {
+    "source_id": "outcome-report_4558",
+    "detail": "ad_64 in scope_1232: 210 qualifying outcomes on $1292.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2210",
+    "detail": "ad_64 in scope_1232: 14 of 672 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4560",
+    "detail": "ad_64 in scope_1233: 406 qualifying outcomes on $1521.94 spend."
+   },
+   {
+    "source_id": "secondary-report_2211",
+    "detail": "ad_64 in scope_1233: 56 of 1946 over 3 days."
+   },
+   {
+    "source_id": "delivery_2172",
+    "detail": "Reference extract (ad_63, scope_1231, 2026-08-18). It has $1,220.52 spend and 4,900 outbound clicks only. There is no first-app-open count and no rejection-rate report, so it has no cost per qualifying outcome and cannot serve as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4562",
+    "detail": "Outbound clicks are a funnel event, not the success event. The report's window is 2026-08-12 to 2026-08-18."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_63 in scope_1232, the only eligible scope. ad_63 has the lowest confirmed cost per first app open there ($4.86 vs $6.15 for ad_64) and meets the 5% rejection limit at 2.56%. The $140 matches both the scope cap and the request budget, and no ad limits were published. The past reports are not a usable benchmark. The delivery_2172 extract has only outbound clicks (a funnel event) and no first-app-open or rejection data, and it sits in ineligible scope_1231. The $3.75 result from ad_64 in scope_1233 is in an ineligible Android scope from a different (August) window, so it cannot be funded or compared directly. The ad_63 vs ad_64 gap in scope_1232 is a comparison of whole ads, not a controlled test, so it supports no claim about any single creative element. The plan would change if scope_1231 or scope_1233 became eligible with confirmed results."
+ }
+}

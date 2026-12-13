@@ -1,0 +1,168 @@
+{
+ "case_id": "case_180",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_411",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1919",
+    "detail": "ad_50 in scope_411: 209 confirmed retained eligible playset orders on $1,048.08 spend, which is $5.01 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1009",
+    "detail": "ad_50 late gift delivery rate is 52/650 = 8.0%. This is exactly at the 8% limit, and the limit is <=, so it passes."
+   },
+   {
+    "source_id": "outcome-report_1921",
+    "detail": "ad_51 in scope_411: 154 confirmed outcomes on $1,048.08 spend, which is $6.81 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1010",
+    "detail": "ad_51 late gift delivery rate is 66/1100 = 6.0%, which passes the limit but costs more per outcome."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_50 in scope_411, the only eligible scope, which has a $125 cap. Each retained order is worth $26 with no incentive cost, so ad_50 returns about $5.19 of contribution per dollar ($26 / $5.01) against about $3.82 for ad_51 ($26 / $6.81). Both ads pass the 8% late-delivery limit, and ad_50 passes at exactly 8.0%. ad_50's results in scope_412 are not used because that scope is ineligible, and no ad limits were published, so only the scope cap binds. If ad_50's late-delivery rate rose above 8%, ad_51 at 6.0% would be the fallback."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_180",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "spend_usd": 1048.08,
+    "qualifying_outcomes": 209,
+    "primary": {
+     "name": "net_value",
+     "value": 4385.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_411"
+    },
+    "spend_usd": 1048.08,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "net_value",
+     "value": 2955.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_180",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_411",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_412",
+    "detail": "Midwest (Parents and relatives checking store stock for the holiday, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1919",
+    "detail": "ad_50 in scope_411: 209 qualifying outcomes on $1048.08 spend."
+   },
+   {
+    "source_id": "secondary-report_1009",
+    "detail": "ad_50 in scope_411: 52 of 650 over 3 days."
+   },
+   {
+    "source_id": "delivery_940",
+    "detail": "ad_50 ran on 2026-11-22: $1048.08 spent, 55464 impressions, 1517 clicks."
+   },
+   {
+    "source_id": "outcome-report_1921",
+    "detail": "ad_51 in scope_411: 154 qualifying outcomes on $1048.08 spend."
+   },
+   {
+    "source_id": "secondary-report_1010",
+    "detail": "ad_51 in scope_411: 66 of 1100 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1923",
+    "detail": "ad_50 in scope_412: 275 qualifying outcomes on $1310.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1011",
+    "detail": "ad_50 in scope_412: 56 of 800 over 3 days."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_50 in scope_411, the only eligible scope, which has a $125 cap. Each retained order is worth $26 with no incentive cost, so ad_50 returns about $5.19 of contribution per dollar ($26 / $5.01) against about $3.82 for ad_51 ($26 / $6.81). Both ads pass the 8% late-delivery limit, and ad_50 passes at exactly 8.0%. ad_50's results in scope_412 are not used because that scope is ineligible, and no ad limits were published, so only the scope cap binds. If ad_50's late-delivery rate rose above 8%, ad_51 at 6.0% would be the fallback."
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "case_id": "case_574",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_1027",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_447",
+    "detail": "ad_33 in scope_1027 is capped at $150, effective 2026-05-13, so the full request budget can go there."
+   },
+   {
+    "source_id": "ad-limit_449",
+    "detail": "ad_34 in scope_1028 is capped at $75, effective 2026-05-13. This is a binding cap, but it is not used because ad_33 is cheaper and can absorb the whole budget."
+   },
+   {
+    "source_id": "outcome-report_3942",
+    "detail": "136 confirmed retained eligible Stack case orders on $618.48 spend for ad_33, a cost of $4.55 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1944",
+    "detail": "ad_33 return rate is 16/280 = 5.71%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3944",
+    "detail": "88 confirmed retained eligible Stack case orders on $618.48 spend for ad_34, a cost of $7.03 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1945",
+    "detail": "ad_34 return rate is 40/560 = 7.14%, within the 10% limit."
+   }
+  ],
+  "rationale": "The full $150 goes to ad_33 in scope_1027 (Mumbai). It has the lowest confirmed cost per retained eligible case order ($4.55 vs $7.03 for ad_34), its return rate of 5.71% is under the 10% limit, and its $150 ad cap (effective 2026-05-13) covers the whole request budget. ad_34 in scope_1028 (Delhi NCR) also passes the return limit (7.14%) but costs more per outcome, and its $75 cap is not needed because the budget is already spent on the cheaper ad. This matches the baseline plan. Nothing is left unallocated; the plan would change only if the ad_33 cap were reduced or ad_34's cost per outcome fell below ad_33's."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_574",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1027"
+    },
+    "spend_usd": 618.48,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 5.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1028"
+    },
+    "spend_usd": 618.48,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_574",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-14."
+   },
+   {
+    "source_id": "scope_1027",
+    "detail": "Eligible placement in Mumbai. Spend cap $150."
+   },
+   {
+    "source_id": "scope_1028",
+    "detail": "Eligible placement in Delhi NCR. Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_3942",
+    "detail": "ad_33 in scope_1027: 136 qualifying outcomes on $618.48 spend."
+   },
+   {
+    "source_id": "secondary-report_1944",
+    "detail": "ad_33 in scope_1027: 16 of 280 over 7 days."
+   },
+   {
+    "source_id": "delivery_1875",
+    "detail": "ad_33 ran on 2026-02-22: $618.48 spent, 111717 impressions, 2000 clicks."
+   },
+   {
+    "source_id": "outcome-report_3944",
+    "detail": "ad_34 in scope_1028: 88 qualifying outcomes on $618.48 spend."
+   },
+   {
+    "source_id": "secondary-report_1945",
+    "detail": "ad_34 in scope_1028: 40 of 560 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_447",
+    "detail": "ad_33 in scope_1027: max $150. Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_449",
+    "detail": "ad_34 in scope_1028 is capped at $75, effective 2026-05-13. This is a binding cap, but it is not used because ad_33 is cheaper and can absorb the whole budget."
+   }
+  ],
+  "rationale": "The full $150 goes to ad_33 in scope_1027 (Mumbai). It has the lowest confirmed cost per retained eligible case order ($4.55 vs $7.03 for ad_34), its return rate of 5.71% is under the 10% limit, and its $150 ad cap (effective 2026-05-13) covers the whole request budget. ad_34 in scope_1028 (Delhi NCR) also passes the return limit (7.14%) but costs more per outcome, and its $75 cap is not needed because the budget is already spent on the cheaper ad. This matches the baseline plan. Nothing is left unallocated; the plan would change only if the ad_33 cap were reduced or ad_34's cost per outcome fell below ad_33's."
+ }
+}

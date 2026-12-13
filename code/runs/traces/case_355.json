@@ -1,0 +1,236 @@
+{
+ "case_id": "case_355",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_187",
+    "scope": {
+     "scope_id": "scope_248"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_187",
+    "scope_id": "scope_248",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_355",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line: arm_02 adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Download)",
+     "Same video and original body copy",
+     "Same market (US Northeast, scope_248), channel and delivery dates",
+     "Mutually exclusive assignment roster, one eligible assignment per subject",
+     "Matched audit window"
+    ],
+    "finding": "Control arm_01 (ad_139, delivery_707) spent $425.85 for 65 verified first workflows, which is $6.55 each. Its failure rate was 30/276 = 10.87%, within the 12% limit. Treatment arm_02 (ad_187, deliveries 708 and 709, pooled because they share the same ad, scope, date and roster design) spent $425.85 for 120 verified first workflows, which is $3.55 each. Its failure rate was 55/525 = 10.48%, also within the limit. On the primary result the new line is better, with 85% more outcomes for the same spend. Nothing is pending and no later reports exist, so the plan moves to ad_187. The result should be read cautiously for three reasons. First, the lift comes mostly from installs (525 vs 317), not from completion after install: 65/317 = 20.5% for control against 120/525 = 22.9% for treatment, and the pack gives no interval for that gap. Second, the two treatment batches differ sharply: delivery_708 had 30 outcomes at about $8.52 each (30/270 installs = 11.1%), and delivery_709 had 90 outcomes at about $1.89 each (90/255 = 35.3%). Third, the control ran as one batch, so batch effects cannot be separated from the line effect. The two arms also used different failure-rate denominators (276 vs 525). The caption line is the only element changed, so the cost gain can be credited to the line, but the size of the effect is uncertain."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_355",
+    "detail": "Design controls: disjoint rosters, one eligible assignment per subject, same media and body copy, caption line the only change."
+   },
+   {
+    "source_id": "outcome-report_1470",
+    "detail": "Control: 65 verified first workflows."
+   },
+   {
+    "source_id": "outcome-report_1472",
+    "detail": "Treatment batch 1: 30 verified first workflows."
+   },
+   {
+    "source_id": "outcome-report_1474",
+    "detail": "Treatment batch 2: 90 verified first workflows."
+   },
+   {
+    "source_id": "secondary-report_805",
+    "detail": "Control failure rate 30/276."
+   },
+   {
+    "source_id": "secondary-report_806",
+    "detail": "Treatment batch 1 failure rate 30/270."
+   },
+   {
+    "source_id": "secondary-report_807",
+    "detail": "Treatment batch 2 failure rate 25/255."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_187 in scope_248. It has the lowest confirmed cost per verified outcome ($3.55 vs $6.55 for ad_139) and its failure rate of 10.48% is within the 12% limit; the scope cap of $130 binds and no ad limits were published. Scope_249 is ineligible (eligible = 0), so ad_140 gets nothing despite its $2.80 cost per outcome. The evidence favours the new opening line on cost per verified completion, but it is not conclusive on completion after install: the conversion-per-install gap is small, and batch 1 (about $8.52 per outcome) differs sharply from batch 2 (about $1.89). If the next read is still unclear, I would change the design by running control and treatment concurrently in several matched batches, with a pre-set minimum sample and the verified-completion-per-install rate as the primary check, and by reporting results per batch."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_355",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_187",
+    "scope": {
+     "scope_id": "scope_248"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_248"
+    },
+    "spend_usd": 425.85,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_187",
+    "scope": {
+     "scope_id": "scope_248"
+    },
+    "spend_usd": 425.85,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.48,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_355",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line: arm_02 adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Download)",
+     "Same video and original body copy",
+     "Same market (US Northeast, scope_248), channel and delivery dates",
+     "Mutually exclusive assignment roster, one eligible assignment per subject",
+     "Matched audit window"
+    ],
+    "finding": "Control arm_01 (ad_139, delivery_707) spent $425.85 for 65 verified first workflows, which is $6.55 each. Its failure rate was 30/276 = 10.87%, within the 12% limit. Treatment arm_02 (ad_187, deliveries 708 and 709, pooled because they share the same ad, scope, date and roster design) spent $425.85 for 120 verified first workflows, which is $3.55 each. Its failure rate was 55/525 = 10.48%, also within the limit. On the primary result the new line is better, with 85% more outcomes for the same spend. Nothing is pending and no later reports exist, so the plan moves to ad_187. The result should be read cautiously for three reasons. First, the lift comes mostly from installs (525 vs 317), not from completion after install: 65/317 = 20.5% for control against 120/525 = 22.9% for treatment, and the pack gives no interval for that gap. Second, the two treatment batches differ sharply: delivery_708 had 30 outcomes at about $8.52 each (30/270 installs = 11.1%), and delivery_709 had 90 outcomes at about $1.89 each (90/255 = 35.3%). Third, the control ran as one batch, so batch effects cannot be separated from the line effect. The two arms also used different failure-rate denominators (276 vs 525). The caption line is the only element changed, so the cost gain can be credited to the line, but the size of the effect is uncertain."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_355",
+    "detail": "Budget $130, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, cutoff 2026-11-14."
+   },
+   {
+    "source_id": "scope_248",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_249",
+    "detail": "West Coast (Developers working through their first Copilot app workflow, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1470",
+    "detail": "ad_139 in scope_248: 65 qualifying outcomes on $425.85 spend."
+   },
+   {
+    "source_id": "secondary-report_805",
+    "detail": "ad_139 in scope_248: 30 of 276 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1472",
+    "detail": "ad_187 in scope_248: 30 qualifying outcomes on $255.5 spend."
+   },
+   {
+    "source_id": "secondary-report_806",
+    "detail": "ad_187 in scope_248: 30 of 270 over 3 days."
+   },
+   {
+    "source_id": "delivery_708",
+    "detail": "ad_187 ran on 2026-10-24: $255.5 spent, 19271 impressions, 954 clicks."
+   },
+   {
+    "source_id": "outcome-report_1474",
+    "detail": "ad_187 in scope_248: 90 qualifying outcomes on $170.35 spend."
+   },
+   {
+    "source_id": "secondary-report_807",
+    "detail": "ad_187 in scope_248: 25 of 255 over 3 days."
+   },
+   {
+    "source_id": "delivery_709",
+    "detail": "ad_187 ran on 2026-10-24: $170.35 spent, 12852 impressions, 726 clicks."
+   },
+   {
+    "source_id": "outcome-report_1476",
+    "detail": "ad_140 in scope_249: 87 qualifying outcomes on $243.96 spend."
+   },
+   {
+    "source_id": "secondary-report_808",
+    "detail": "ad_140 in scope_249: 26 of 230 over 3 days."
+   },
+   {
+    "source_id": "ab-test_355",
+    "detail": "Design controls: disjoint rosters, one eligible assignment per subject, same media and body copy, caption line the only change."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_187 in scope_248. It has the lowest confirmed cost per verified outcome ($3.55 vs $6.55 for ad_139) and its failure rate of 10.48% is within the 12% limit; the scope cap of $130 binds and no ad limits were published. Scope_249 is ineligible (eligible = 0), so ad_140 gets nothing despite its $2.80 cost per outcome. The evidence favours the new opening line on cost per verified completion, but it is not conclusive on completion after install: the conversion-per-install gap is small, and batch 1 (about $8.52 per outcome) differs sharply from batch 2 (about $1.89). If the next read is still unclear, I would change the design by running control and treatment concurrently in several matched batches, with a pre-set minimum sample and the verified-completion-per-install rate as the primary check, and by reporting results per batch."
+ }
+}

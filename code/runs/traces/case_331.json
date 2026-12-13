@@ -1,0 +1,242 @@
+{
+ "case_id": "case_331",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_1243",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "image offer overlay and copy",
+    "reference": "Peer ad_91 copy line: \"Get up to 35% off on your first order! Also enjoy Free Delivery, Cash-on-delivery, Easy returns\". ad_85's image has no on-image text and no offer (on_image_text is empty, cta_or_offer is null).",
+    "proposed_change": "Test a variant of ad_85 that adds a short first-order offer line on the image, such as \"First-order offer in the app\", plus one delivery-reassurance cue such as \"Check delivery to your PIN code\". Do not copy Meesho's 35% figure, because the Flipkart offer terms are not in the pack. Keep the Shop Now CTA and the photo unchanged.",
+    "reason": "The Meesho copy states the first-order offer and the delivery and returns reassurances up front. Our ad_85 image shows no offer, and its copy only says to check the offer in the app. A visible offer may lift engagement, and the PIN code cue speaks to delivery failure, which is the secondary metric. Peer ad_91's own image also shows no offer, so the idea comes from its copy, not its image.",
+    "source_id": "ad_91"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_85 current",
+     "ad_85 + offer overlay"
+    ],
+    "varied": [
+     "on-image first-order offer and PIN code text"
+    ],
+    "held_fixed": [
+     "photo",
+     "ad copy",
+     "CTA Shop Now",
+     "scope_1243 audience, platform and device",
+     "budget split evenly"
+    ],
+    "decision_rule": "Switch to the overlay arm only if it has a lower cost per first_paid_delivered_eligible_app_order than the current ad_85 (5.30 USD) and its first_order_delivery_failure_rate is at most 10%. Use the engagement rate only as an early signal, with a directional target of roughly 3% interactions per impression."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2187",
+    "detail": "Meesho ad_91 reference extract: 2,696 interactions on 84,552 impressions (about 3.2%) and 2,248 clicks (about 2.7% CTR). 44 qualifying orders on 438.52 USD is about 9.97 USD per order. No secondary delivery failure report was provided."
+   },
+   {
+    "source_id": "delivery_2184",
+    "detail": "Our ad_85: 3,262 interactions on 111,020 impressions (about 2.9%) and 2,191 clicks (about 2.0% CTR). 147 orders at 5.30 USD per order. Delivery failure 14/224 = 6.25%, which meets the 10% limit."
+   },
+   {
+    "source_id": "delivery_2185",
+    "detail": "Our ad_86 in scope_1243: 119 orders at 6.54 USD per order, failure 28/406 = 6.9%. It is more expensive than ad_85 in the same scope."
+   },
+   {
+    "source_id": "scope_1244",
+    "detail": "Marked eligible = 0, so ad_86's 4.23 USD per order there cannot be funded."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Peer copy states the first-order offer, free delivery, COD and easy returns."
+   }
+  ],
+  "rationale": "Fund ad_85 in scope_1243 at the 120 USD scope cap (also the request budget). It has the lowest confirmed cost per first paid delivered eligible order among eligible options (5.30 vs 6.54 for ad_86), and its 6.25% delivery failure rate meets the 10% limit. Scope_1244 gets nothing because it is flagged ineligible, even though ad_86 looks cheaper there. Meesho's delivery_2187 can only set a directional engagement target of about 3% interactions per impression, not a performance benchmark. It is a different brand and its delivery failure rate is not reported. Its cost per order (about 9.97 USD) is higher than ours, and engagement is a funnel metric, not the success event, so the plan stays based on cost per confirmed order."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_331",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "spend_usd": 778.61,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "spend_usd": 778.61,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 6.9,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "image offer overlay and copy",
+    "reference": "Peer ad_91 copy line: \"Get up to 35% off on your first order! Also enjoy Free Delivery, Cash-on-delivery, Easy returns\". ad_85's image has no on-image text and no offer (on_image_text is empty, cta_or_offer is null).",
+    "proposed_change": "Test a variant of ad_85 that adds a short first-order offer line on the image, such as \"First-order offer in the app\", plus one delivery-reassurance cue such as \"Check delivery to your PIN code\". Do not copy Meesho's 35% figure, because the Flipkart offer terms are not in the pack. Keep the Shop Now CTA and the photo unchanged.",
+    "reason": "The Meesho copy states the first-order offer and the delivery and returns reassurances up front. Our ad_85 image shows no offer, and its copy only says to check the offer in the app. A visible offer may lift engagement, and the PIN code cue speaks to delivery failure, which is the secondary metric. Peer ad_91's own image also shows no offer, so the idea comes from its copy, not its image.",
+    "source_id": "ad_91"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_85 current",
+     "ad_85 + offer overlay"
+    ],
+    "varied": [
+     "on-image first-order offer and PIN code text"
+    ],
+    "held_fixed": [
+     "photo",
+     "ad copy",
+     "CTA Shop Now",
+     "scope_1243 audience, platform and device",
+     "budget split evenly"
+    ],
+    "decision_rule": "Switch to the overlay arm only if it has a lower cost per first_paid_delivered_eligible_app_order than the current ad_85 (5.30 USD) and its first_order_delivery_failure_rate is at most 10%. Use the engagement rate only as an early signal, with a directional target of roughly 3% interactions per impression."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_331",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-21."
+   },
+   {
+    "source_id": "scope_1243",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1244",
+    "detail": "Pune (First-time app shoppers browsing clothes with the welcome offer, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4588",
+    "detail": "ad_85 in scope_1243: 147 qualifying outcomes on $778.61 spend."
+   },
+   {
+    "source_id": "secondary-report_2221",
+    "detail": "ad_85 in scope_1243: 14 of 224 over 3 days."
+   },
+   {
+    "source_id": "delivery_2184",
+    "detail": "ad_85 ran on 2026-11-10: $778.61 spent, 111020 impressions, 2191 clicks."
+   },
+   {
+    "source_id": "outcome-report_4590",
+    "detail": "ad_86 in scope_1243: 119 qualifying outcomes on $778.61 spend."
+   },
+   {
+    "source_id": "secondary-report_2222",
+    "detail": "ad_86 in scope_1243: 28 of 406 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4592",
+    "detail": "ad_86 in scope_1244: 217 qualifying outcomes on $917 spend."
+   },
+   {
+    "source_id": "secondary-report_2223",
+    "detail": "ad_86 in scope_1244: 63 of 819 over 3 days."
+   },
+   {
+    "source_id": "delivery_2187",
+    "detail": "Meesho ad_91 reference extract: 2,696 interactions on 84,552 impressions (about 3.2%) and 2,248 clicks (about 2.7% CTR). 44 qualifying orders on 438.52 USD is about 9.97 USD per order. No secondary delivery failure report was provided."
+   },
+   {
+    "source_id": "delivery_2185",
+    "detail": "Our ad_86 in scope_1243: 119 orders at 6.54 USD per order, failure 28/406 = 6.9%. It is more expensive than ad_85 in the same scope."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Peer copy states the first-order offer, free delivery, COD and easy returns."
+   }
+  ],
+  "rationale": "Fund ad_85 in scope_1243 at the 120 USD scope cap (also the request budget). It has the lowest confirmed cost per first paid delivered eligible order among eligible options (5.30 vs 6.54 for ad_86), and its 6.25% delivery failure rate meets the 10% limit. Scope_1244 gets nothing because it is flagged ineligible, even though ad_86 looks cheaper there. Meesho's delivery_2187 can only set a directional engagement target of about 3% interactions per impression, not a performance benchmark. It is a different brand and its delivery failure rate is not reported. Its cost per order (about 9.97 USD) is higher than ours, and engagement is a funnel metric, not the success event, so the plan stays based on cost per confirmed order."
+ }
+}

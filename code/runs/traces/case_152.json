@@ -1,0 +1,184 @@
+{
+ "case_id": "case_152",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1139"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_1139",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2043",
+    "detail": "The reference extract (ad_33, scope_1138, 2026-04-15) has only an outbound_click funnel report (outcome-report_4293: 2,165 clicks) and no retained-order or return-rate report. Scope_1138 is also ineligible, so it gives no usable benchmark."
+   },
+   {
+    "source_id": "outcome-report_4287",
+    "detail": "ad_33 in scope_1139: 100 retained eligible orders on $328.55 spend, so $3.29 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2098",
+    "detail": "ad_33 in scope_1139 return rate is 10/165 = 6.06%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4289",
+    "detail": "ad_34 in scope_1139: 80 retained eligible orders on $328.55 spend, so $4.11 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2099",
+    "detail": "ad_34 in scope_1139 return rate is 15/220 = 6.82%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4291",
+    "detail": "ad_34 in scope_1140 looks stronger at $2.58 per outcome (150 outcomes on $386.95), but the scope is ineligible and the delivery was on 2026-04-08."
+   }
+  ],
+  "rationale": "The full $150 goes to ad_33 in scope_1139, the only eligible scope. ad_33 has the lowest confirmed cost per retained eligible order there ($3.29 vs $4.11 for ad_34) and a 6.06% return rate, within the 10% limit, and the $150 scope cap binds. The stronger-looking past result, ad_34 in scope_1140 at $2.58, is not a usable benchmark: that scope is ineligible and the delivery ran in April. The reference extract delivery_2043 (scope_1138, also ineligible) has only click data and no confirmed retained orders or return rate, so it cannot be benchmarked. Scope_1138 and scope_1140 get $0 because they are ineligible. The plan would change only if those scopes became eligible with confirmed results."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_152",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1139"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1139"
+    },
+    "spend_usd": 328.55,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1139"
+    },
+    "spend_usd": 328.55,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_152",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-17."
+   },
+   {
+    "source_id": "scope_1138",
+    "detail": "Mumbai (Compatible iPhone owners checking delivery by PIN code, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1139",
+    "detail": "Eligible placement in Mumbai. Spend cap $150."
+   },
+   {
+    "source_id": "scope_1140",
+    "detail": "Delhi NCR (Compatible iPhone owners checking delivery by PIN code, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4287",
+    "detail": "ad_33 in scope_1139: 100 qualifying outcomes on $328.55 spend."
+   },
+   {
+    "source_id": "secondary-report_2098",
+    "detail": "ad_33 in scope_1139: 10 of 165 over 7 days."
+   },
+   {
+    "source_id": "delivery_2040",
+    "detail": "ad_33 ran on 2026-05-06: $328.55 spent, 67845 impressions, 1160 clicks."
+   },
+   {
+    "source_id": "outcome-report_4289",
+    "detail": "ad_34 in scope_1139: 80 qualifying outcomes on $328.55 spend."
+   },
+   {
+    "source_id": "secondary-report_2099",
+    "detail": "ad_34 in scope_1139: 15 of 220 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4291",
+    "detail": "ad_34 in scope_1140: 150 qualifying outcomes on $386.95 spend."
+   },
+   {
+    "source_id": "secondary-report_2100",
+    "detail": "ad_34 in scope_1140: 40 of 535 over 7 days."
+   },
+   {
+    "source_id": "delivery_2043",
+    "detail": "The reference extract (ad_33, scope_1138, 2026-04-15) has only an outbound_click funnel report (outcome-report_4293: 2,165 clicks) and no retained-order or return-rate report. Scope_1138 is also ineligible, so it gives no usable benchmark."
+   }
+  ],
+  "rationale": "The full $150 goes to ad_33 in scope_1139, the only eligible scope. ad_33 has the lowest confirmed cost per retained eligible order there ($3.29 vs $4.11 for ad_34) and a 6.06% return rate, within the 10% limit, and the $150 scope cap binds. The stronger-looking past result, ad_34 in scope_1140 at $2.58, is not a usable benchmark: that scope is ineligible and the delivery ran in April. The reference extract delivery_2043 (scope_1138, also ineligible) has only click data and no confirmed retained orders or return rate, so it cannot be benchmarked. Scope_1138 and scope_1140 get $0 because they are ineligible. The plan would change only if those scopes became eligible with confirmed results."
+ }
+}

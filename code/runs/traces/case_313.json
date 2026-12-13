@@ -1,0 +1,247 @@
+{
+ "case_id": "case_313",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_1403",
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope_id": "scope_1404",
+    "allocation_usd": 65
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ZIP check first",
+     "Basket example first"
+    ],
+    "varied": [
+     "order of the ZIP availability check relative to the basket example"
+    ],
+    "held_fixed": [
+     "audience and scope",
+     "platform and placement",
+     "offer and CTA (Shop Now)",
+     "video and end card",
+     "budget per arm",
+     "measurement window"
+    ],
+    "decision_rule": "Switch the creative order only if one arm has a lower cost per fulfilled eligible first grocery order after orders settle and its substitution rate is still at or below 10%. Otherwise keep the current ads."
+   }
+  ],
+  "extra_evidence_refs": [],
+  "rationale": "The full $160 is funded using the cheapest confirmed cost per fulfilled first order that meets the substitution limit (<=10%). ad_81 in Atlanta (scope_1403) costs $4.10 per order with 6.67% substitution and gets $95, which is its signed ad limit. ad_82 in Chicago (scope_1404) costs $5.90 per order with 7.89% substitution and gets the remaining $65, under its $90 ad limit and the scope's $100 cap. ad_84 is cheaper at $3.04 per order but fails the limit at 14.95% substitution, so it gets nothing. The proposed ZIP-check-order comparison is still awaiting approval and does not change today's allocation. It does address the draft question, so I recommend running it. The ads in the pack differ in several ways at once, so none of them isolates this element. Revisit the split only if the test shows a clear cost-per-order gain that holds the substitution limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_313",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 322,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_84",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 434,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 14.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ZIP check first",
+     "Basket example first"
+    ],
+    "varied": [
+     "order of the ZIP availability check relative to the basket example"
+    ],
+    "held_fixed": [
+     "audience and scope",
+     "platform and placement",
+     "offer and CTA (Shop Now)",
+     "video and end card",
+     "budget per arm",
+     "measurement window"
+    ],
+    "decision_rule": "Switch the creative order only if one arm has a lower cost per fulfilled eligible first grocery order after orders settle and its substitution rate is still at or below 10%. Otherwise keep the current ads."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_313",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-01."
+   },
+   {
+    "source_id": "scope_1403",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "scope_1404",
+    "detail": "Eligible placement in Chicago. Spend cap $100."
+   },
+   {
+    "source_id": "outcome-report_5044",
+    "detail": "ad_81 in scope_1403: 322 qualifying outcomes on $1321.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2415",
+    "detail": "ad_81 in scope_1403: 42 of 630 over 3 days."
+   },
+   {
+    "source_id": "delivery_2404",
+    "detail": "ad_81 ran on 2026-06-20: $1321.46 spent, 94667 impressions, 1774 clicks."
+   },
+   {
+    "source_id": "outcome-report_5048",
+    "detail": "ad_84 in scope_1403: 434 qualifying outcomes on $1321.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2417",
+    "detail": "ad_84 in scope_1403: 192 of 1284 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5046",
+    "detail": "ad_82 in scope_1404: 224 qualifying outcomes on $1321.46 spend."
+   },
+   {
+    "source_id": "secondary-report_2416",
+    "detail": "ad_82 in scope_1404: 75 of 950 over 3 days."
+   },
+   {
+    "source_id": "delivery_2405",
+    "detail": "ad_82 ran on 2026-06-20: $1321.46 spent, 98838 impressions, 2832 clicks."
+   },
+   {
+    "source_id": "ad-limit_530",
+    "detail": "ad_81 in scope_1403: max $95. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_531",
+    "detail": "ad_82 in scope_1404: max $90. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "The full $160 is funded using the cheapest confirmed cost per fulfilled first order that meets the substitution limit (<=10%). ad_81 in Atlanta (scope_1403) costs $4.10 per order with 6.67% substitution and gets $95, which is its signed ad limit. ad_82 in Chicago (scope_1404) costs $5.90 per order with 7.89% substitution and gets the remaining $65, under its $90 ad limit and the scope's $100 cap. ad_84 is cheaper at $3.04 per order but fails the limit at 14.95% substitution, so it gets nothing. The proposed ZIP-check-order comparison is still awaiting approval and does not change today's allocation. It does address the draft question, so I recommend running it. The ads in the pack differ in several ways at once, so none of them isolates this element. Revisit the split only if the test shows a clear cost-per-order gain that holds the substitution limit."
+ }
+}

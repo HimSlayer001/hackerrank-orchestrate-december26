@@ -1,0 +1,191 @@
+{
+ "case_id": "case_247",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "allocation_usd": 53
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope_id": "scope_451",
+    "allocation_usd": 107
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_733",
+    "detail": "Signed indivisible $107 block for ad_132 in scope_451, effective 2026-08-26."
+   },
+   {
+    "source_id": "ad-limit_731",
+    "detail": "Signed indivisible $53 block for ad_131 in scope_451, effective 2026-08-26."
+   },
+   {
+    "source_id": "outcome-report_2058",
+    "detail": "98 verified first sandbox publishes from delivery_1001 (ad_132), against $590.10 spend."
+   },
+   {
+    "source_id": "outcome-report_2056",
+    "detail": "140 verified first sandbox publishes from delivery_1000 (ad_131), against $590.10 spend."
+   },
+   {
+    "source_id": "secondary-report_1070",
+    "detail": "ad_132 failure rate is 30/426 = 7.04%, which meets the limit of 10% or less."
+   },
+   {
+    "source_id": "secondary-report_1069",
+    "detail": "ad_131 failure rate is 16/202 = 7.92%, which meets the limit of 10% or less."
+   }
+  ],
+  "rationale": "Only one complete block may be booked, so I reserved the $107 ad_132 block in Texas (scope_451). It projects 107/590.10 × 98 = 17.77, rounded down to 17 verified first publishes, and its failure rate of 7.04% meets the 10% limit. The $53 ad_131 block projects 53/590.10 × 140 = 12.57, rounded down to 12, even though its failure rate of 7.92% also passes. The baseline plan funded both ads and a partial $67 for ad_132, which breaks the single-block and no-partial-block rules, so I replaced it. Scope_452 (Sydney) is ineligible and has no block, so nothing goes there. The $13 left in the $120 budget stays unallocated. The plan would change only if a later report altered the settled outcome counts for either delivery."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_247",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "allocation_usd": 107
+   }
+  ],
+  "unallocated_budget_usd": 13,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "spend_usd": 590.1,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 140,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "spend_usd": 590.1,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 98,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.04,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_247",
+    "detail": "Budget $120, objective max_confirmed_outcomes, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-27."
+   },
+   {
+    "source_id": "scope_451",
+    "detail": "Eligible placement in Texas. Spend cap $120."
+   },
+   {
+    "source_id": "scope_452",
+    "detail": "Sydney (New advertiser teams who opened the setup checklist, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2056",
+    "detail": "ad_131 in scope_451: 140 qualifying outcomes on $590.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1069",
+    "detail": "ad_131 in scope_451: 16 of 202 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2058",
+    "detail": "ad_132 in scope_451: 98 qualifying outcomes on $590.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1070",
+    "detail": "ad_132 in scope_451: 30 of 426 over 3 days."
+   },
+   {
+    "source_id": "delivery_1001",
+    "detail": "ad_132 ran on 2026-08-12: $590.1 spent, 34984 impressions, 1146 clicks."
+   },
+   {
+    "source_id": "outcome-report_2061",
+    "detail": "ad_131 in scope_452: 175 qualifying outcomes on $590.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1071",
+    "detail": "ad_131 in scope_452: 20 of 280 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_733",
+    "detail": "ad_132 in scope_451: max $107. Signed indivisible booking for the next flight: $107 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+   },
+   {
+    "source_id": "ad-limit_731",
+    "detail": "Signed indivisible $53 block for ad_131 in scope_451, effective 2026-08-26."
+   }
+  ],
+  "rationale": "Only one complete block may be booked, so I reserved the $107 ad_132 block in Texas (scope_451). It projects 107/590.10 × 98 = 17.77, rounded down to 17 verified first publishes, and its failure rate of 7.04% meets the 10% limit. The $53 ad_131 block projects 53/590.10 × 140 = 12.57, rounded down to 12, even though its failure rate of 7.92% also passes. The baseline plan funded both ads and a partial $67 for ad_132, which breaks the single-block and no-partial-block rules, so I replaced it. Scope_452 (Sydney) is ineligible and has no block, so nothing goes there. The $13 left in the $120 budget stays unallocated. The plan would change only if a later report altered the settled outcome counts for either delivery."
+ }
+}

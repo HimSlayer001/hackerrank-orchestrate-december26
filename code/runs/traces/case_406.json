@@ -1,0 +1,180 @@
+{
+ "case_id": "case_406",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated": 73.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_534",
+    "allocation_usd": 72
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2350",
+    "detail": "ad_113 scope_534 qualifying count is null and pending until 2026-02-08, so it is not a settled zero."
+   },
+   {
+    "source_id": "outcome-report_2354",
+    "detail": "The dashboard 0 is a placeholder; the signed qualifying outcome report controls the decision."
+   },
+   {
+    "source_id": "ad-limit_108",
+    "detail": "Caps ad_114 in scope_534 at $72, effective 2026-02-03."
+   },
+   {
+    "source_id": "outcome-report_2349",
+    "detail": "ad_114 has 50 confirmed outcomes on $418.50 spend ($8.37 each)."
+   },
+   {
+    "source_id": "secondary-report_1197",
+    "detail": "ad_114 failure rate is 24/321 (7.48%), within the 10% limit."
+   }
+  ],
+  "rationale": "Commit $72 to ad_114 in scope_534. It is the only ad with a confirmed result in an eligible scope: 50 outcomes at $8.37 each, and a 7.48% failure rate against the 10% limit. The latest ad limit caps it at $72, so the remaining $73 of the $145 budget stays unallocated. Scope_535 gets nothing because it is flagged ineligible (ad_113's confirmed $17.62 per outcome there does not matter). Ad_113 in scope_534 gets nothing because its outcome count is pending until 2026-02-08, after the 2026-02-07 decision deadline. The account note allows a follow-up test for ad_113 only if the cohort has a settled count of zero. Its count is unsettled, and the dashboard 0 is only a placeholder, so no test is proposed. Revisit once the signed report settles; a settled zero would justify proposing a test, and a positive count would let ad_113 be compared on cost per outcome."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_406",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "spend_usd": 352.45,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "spend_usd": 418.5,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.48,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_406",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04."
+   },
+   {
+    "source_id": "scope_534",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "scope_535",
+    "detail": "West Coast (New builders who opened the starter project, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2350",
+    "detail": "ad_113 in scope_534: outcome count pending until 2026-02-08."
+   },
+   {
+    "source_id": "secondary-report_1196",
+    "detail": "ad_113 in scope_534: 34 of 459 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2349",
+    "detail": "ad_114 in scope_534: 50 qualifying outcomes on $418.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1197",
+    "detail": "ad_114 in scope_534: 24 of 321 over 3 days."
+   },
+   {
+    "source_id": "delivery_1128",
+    "detail": "ad_114 ran on 2026-01-20: $418.5 spent, 24891 impressions, 571 clicks."
+   },
+   {
+    "source_id": "outcome-report_2353",
+    "detail": "ad_113 in scope_535: 10 qualifying outcomes on $176.25 spend."
+   },
+   {
+    "source_id": "secondary-report_1198",
+    "detail": "ad_113 in scope_535: 16 of 220 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_108",
+    "detail": "ad_114 in scope_534: max $72. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_2354",
+    "detail": "The dashboard 0 is a placeholder; the signed qualifying outcome report controls the decision."
+   }
+  ],
+  "rationale": "Commit $72 to ad_114 in scope_534. It is the only ad with a confirmed result in an eligible scope: 50 outcomes at $8.37 each, and a 7.48% failure rate against the 10% limit. The latest ad limit caps it at $72, so the remaining $73 of the $145 budget stays unallocated. Scope_535 gets nothing because it is flagged ineligible (ad_113's confirmed $17.62 per outcome there does not matter). Ad_113 in scope_534 gets nothing because its outcome count is pending until 2026-02-08, after the 2026-02-07 decision deadline. The account note allows a follow-up test for ad_113 only if the cohort has a settled count of zero. Its count is unsettled, and the dashboard 0 is only a placeholder, so no test is proposed. Revisit once the signed report settles; a settled zero would justify proposing a test, and a positive count would let ad_113 be compared on cost per outcome."
+ }
+}

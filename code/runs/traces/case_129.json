@@ -1,0 +1,160 @@
+{
+ "case_id": "case_129",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated": 70.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope_id": "scope_383",
+    "allocation_usd": 70
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_84",
+    "detail": "Latest ad limit effective 2026-02-17 caps ad_25 in scope_383 at $70."
+   },
+   {
+    "source_id": "outcome-report_1819",
+    "detail": "ad_25 has 11 confirmed unique intended guide downloads on $108.27 spend (about $9.84 each), above the 9-outcome minimum."
+   },
+   {
+    "source_id": "secondary-report_966",
+    "detail": "ad_25 failed guide delivery rate is 6/103 = 5.83%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_1820",
+    "detail": "ad_24 primary result is still pending (qualification review open, settles 2026-02-22), so it gets no funding."
+   }
+  ],
+  "rationale": "Fund ad_25 (FinServ guide) in scope_383 at $70: it has 11 confirmed downloads at about $9.84 each, meets the 9-outcome minimum, and its 5.83% failed delivery rate is within the 8% limit. The ad-limit_84 ceiling of $70 binds, so the other $70 of the $140 stays unallocated rather than exceeding the cap. ad_24 gets nothing because its download count is pending until 2026-02-22, after the 2026-02-21 decision deadline, even though its failed delivery rate (5.83%) passes. Revisit ad_24 only if its confirmed result arrives and the cap is raised; it could not be funded today either way."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_129",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "spend_usd": 108.27,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "spend_usd": 108.27,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_129",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-18."
+   },
+   {
+    "source_id": "scope_383",
+    "detail": "Eligible placement in United States. Spend cap $140."
+   },
+   {
+    "source_id": "outcome-report_1820",
+    "detail": "ad_24 in scope_383: outcome count pending until 2026-02-22."
+   },
+   {
+    "source_id": "secondary-report_965",
+    "detail": "ad_24 in scope_383: 7 of 120 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1819",
+    "detail": "ad_25 in scope_383: 11 qualifying outcomes on $108.27 spend."
+   },
+   {
+    "source_id": "secondary-report_966",
+    "detail": "ad_25 in scope_383: 6 of 103 over 3 days."
+   },
+   {
+    "source_id": "delivery_897",
+    "detail": "ad_25 ran on 2026-02-07: $108.27 spent, 8490 impressions, 261 clicks."
+   },
+   {
+    "source_id": "ad-limit_84",
+    "detail": "ad_25 in scope_383: max $70. Current approved ceiling for this delivery line."
+   }
+  ],
+  "rationale": "Fund ad_25 (FinServ guide) in scope_383 at $70: it has 11 confirmed downloads at about $9.84 each, meets the 9-outcome minimum, and its 5.83% failed delivery rate is within the 8% limit. The ad-limit_84 ceiling of $70 binds, so the other $70 of the $140 stays unallocated rather than exceeding the cap. ad_24 gets nothing because its download count is pending until 2026-02-22, after the 2026-02-21 decision deadline, even though its failed delivery rate (5.83%) passes. Revisit ad_24 only if its confirmed result arrives and the cap is raised; it could not be funded today either way."
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "case_id": "case_260",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated": 60.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_457",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2082",
+    "detail": "ad_46 in scope_457 has a null count and the qualification review is open until 2026-08-23. The cohort is pending, not settled at zero."
+   },
+   {
+    "source_id": "outcome-report_2086",
+    "detail": "The dashboard display count of 0 is a placeholder and is not a settled outcome. The signed qualifying report controls the decision."
+   },
+   {
+    "source_id": "ad-limit_98",
+    "detail": "The latest ad limit caps ad_47 in scope_457 at $60, effective 2026-08-18."
+   },
+   {
+    "source_id": "outcome-report_2081",
+    "detail": "ad_47 has 36 confirmed downloads on $190.41 spend, or $5.29 per outcome, with a failed delivery rate of 5.31% (12/226) against the 8% limit."
+   }
+  ],
+  "rationale": "Commit $60 to ad_47 in scope_457. It is the only ad with a confirmed primary result ($5.29 per confirmed download, 36 outcomes) and a failed delivery rate of 5.31% that meets the 8% limit. The $60 ad limit (ad-limit_98) binds, so the other $60 of the $120 budget stays unallocated. scope_458 gets nothing because it is flagged ineligible, even though ad_46 there is confirmed at $13.36 per outcome. ad_46 in scope_457 gets nothing because its download count is still pending until 2026-08-23. No follow-up creative test for ad_46 is recommended: the account note requires a settled count of zero, and this cohort is unsettled (null count, review open), while the dashboard 0 is only a placeholder. Revisit once the ad_46 report settles, which falls after the 2026-08-22 decision deadline. If it settles at zero, a creative test for ad_46 would then be justified, and a settled count above zero would let ad_46 be compared with ad_47 on cost per download."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_260",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 160.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 190.41,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_260",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-19."
+   },
+   {
+    "source_id": "scope_457",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "scope_458",
+    "detail": "West Coast (Infrastructure teams pricing their first DGX deployment, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2082",
+    "detail": "ad_46 in scope_457: outcome count pending until 2026-08-23."
+   },
+   {
+    "source_id": "secondary-report_1079",
+    "detail": "ad_46 in scope_457: 16 of 290 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2081",
+    "detail": "ad_47 in scope_457: 36 qualifying outcomes on $190.41 spend."
+   },
+   {
+    "source_id": "secondary-report_1080",
+    "detail": "ad_47 in scope_457: 12 of 226 over 3 days."
+   },
+   {
+    "source_id": "delivery_1011",
+    "detail": "ad_47 ran on 2026-08-06: $190.41 spent, 15498 impressions, 547 clicks."
+   },
+   {
+    "source_id": "outcome-report_2085",
+    "detail": "ad_46 in scope_458: 6 qualifying outcomes on $80.16 spend."
+   },
+   {
+    "source_id": "secondary-report_1081",
+    "detail": "ad_46 in scope_458: 9 of 174 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_98",
+    "detail": "ad_47 in scope_457: max $60. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_2086",
+    "detail": "The dashboard display count of 0 is a placeholder and is not a settled outcome. The signed qualifying report controls the decision."
+   }
+  ],
+  "rationale": "Commit $60 to ad_47 in scope_457. It is the only ad with a confirmed primary result ($5.29 per confirmed download, 36 outcomes) and a failed delivery rate of 5.31% that meets the 8% limit. The $60 ad limit (ad-limit_98) binds, so the other $60 of the $120 budget stays unallocated. scope_458 gets nothing because it is flagged ineligible, even though ad_46 there is confirmed at $13.36 per outcome. ad_46 in scope_457 gets nothing because its download count is still pending until 2026-08-23. No follow-up creative test for ad_46 is recommended: the account note requires a settled count of zero, and this cohort is unsettled (null count, review open), while the dashboard 0 is only a placeholder. Revisit once the ad_46 report settles, which falls after the 2026-08-22 decision deadline. If it settles at zero, a creative test for ad_46 would then be justified, and a settled count above zero would let ad_46 be compared with ad_47 on cost per download."
+ }
+}

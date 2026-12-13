@@ -1,0 +1,180 @@
+{
+ "case_id": "case_240",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_1184",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2106",
+    "detail": "Reference extract for ad_135 in scope_1183. It has only funnel reports (outcome-report_4424: 168 engaged sessions, outcome-report_4425: 3,096 landing sessions). The final day is partial, there is no first_submitted_review_of_passing_agent_change count and no test-failure rate, and the window (2026-09-02 to 09-08) differs from the other deliveries. It is not a usable benchmark."
+   },
+   {
+    "source_id": "outcome-report_4418",
+    "detail": "ad_135 in scope_1184: 76 confirmed qualifying reviews on $425.60 spend, $5.60 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2152",
+    "detail": "ad_135 in scope_1184: first-exercise test failure rate 16/160 = 10.0%, within the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_4420",
+    "detail": "ad_136 in scope_1184: 60 confirmed reviews on $425.60 spend, $7.09 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2153",
+    "detail": "ad_136 in scope_1184: first-exercise test failure rate 20/204 = 9.8%, within the limit."
+   }
+  ],
+  "rationale": "The reference extract delivery_2106 is not a usable benchmark. It sits in scope_1183, which is flagged ineligible, and it reports only funnel events (engaged sessions and landing sessions, with a partial final day). It has no confirmed qualifying review count, no test-failure rate, and a different reporting window, so any apparent strength there cannot be compared with confirmed results. All $125 goes to ad_135 in scope_1184, the only eligible scope. There ad_135 has the lowest confirmed cost per outcome ($5.60 vs $7.09 for ad_136) and a 10.0% failure rate that meets the 12% limit. The $125 scope cap and request budget bind together, so nothing is left unallocated. scope_1185 gets nothing because it is ineligible, even though ad_136 looks cheaper there at $4.32. Eligibility changes or confirmed outcomes in scope_1183 would be needed to change this."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_240",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "spend_usd": 425.6,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "spend_usd": 425.6,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_240",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-10."
+   },
+   {
+    "source_id": "scope_1183",
+    "detail": "Northeast (Developers preparing their first tested agent change, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1184",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1185",
+    "detail": "West Coast (Developers preparing their first tested agent change, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4418",
+    "detail": "ad_135 in scope_1184: 76 qualifying outcomes on $425.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2152",
+    "detail": "ad_135 in scope_1184: 16 of 160 over 3 days."
+   },
+   {
+    "source_id": "delivery_2103",
+    "detail": "ad_135 ran on 2026-09-29: $425.6 spent, 29760 impressions, 744 clicks."
+   },
+   {
+    "source_id": "outcome-report_4420",
+    "detail": "ad_136 in scope_1184: 60 qualifying outcomes on $425.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2153",
+    "detail": "ad_136 in scope_1184: 20 of 204 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4422",
+    "detail": "ad_136 in scope_1185: 116 qualifying outcomes on $501.24 spend."
+   },
+   {
+    "source_id": "secondary-report_2154",
+    "detail": "ad_136 in scope_1185: 44 of 476 over 3 days."
+   },
+   {
+    "source_id": "delivery_2106",
+    "detail": "Reference extract for ad_135 in scope_1183. It has only funnel reports (outcome-report_4424: 168 engaged sessions, outcome-report_4425: 3,096 landing sessions). The final day is partial, there is no first_submitted_review_of_passing_agent_change count and no test-failure rate, and the window (2026-09-02 to 09-08) differs from the other deliveries. It is not a usable benchmark."
+   }
+  ],
+  "rationale": "The reference extract delivery_2106 is not a usable benchmark. It sits in scope_1183, which is flagged ineligible, and it reports only funnel events (engaged sessions and landing sessions, with a partial final day). It has no confirmed qualifying review count, no test-failure rate, and a different reporting window, so any apparent strength there cannot be compared with confirmed results. All $125 goes to ad_135 in scope_1184, the only eligible scope. There ad_135 has the lowest confirmed cost per outcome ($5.60 vs $7.09 for ad_136) and a 10.0% failure rate that meets the 12% limit. The $125 scope cap and request budget bind together, so nothing is left unallocated. scope_1185 gets nothing because it is ineligible, even though ad_136 looks cheaper there at $4.32. Eligibility changes or confirmed outcomes in scope_1183 would be needed to change this."
+ }
+}

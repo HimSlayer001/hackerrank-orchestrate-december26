@@ -1,0 +1,226 @@
+{
+ "case_id": "case_529",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_995"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 28.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope_id": "scope_994",
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope_id": "scope_995",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3842",
+    "detail": "The planning deck credits 200 outcomes to ad_92. The report calls this a planning attribution, not a measured result, so it was not used."
+   },
+   {
+    "source_id": "outcome-report_3839",
+    "detail": "delivery_1827 shows ad_93 served in scope_994 with 200 confirmed retained eligible orders. These are the 200 the deck credited to ad_92."
+   },
+   {
+    "source_id": "outcome-report_3837",
+    "detail": "delivery_1826 shows ad_92 with 140 confirmed retained orders at $637, or $4.55 per outcome."
+   },
+   {
+    "source_id": "outcome-report_3841",
+    "detail": "delivery_1828 shows ad_93 in scope_995 with 110 confirmed retained orders at $676.80, or $6.15 per outcome."
+   },
+   {
+    "source_id": "ad-limit_413",
+    "detail": "The ad_93 limit in scope_994 is $62, effective 2026-09-23."
+   }
+  ],
+  "rationale": "Fund ad_93, not ad_92, as the deck's credit is a planning attribution; the delivery and outcome reports show those 200 retained orders came from ad_93 (delivery_1827, $3.19 per outcome, return rate 7.5%). ad_92 confirmed only 140 orders at $4.55. ad_93 gets $62 in scope_994, the ad limit and scope cap, and $35 in scope_995, the scope cap, where it is the only ad with data ($6.15 per outcome, return rate 4.76%). Both return rates are within the 10% limit. $28 of the $125 budget stays unallocated because both scope caps are binding. The New Balance peer ad is a different brand and outcome, so it was not used."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_529",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_995"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "spend_usd": 637.0,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "spend_usd": 637.0,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_995"
+    },
+    "spend_usd": 676.8,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_529",
+    "detail": "Budget $125, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-24."
+   },
+   {
+    "source_id": "scope_994",
+    "detail": "Eligible placement in California. Spend cap $62."
+   },
+   {
+    "source_id": "scope_995",
+    "detail": "Eligible placement in New York. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3837",
+    "detail": "ad_92 in scope_994: 140 qualifying outcomes on $637 spend."
+   },
+   {
+    "source_id": "secondary-report_1895",
+    "detail": "ad_92 in scope_994: 30 of 450 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3839",
+    "detail": "ad_93 in scope_994: 200 qualifying outcomes on $637 spend."
+   },
+   {
+    "source_id": "secondary-report_1896",
+    "detail": "ad_93 in scope_994: 69 of 920 over 7 days."
+   },
+   {
+    "source_id": "delivery_1827",
+    "detail": "ad_93 ran on 2025-12-21: $637 spent, 63342 impressions, 2152 clicks."
+   },
+   {
+    "source_id": "outcome-report_3841",
+    "detail": "ad_93 in scope_995: 110 qualifying outcomes on $676.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1897",
+    "detail": "ad_93 in scope_995: 10 of 210 over 7 days."
+   },
+   {
+    "source_id": "delivery_1828",
+    "detail": "ad_93 ran on 2025-12-21: $676.8 spent, 61550 impressions, 1033 clicks."
+   },
+   {
+    "source_id": "ad-limit_413",
+    "detail": "ad_93 in scope_994: max $62. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3842",
+    "detail": "The planning deck credits 200 outcomes to ad_92. The report calls this a planning attribution, not a measured result, so it was not used."
+   }
+  ],
+  "rationale": "Fund ad_93, not ad_92, as the deck's credit is a planning attribution; the delivery and outcome reports show those 200 retained orders came from ad_93 (delivery_1827, $3.19 per outcome, return rate 7.5%). ad_92 confirmed only 140 orders at $4.55. ad_93 gets $62 in scope_994, the ad limit and scope cap, and $35 in scope_995, the scope cap, where it is the only ad with data ($6.15 per outcome, return rate 4.76%). Both return rates are within the 10% limit. $28 of the $125 budget stays unallocated because both scope caps are binding. The New Balance peer ad is a different brand and outcome, so it was not used."
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "case_id": "case_256",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_801"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 25.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_800",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_801",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3253",
+    "detail": "The planning deck credits 252 outcomes to ad_85. The report's own definition calls this a planning attribution that must be confirmed against the delivery and outcome reports."
+   },
+   {
+    "source_id": "outcome-report_3248",
+    "detail": "The 252 confirmed first paid delivered eligible orders belong to delivery_1545, which served ad_86 in scope_800 (cost per outcome $4.08)."
+   },
+   {
+    "source_id": "outcome-report_3250",
+    "detail": "Delivery_1546 (ad_85, scope_800) confirms only 180 outcomes at $5.71 each."
+   },
+   {
+    "source_id": "outcome-report_3252",
+    "detail": "Ad_86 in scope_801 has 144 confirmed outcomes at $7.58 each, and its failure rate of 7.41% is within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_86, the creative the deck credits to ad_85, in both eligible scopes: $60 in scope_800 and $35 in scope_801, $95 in total. The deck's 252 outcomes are a planning attribution; the delivery and outcome reports show those 252 came from ad_86 in delivery_1545 at $4.08 each, while ad_85 confirmed only 180 at $5.71. Both ads meet the 10% delivery-failure limit in scope_800 (ad_86 at 7.14%, ad_85 at 7.65%), and ad_86 is also within the limit in scope_801 at 7.41%. Scope_800 is capped at $60 by both the scope maximum and the ad limit, so ad_85 gets nothing there. Scope_801 is capped at $35 by its scope maximum, and only ad_86 has results there. The remaining $25 of the $120 budget is unallocated because the approved room in both markets is already used; peer ads are not eligible for funding."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_256",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_801"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "spend_usd": 1027.56,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "spend_usd": 1027.56,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_801"
+    },
+    "spend_usd": 1091.88,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_256",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-18."
+   },
+   {
+    "source_id": "scope_800",
+    "detail": "Eligible placement in Hyderabad. Spend cap $60."
+   },
+   {
+    "source_id": "scope_801",
+    "detail": "Eligible placement in Pune. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3248",
+    "detail": "ad_86 in scope_800: 252 qualifying outcomes on $1027.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1614",
+    "detail": "ad_86 in scope_800: 120 of 1680 over 3 days."
+   },
+   {
+    "source_id": "delivery_1545",
+    "detail": "ad_86 ran on 2026-02-07: $1027.56 spent, 192842 impressions, 6311 clicks."
+   },
+   {
+    "source_id": "outcome-report_3250",
+    "detail": "ad_85 in scope_800: 180 qualifying outcomes on $1027.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1615",
+    "detail": "ad_85 in scope_800: 156 of 2040 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3252",
+    "detail": "ad_86 in scope_801: 144 qualifying outcomes on $1091.88 spend."
+   },
+   {
+    "source_id": "secondary-report_1616",
+    "detail": "ad_86 in scope_801: 72 of 972 over 3 days."
+   },
+   {
+    "source_id": "delivery_1547",
+    "detail": "ad_86 ran on 2026-02-07: $1091.88 spent, 220503 impressions, 7644 clicks."
+   },
+   {
+    "source_id": "ad-limit_230",
+    "detail": "ad_86 in scope_800: max $60. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3253",
+    "detail": "The planning deck credits 252 outcomes to ad_85. The report's own definition calls this a planning attribution that must be confirmed against the delivery and outcome reports."
+   }
+  ],
+  "rationale": "Fund ad_86, the creative the deck credits to ad_85, in both eligible scopes: $60 in scope_800 and $35 in scope_801, $95 in total. The deck's 252 outcomes are a planning attribution; the delivery and outcome reports show those 252 came from ad_86 in delivery_1545 at $4.08 each, while ad_85 confirmed only 180 at $5.71. Both ads meet the 10% delivery-failure limit in scope_800 (ad_86 at 7.14%, ad_85 at 7.65%), and ad_86 is also within the limit in scope_801 at 7.41%. Scope_800 is capped at $60 by both the scope maximum and the ad limit, so ad_85 gets nothing there. Scope_801 is capped at $35 by its scope maximum, and only ad_86 has results there. The remaining $25 of the $120 budget is unallocated because the approved room in both markets is already used; peer ads are not eligible for funding."
+ }
+}

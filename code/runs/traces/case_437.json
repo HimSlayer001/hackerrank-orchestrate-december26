@@ -1,0 +1,222 @@
+{
+ "case_id": "case_437",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_237",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_437",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: arm A (ad_127) has none, arm B (ad_183) adds \"Look for the Affogato Creme Bar in your retailer's current stock.\""
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Facebook feed placement in Northeast",
+     "Delivery date 2026-04-25",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (Shop Now)",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_127, delivery_690) spent $652.88 and had 112 retained orders with a featured Creme Bar, or $5.83 per outcome. Its substitution rate is 64/728 = 8.79%, which meets the <=10% limit. Treatment arm_02 (ad_183, delivery_691) spent $652.88 and had 184 retained orders, or $3.55 per outcome. Its substitution rate is still pending: the numerator is null on a denominator of 798, and it settles on 2026-05-13, after the 2026-05-12 decision deadline. Funnel order-placed counts (902 vs 811) are not outcomes and were ignored. The test isolates the added opening line, so the lower cost per outcome can be credited to that line. But the line promises stock availability, which could plausibly raise substitutions, and that is exactly the unconfirmed limit. The edit cannot be approved on the evidence available today, so the plan keeps the control."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_437",
+    "detail": "Randomized control vs. opening-line treatment in Northeast, with only the copy line varied"
+   },
+   {
+    "source_id": "outcome-report_1436",
+    "detail": "ad_127: 112 retained orders with a featured Creme Bar"
+   },
+   {
+    "source_id": "outcome-report_1438",
+    "detail": "ad_183: 184 retained orders with a featured Creme Bar"
+   },
+   {
+    "source_id": "secondary-report_787",
+    "detail": "ad_127 substitution rate 64/728 = 8.79%, meets the <=10% limit"
+   },
+   {
+    "source_id": "secondary-report_788",
+    "detail": "ad_183 substitution numerator pending, settles 2026-05-13, after the decision deadline"
+   }
+  ],
+  "rationale": "The full $160 goes to ad_127 in scope_237 (Northeast), which is the scope cap and the only eligible scope. ad_127 is the only ad there with both a confirmed outcome count ($5.83 per outcome) and a confirmed substitution rate that meets the limit (8.79% <= 10%). ad_183 is cheaper ($3.55 per outcome) but its substitution rate is pending until 2026-05-13, after the 2026-05-12 deadline, so it gets nothing and the proposed copy edit should not be applied before the next flight. scope_238 (Midwest) is flagged ineligible, so ad_128 gets no money despite its $2.48 per outcome. If ad_183's substitution rate settles at or below 10%, it would beat ad_127 on cost per outcome and the edit should be reconsidered."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_437",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.79,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_437",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: arm A (ad_127) has none, arm B (ad_183) adds \"Look for the Affogato Creme Bar in your retailer's current stock.\""
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Facebook feed placement in Northeast",
+     "Delivery date 2026-04-25",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (Shop Now)",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_127, delivery_690) spent $652.88 and had 112 retained orders with a featured Creme Bar, or $5.83 per outcome. Its substitution rate is 64/728 = 8.79%, which meets the <=10% limit. Treatment arm_02 (ad_183, delivery_691) spent $652.88 and had 184 retained orders, or $3.55 per outcome. Its substitution rate is still pending: the numerator is null on a denominator of 798, and it settles on 2026-05-13, after the 2026-05-12 decision deadline. Funnel order-placed counts (902 vs 811) are not outcomes and were ignored. The test isolates the added opening line, so the lower cost per outcome can be credited to that line. But the line promises stock availability, which could plausibly raise substitutions, and that is exactly the unconfirmed limit. The edit cannot be approved on the evidence available today, so the plan keeps the control."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_437",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-08."
+   },
+   {
+    "source_id": "scope_237",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "scope_238",
+    "detail": "Midwest (Shoppers looking for Creme Bars at participating retailers, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1436",
+    "detail": "ad_127 in scope_237: 112 qualifying outcomes on $652.88 spend."
+   },
+   {
+    "source_id": "secondary-report_787",
+    "detail": "ad_127 in scope_237: 64 of 728 over 3 days."
+   },
+   {
+    "source_id": "delivery_690",
+    "detail": "ad_127 ran on 2026-04-25: $652.88 spent, 48101 impressions, 2118 clicks."
+   },
+   {
+    "source_id": "outcome-report_1438",
+    "detail": "ad_183 in scope_237: 184 qualifying outcomes on $652.88 spend."
+   },
+   {
+    "source_id": "secondary-report_788",
+    "detail": "ad_183 in scope_237: pending, expected 2026-05-13."
+   },
+   {
+    "source_id": "outcome-report_1440",
+    "detail": "ad_128 in scope_238: 224 qualifying outcomes on $554.96 spend."
+   },
+   {
+    "source_id": "secondary-report_790",
+    "detail": "ad_128 in scope_238: 64 of 680 over 3 days."
+   },
+   {
+    "source_id": "ab-test_437",
+    "detail": "Randomized control vs. opening-line treatment in Northeast, with only the copy line varied"
+   }
+  ],
+  "rationale": "The full $160 goes to ad_127 in scope_237 (Northeast), which is the scope cap and the only eligible scope. ad_127 is the only ad there with both a confirmed outcome count ($5.83 per outcome) and a confirmed substitution rate that meets the limit (8.79% <= 10%). ad_183 is cheaper ($3.55 per outcome) but its substitution rate is pending until 2026-05-13, after the 2026-05-12 deadline, so it gets nothing and the proposed copy edit should not be applied before the next flight. scope_238 (Midwest) is flagged ineligible, so ad_128 gets no money despite its $2.48 per outcome. If ad_183's substitution rate settles at or below 10%, it would beat ad_127 on cost per outcome and the edit should be reconsidered."
+ }
+}

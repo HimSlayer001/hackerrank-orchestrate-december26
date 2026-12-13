@@ -1,0 +1,226 @@
+{
+ "case_id": "case_330",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "allocation_usd": 67
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_849"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 33.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_848",
+    "allocation_usd": 67
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_849",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3392",
+    "detail": "ad_21 in Greater London has 140 confirmed eligible gift claims on $905.50 spend, about $6.47 each. This is the count the deck credits to ad_23."
+   },
+   {
+    "source_id": "outcome-report_3397",
+    "detail": "The planning deck's 140 credited outcomes for ad_23 is a planning attribution and not a confirmed count. The confirmed ad_23 counts are 80 in Greater London and 50 in West Midlands."
+   },
+   {
+    "source_id": "secondary-report_1682",
+    "detail": "ad_21 rejected-eligible-area claim rate is 20/490 = 4.08%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_1684",
+    "detail": "ad_23 in West Midlands has a rejected-eligible-area claim rate of 30/490 = 6.12%, within the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_278",
+    "detail": "ad_21 in scope_848 is capped at $67 by the placement approval effective 2026-12-09."
+   }
+  ],
+  "rationale": "Fund ad_21 in Greater London ($67) and ad_23 in West Midlands ($35), $102 in total, which leaves $33 of the $135 unallocated. The deck's credit to ad_23 is not supported: its 140 credited outcomes match the 140 confirmed claims on ad_21's delivery, and ad_23's own confirmed claims are 80 in London and 50 in West Midlands. In London, ad_21 costs about $6.47 per claim against $11.32 for ad_23, and both pass the 8% rejection limit (4.08% and 5.26%), so ad_21 gets the money up to the $67 scope and ad limit. In West Midlands ad_23 is the only ad with results; it costs $19.24 per claim and passes the limit at 6.12%, so it gets the $35 scope cap. The remaining $33 stays unallocated because both scopes are at their caps, and the Lindt peer records are a different campaign with a different outcome, so they were not used."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_330",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "allocation_usd": 67
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_849"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 33,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "spend_usd": 905.5,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "spend_usd": 905.5,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_849"
+    },
+    "spend_usd": 962.1,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 19.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_330",
+    "detail": "Budget $135, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-10."
+   },
+   {
+    "source_id": "scope_848",
+    "detail": "Eligible placement in Greater London. Spend cap $67."
+   },
+   {
+    "source_id": "scope_849",
+    "detail": "Eligible placement in West Midlands. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3392",
+    "detail": "ad_21 in scope_848: 140 qualifying outcomes on $905.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1682",
+    "detail": "ad_21 in scope_848: 20 of 490 over 3 days."
+   },
+   {
+    "source_id": "delivery_1613",
+    "detail": "ad_21 ran on 2026-11-25: $905.5 spent, 83427 impressions, 2044 clicks."
+   },
+   {
+    "source_id": "outcome-report_3394",
+    "detail": "ad_23 in scope_848: 80 qualifying outcomes on $905.5 spend."
+   },
+   {
+    "source_id": "secondary-report_1683",
+    "detail": "ad_23 in scope_848: 40 of 760 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3396",
+    "detail": "ad_23 in scope_849: 50 qualifying outcomes on $962.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1684",
+    "detail": "ad_23 in scope_849: 30 of 490 over 3 days."
+   },
+   {
+    "source_id": "delivery_1615",
+    "detail": "ad_23 ran on 2026-11-25: $962.1 spent, 77257 impressions, 1885 clicks."
+   },
+   {
+    "source_id": "ad-limit_278",
+    "detail": "ad_21 in scope_848: max $67. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3397",
+    "detail": "The planning deck's 140 credited outcomes for ad_23 is a planning attribution and not a confirmed count. The confirmed ad_23 counts are 80 in Greater London and 50 in West Midlands."
+   }
+  ],
+  "rationale": "Fund ad_21 in Greater London ($67) and ad_23 in West Midlands ($35), $102 in total, which leaves $33 of the $135 unallocated. The deck's credit to ad_23 is not supported: its 140 credited outcomes match the 140 confirmed claims on ad_21's delivery, and ad_23's own confirmed claims are 80 in London and 50 in West Midlands. In London, ad_21 costs about $6.47 per claim against $11.32 for ad_23, and both pass the 8% rejection limit (4.08% and 5.26%), so ad_21 gets the money up to the $67 scope and ad limit. In West Midlands ad_23 is the only ad with results; it costs $19.24 per claim and passes the limit at 6.12%, so it gets the $35 scope cap. The remaining $33 stays unallocated because both scopes are at their caps, and the Lindt peer records are a different campaign with a different outcome, so they were not used."
+ }
+}

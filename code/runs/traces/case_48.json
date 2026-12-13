@@ -1,0 +1,222 @@
+{
+ "case_id": "case_48",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope_id": "scope_173",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_48",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the caption: control has none, treatment adds 'See which team owns a charge before your next AI-spend review.'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "LinkedIn feed placement, Northeast",
+     "Delivery date 2025-10-13",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label 'Learn More'",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_54, delivery_593) spent $342.36 for 44 attended qualified demos, which is $7.78 per outcome. Its no-show rate was 33/176 = 18.75%, within the 20% limit. Arm B (ad_160, delivery_594) spent $342.36 for 100 attended qualified demos, which is $3.42 per outcome. Its no-show rate was 24/125 = 19.2%, also within the limit. Nothing is pending. Because only the opening caption line differed, the added opening line is the one edit that can be credited. What can be claimed is that, in this single-day Northeast LinkedIn desktop en-US test, adding the opening line coincided with about 2.3x the attended qualified demos at the same spend, with no-show still under the limit. Booked-demo counts were not higher for arm B (145 vs 186), and booked demos are a funnel event, so that count is not part of the claim. The test is one delivery with no significance test, and arm B's no-show rate is slightly higher. The claim should not be extended to other scopes, audiences or ads. This supports the current plan of funding ad_160."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_48",
+    "detail": "Randomized control vs treatment differing only in the caption opening line; supports the single-edit claim for Northeast."
+   },
+   {
+    "source_id": "outcome-report_1242",
+    "detail": "ad_54 confirmed 44 attended qualified demos."
+   },
+   {
+    "source_id": "outcome-report_1244",
+    "detail": "ad_160 confirmed 100 attended qualified demos."
+   },
+   {
+    "source_id": "secondary-report_685",
+    "detail": "ad_54 no-show 33/176 = 18.75%."
+   },
+   {
+    "source_id": "secondary-report_686",
+    "detail": "ad_160 no-show 24/125 = 19.2%."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_160 in scope_173, because it has the lowest confirmed cost per attended qualified demo ($3.42 vs $7.78 for ad_54) and its 19.2% no-show rate meets the 20% limit. The $130 scope cap and the request budget are the binding limits, and no ad limits are published. The account team's claim holds only narrowly: the test isolated the added opening caption line, and it was a single-day Northeast result. scope_174 (West Coast) gets nothing because it is flagged ineligible (eligible = 0), even though ad_55 looks cheap there. ad_55 is a different ad with different copy and image, so it says nothing about repeating the edit. The edit could be repeated in West Coast only if that scope becomes eligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_48",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "spend_usd": 342.36,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_160",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "spend_usd": 342.36,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 19.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_48",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the caption: control has none, treatment adds 'See which team owns a charge before your next AI-spend review.'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "LinkedIn feed placement, Northeast",
+     "Delivery date 2025-10-13",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label 'Learn More'",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_54, delivery_593) spent $342.36 for 44 attended qualified demos, which is $7.78 per outcome. Its no-show rate was 33/176 = 18.75%, within the 20% limit. Arm B (ad_160, delivery_594) spent $342.36 for 100 attended qualified demos, which is $3.42 per outcome. Its no-show rate was 24/125 = 19.2%, also within the limit. Nothing is pending. Because only the opening caption line differed, the added opening line is the one edit that can be credited. What can be claimed is that, in this single-day Northeast LinkedIn desktop en-US test, adding the opening line coincided with about 2.3x the attended qualified demos at the same spend, with no-show still under the limit. Booked-demo counts were not higher for arm B (145 vs 186), and booked demos are a funnel event, so that count is not part of the claim. The test is one delivery with no significance test, and arm B's no-show rate is slightly higher. The claim should not be extended to other scopes, audiences or ads. This supports the current plan of funding ad_160."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_48",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-16."
+   },
+   {
+    "source_id": "scope_173",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_174",
+    "detail": "West Coast (Finance leads trying to trace AI charges to teams, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1242",
+    "detail": "ad_54 in scope_173: 44 qualifying outcomes on $342.36 spend."
+   },
+   {
+    "source_id": "secondary-report_685",
+    "detail": "ad_54 in scope_173: 33 of 176 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1244",
+    "detail": "ad_160 in scope_173: 100 qualifying outcomes on $342.36 spend."
+   },
+   {
+    "source_id": "secondary-report_686",
+    "detail": "ad_160 in scope_173: 24 of 125 over 3 days."
+   },
+   {
+    "source_id": "delivery_594",
+    "detail": "ad_160 ran on 2025-10-13: $342.36 spent, 23827 impressions, 1442 clicks."
+   },
+   {
+    "source_id": "outcome-report_1246",
+    "detail": "ad_55 in scope_174: 120 qualifying outcomes on $291 spend."
+   },
+   {
+    "source_id": "secondary-report_687",
+    "detail": "ad_55 in scope_174: 34 of 174 over 3 days."
+   },
+   {
+    "source_id": "ab-test_48",
+    "detail": "Randomized control vs treatment differing only in the caption opening line; supports the single-edit claim for Northeast."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_160 in scope_173, because it has the lowest confirmed cost per attended qualified demo ($3.42 vs $7.78 for ad_54) and its 19.2% no-show rate meets the 20% limit. The $130 scope cap and the request budget are the binding limits, and no ad limits are published. The account team's claim holds only narrowly: the test isolated the added opening caption line, and it was a single-day Northeast result. scope_174 (West Coast) gets nothing because it is flagged ineligible (eligible = 0), even though ad_55 looks cheap there. ad_55 is a different ad with different copy and image, so it says nothing about repeating the edit. The edit could be repeated in West Coast only if that scope becomes eligible."
+ }
+}

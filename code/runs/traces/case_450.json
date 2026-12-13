@@ -1,0 +1,238 @@
+{
+ "case_id": "case_450",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope_id": "scope_933",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3662",
+    "detail": "ad_128 in scope_933: 105 retained orders with a featured Creme Bar on $523.80 spend, $4.99 per outcome, the lowest among eligible scopes"
+   },
+   {
+    "source_id": "secondary-report_1811",
+    "detail": "ad_128 in scope_933 substitution rate 35/420 = 8.33%, within the 10% limit"
+   },
+   {
+    "source_id": "outcome-report_3658",
+    "detail": "ad_128 in scope_932 had 45 outcomes at $11.64 each, and the scope has a $0 cap"
+   }
+  ],
+  "rationale": "The full $160 goes to ad_128 in scope_933 (Northeast, Facebook feed, desktop). It has the lowest confirmed cost per retained featured-Creme-Bar order ($4.99, 105 outcomes on $523.80), and its substitution rate of 8.33% is within the 10% limit; the scope cap of $160 allows the whole budget. The breakdown that matters is ad by scope (device/OS): ad_128 is cheapest on desktop web ($4.99) but costs $11.64 on iOS mobile, while ad_127 shows the reverse pattern ($6.16 on iOS mobile vs $13.09 on desktop), so ad-level pooling would hide this. scope_932 gets nothing because its max spend is $0, even though ad_127 there costs $6.16 and passes the limit, and scope_934 is ineligible (eligible = 0), even though ad_128 there costs $6.82. Placed orders are funnel events and were not counted as outcomes; no limits are published and nothing is pending, so the plan would change only if the scope_932 cap is raised."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_450",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_932"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.21,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_932"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.09,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_933"
+    },
+    "spend_usd": 523.8,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_450",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-08."
+   },
+   {
+    "source_id": "scope_932",
+    "detail": "Eligible placement in Northeast. Spend cap $0."
+   },
+   {
+    "source_id": "scope_933",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "scope_934",
+    "detail": "Midwest (Chocolate shoppers who used the Creme Bars store finder, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3656",
+    "detail": "ad_127 in scope_932: 85 qualifying outcomes on $523.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1808",
+    "detail": "ad_127 in scope_932: 44 of 536 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3658",
+    "detail": "ad_128 in scope_932: 45 qualifying outcomes on $523.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1809",
+    "detail": "ad_128 in scope_932: 30 of 420 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3660",
+    "detail": "ad_127 in scope_933: 40 qualifying outcomes on $523.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1810",
+    "detail": "ad_127 in scope_933: 25 of 360 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3662",
+    "detail": "ad_128 in scope_933: 105 qualifying outcomes on $523.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1811",
+    "detail": "ad_128 in scope_933: 35 of 420 over 3 days."
+   },
+   {
+    "source_id": "delivery_1742",
+    "detail": "ad_128 ran on 2026-04-23: $523.8 spent, 41084 impressions, 1640 clicks."
+   },
+   {
+    "source_id": "outcome-report_3664",
+    "detail": "ad_127 in scope_934: 100 qualifying outcomes on $1396.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1812",
+    "detail": "ad_127 in scope_934: 35 of 470 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3666",
+    "detail": "ad_128 in scope_934: 145 qualifying outcomes on $989.4 spend."
+   },
+   {
+    "source_id": "secondary-report_1813",
+    "detail": "ad_128 in scope_934: 10 of 185 over 3 days."
+   }
+  ],
+  "rationale": "The full $160 goes to ad_128 in scope_933 (Northeast, Facebook feed, desktop). It has the lowest confirmed cost per retained featured-Creme-Bar order ($4.99, 105 outcomes on $523.80), and its substitution rate of 8.33% is within the 10% limit; the scope cap of $160 allows the whole budget. The breakdown that matters is ad by scope (device/OS): ad_128 is cheapest on desktop web ($4.99) but costs $11.64 on iOS mobile, while ad_127 shows the reverse pattern ($6.16 on iOS mobile vs $13.09 on desktop), so ad-level pooling would hide this. scope_932 gets nothing because its max spend is $0, even though ad_127 there costs $6.16 and passes the limit, and scope_934 is ineligible (eligible = 0), even though ad_128 there costs $6.82. Placed orders are funnel events and were not counted as outcomes; no limits are published and nothing is pending, so the plan would change only if the scope_932 cap is raised."
+ }
+}

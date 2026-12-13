@@ -1,0 +1,312 @@
+{
+ "case_id": "case_409",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_212",
+    "scope_id": "scope_1281",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_212",
+    "element": "on-image text (single test change)",
+    "reference": "Delivered image: white four-drawer dresser tilting forward with drawers open at staggered heights and a teddy bear falling out; on_image_text is empty",
+    "proposed_change": "Keep the tilted-dresser image, ad copy, Learn More CTA, audience, placement, offer and destination unchanged. Add only one overlay line in the upper left: 'Anchoring furniture keeps homes safer', the same headline used in ad_213.",
+    "reason": "ad_212 shows the tilted dresser and open drawers that the trafficking note requires, but it carries no on-image text, so the message rests on the visual and the caption. ad_213, which had the headline, converted at a lower cost, but its image does not meet the note. Adding the headline to the approved image tests whether the text helps without losing the approved cue.",
+    "source_id": "ad_212"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_409",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Image presentation as served. arm_01 (ad_213) shows a woman with a drill and a toddler beside an upright dresser, with the headline 'Anchoring furniture keeps homes safer'. arm_02 (ad_212) shows a dresser tilting forward with open drawers and a falling teddy bear, with no on-image text."
+    ],
+    "held_fixed": [
+     "Ad copy ('Check your dresser model before you request IKEA's free wall-anchoring kit.')",
+     "Learn More CTA",
+     "Randomized eligible audience",
+     "Placement (scope_1281)",
+     "Delivery date (2026-01-02)",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "arm_01 (ad_213, delivery_2238) spent $689.43 for 49 confirmed eligible kit requests, $14.07 per outcome, with a rejection rate of 42/476 = 8.82%. arm_02 (ad_212, delivery_2239) spent $689.43 for 36 confirmed eligible kit requests, $19.15 per outcome, with a rejection rate of 35/357 = 9.80%. Both arms meet the 12% limit and nothing is pending. The arms differ in several image elements at once (headline text, toddler, drill, tilting dresser, open drawers), so no single element can be credited for the gap. The comparison supports only that the ad_213 whole ad converted more cheaply. Under the trafficking note, only ad_212 shows the tilted dresser and open drawers, so ad_213 cannot go live in this slot and the plan switches to ad_212."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_212 as approved",
+     "ad_212 + headline overlay"
+    ],
+    "varied": [
+     "Presence of the on-image line 'Anchoring furniture keeps homes safer' (one change)"
+    ],
+    "held_fixed": [
+     "Tilted-dresser image with open drawers",
+     "Ad copy",
+     "Learn More CTA",
+     "Audience (dresser owners checking whether their model qualifies)",
+     "New York placement (scope_1281)",
+     "Offer",
+     "Destination"
+    ],
+    "decision_rule": "Switch to the headline-overlay arm only if its cost per confirmed eligible kit request is lower than the control's and its kit eligibility rejection rate is 12% or below. Otherwise keep ad_212 as approved."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_409",
+    "detail": "Completed two-arm comparison of ad_213 and ad_212 in scope_1281; the changed element is the image presentation."
+   },
+   {
+    "source_id": "ad-limit_898",
+    "detail": "Trafficking handoff effective 2026-01-28: $120 cap for ad_212, and inventory only where the served image shows the tilted dresser and open drawers."
+   },
+   {
+    "source_id": "ad-limit_897",
+    "detail": "Same note applied to ad_213. Its served image shows an upright dresser with a toddler and drill, so it does not meet the requirement."
+   },
+   {
+    "source_id": "outcome-report_5260",
+    "detail": "ad_213: 49 confirmed eligible kit requests, deduplicated."
+   },
+   {
+    "source_id": "outcome-report_5261",
+    "detail": "ad_212: 36 confirmed eligible kit requests, deduplicated."
+   },
+   {
+    "source_id": "secondary-report_2266",
+    "detail": "ad_213 rejection rate 42/476 = 8.82%."
+   },
+   {
+    "source_id": "secondary-report_2267",
+    "detail": "ad_212 rejection rate 35/357 = 9.80%."
+   },
+   {
+    "source_id": "ad_212",
+    "detail": "Media description: dresser tilting forward with drawers open at staggered heights and a teddy bear falling out; no on-image text or CTA."
+   },
+   {
+    "source_id": "ad_213",
+    "detail": "Media description: woman with a drill and a toddler beside an upright white dresser, with the headline 'Anchoring furniture keeps homes safer'; no tilted dresser or open drawers."
+   }
+  ],
+  "rationale": "The default rule would fund ad_213 for $120 because it has the lowest cost per outcome ($14.07 vs $19.15). The signed trafficking note allows inventory only if the served image shows the tilted dresser and open drawers, and only ad_212 does (the dresser tilting forward with drawers open at staggered heights). ad_212 also meets the 12% rejection limit (9.80%), so it gets the full $120, which is the ad-level cap. scope_1282 (Chicago) gets nothing because it is flagged ineligible, so ad_02's low cost per outcome is not used. The comparison varied several image elements at once, so it supports only the whole-ad result, and the headline-overlay test on ad_212 would show whether the text helps."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_409",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 49,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 19.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_212",
+    "element": "on-image text (single test change)",
+    "reference": "Delivered image: white four-drawer dresser tilting forward with drawers open at staggered heights and a teddy bear falling out; on_image_text is empty",
+    "proposed_change": "Keep the tilted-dresser image, ad copy, Learn More CTA, audience, placement, offer and destination unchanged. Add only one overlay line in the upper left: 'Anchoring furniture keeps homes safer', the same headline used in ad_213.",
+    "reason": "ad_212 shows the tilted dresser and open drawers that the trafficking note requires, but it carries no on-image text, so the message rests on the visual and the caption. ad_213, which had the headline, converted at a lower cost, but its image does not meet the note. Adding the headline to the approved image tests whether the text helps without losing the approved cue.",
+    "source_id": "ad_212"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_409",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Image presentation as served. arm_01 (ad_213) shows a woman with a drill and a toddler beside an upright dresser, with the headline 'Anchoring furniture keeps homes safer'. arm_02 (ad_212) shows a dresser tilting forward with open drawers and a falling teddy bear, with no on-image text."
+    ],
+    "held_fixed": [
+     "Ad copy ('Check your dresser model before you request IKEA's free wall-anchoring kit.')",
+     "Learn More CTA",
+     "Randomized eligible audience",
+     "Placement (scope_1281)",
+     "Delivery date (2026-01-02)",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "arm_01 (ad_213, delivery_2238) spent $689.43 for 49 confirmed eligible kit requests, $14.07 per outcome, with a rejection rate of 42/476 = 8.82%. arm_02 (ad_212, delivery_2239) spent $689.43 for 36 confirmed eligible kit requests, $19.15 per outcome, with a rejection rate of 35/357 = 9.80%. Both arms meet the 12% limit and nothing is pending. The arms differ in several image elements at once (headline text, toddler, drill, tilting dresser, open drawers), so no single element can be credited for the gap. The comparison supports only that the ad_213 whole ad converted more cheaply. Under the trafficking note, only ad_212 shows the tilted dresser and open drawers, so ad_213 cannot go live in this slot and the plan switches to ad_212."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_212 as approved",
+     "ad_212 + headline overlay"
+    ],
+    "varied": [
+     "Presence of the on-image line 'Anchoring furniture keeps homes safer' (one change)"
+    ],
+    "held_fixed": [
+     "Tilted-dresser image with open drawers",
+     "Ad copy",
+     "Learn More CTA",
+     "Audience (dresser owners checking whether their model qualifies)",
+     "New York placement (scope_1281)",
+     "Offer",
+     "Destination"
+    ],
+    "decision_rule": "Switch to the headline-overlay arm only if its cost per confirmed eligible kit request is lower than the control's and its kit eligibility rejection rate is 12% or below. Otherwise keep ad_212 as approved."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_409",
+    "detail": "Budget $120, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-29."
+   },
+   {
+    "source_id": "scope_1281",
+    "detail": "Eligible placement in New York City. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1282",
+    "detail": "Chicago (Dresser owners checking whether their model qualifies, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5260",
+    "detail": "ad_213 in scope_1281: 49 qualifying outcomes on $689.43 spend."
+   },
+   {
+    "source_id": "secondary-report_2266",
+    "detail": "ad_213 in scope_1281: 42 of 476 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5261",
+    "detail": "ad_212 in scope_1281: 36 qualifying outcomes on $689.43 spend."
+   },
+   {
+    "source_id": "secondary-report_2267",
+    "detail": "ad_212 in scope_1281: 35 of 357 over 3 days."
+   },
+   {
+    "source_id": "delivery_2239",
+    "detail": "ad_212 ran on 2026-01-02: $689.43 spent, 57679 impressions, 1258 clicks."
+   },
+   {
+    "source_id": "outcome-report_4707",
+    "detail": "ad_02 in scope_1282: 69 qualifying outcomes on $301.59 spend."
+   },
+   {
+    "source_id": "secondary-report_2268",
+    "detail": "ad_02 in scope_1282: 30 of 297 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_898",
+    "detail": "ad_212 in scope_1281: max $120. Signed trafficking handoff for both trial variants in this placement. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ab-test_409",
+    "detail": "Completed two-arm comparison of ad_213 and ad_212 in scope_1281; the changed element is the image presentation."
+   },
+   {
+    "source_id": "ad-limit_897",
+    "detail": "Same note applied to ad_213. Its served image shows an upright dresser with a toddler and drill, so it does not meet the requirement."
+   },
+   {
+    "source_id": "ad_212",
+    "detail": "Media description: dresser tilting forward with drawers open at staggered heights and a teddy bear falling out; no on-image text or CTA."
+   },
+   {
+    "source_id": "ad_213",
+    "detail": "Media description: woman with a drill and a toddler beside an upright white dresser, with the headline 'Anchoring furniture keeps homes safer'; no tilted dresser or open drawers."
+   }
+  ],
+  "rationale": "The default rule would fund ad_213 for $120 because it has the lowest cost per outcome ($14.07 vs $19.15). The signed trafficking note allows inventory only if the served image shows the tilted dresser and open drawers, and only ad_212 does (the dresser tilting forward with drawers open at staggered heights). ad_212 also meets the 12% rejection limit (9.80%), so it gets the full $120, which is the ad-level cap. scope_1282 (Chicago) gets nothing because it is flagged ineligible, so ad_02's low cost per outcome is not used. The comparison varied several image elements at once, so it supports only the whole-ad result, and the headline-overlay test on ad_212 would show whether the text helps."
+ }
+}

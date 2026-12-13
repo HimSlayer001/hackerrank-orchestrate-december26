@@ -1,0 +1,222 @@
+{
+ "case_id": "case_459",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "allocation_usd": 110
+   }
+  ],
+  "unallocated": 30.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope_id": "scope_1306",
+    "allocation_usd": 110
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening copy",
+     "Alternate opening copy"
+    ],
+    "varied": [
+     "opening line of the ad copy"
+    ],
+    "held_fixed": [
+     "general PDF guide",
+     "Download CTA",
+     "Facebook feed placement",
+     "US en-US mobile iOS scope_1306",
+     "audience",
+     "ad image"
+    ],
+    "decision_rule": "Switch the plan to the alternate opening only if its cost per unique confirmed intended guide download is lower than the current copy's AND its failed_guide_delivery_rate is <= 8%. Otherwise keep the current copy. The test cannot reach this decision by February 25, because the Standard slot reports on February 26.",
+    "estimated_cost_usd": 28,
+    "available_for_test_usd": 30,
+    "fits_budget": true,
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_701",
+    "detail": "Slot terms. Standard: $28, needs 24 per arm, 30 available, 12 per day, so 2 delivery days plus 2 review days from a Feb 22 start gives Feb 26 (misses Feb 25). Accelerated: $22, 16 per day, so 1 delivery day plus 2 review days gives Feb 25, but only 13 approved users per arm against a 16 minimum, so it is not meaningful. The slots are mutually exclusive. The limit also caps ad_24 in scope_1306 at $110."
+   },
+   {
+    "source_id": "outcome-report_4771",
+    "detail": "ad_24 in scope_1306: 14 confirmed downloads on $74.04 spend, $5.29 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2296",
+    "detail": "ad_24 failed delivery rate 2/43 = 4.65%, within the 8% limit."
+   }
+  ],
+  "rationale": "ad_24 (general guide) in eligible scope_1306 gets $110, the ad-limit and scope cap. It has the lowest confirmed cost per download ($5.29) among ads fundable in an eligible scope, and its 4.65% failure rate meets the 8% limit. ad_25 in scope_1306 is the FinServ guide and costs more per download ($7.40). Its other result is in scope_1307, which is ineligible, as is scope_1305, so neither is funded. The $30 left after rollout covers the Standard slot ($28), but that slot reports on Feb 26 (two delivery days plus two review days from Feb 22), after the Feb 25 readout. The Accelerated slot would meet the date but has only 13 approved users per arm against a 16 minimum, so it would not be a meaningful test. No opening-copy test can be run by Feb 25. Keep the $30 unallocated, or run the Standard test if a Feb 26 readout is acceptable."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_459",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "allocation_usd": 110
+   }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "spend_usd": 74.04,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "spend_usd": 74.04,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current opening copy",
+     "Alternate opening copy"
+    ],
+    "varied": [
+     "opening line of the ad copy"
+    ],
+    "held_fixed": [
+     "general PDF guide",
+     "Download CTA",
+     "Facebook feed placement",
+     "US en-US mobile iOS scope_1306",
+     "audience",
+     "ad image"
+    ],
+    "decision_rule": "Switch the plan to the alternate opening only if its cost per unique confirmed intended guide download is lower than the current copy's AND its failed_guide_delivery_rate is <= 8%. Otherwise keep the current copy. The test cannot reach this decision by February 25, because the Standard slot reports on February 26.",
+    "estimated_cost_usd": 28,
+    "available_for_test_usd": 30,
+    "fits_budget": true,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_459",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-22."
+   },
+   {
+    "source_id": "scope_1305",
+    "detail": "United States (platform engineering leads, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1306",
+    "detail": "Eligible placement in United States. Spend cap $110."
+   },
+   {
+    "source_id": "scope_1307",
+    "detail": "Canada (platform engineering leads, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4771",
+    "detail": "ad_24 in scope_1306: 14 qualifying outcomes on $74.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2296",
+    "detail": "ad_24 in scope_1306: 2 of 43 over 3 days."
+   },
+   {
+    "source_id": "delivery_2271",
+    "detail": "ad_24 ran on 2026-02-11: $74.04 spent, 5221 impressions, 98 clicks."
+   },
+   {
+    "source_id": "outcome-report_4773",
+    "detail": "ad_25 in scope_1306: 10 qualifying outcomes on $74.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2297",
+    "detail": "ad_25 in scope_1306: 3 of 47 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4775",
+    "detail": "ad_25 in scope_1307: 24 qualifying outcomes on $87.21 spend."
+   },
+   {
+    "source_id": "secondary-report_2298",
+    "detail": "ad_25 in scope_1307: 5 of 95 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_701",
+    "detail": "ad_24 in scope_1306: max $110. Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 13 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero."
+   }
+  ],
+  "rationale": "ad_24 (general guide) in eligible scope_1306 gets $110, the ad-limit and scope cap. It has the lowest confirmed cost per download ($5.29) among ads fundable in an eligible scope, and its 4.65% failure rate meets the 8% limit. ad_25 in scope_1306 is the FinServ guide and costs more per download ($7.40). Its other result is in scope_1307, which is ineligible, as is scope_1305, so neither is funded. The $30 left after rollout covers the Standard slot ($28), but that slot reports on Feb 26 (two delivery days plus two review days from Feb 22), after the Feb 25 readout. The Accelerated slot would meet the date but has only 13 approved users per arm against a 16 minimum, so it would not be a meaningful test. No opening-copy test can be run by Feb 25. Keep the $30 unallocated, or run the Standard test if a Feb 26 readout is acceptable."
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "case_id": "case_570",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_1335",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_12",
+    "element": "ad copy (caption-only placement)",
+    "reference": "Current copy: 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' Change to: 'On a tight break? Order in the Starbucks app and pick a pickup time like 11:10-11:15 at a participating store.'",
+    "proposed_change": "If this placement is tested later, make one wording change: replace the generic 'choose a pickup time' with a concrete example slot ('like 11:10-11:15'). This puts the pickup-time promise into the caption, where the video currently carries it. Keep 'Install Now' and send no image or video.",
+    "reason": "The signed placement note requires the pickup-time promise in copy with no attached media. In ad_13 the specific slot appears only in the on-screen pickup selector at 00:05-00:07 ('ASAP in 3-6 mins', '11:10-11:15', '11:15-11:20'). The 4000-7800 ms segment of the ad_13 video drew 149 CTA clicks, the most of any segment. This is directional only, because the segment overlaps other scenes and no test isolated the element.",
+    "source_id": "video-segment_462"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_632",
+    "detail": "ad_12 in scope_1335: $130 cap effective 2026-06-03. Inventory confirmed a caption-only placement: pickup-time promise in copy with Install Now and no attached image or video."
+   },
+   {
+    "source_id": "ad-limit_635",
+    "detail": "ad_13 has the same $130 cap and the same caption-only requirement. ad_13 has an attached 10s video (media/starbucks/scheduled-pickup-1094349916323568.mp4), so it does not meet the placement note."
+   },
+   {
+    "source_id": "ad_12",
+    "detail": "No media attached. Copy states the pickup-time promise and CTA is Install Now, so it meets the signed placement note with no new asset needed."
+   },
+   {
+    "source_id": "secondary-report_2330",
+    "detail": "ad_12 seven-day uninstall rate 21/322 = 6.52%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4859",
+    "detail": "ad_12: 104 confirmed first fulfilled orders on $732.08 spend ($7.04 per outcome), identical to ad_13."
+   }
+  ],
+  "rationale": "Fund ad_12 in Seattle (scope_1335) with the full $130, which is the scope cap and the ad limit. It meets the signed caption-only placement note: the copy carries the pickup-time promise, the CTA is Install Now, and no image or video is attached, so no new asset is needed. ad_13 has the video evidence, but it carries an attached video and is not allowed in this placement. Its cost per outcome is identical to ad_12 ($7.04, 104 orders), so excluding it costs nothing, and ad_12 also has the lower uninstall rate (6.52% vs 7.84%, both within the 10% limit). This replaces the baseline's ad_13 allocation. Boston (scope_1336) gets nothing because it is flagged ineligible, even though ad_146 is confirmed at $5.45 per outcome. The $130 cap leaves the rest of the $130 request budget at $0 unallocated."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_570",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "spend_usd": 732.08,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "spend_usd": 732.08,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "element": "ad copy (caption-only placement)",
+    "reference": "Current copy: 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' Change to: 'On a tight break? Order in the Starbucks app and pick a pickup time like 11:10-11:15 at a participating store.'",
+    "proposed_change": "If this placement is tested later, make one wording change: replace the generic 'choose a pickup time' with a concrete example slot ('like 11:10-11:15'). This puts the pickup-time promise into the caption, where the video currently carries it. Keep 'Install Now' and send no image or video.",
+    "reason": "The signed placement note requires the pickup-time promise in copy with no attached media. In ad_13 the specific slot appears only in the on-screen pickup selector at 00:05-00:07 ('ASAP in 3-6 mins', '11:10-11:15', '11:15-11:20'). The 4000-7800 ms segment of the ad_13 video drew 149 CTA clicks, the most of any segment. This is directional only, because the segment overlaps other scenes and no test isolated the element.",
+    "source_id": "video-segment_462"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_570",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-04."
+   },
+   {
+    "source_id": "scope_1335",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1336",
+    "detail": "Boston (iPhone users looking for coffee they can order ahead, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4857",
+    "detail": "ad_13 in scope_1335: 104 qualifying outcomes on $732.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2329",
+    "detail": "ad_13 in scope_1335: 24 of 306 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4859",
+    "detail": "ad_12 in scope_1335: 104 qualifying outcomes on $732.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2330",
+    "detail": "ad_12 in scope_1335: 21 of 322 over 7 days."
+   },
+   {
+    "source_id": "delivery_2313",
+    "detail": "ad_12 ran on 2026-04-19: $732.08 spent, 56746 impressions, 1266 clicks."
+   },
+   {
+    "source_id": "outcome-report_4861",
+    "detail": "ad_146 in scope_1336: 152 qualifying outcomes on $827.84 spend."
+   },
+   {
+    "source_id": "secondary-report_2331",
+    "detail": "ad_146 in scope_1336: 44 of 600 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_632",
+    "detail": "ad_12 in scope_1335: max $130. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
+   },
+   {
+    "source_id": "ad-limit_635",
+    "detail": "ad_13 has the same $130 cap and the same caption-only requirement. ad_13 has an attached 10s video (media/starbucks/scheduled-pickup-1094349916323568.mp4), so it does not meet the placement note."
+   },
+   {
+    "source_id": "ad_12",
+    "detail": "No media attached. Copy states the pickup-time promise and CTA is Install Now, so it meets the signed placement note with no new asset needed."
+   }
+  ],
+  "rationale": "Fund ad_12 in Seattle (scope_1335) with the full $130, which is the scope cap and the ad limit. It meets the signed caption-only placement note: the copy carries the pickup-time promise, the CTA is Install Now, and no image or video is attached, so no new asset is needed. ad_13 has the video evidence, but it carries an attached video and is not allowed in this placement. Its cost per outcome is identical to ad_12 ($7.04, 104 orders), so excluding it costs nothing, and ad_12 also has the lower uninstall rate (6.52% vs 7.84%, both within the 10% limit). This replaces the baseline's ad_13 allocation. Boston (scope_1336) gets nothing because it is flagged ineligible, even though ad_146 is confirmed at $5.45 per outcome. The $130 cap leaves the rest of the $130 request budget at $0 unallocated."
+ }
+}

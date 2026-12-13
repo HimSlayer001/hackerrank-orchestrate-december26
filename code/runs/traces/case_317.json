@@ -1,0 +1,226 @@
+{
+ "case_id": "case_317",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope_id": "scope_148",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_317",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line: arm B (ad_151) adds \"Check all four devices before you start switching your household.\" ahead of the original copy; arm A (ad_28) has no such line"
+    ],
+    "held_fixed": [
+     "Audience eligibility and random assignment",
+     "Instagram feed placement in Dallas–Fort Worth",
+     "Delivery date 2026-02-27",
+     "Image asset",
+     "Offer",
+     "Original body copy",
+     "CTA label \"Shop Now\"",
+     "Total arm spend of $475.56"
+    ],
+    "finding": "Delivery_555 (arm A, ad_28, control) spent $475.56 for 52 confirmed households with four lines active and ports complete, or $9.15 per household. Delivery_556 (arm B, ad_151, with the added opening line) spent $475.56 for 108 households, or $4.40 per household. Number-transfer failure was 24/280 = 8.57% for arm A and 44/504 = 8.73% for arm B, both within the 10% limit, so the cost gain did not come with a failure problem. Nothing is pending, and the result supports the plan. The account team can claim that adding the opening caption line, the only element that differed between randomized arms, coincided with about 2.1x the confirmed household outcomes at equal spend (108 vs 52). Limits on the claim: it is one delivery day in one scope (Dallas–Fort Worth, Instagram feed, iOS, en-US, ages 35-44), the secondary metric is a 3-day window, and no significance test is on record. Treat it as strong single-test evidence, not a proven general effect."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_317",
+    "detail": "Randomized control/treatment test where only the opening caption line differed, supporting a claim limited to that edit in scope_148"
+   },
+   {
+    "source_id": "outcome-report_1166",
+    "detail": "ad_28 control: 52 confirmed four-line and port-complete households"
+   },
+   {
+    "source_id": "outcome-report_1168",
+    "detail": "ad_151 treatment: 108 confirmed four-line and port-complete households"
+   },
+   {
+    "source_id": "secondary-report_645",
+    "detail": "ad_28 transfer failure 24/280 = 8.57%, meets the 10% limit"
+   },
+   {
+    "source_id": "secondary-report_646",
+    "detail": "ad_151 transfer failure 44/504 = 8.73%, meets the 10% limit"
+   },
+   {
+    "source_id": "scope_149",
+    "detail": "Houston is flagged eligible = 0, so the edit cannot be repeated or funded there"
+   }
+  ],
+  "rationale": "The full $145 goes to ad_151 in scope_148 (Dallas–Fort Worth), the only eligible scope. It has the lowest confirmed cost per household ($4.40 vs $9.15 for ad_28) and passes the transfer-failure limit at 8.73%. The scope cap of $145 is the binding limit and equals the request budget. Nothing goes to ad_29 in scope_149 because Houston is ineligible, and ad_29 is a different video ad with different copy, so its $3.16 cost per household says nothing about the caption edit. The edit can be repeated only in Dallas–Fort Worth for now. Testing it in Houston would require that scope to become eligible, and more days of data in Dallas–Fort Worth would firm up the claim."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_317",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "spend_usd": 475.56,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "spend_usd": 475.56,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_317",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line: arm B (ad_151) adds \"Check all four devices before you start switching your household.\" ahead of the original copy; arm A (ad_28) has no such line"
+    ],
+    "held_fixed": [
+     "Audience eligibility and random assignment",
+     "Instagram feed placement in Dallas–Fort Worth",
+     "Delivery date 2026-02-27",
+     "Image asset",
+     "Offer",
+     "Original body copy",
+     "CTA label \"Shop Now\"",
+     "Total arm spend of $475.56"
+    ],
+    "finding": "Delivery_555 (arm A, ad_28, control) spent $475.56 for 52 confirmed households with four lines active and ports complete, or $9.15 per household. Delivery_556 (arm B, ad_151, with the added opening line) spent $475.56 for 108 households, or $4.40 per household. Number-transfer failure was 24/280 = 8.57% for arm A and 44/504 = 8.73% for arm B, both within the 10% limit, so the cost gain did not come with a failure problem. Nothing is pending, and the result supports the plan. The account team can claim that adding the opening caption line, the only element that differed between randomized arms, coincided with about 2.1x the confirmed household outcomes at equal spend (108 vs 52). Limits on the claim: it is one delivery day in one scope (Dallas–Fort Worth, Instagram feed, iOS, en-US, ages 35-44), the secondary metric is a 3-day window, and no significance test is on record. Treat it as strong single-test evidence, not a proven general effect."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_317",
+    "detail": "Budget $145, objective cost_per_outcome, number_transfer_failure_rate <= 10%, cutoff 2026-03-14."
+   },
+   {
+    "source_id": "scope_148",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $145."
+   },
+   {
+    "source_id": "scope_149",
+    "detail": "Houston (Households checking whether four unlocked phones can switch, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1166",
+    "detail": "ad_28 in scope_148: 52 qualifying outcomes on $475.56 spend."
+   },
+   {
+    "source_id": "secondary-report_645",
+    "detail": "ad_28 in scope_148: 24 of 280 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1168",
+    "detail": "ad_151 in scope_148: 108 qualifying outcomes on $475.56 spend."
+   },
+   {
+    "source_id": "secondary-report_646",
+    "detail": "ad_151 in scope_148: 44 of 504 over 3 days."
+   },
+   {
+    "source_id": "delivery_556",
+    "detail": "ad_151 ran on 2026-02-27: $475.56 spent, 31488 impressions, 1346 clicks."
+   },
+   {
+    "source_id": "outcome-report_1170",
+    "detail": "ad_29 in scope_149: 128 qualifying outcomes on $404.24 spend."
+   },
+   {
+    "source_id": "secondary-report_647",
+    "detail": "ad_29 in scope_149: 32 of 376 over 3 days."
+   },
+   {
+    "source_id": "ab-test_317",
+    "detail": "Randomized control/treatment test where only the opening caption line differed, supporting a claim limited to that edit in scope_148"
+   }
+  ],
+  "rationale": "The full $145 goes to ad_151 in scope_148 (Dallas–Fort Worth), the only eligible scope. It has the lowest confirmed cost per household ($4.40 vs $9.15 for ad_28) and passes the transfer-failure limit at 8.73%. The scope cap of $145 is the binding limit and equals the request budget. Nothing goes to ad_29 in scope_149 because Houston is ineligible, and ad_29 is a different video ad with different copy, so its $3.16 cost per household says nothing about the caption edit. The edit can be repeated only in Dallas–Fort Worth for now. Testing it in Houston would require that scope to become eligible, and more days of data in Dallas–Fort Worth would firm up the claim."
+ }
+}

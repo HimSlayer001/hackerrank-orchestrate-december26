@@ -1,0 +1,230 @@
+{
+ "case_id": "case_61",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope_id": "scope_1087",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_64",
+    "element": "ad copy (first-session explainer line)",
+    "reference": "Ad copy: \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\" Image: football-season-app-1321092556798997.jpg",
+    "proposed_change": "Keep the copy line and the football-season image exactly as shipped. Also keep the eligibility text visible on the image: \"18+ in most eligible states... Eligibility restrictions apply. Void where prohibited.\" Do not swap in the Battle Royale image or copy.",
+    "reason": "Placement approval requires the shipped creative to use the football-season first-app-session explainer. Only ad_64 combines football-season media with copy about what the first session looks like. Keeping the eligibility wording visible fits the install-eligibility limit, which ad_64 meets at 2.27% against a 5% limit.",
+    "source_id": "ad_64"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current first-session copy",
+     "plainer step-by-step first-session copy"
+    ],
+    "varied": [
+     "ad copy: the current line vs. a plainer line describing the steps of the first app open"
+    ],
+    "held_fixed": [
+     "football-season image",
+     "Install Now CTA",
+     "scope_1087 audience, platform, device, OS and language",
+     "flight dates",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch to the plainer copy only if its confirmed cost per eligible_attributed_first_app_open is lower than the current copy's and its install_eligibility_rejection_rate stays at or below 5%. Otherwise keep the current copy."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_64",
+    "detail": "Football-season media plus first-session copy meets the placement requirement. Confirmed 78 outcomes on $635.16 ($8.14 each), and rejection rate 6/264 = 2.27%, which meets the 5% limit."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Battle Royale image and copy. It has the same $8.14 cost per outcome and a 1.67% rejection rate, but it does not use the football-season first-session explainer, so it fails placement approval."
+   },
+   {
+    "source_id": "scope_1088",
+    "detail": "eligible = 0 with no spend cap, so ad_164 ($6.79 per outcome) gets nothing."
+   }
+  ],
+  "rationale": "All $140 goes to ad_64 in scope_1087, which equals both the scope cap and the request budget. ad_63 and ad_64 tie at $8.14 per confirmed outcome and both meet the 5% rejection limit, so the placement requirement decides. Only ad_64 uses the football-season first-session explainer. Scope_1088 is ineligible, so ad_164 gets $0 despite its lower cost. The existing data cannot show whether plainer explanation improves verified opens: ad_63 and ad_64 differ in both image and copy and produced identical outcomes, so a copy-only test would be needed."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_61",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "spend_usd": 635.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "spend_usd": 635.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "element": "ad copy (first-session explainer line)",
+    "reference": "Ad copy: \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\" Image: football-season-app-1321092556798997.jpg",
+    "proposed_change": "Keep the copy line and the football-season image exactly as shipped. Also keep the eligibility text visible on the image: \"18+ in most eligible states... Eligibility restrictions apply. Void where prohibited.\" Do not swap in the Battle Royale image or copy.",
+    "reason": "Placement approval requires the shipped creative to use the football-season first-app-session explainer. Only ad_64 combines football-season media with copy about what the first session looks like. Keeping the eligibility wording visible fits the install-eligibility limit, which ad_64 meets at 2.27% against a 5% limit.",
+    "source_id": "ad_64"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current first-session copy",
+     "plainer step-by-step first-session copy"
+    ],
+    "varied": [
+     "ad copy: the current line vs. a plainer line describing the steps of the first app open"
+    ],
+    "held_fixed": [
+     "football-season image",
+     "Install Now CTA",
+     "scope_1087 audience, platform, device, OS and language",
+     "flight dates",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch to the plainer copy only if its confirmed cost per eligible_attributed_first_app_open is lower than the current copy's and its install_eligibility_rejection_rate stays at or below 5%. Otherwise keep the current copy."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_61",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-17."
+   },
+   {
+    "source_id": "scope_1087",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1088",
+    "detail": "designated area B (Eligible first-time app users following football, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4136",
+    "detail": "ad_63 in scope_1087: 78 qualifying outcomes on $635.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2035",
+    "detail": "ad_63 in scope_1087: 6 of 360 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4138",
+    "detail": "ad_64 in scope_1087: 78 qualifying outcomes on $635.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2036",
+    "detail": "ad_64 in scope_1087: 6 of 264 over 3 days."
+   },
+   {
+    "source_id": "delivery_1969",
+    "detail": "ad_64 ran on 2026-08-01: $635.16 spent, 37632 impressions, 1017 clicks."
+   },
+   {
+    "source_id": "outcome-report_4140",
+    "detail": "ad_164 in scope_1088: 114 qualifying outcomes on $773.58 spend."
+   },
+   {
+    "source_id": "secondary-report_2037",
+    "detail": "ad_164 in scope_1088: 18 of 804 over 3 days."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "Football-season media plus first-session copy meets the placement requirement. Confirmed 78 outcomes on $635.16 ($8.14 each), and rejection rate 6/264 = 2.27%, which meets the 5% limit."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Battle Royale image and copy. It has the same $8.14 cost per outcome and a 1.67% rejection rate, but it does not use the football-season first-session explainer, so it fails placement approval."
+   }
+  ],
+  "rationale": "All $140 goes to ad_64 in scope_1087, which equals both the scope cap and the request budget. ad_63 and ad_64 tie at $8.14 per confirmed outcome and both meet the 5% rejection limit, so the placement requirement decides. Only ad_64 uses the football-season first-session explainer. Scope_1088 is ineligible, so ad_164 gets $0 despite its lower cost. The existing data cannot show whether plainer explanation improves verified opens: ad_63 and ad_64 differ in both image and copy and produced identical outcomes, so a copy-only test would be needed."
+ }
+}

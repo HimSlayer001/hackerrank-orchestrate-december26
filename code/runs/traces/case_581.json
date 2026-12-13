@@ -1,0 +1,244 @@
+{
+ "case_id": "case_581",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_1344",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "festive get-together montage (keep visible)",
+    "reference": "00:00-00:02 illustrated party scene with string lights, dancing winged people and reindeer, with a reindeer pouring a Red Bull can at 00:02",
+    "proposed_change": "Keep the festive montage as the opening and do not cut or replace it. Placement approval requires the festive get-together video, and this is the segment that provides it. Keep the copy line 'Look for the featured Red Bull multipack at a participating retailer' attached to the ad.",
+    "reason": "Placement approval requires festive get-together multipack video. The montage is the festive get-together element, and the ad copy is the only place the featured multipack and retailer availability are stated.",
+    "source_id": "ad_67"
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "retailer availability placement",
+    "reference": "End card 00:05-00:06 shows only 'Red Bull gives you wiiings.'; the 00:04 text is cut off ('Red Bull'); cta_or_offer_shown is the tagline only, with no explicit offer",
+    "proposed_change": "Do not move retailer availability ahead of the festive montage on current evidence. Show it as a persistent on-screen line such as 'Featured multipack at participating retailers' overlaid on the montage or end card, so the festive opening stays first. If the end card is revised, show the featured multipack itself, since only the Zero and Pink Edition cans appear there now.",
+    "reason": "No record in the pack tests availability-first against montage-first, so there is no evidence that reordering helps. Reordering could put the approval-required festive content at risk. The current video never shows retailer availability on screen, so adding it as an overlay is the low-risk change.",
+    "source_id": "ad_67"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "montage_first",
+     "availability_first"
+    ],
+    "varied": [
+     "order of retailer availability line relative to the festive montage"
+    ],
+    "held_fixed": [
+     "festive montage content",
+     "scope_1344 audience and placement",
+     "CTA Learn more",
+     "success event fulfilled_featured_multipack_order"
+    ],
+    "decision_rule": "Switch to availability-first only if it gives a lower cost per fulfilled_featured_multipack_order than montage-first while keeping stock_related_cancellation_rate at or below 8%, and the version still passes placement approval."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_4883",
+    "detail": "ad_67 had 136 fulfilled featured multipack orders on $609.76 spend, a cost of $4.48 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2341",
+    "detail": "ad_67 stock-related cancellation rate was 24/480 = 5.0%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4885",
+    "detail": "ad_68 had the same 136 outcomes and $4.48 cost per outcome, so it ties with ad_67 on the primary result."
+   },
+   {
+    "source_id": "secondary-report_2342",
+    "detail": "ad_68 stock-related cancellation rate was 24/400 = 6.0%, within the limit but higher than ad_67."
+   },
+   {
+    "source_id": "scope_1345",
+    "detail": "scope_1345 has eligible = 0, so ad_70 (3.94 cost per outcome, 5.79% cancellations) cannot be funded there."
+   }
+  ],
+  "rationale": "Fund ad_67 in scope_1344 with the full $145, which matches both the scope cap and the request budget. ad_67 and ad_68 tie at $4.48 per fulfilled featured multipack order and both meet the 8% cancellation limit, but ad_67 has the lower rate (5.0% vs 6.0%). ad_70 is cheaper at $3.94 but runs in scope_1345, which is ineligible, so it gets nothing. Keep the festive montage as the opening and add retailer availability as an overlay or end-card line rather than placing it first, because no evidence shows availability-first performs better. Move it first only if a test shows lower cost per order and cancellations still at or below 8%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_581",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "festive get-together montage (keep visible)",
+    "reference": "00:00-00:02 illustrated party scene with string lights, dancing winged people and reindeer, with a reindeer pouring a Red Bull can at 00:02",
+    "proposed_change": "Keep the festive montage as the opening and do not cut or replace it. Placement approval requires the festive get-together video, and this is the segment that provides it. Keep the copy line 'Look for the featured Red Bull multipack at a participating retailer' attached to the ad.",
+    "reason": "Placement approval requires festive get-together multipack video. The montage is the festive get-together element, and the ad copy is the only place the featured multipack and retailer availability are stated.",
+    "source_id": "ad_67"
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "retailer availability placement",
+    "reference": "End card 00:05-00:06 shows only 'Red Bull gives you wiiings.'; the 00:04 text is cut off ('Red Bull'); cta_or_offer_shown is the tagline only, with no explicit offer",
+    "proposed_change": "Do not move retailer availability ahead of the festive montage on current evidence. Show it as a persistent on-screen line such as 'Featured multipack at participating retailers' overlaid on the montage or end card, so the festive opening stays first. If the end card is revised, show the featured multipack itself, since only the Zero and Pink Edition cans appear there now.",
+    "reason": "No record in the pack tests availability-first against montage-first, so there is no evidence that reordering helps. Reordering could put the approval-required festive content at risk. The current video never shows retailer availability on screen, so adding it as an overlay is the low-risk change.",
+    "source_id": "ad_67"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "montage_first",
+     "availability_first"
+    ],
+    "varied": [
+     "order of retailer availability line relative to the festive montage"
+    ],
+    "held_fixed": [
+     "festive montage content",
+     "scope_1344 audience and placement",
+     "CTA Learn more",
+     "success event fulfilled_featured_multipack_order"
+    ],
+    "decision_rule": "Switch to availability-first only if it gives a lower cost per fulfilled_featured_multipack_order than montage-first while keeping stock_related_cancellation_rate at or below 8%, and the version still passes placement approval."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_581",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_1344",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1345",
+    "detail": "West Midlands (Adults planning drinks for a holiday gathering, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4883",
+    "detail": "ad_67 in scope_1344: 136 qualifying outcomes on $609.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2341",
+    "detail": "ad_67 in scope_1344: 24 of 480 over 3 days."
+   },
+   {
+    "source_id": "delivery_2325",
+    "detail": "ad_67 ran on 2026-12-02: $609.76 spent, 49563 impressions, 1556 clicks."
+   },
+   {
+    "source_id": "outcome-report_4885",
+    "detail": "ad_68 in scope_1344: 136 qualifying outcomes on $609.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2342",
+    "detail": "ad_68 in scope_1344: 24 of 400 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4887",
+    "detail": "ad_70 in scope_1345: 184 qualifying outcomes on $724.16 spend."
+   },
+   {
+    "source_id": "secondary-report_2343",
+    "detail": "ad_70 in scope_1345: 56 of 968 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_67 in scope_1344 with the full $145, which matches both the scope cap and the request budget. ad_67 and ad_68 tie at $4.48 per fulfilled featured multipack order and both meet the 8% cancellation limit, but ad_67 has the lower rate (5.0% vs 6.0%). ad_70 is cheaper at $3.94 but runs in scope_1345, which is ineligible, so it gets nothing. Keep the festive montage as the opening and add retailer availability as an overlay or end-card line rather than placing it first, because no evidence shows availability-first performs better. Move it first only if a test shows lower cost per order and cancellations still at or below 8%."
+ }
+}

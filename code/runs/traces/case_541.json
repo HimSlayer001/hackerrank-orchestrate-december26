@@ -1,0 +1,266 @@
+{
+ "case_id": "case_541",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_250",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_541",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption first line: arm_02 adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence; arm_01 keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Download)",
+     "Same media and original body copy",
+     "Same market and channel",
+     "Same delivery date (2026-10-27)"
+    ],
+    "finding": "Inconclusive, and the data do not show the new line helping. In the Northeast cohort (scope_250), control arm_01 (ad_139, delivery_711) spent $425.85 for 65 first verified workflows ($6.55 each), with a 3-day verification failure rate of 30/276 = 10.87%. Treatment arm_02 (ad_187, delivery_712) spent $255.50 for 30 verified workflows ($8.52 each), with a failure rate of 30/270 = 11.11%. Both arms meet the 12% limit. The treatment's second delivery (delivery_713, ad_187 in scope_252) is excluded from the cohort read. Scope_252 is ineligible open prospecting outside the assigned cohort, was a refill recorded separately, and shows 90 outcomes at $1.89 on an audience that is not comparable, so it must not be pooled. The assignment notes also say a retry invitation used an unlinked roster of returning practice workspaces. Those replay accounts skip the first-install eligibility check, and their completion IDs cannot be joined back to the original subject keys. Outcomes therefore cannot be cleanly credited to 'first verified result after installation' for either arm. Arm spend and impressions also differ (32,123 vs 19,271 impressions), and the regular treatment block was recorded separately. No reports are pending. The result does not change the plan: ad_139 stays the cheapest confirmed ad that meets the limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "original first line",
+     "verify-first line"
+    ],
+    "varied": [
+     "Caption first sentence only"
+    ],
+    "held_fixed": [
+     "Media",
+     "Body copy",
+     "CTA",
+     "Eligible Northeast cohort (scope_250)",
+     "Delivery dates",
+     "Verification window and failure-rate definition"
+    ],
+    "decision_rule": "Rerun with randomized concurrent assignment inside the eligible Northeast cohort. Exclude the returning-workspace retry roster, or keep it only if it passes the first-install eligibility check. Require completion IDs that join back to subject keys, and use equal budget and impressions per arm. Switch to the new line only if its cost per first verified workflow is lower than control's and its verification failure rate is at or below 12%."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_541",
+    "detail": "Assignment notes show the retry roster of returning workspaces skipped the first-install check and has unjoinable completion IDs; arm_02 also includes an out-of-cohort refill (delivery_713)."
+   },
+   {
+    "source_id": "outcome-report_1478",
+    "detail": "Control: 65 verified workflows on $425.85 in scope_250."
+   },
+   {
+    "source_id": "outcome-report_1480",
+    "detail": "Treatment: 30 verified workflows on $255.50 in scope_250."
+   },
+   {
+    "source_id": "secondary-report_809",
+    "detail": "Control failure rate 30/276 = 10.87%, meets the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_810",
+    "detail": "Treatment failure rate 30/270 = 11.11%, meets the 12% limit."
+   }
+  ],
+  "rationale": "The experiment cannot show that the new opening line improves verified completion. In the comparable Northeast cohort the control (ad_139) is cheaper ($6.55 vs $8.52 per verified workflow) with similar failure rates (10.87% vs 11.11%). The retry roster contamination, the unjoinable completion IDs and the out-of-cohort refill in scope_252 also undermine the test. I kept the baseline: the full $130 goes to ad_139 in scope_250, which is the only eligible scope, and its $130 scope cap binds. Scopes 251 and 252 get nothing because both are flagged ineligible, and ad_187 is funded nowhere because it is costlier than ad_139 in scope_250 and its only cheaper cell sits in an ineligible scope. A clean, randomized rerun with first-install eligibility enforced and joinable IDs could change this."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_541",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "spend_usd": 425.85,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.87,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_187",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "spend_usd": 255.5,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 11.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_541",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption first line: arm_02 adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence; arm_01 keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Download)",
+     "Same media and original body copy",
+     "Same market and channel",
+     "Same delivery date (2026-10-27)"
+    ],
+    "finding": "Inconclusive, and the data do not show the new line helping. In the Northeast cohort (scope_250), control arm_01 (ad_139, delivery_711) spent $425.85 for 65 first verified workflows ($6.55 each), with a 3-day verification failure rate of 30/276 = 10.87%. Treatment arm_02 (ad_187, delivery_712) spent $255.50 for 30 verified workflows ($8.52 each), with a failure rate of 30/270 = 11.11%. Both arms meet the 12% limit. The treatment's second delivery (delivery_713, ad_187 in scope_252) is excluded from the cohort read. Scope_252 is ineligible open prospecting outside the assigned cohort, was a refill recorded separately, and shows 90 outcomes at $1.89 on an audience that is not comparable, so it must not be pooled. The assignment notes also say a retry invitation used an unlinked roster of returning practice workspaces. Those replay accounts skip the first-install eligibility check, and their completion IDs cannot be joined back to the original subject keys. Outcomes therefore cannot be cleanly credited to 'first verified result after installation' for either arm. Arm spend and impressions also differ (32,123 vs 19,271 impressions), and the regular treatment block was recorded separately. No reports are pending. The result does not change the plan: ad_139 stays the cheapest confirmed ad that meets the limit."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "original first line",
+     "verify-first line"
+    ],
+    "varied": [
+     "Caption first sentence only"
+    ],
+    "held_fixed": [
+     "Media",
+     "Body copy",
+     "CTA",
+     "Eligible Northeast cohort (scope_250)",
+     "Delivery dates",
+     "Verification window and failure-rate definition"
+    ],
+    "decision_rule": "Rerun with randomized concurrent assignment inside the eligible Northeast cohort. Exclude the returning-workspace retry roster, or keep it only if it passes the first-install eligibility check. Require completion IDs that join back to subject keys, and use equal budget and impressions per arm. Switch to the new line only if its cost per first verified workflow is lower than control's and its verification failure rate is at or below 12%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_541",
+    "detail": "Budget $130, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, cutoff 2026-11-14."
+   },
+   {
+    "source_id": "scope_250",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_251",
+    "detail": "West Coast (Developers working through their first Copilot app workflow, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_252",
+    "detail": "Northeast (Open prospecting outside the assigned eligibility cohort, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1478",
+    "detail": "ad_139 in scope_250: 65 qualifying outcomes on $425.85 spend."
+   },
+   {
+    "source_id": "secondary-report_809",
+    "detail": "ad_139 in scope_250: 30 of 276 over 3 days."
+   },
+   {
+    "source_id": "delivery_711",
+    "detail": "ad_139 ran on 2026-10-27: $425.85 spent, 32123 impressions, 1000 clicks."
+   },
+   {
+    "source_id": "outcome-report_1480",
+    "detail": "ad_187 in scope_250: 30 qualifying outcomes on $255.5 spend."
+   },
+   {
+    "source_id": "secondary-report_810",
+    "detail": "ad_187 in scope_250: 30 of 270 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1484",
+    "detail": "ad_140 in scope_251: 145 qualifying outcomes on $362.05 spend."
+   },
+   {
+    "source_id": "secondary-report_812",
+    "detail": "ad_140 in scope_251: 52 of 460 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1482",
+    "detail": "ad_187 in scope_252: 90 qualifying outcomes on $170.35 spend."
+   },
+   {
+    "source_id": "secondary-report_811",
+    "detail": "ad_187 in scope_252: 25 of 255 over 3 days."
+   },
+   {
+    "source_id": "ab-test_541",
+    "detail": "Assignment notes show the retry roster of returning workspaces skipped the first-install check and has unjoinable completion IDs; arm_02 also includes an out-of-cohort refill (delivery_713)."
+   }
+  ],
+  "rationale": "The experiment cannot show that the new opening line improves verified completion. In the comparable Northeast cohort the control (ad_139) is cheaper ($6.55 vs $8.52 per verified workflow) with similar failure rates (10.87% vs 11.11%). The retry roster contamination, the unjoinable completion IDs and the out-of-cohort refill in scope_252 also undermine the test. I kept the baseline: the full $130 goes to ad_139 in scope_250, which is the only eligible scope, and its $130 scope cap binds. Scopes 251 and 252 get nothing because both are flagged ineligible, and ad_187 is funded nowhere because it is costlier than ad_139 in scope_250 and its only cheaper cell sits in an ineligible scope. A clean, randomized rerun with first-install eligibility enforced and joinable IDs could change this."
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "case_id": "case_534",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_1331",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2308",
+    "detail": "Reference extract is for scope_1330 (eligible = 0), ad_131, delivered 2026-07-28. It carries only funnel reports and no verified_first_sandbox_campaign_published count, so it gives no cost per outcome and no benchmark."
+   },
+   {
+    "source_id": "outcome-report_4848",
+    "detail": "185 landing_engaged_session is a funnel event, not the success event. The final day is a partial export."
+   },
+   {
+    "source_id": "outcome-report_4849",
+    "detail": "5,315 landing_page_session is only a session denominator, and the final day is incomplete. It is not an outcome."
+   },
+   {
+    "source_id": "outcome-report_4842",
+    "detail": "ad_131 in scope_1331: 90 verified first sandbox campaigns published on $678.90 spend, which is $7.54 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2323",
+    "detail": "ad_131 in scope_1331: failure rate 20/240 = 8.33%, which meets the <=10% limit."
+   },
+   {
+    "source_id": "outcome-report_4844",
+    "detail": "ad_132 in scope_1331: 70 outcomes on $678.90 spend, which is $9.70 per outcome. It is more expensive than ad_131 in the same scope."
+   }
+  ],
+  "rationale": "The whole $120 goes to ad_131 in scope_1331, the only eligible scope. It has the lowest confirmed cost per verified first sandbox campaign there ($7.54 vs $9.70 for ad_132) and an 8.33% failure rate, within the 10% limit. The $120 scope cap and request budget bind, and no ad-level limits were published. The delivery_2308 extract is not a usable benchmark: it sits in ineligible scope_1330, has only funnel data (engaged sessions, landing sessions) with a partial final day, no confirmed outcome, and no failure-rate result. The cheaper ad_132 result in scope_1332 ($5.71) is not funded because that scope is ineligible, and scope_1330 gets nothing for the same reason."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_534",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "spend_usd": 678.9,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "spend_usd": 678.9,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_534",
+    "detail": "Budget $120, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-29."
+   },
+   {
+    "source_id": "scope_1330",
+    "detail": "Texas (New advertiser teams preparing a first sandbox campaign, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1331",
+    "detail": "Eligible placement in Texas. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1332",
+    "detail": "New York (New advertiser teams preparing a first sandbox campaign, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4842",
+    "detail": "ad_131 in scope_1331: 90 qualifying outcomes on $678.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2323",
+    "detail": "ad_131 in scope_1331: 20 of 240 over 3 days."
+   },
+   {
+    "source_id": "delivery_2305",
+    "detail": "ad_131 ran on 2026-08-18: $678.9 spent, 54330 impressions, 720 clicks."
+   },
+   {
+    "source_id": "outcome-report_4844",
+    "detail": "ad_132 in scope_1331: 70 qualifying outcomes on $678.9 spend."
+   },
+   {
+    "source_id": "secondary-report_2324",
+    "detail": "ad_132 in scope_1331: 20 of 260 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4846",
+    "detail": "ad_132 in scope_1332: 140 qualifying outcomes on $799.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2325",
+    "detail": "ad_132 in scope_1332: 38 of 475 over 3 days."
+   },
+   {
+    "source_id": "delivery_2308",
+    "detail": "Reference extract is for scope_1330 (eligible = 0), ad_131, delivered 2026-07-28. It carries only funnel reports and no verified_first_sandbox_campaign_published count, so it gives no cost per outcome and no benchmark."
+   },
+   {
+    "source_id": "outcome-report_4848",
+    "detail": "185 landing_engaged_session is a funnel event, not the success event. The final day is a partial export."
+   },
+   {
+    "source_id": "outcome-report_4849",
+    "detail": "5,315 landing_page_session is only a session denominator, and the final day is incomplete. It is not an outcome."
+   }
+  ],
+  "rationale": "The whole $120 goes to ad_131 in scope_1331, the only eligible scope. It has the lowest confirmed cost per verified first sandbox campaign there ($7.54 vs $9.70 for ad_132) and an 8.33% failure rate, within the 10% limit. The $120 scope cap and request budget bind, and no ad-level limits were published. The delivery_2308 extract is not a usable benchmark: it sits in ineligible scope_1330, has only funnel data (engaged sessions, landing sessions) with a partial final day, no confirmed outcome, and no failure-rate result. The cheaper ad_132 result in scope_1332 ($5.71) is not funded because that scope is ineligible, and scope_1330 gets nothing for the same reason."
+ }
+}

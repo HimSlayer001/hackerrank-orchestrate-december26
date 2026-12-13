@@ -1,0 +1,206 @@
+{
+ "case_id": "case_494",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_1318",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "headline / offer treatment",
+    "reference": "Peer ad_10 (Best Buy Garmin): bold white sans-serif \"Save $250\" headline at top left, on a yellow price-tag shape with hanging ornaments",
+    "proposed_change": "Add a bold, high-contrast headline at the top of the ad_09 image that states the offer, for example \"Save 5% with Target Circle Card\", on a price-tag or holiday badge. Keep the Apple Watch Series 12 product shot. Move the Circle Card savings out of the ad copy and into the image. The current image has no price, button or urgency, and its only link is in unreadable fine print.",
+    "reason": "The peer's single large savings headline on a price-tag shape makes the deal visible at a glance. ad_09 shows only a performance claim and a red \"New\" tag. This is an idea to test, not proven lift, because the peer sells Garmin units and its fulfilled-unit result is not comparable to Apple net fulfilled units.",
+    "source_id": "ad_10"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2290",
+    "detail": "Reference extract: Best Buy Garmin ad_10 in Twin Cities, 3,072 engagement_interactions on 90,480 impressions (about 3.4%) for $908.16, with a 14-day window (2026-11-26 to 2026-12-09). The outcome was fulfilled Garmin units (108), not Apple units."
+   },
+   {
+    "source_id": "outcome-report_4809",
+    "detail": "Engagement count includes clicks and reactions over a 14-day window. The target campaign's interaction counts have no stated window, so the two are not like-for-like."
+   },
+   {
+    "source_id": "delivery_2287",
+    "detail": "ad_09 recorded 3,552 interactions on 106,192 impressions (about 3.35%), close to the Best Buy reference. 320 net fulfilled units at $3.74 each, late-fulfillment rate 2.7% against the 6% limit."
+   },
+   {
+    "source_id": "delivery_2288",
+    "detail": "ad_11 in scope_1318 recorded 4,314 interactions on 100,119 impressions (about 4.3%). 256 net fulfilled units at $4.67 each, late rate 4.0%."
+   },
+   {
+    "source_id": "ad_10",
+    "detail": "Peer creative source for the \"Save $250\" price-tag headline idea."
+   }
+  ],
+  "rationale": "Fund ad_09 in scope_1318 with the full $125, which equals that scope's cap and the request budget. It has the lowest confirmed cost per net fulfilled unit ($3.74 vs $4.67 for ad_11) and its late-fulfillment rate of 2.7% is within the 6% limit. scope_1319 is ineligible (eligible = 0, no cap), so ad_11's cheaper $2.93 result there gets nothing. Best Buy delivery_2290 (about 3.4% engagement) is only a rough reference for an engagement target: it is a different brand and product (Garmin), its outcome is not the Apple success event, and its engagement window is 14 days. ad_09 already sits at about 3.35%, so use roughly 3.4% as a floor to beat, not a benchmark, and judge the next test on net fulfilled units and the late-fulfillment limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_494",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "spend_usd": 1195.36,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 320,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "spend_usd": 1195.36,
+    "qualifying_outcomes": 256,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 256,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "headline / offer treatment",
+    "reference": "Peer ad_10 (Best Buy Garmin): bold white sans-serif \"Save $250\" headline at top left, on a yellow price-tag shape with hanging ornaments",
+    "proposed_change": "Add a bold, high-contrast headline at the top of the ad_09 image that states the offer, for example \"Save 5% with Target Circle Card\", on a price-tag or holiday badge. Keep the Apple Watch Series 12 product shot. Move the Circle Card savings out of the ad copy and into the image. The current image has no price, button or urgency, and its only link is in unreadable fine print.",
+    "reason": "The peer's single large savings headline on a price-tag shape makes the deal visible at a glance. ad_09 shows only a performance claim and a red \"New\" tag. This is an idea to test, not proven lift, because the peer sells Garmin units and its fulfilled-unit result is not comparable to Apple net fulfilled units.",
+    "source_id": "ad_10"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_494",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_1318",
+    "detail": "Eligible placement in Twin Cities. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1319",
+    "detail": "Chicago (Gift buyers checking local pickup dates for Apple products, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4803",
+    "detail": "ad_09 in scope_1318: 320 qualifying outcomes on $1195.36 spend."
+   },
+   {
+    "source_id": "secondary-report_2308",
+    "detail": "ad_09 in scope_1318: 16 of 592 over 3 days."
+   },
+   {
+    "source_id": "delivery_2287",
+    "detail": "ad_09 ran on 2026-12-09: $1195.36 spent, 106192 impressions, 2992 clicks."
+   },
+   {
+    "source_id": "outcome-report_4805",
+    "detail": "ad_11 in scope_1318: 256 qualifying outcomes on $1195.36 spend."
+   },
+   {
+    "source_id": "secondary-report_2309",
+    "detail": "ad_11 in scope_1318: 32 of 800 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4807",
+    "detail": "ad_11 in scope_1319: 480 qualifying outcomes on $1407.84 spend."
+   },
+   {
+    "source_id": "secondary-report_2310",
+    "detail": "ad_11 in scope_1319: 48 of 1440 over 3 days."
+   },
+   {
+    "source_id": "delivery_2290",
+    "detail": "Reference extract: Best Buy Garmin ad_10 in Twin Cities, 3,072 engagement_interactions on 90,480 impressions (about 3.4%) for $908.16, with a 14-day window (2026-11-26 to 2026-12-09). The outcome was fulfilled Garmin units (108), not Apple units."
+   },
+   {
+    "source_id": "outcome-report_4809",
+    "detail": "Engagement count includes clicks and reactions over a 14-day window. The target campaign's interaction counts have no stated window, so the two are not like-for-like."
+   },
+   {
+    "source_id": "delivery_2288",
+    "detail": "ad_11 in scope_1318 recorded 4,314 interactions on 100,119 impressions (about 4.3%). 256 net fulfilled units at $4.67 each, late rate 4.0%."
+   },
+   {
+    "source_id": "ad_10",
+    "detail": "Peer creative source for the \"Save $250\" price-tag headline idea."
+   }
+  ],
+  "rationale": "Fund ad_09 in scope_1318 with the full $125, which equals that scope's cap and the request budget. It has the lowest confirmed cost per net fulfilled unit ($3.74 vs $4.67 for ad_11) and its late-fulfillment rate of 2.7% is within the 6% limit. scope_1319 is ineligible (eligible = 0, no cap), so ad_11's cheaper $2.93 result there gets nothing. Best Buy delivery_2290 (about 3.4% engagement) is only a rough reference for an engagement target: it is a different brand and product (Garmin), its outcome is not the Apple success event, and its engagement window is 14 days. ad_09 already sits at about 3.35%, so use roughly 3.4% as a floor to beat, not a benchmark, and judge the next test on net fulfilled units and the late-fulfillment limit."
+ }
+}

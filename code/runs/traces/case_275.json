@@ -1,0 +1,238 @@
+{
+ "case_id": "case_275",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 25.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_257",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": null,
+    "element": "new still image: scene (borrow the work-in-use detail)",
+    "reference": "ad_78 photo: two workers unloading boxes from the E-Transit Custom's lit, open rear cargo area at dusk. Compare ad_76 (van parked, 'no people or cargo, so the van's work use is not conveyed') and ad_75 (studio shot, 'no business-use context').",
+    "proposed_change": "Show a white Renault Kangoo E-Tech Electric on a Greater London street in early-morning or dusk light with its side or rear door open. The cargo area is lit and shelved, and one or two tradespeople are loading tools or parcels. Keep 'KANGOO E-TECH ELECTRIC' legible on the image so the featured trim is clear. Put a visible 'Book your test drive' button-style line in the dark lower band, because ad_76's image has no CTA. Do not use a studio background.",
+    "reason": "Ad_78 is the only reviewed creative that shows the van at work. A small-fleet owner can picture their own route and load space, which suits an ad whose goal is a test drive. Both Renault ads show an empty van with no work context. This is a creative idea only: Ford's result was qualified E-Transit enquiries (8 on $85 in Greater London), a different outcome, vehicle and goal from an attended Kangoo test drive. It is not a benchmark for this ad.",
+    "source_id": "ad_78"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "headline and ad copy",
+    "reference": "ad_78 headline 'CLOCK IN, FULLY CHARGED' (large, high contrast); ad_76 copy 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer...'",
+    "proposed_change": "On-image headline: 'Your route, fully charged.' Primary text: 'Run a small fleet in London? Book a Kangoo E-Tech Electric test drive with a participating Renault dealer and see how it handles your workday.' CTA button: Book Now. Add a small line such as 'One test drive per business, Kangoo E-Tech Electric' so the eligible-business and featured-trim conditions are clear before the booking. Do not copy Ford's wording. Do not add a grant, price or 72-hour trial unless the dealer group confirms it.",
+    "reason": "Ford's short, bold headline links the electric powertrain to the working day, and that idea is worth borrowing. Ad_76's 'Book Now' and small-fleet copy is the Renault ad that delivers confirmed attended test drives. Keeping its booking language and CTA keeps the new ad tied to the qualifying outcome. Ad_76 also meets the no-show limit (13.64% vs 18%).",
+    "source_id": "ad_76"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "test-drive offer (not to be borrowed without confirmation)",
+    "reference": "ad_77: 'DO MORE. BOOK A 72HR TEST DRIVE.'",
+    "proposed_change": "Mention an extended trial only if participating dealers can actually offer it. Otherwise keep the standard test-drive wording.",
+    "reason": "Ford's longer trial is a Ranger offer. The pack shows no Renault extended-trial option, and Ford's Ranger results come from different scopes and a different vehicle, so they are not comparable evidence.",
+    "source_id": "ad_77"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_78",
+    "detail": "Work-in-use photo and short bold headline; the idea worth borrowing. Its outcome was an E-Transit enquiry, not a test drive."
+   },
+   {
+    "source_id": "ad_77",
+    "detail": "72-hour test-drive offer; context only and not applicable without a confirmed Renault offer."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Greater London: 19 attended test drives on $120 ($6.32 each), no-show rate 3/22 = 13.64%, meets the <=18% limit."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Greater London: 12 attended test drives on $120 ($10.00 each), no-show rate 6/18 = 33.33%, fails the <=18% limit."
+   },
+   {
+    "source_id": "scope_258",
+    "detail": "West Midlands scope has eligible = 0 and no spend cap, so it gets no money despite ad_76's confirmed results there."
+   }
+  ],
+  "rationale": "Spend recommendation for current ads: fund ad_76 in Greater London (scope_257) at $130, the scope cap. It is the cheapest confirmed ad ($6.32 per attended test drive) and meets the no-show limit at 13.64%, while ad_75 costs $10.00 and fails at 33.33%. The remaining $25 of the $155 budget stays unallocated because the cap binds, and West Midlands (scope_258) is ineligible. The creative brief is separate and does not change this allocation: it borrows Ford's ad_78 work-in-use image (a loaded, lit cargo area with workers) and short headline idea, and pairs them with ad_76's small-fleet 'Book Now' test-drive copy. It would need its own results before any money moves to it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_275",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "spend_usd": 120.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 33.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "spend_usd": 120.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 13.64,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "new still image: scene (borrow the work-in-use detail)",
+    "reference": "ad_78 photo: two workers unloading boxes from the E-Transit Custom's lit, open rear cargo area at dusk. Compare ad_76 (van parked, 'no people or cargo, so the van's work use is not conveyed') and ad_75 (studio shot, 'no business-use context').",
+    "proposed_change": "Show a white Renault Kangoo E-Tech Electric on a Greater London street in early-morning or dusk light with its side or rear door open. The cargo area is lit and shelved, and one or two tradespeople are loading tools or parcels. Keep 'KANGOO E-TECH ELECTRIC' legible on the image so the featured trim is clear. Put a visible 'Book your test drive' button-style line in the dark lower band, because ad_76's image has no CTA. Do not use a studio background.",
+    "reason": "Ad_78 is the only reviewed creative that shows the van at work. A small-fleet owner can picture their own route and load space, which suits an ad whose goal is a test drive. Both Renault ads show an empty van with no work context. This is a creative idea only: Ford's result was qualified E-Transit enquiries (8 on $85 in Greater London), a different outcome, vehicle and goal from an attended Kangoo test drive. It is not a benchmark for this ad.",
+    "source_id": "ad_78"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "headline and ad copy",
+    "reference": "ad_78 headline 'CLOCK IN, FULLY CHARGED' (large, high contrast); ad_76 copy 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer...'",
+    "proposed_change": "On-image headline: 'Your route, fully charged.' Primary text: 'Run a small fleet in London? Book a Kangoo E-Tech Electric test drive with a participating Renault dealer and see how it handles your workday.' CTA button: Book Now. Add a small line such as 'One test drive per business, Kangoo E-Tech Electric' so the eligible-business and featured-trim conditions are clear before the booking. Do not copy Ford's wording. Do not add a grant, price or 72-hour trial unless the dealer group confirms it.",
+    "reason": "Ford's short, bold headline links the electric powertrain to the working day, and that idea is worth borrowing. Ad_76's 'Book Now' and small-fleet copy is the Renault ad that delivers confirmed attended test drives. Keeping its booking language and CTA keeps the new ad tied to the qualifying outcome. Ad_76 also meets the no-show limit (13.64% vs 18%).",
+    "source_id": "ad_76"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "test-drive offer (not to be borrowed without confirmation)",
+    "reference": "ad_77: 'DO MORE. BOOK A 72HR TEST DRIVE.'",
+    "proposed_change": "Mention an extended trial only if participating dealers can actually offer it. Otherwise keep the standard test-drive wording.",
+    "reason": "Ford's longer trial is a Ranger offer. The pack shows no Renault extended-trial option, and Ford's Ranger results come from different scopes and a different vehicle, so they are not comparable evidence.",
+    "source_id": "ad_77"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_275",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-26."
+   },
+   {
+    "source_id": "scope_257",
+    "detail": "Eligible placement in Greater London. Spend cap $130."
+   },
+   {
+    "source_id": "scope_258",
+    "detail": "West Midlands (eligible owner-operators and small fleets, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1494",
+    "detail": "ad_75 in scope_257: 12 qualifying outcomes on $120 spend."
+   },
+   {
+    "source_id": "secondary-report_816",
+    "detail": "ad_75 in scope_257: 6 of 18 over 4 days."
+   },
+   {
+    "source_id": "outcome-report_1496",
+    "detail": "ad_76 in scope_257: 19 qualifying outcomes on $120 spend."
+   },
+   {
+    "source_id": "secondary-report_817",
+    "detail": "ad_76 in scope_257: 3 of 22 over 4 days."
+   },
+   {
+    "source_id": "delivery_720",
+    "detail": "ad_76 ran on 2026-04-20: $120 spent, 8400 impressions, 168 clicks."
+   },
+   {
+    "source_id": "outcome-report_1498",
+    "detail": "ad_76 in scope_258: 25 qualifying outcomes on $115 spend."
+   },
+   {
+    "source_id": "secondary-report_818",
+    "detail": "ad_76 in scope_258: 1 of 26 over 4 days."
+   },
+   {
+    "source_id": "ad_78",
+    "detail": "Work-in-use photo and short bold headline; the idea worth borrowing. Its outcome was an E-Transit enquiry, not a test drive."
+   },
+   {
+    "source_id": "ad_77",
+    "detail": "72-hour test-drive offer; context only and not applicable without a confirmed Renault offer."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Greater London: 19 attended test drives on $120 ($6.32 each), no-show rate 3/22 = 13.64%, meets the <=18% limit."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Greater London: 12 attended test drives on $120 ($10.00 each), no-show rate 6/18 = 33.33%, fails the <=18% limit."
+   }
+  ],
+  "rationale": "Spend recommendation for current ads: fund ad_76 in Greater London (scope_257) at $130, the scope cap. It is the cheapest confirmed ad ($6.32 per attended test drive) and meets the no-show limit at 13.64%, while ad_75 costs $10.00 and fails at 33.33%. The remaining $25 of the $155 budget stays unallocated because the cap binds, and West Midlands (scope_258) is ineligible. The creative brief is separate and does not change this allocation: it borrows Ford's ad_78 work-in-use image (a loaded, lit cargo area with workers) and short headline idea, and pairs them with ad_76's small-fleet 'Book Now' test-drive copy. It would need its own results before any money moves to it."
+ }
+}

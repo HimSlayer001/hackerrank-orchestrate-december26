@@ -1,0 +1,151 @@
+{
+ "case_id": "case_231",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope_id": "scope_438",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "The full $140 goes to ad_25 (FinServ guide) in scope_438: it has 48 confirmed downloads on $251.19 spend ($5.23 each) and a 6.0% failed delivery rate (12/200), which meets the 8% cap. ad_24 is cheaper in scope_438 ($3.99) but its 9.0% failure rate (18/200) fails the limit, so it gets nothing there. ad_24 in scope_439 is cheaper still ($3.88, 7.0% failed) and passes, but scope_439 is flagged ineligible, so it gets nothing. No ad limits or scope caps bind, so the baseline plan stands. The plan would change if scope_439 became eligible, or if ad_24's delivery failures in scope_438 came down under 8%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_231",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "spend_usd": 251.19,
+    "qualifying_outcomes": 63,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_438"
+    },
+    "spend_usd": 251.19,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_231",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-22."
+   },
+   {
+    "source_id": "scope_438",
+    "detail": "Eligible placement in United States."
+   },
+   {
+    "source_id": "scope_439",
+    "detail": "Canada (API owners who visited the governance guide page, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2010",
+    "detail": "ad_24 in scope_438: 63 qualifying outcomes on $251.19 spend."
+   },
+   {
+    "source_id": "secondary-report_1049",
+    "detail": "ad_24 in scope_438: 18 of 200 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2012",
+    "detail": "ad_25 in scope_438: 48 qualifying outcomes on $251.19 spend."
+   },
+   {
+    "source_id": "secondary-report_1050",
+    "detail": "ad_25 in scope_438: 12 of 200 over 3 days."
+   },
+   {
+    "source_id": "delivery_981",
+    "detail": "ad_25 ran on 2025-08-30: $251.19 spent, 13434 impressions, 433 clicks."
+   },
+   {
+    "source_id": "outcome-report_2014",
+    "detail": "ad_24 in scope_439: 81 qualifying outcomes on $313.98 spend."
+   },
+   {
+    "source_id": "secondary-report_1051",
+    "detail": "ad_24 in scope_439: 21 of 300 over 3 days."
+   }
+  ],
+  "rationale": "The full $140 goes to ad_25 (FinServ guide) in scope_438: it has 48 confirmed downloads on $251.19 spend ($5.23 each) and a 6.0% failed delivery rate (12/200), which meets the 8% cap. ad_24 is cheaper in scope_438 ($3.99) but its 9.0% failure rate (18/200) fails the limit, so it gets nothing there. ad_24 in scope_439 is cheaper still ($3.88, 7.0% failed) and passes, but scope_439 is flagged ineligible, so it gets nothing. No ad limits or scope caps bind, so the baseline plan stands. The plan would change if scope_439 became eligible, or if ad_24's delivery failures in scope_438 came down under 8%."
+ }
+}

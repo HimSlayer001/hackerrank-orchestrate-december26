@@ -1,0 +1,176 @@
+{
+ "case_id": "case_468",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_947"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_947",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_365",
+    "detail": "Latest limit for ad_123 in scope_947 is $155, effective 2026-06-17, which matches the scope cap and the request budget."
+   },
+   {
+    "source_id": "ad-limit_367",
+    "detail": "Latest limit for ad_124 in scope_948 is $77, effective 2026-06-17. It would cap ad_124 if budget were available."
+   },
+   {
+    "source_id": "outcome-report_3707",
+    "detail": "253 confirmed retained eligible Coastal orders for ad_123 (reported 2026-06-10)."
+   },
+   {
+    "source_id": "secondary-report_1833",
+    "detail": "ad_123 return rate is 16/336 = 4.76%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_3709",
+    "detail": "187 confirmed retained eligible Coastal orders for ad_124 (reported 2026-06-10)."
+   },
+   {
+    "source_id": "secondary-report_1834",
+    "detail": "ad_124 return rate is 11/253 = 4.35%, within the 8% limit."
+   }
+  ],
+  "rationale": "All $155 goes to ad_123 in scope_947. Its cost per retained order is $3.18, so contribution per dollar is 42/3.18 ≈ 13.2 (no incentive cost given), and its return rate of 4.76% is within the 8% limit. ad_124 in scope_948 also passes (return rate 4.35%) but returns only 42/4.30 ≈ 9.8 per dollar, so it ranks second. scope_948 gets $0 because the $155 request budget is fully used by the better ad, even though its ad limit would allow up to $77. Availability is local and cannot be transferred, so the scope_947 funding is the only use of the budget. The plan would change only if the budget rose, or if scope_947's $155 limit were cut."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_468",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_947"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_947"
+    },
+    "spend_usd": 804.1,
+    "qualifying_outcomes": 253,
+    "primary": {
+     "name": "net_value",
+     "value": 9821.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_948"
+    },
+    "spend_usd": 804.1,
+    "qualifying_outcomes": 187,
+    "primary": {
+     "name": "net_value",
+     "value": 7049.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_468",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-18."
+   },
+   {
+    "source_id": "scope_947",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "scope_948",
+    "detail": "Eligible placement in Massachusetts. Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_3707",
+    "detail": "ad_123 in scope_947: 253 qualifying outcomes on $804.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1833",
+    "detail": "ad_123 in scope_947: 16 of 336 over 7 days."
+   },
+   {
+    "source_id": "delivery_1764",
+    "detail": "ad_123 ran on 2026-06-02: $804.1 spent, 53763 impressions, 1540 clicks."
+   },
+   {
+    "source_id": "outcome-report_3709",
+    "detail": "ad_124 in scope_948: 187 qualifying outcomes on $804.1 spend."
+   },
+   {
+    "source_id": "secondary-report_1834",
+    "detail": "ad_124 in scope_948: 11 of 253 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_365",
+    "detail": "ad_123 in scope_947: max $155. Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_367",
+    "detail": "Latest limit for ad_124 in scope_948 is $77, effective 2026-06-17. It would cap ad_124 if budget were available."
+   }
+  ],
+  "rationale": "All $155 goes to ad_123 in scope_947. Its cost per retained order is $3.18, so contribution per dollar is 42/3.18 ≈ 13.2 (no incentive cost given), and its return rate of 4.76% is within the 8% limit. ad_124 in scope_948 also passes (return rate 4.35%) but returns only 42/4.30 ≈ 9.8 per dollar, so it ranks second. scope_948 gets $0 because the $155 request budget is fully used by the better ad, even though its ad limit would allow up to $77. Availability is local and cannot be transferred, so the scope_947 funding is the only use of the budget. The plan would change only if the budget rose, or if scope_947's $155 limit were cut."
+ }
+}

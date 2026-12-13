@@ -1,0 +1,336 @@
+{
+ "case_id": "case_397",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_209",
+    "scope_id": "scope_1277",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "video opening (flavor legibility)",
+    "reference": "00:00-00:03: blonde woman in a yellow top pulls an unlabeled 'Hershey's bar' from her black bag and bites it; no on-screen text. The two-bar end card with tan and purple wrappers does not appear until 00:12-00:15.",
+    "proposed_change": "Do not place ad_208 in the flavor-first retailer placement. Its opening has no legible Salted Caramel Creme wrapper in the first second, which the signed handoff requires. A re-cut would need to open on a legible Salted Caramel Creme wrapper, as ad_209 does.",
+    "reason": "ad_208 has the better cost per outcome, but its opening is the lifestyle shot with an uncertain flavor label that ad-limit_873 says is insufficient.",
+    "source_id": "ad_208"
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "element": "opening (approved cue) and closing frames",
+    "reference": "00:00-00:01: hand with French-tip nails holds the Salted Caramel Creme King Size bar, with on-screen text 'HERSHEY'S Salted Caramel Creme; milk chocolate with salted caramel creme filling'. 00:05-00:06: the 'NEW HERSHEY'S Creme Bars' lockup sits over dancing women with no product visible.",
+    "proposed_change": "Keep the 00:00-00:01 opening unchanged. For the follow-up test, change only the final frames (00:05-00:06) to a held shot of both the Salted Caramel and Affogato wrappers under the same title lockup.",
+    "reason": "The opening meets the placement's legible-wrapper rule. The close currently shows no product, so it is the single element worth testing.",
+    "source_id": "ad_209"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_397",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Whole delivered presentation: arm_01 (ad_208, delivery_2232) is the 15s subway lifestyle video that opens on a woman pulling an unlabeled bar from her bag. arm_02 (ad_209, delivery_2233) is the 6.1s video that opens on a legible Salted Caramel Creme wrapper, then the Affogato wrapper at 00:02."
+    ],
+    "held_fixed": [
+     "Randomized audience, placement (scope_1277)",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer and destination",
+     "Ad copy",
+     "CTA 'Shop Now'"
+    ],
+    "finding": "Arm_01 (ad_208) spent $791.44 for 101 retained orders with a featured Creme Bar, or $7.84 each. Its substitution rate was 24/368 = 6.52%, within the 10% limit. Arm_02 (ad_209) spent $791.44 for 75 retained orders, or $10.55 each. Its substitution rate was 32/432 = 7.41%, also within the limit. Nothing is pending. The test did not isolate a single element, because video length, opening, and end card all differed, so only the whole ads can be compared and no one cue gets credit for the gap. Arm_01 is cheaper per retained order, but its opening (00:00-00:03) shows no legible flavor wrapper, which the signed handoff for this placement requires. Arm_02's opening does show one, so ad_209 is the rollout-ready creative today even though it costs more per order. First-second retention was about 79% in both arms (11,905/15,070 vs 12,391/15,685). Arm_02 had more CTA clicks in the first second (61 vs 47)."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_209 current close",
+     "ad_209 two-wrapper close"
+    ],
+    "varied": [
+     "Final frames (00:05-00:06): the title-over-dancers close versus a held shot of both the Salted Caramel and Affogato wrappers under the same title lockup"
+    ],
+    "held_fixed": [
+     "00:00-00:01 Salted Caramel Creme opening",
+     "Audience",
+     "Placement scope_1277",
+     "Offer",
+     "Destination",
+     "CTA 'Shop Now'",
+     "Ad copy",
+     "Delivery dates"
+    ],
+    "decision_rule": "Switch to the two-wrapper close only if its cost per retained order with a featured Creme Bar is below ad_209's $10.55 and its featured_bar_substitution_rate stays at or below 10%. Otherwise keep the current close."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_397",
+    "detail": "Completed randomized pilot between ad_208 (arm_01) and ad_209 (arm_02)"
+   },
+   {
+    "source_id": "ad-limit_873",
+    "detail": "Placement requires a legible Salted Caramel Creme wrapper in the opening second; caps ad_208 at $160"
+   },
+   {
+    "source_id": "ad-limit_874",
+    "detail": "Same requirement; caps ad_209 at $160"
+   },
+   {
+    "source_id": "outcome-report_5252",
+    "detail": "ad_208: 101 final retained orders"
+   },
+   {
+    "source_id": "outcome-report_5253",
+    "detail": "ad_209: 75 final retained orders"
+   },
+   {
+    "source_id": "secondary-report_2260",
+    "detail": "ad_208 substitution 24/368"
+   },
+   {
+    "source_id": "secondary-report_2261",
+    "detail": "ad_209 substitution 32/432"
+   },
+   {
+    "source_id": "video-segment_609",
+    "detail": "ad_208 0-1000 ms: 15,070 to 11,905 playbacks, 47 CTA clicks"
+   },
+   {
+    "source_id": "video-segment_612",
+    "detail": "ad_209 0-1000 ms: 15,685 to 12,391 playbacks, 61 CTA clicks"
+   },
+   {
+    "source_id": "ad_209",
+    "detail": "Timeline 00:00-00:01 shows the legible Salted Caramel Creme wrapper; 00:05-00:06 title lockup with no product"
+   }
+  ],
+  "rationale": "Fund ad_209 in scope_1277 at $160, which is the scope cap and the ad limit. It has a confirmed result of 75 retained orders at $10.55 each and a 7.41% substitution rate, within the 10% limit, and its 00:00-00:01 opening shows a legible Salted Caramel Creme wrapper. The baseline choice, ad_208, is cheaper ($7.84 per order, 6.52% substitution), but I replaced it because its 00:00-00:03 opening is an unlabeled lifestyle shot, which the signed handoff says is insufficient. scope_1278 gets $0 because it is flagged ineligible. The remaining $0 of the request's allocable budget is capped by the scope limit, and the follow-up close test would not change today's allocation. If ad_208 were re-cut to open on a legible Salted Caramel Creme wrapper, its lower cost per order would justify a new comparison."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_397",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 101,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "video opening (flavor legibility)",
+    "reference": "00:00-00:03: blonde woman in a yellow top pulls an unlabeled 'Hershey's bar' from her black bag and bites it; no on-screen text. The two-bar end card with tan and purple wrappers does not appear until 00:12-00:15.",
+    "proposed_change": "Do not place ad_208 in the flavor-first retailer placement. Its opening has no legible Salted Caramel Creme wrapper in the first second, which the signed handoff requires. A re-cut would need to open on a legible Salted Caramel Creme wrapper, as ad_209 does.",
+    "reason": "ad_208 has the better cost per outcome, but its opening is the lifestyle shot with an uncertain flavor label that ad-limit_873 says is insufficient.",
+    "source_id": "ad_208"
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "element": "opening (approved cue) and closing frames",
+    "reference": "00:00-00:01: hand with French-tip nails holds the Salted Caramel Creme King Size bar, with on-screen text 'HERSHEY'S Salted Caramel Creme; milk chocolate with salted caramel creme filling'. 00:05-00:06: the 'NEW HERSHEY'S Creme Bars' lockup sits over dancing women with no product visible.",
+    "proposed_change": "Keep the 00:00-00:01 opening unchanged. For the follow-up test, change only the final frames (00:05-00:06) to a held shot of both the Salted Caramel and Affogato wrappers under the same title lockup.",
+    "reason": "The opening meets the placement's legible-wrapper rule. The close currently shows no product, so it is the single element worth testing.",
+    "source_id": "ad_209"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_397",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Whole delivered presentation: arm_01 (ad_208, delivery_2232) is the 15s subway lifestyle video that opens on a woman pulling an unlabeled bar from her bag. arm_02 (ad_209, delivery_2233) is the 6.1s video that opens on a legible Salted Caramel Creme wrapper, then the Affogato wrapper at 00:02."
+    ],
+    "held_fixed": [
+     "Randomized audience, placement (scope_1277)",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer and destination",
+     "Ad copy",
+     "CTA 'Shop Now'"
+    ],
+    "finding": "Arm_01 (ad_208) spent $791.44 for 101 retained orders with a featured Creme Bar, or $7.84 each. Its substitution rate was 24/368 = 6.52%, within the 10% limit. Arm_02 (ad_209) spent $791.44 for 75 retained orders, or $10.55 each. Its substitution rate was 32/432 = 7.41%, also within the limit. Nothing is pending. The test did not isolate a single element, because video length, opening, and end card all differed, so only the whole ads can be compared and no one cue gets credit for the gap. Arm_01 is cheaper per retained order, but its opening (00:00-00:03) shows no legible flavor wrapper, which the signed handoff for this placement requires. Arm_02's opening does show one, so ad_209 is the rollout-ready creative today even though it costs more per order. First-second retention was about 79% in both arms (11,905/15,070 vs 12,391/15,685). Arm_02 had more CTA clicks in the first second (61 vs 47)."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_209 current close",
+     "ad_209 two-wrapper close"
+    ],
+    "varied": [
+     "Final frames (00:05-00:06): the title-over-dancers close versus a held shot of both the Salted Caramel and Affogato wrappers under the same title lockup"
+    ],
+    "held_fixed": [
+     "00:00-00:01 Salted Caramel Creme opening",
+     "Audience",
+     "Placement scope_1277",
+     "Offer",
+     "Destination",
+     "CTA 'Shop Now'",
+     "Ad copy",
+     "Delivery dates"
+    ],
+    "decision_rule": "Switch to the two-wrapper close only if its cost per retained order with a featured Creme Bar is below ad_209's $10.55 and its featured_bar_substitution_rate stays at or below 10%. Otherwise keep the current close."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_397",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-07."
+   },
+   {
+    "source_id": "scope_1277",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "scope_1278",
+    "detail": "Midwest (Adults checking which featured Creme Bars are in stock nearby, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5252",
+    "detail": "ad_208 in scope_1277: 101 qualifying outcomes on $791.44 spend."
+   },
+   {
+    "source_id": "secondary-report_2260",
+    "detail": "ad_208 in scope_1277: 24 of 368 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5253",
+    "detail": "ad_209 in scope_1277: 75 qualifying outcomes on $791.44 spend."
+   },
+   {
+    "source_id": "secondary-report_2261",
+    "detail": "ad_209 in scope_1277: 32 of 432 over 3 days."
+   },
+   {
+    "source_id": "delivery_2233",
+    "detail": "ad_209 ran on 2026-04-24: $791.44 spent, 68196 impressions, 2059 clicks."
+   },
+   {
+    "source_id": "outcome-report_4695",
+    "detail": "ad_130 in scope_1278: 147 qualifying outcomes on $677.04 spend."
+   },
+   {
+    "source_id": "secondary-report_2262",
+    "detail": "ad_130 in scope_1278: 70 of 973 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_874",
+    "detail": "ad_209 in scope_1277: max $160. Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ab-test_397",
+    "detail": "Completed randomized pilot between ad_208 (arm_01) and ad_209 (arm_02)"
+   },
+   {
+    "source_id": "ad-limit_873",
+    "detail": "Placement requires a legible Salted Caramel Creme wrapper in the opening second; caps ad_208 at $160"
+   },
+   {
+    "source_id": "video-segment_609",
+    "detail": "ad_208 0-1000 ms: 15,070 to 11,905 playbacks, 47 CTA clicks"
+   },
+   {
+    "source_id": "video-segment_612",
+    "detail": "ad_209 0-1000 ms: 15,685 to 12,391 playbacks, 61 CTA clicks"
+   },
+   {
+    "source_id": "ad_209",
+    "detail": "Timeline 00:00-00:01 shows the legible Salted Caramel Creme wrapper; 00:05-00:06 title lockup with no product"
+   }
+  ],
+  "rationale": "Fund ad_209 in scope_1277 at $160, which is the scope cap and the ad limit. It has a confirmed result of 75 retained orders at $10.55 each and a 7.41% substitution rate, within the 10% limit, and its 00:00-00:01 opening shows a legible Salted Caramel Creme wrapper. The baseline choice, ad_208, is cheaper ($7.84 per order, 6.52% substitution), but I replaced it because its 00:00-00:03 opening is an unlabeled lifestyle shot, which the signed handoff says is insufficient. scope_1278 gets $0 because it is flagged ineligible. The remaining $0 of the request's allocable budget is capped by the scope limit, and the follow-up close test would not change today's allocation. If ad_208 were re-cut to open on a legible Salted Caramel Creme wrapper, its lower cost per order would justify a new comparison."
+ }
+}

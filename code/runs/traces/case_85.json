@@ -1,0 +1,222 @@
+{
+ "case_id": "case_85",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_213",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_85",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line: arm B adds 'Check the PUMA app for products you can order during the drop.' ahead of the original copy"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Instagram feed placement in Colorado",
+     "Delivery date 2026-10-02",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Install Now'",
+     "Arm spend"
+    ],
+    "finding": "Arm A (ad_97, control, delivery_654) spent $476.84 and produced 84 fulfilled first app orders from new installs, or $5.68 per order. Its 7-day uninstall rate is 63/665 = 9.47%, which meets the <=10% limit. Arm B (ad_174, delivery_655, with the added opening line) spent $476.84 and produced 147 orders, or $3.24 per order. Its 7-day uninstall rate is still pending: the numerator is null with a denominator of 791, and it settles on 2026-10-22, after the 2026-10-21 decision deadline. The test isolated the opening line, so the primary-result lift is attributable to that line. Arm B cannot be funded or rolled out until its uninstall result confirms it meets the limit, so the plan does not change today."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_85",
+    "detail": "Single-element copy test in Colorado (added opening line), equal spend and the same delivery date"
+   },
+   {
+    "source_id": "outcome-report_1364",
+    "detail": "Arm A: 84 fulfilled first app orders"
+   },
+   {
+    "source_id": "outcome-report_1366",
+    "detail": "Arm B: 147 fulfilled first app orders"
+   },
+   {
+    "source_id": "secondary-report_748",
+    "detail": "Arm A uninstall rate 63/665 = 9.47%, meets the limit"
+   },
+   {
+    "source_id": "secondary-report_749",
+    "detail": "Arm B uninstall rate pending until 2026-10-22"
+   }
+  ],
+  "rationale": "The $130 Colorado budget (scope_213 cap $130) goes to ad_97, the only Colorado ad with a confirmed result and a confirmed uninstall rate (9.47%) within the 10% limit. ad_174, which carries the proposed opening-line edit, has the better cost per order ($3.24 vs $5.68), but its uninstall rate settles on 2026-10-22, after the 2026-10-21 deadline, so it gets nothing and the edit should not be applied yet. Texas (scope_214) is ineligible (eligible = 0), so ad_98 gets nothing despite a $2.23 cost per order. If ad_174's uninstall rate comes in at or under 10% on 2026-10-22, it would beat ad_97 and should take the Colorado budget in the next flight."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_85",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "spend_usd": 476.84,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 9.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "spend_usd": 476.84,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_85",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line: arm B adds 'Check the PUMA app for products you can order during the drop.' ahead of the original copy"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Instagram feed placement in Colorado",
+     "Delivery date 2026-10-02",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Install Now'",
+     "Arm spend"
+    ],
+    "finding": "Arm A (ad_97, control, delivery_654) spent $476.84 and produced 84 fulfilled first app orders from new installs, or $5.68 per order. Its 7-day uninstall rate is 63/665 = 9.47%, which meets the <=10% limit. Arm B (ad_174, delivery_655, with the added opening line) spent $476.84 and produced 147 orders, or $3.24 per order. Its 7-day uninstall rate is still pending: the numerator is null with a denominator of 791, and it settles on 2026-10-22, after the 2026-10-21 decision deadline. The test isolated the opening line, so the primary-result lift is attributable to that line. Arm B cannot be funded or rolled out until its uninstall result confirms it meets the limit, so the plan does not change today."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_85",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-17."
+   },
+   {
+    "source_id": "scope_213",
+    "detail": "Eligible placement in Colorado. Spend cap $130."
+   },
+   {
+    "source_id": "scope_214",
+    "detail": "Texas (Mobile shoppers checking early access in the PUMA app, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1364",
+    "detail": "ad_97 in scope_213: 84 qualifying outcomes on $476.84 spend."
+   },
+   {
+    "source_id": "secondary-report_748",
+    "detail": "ad_97 in scope_213: 63 of 665 over 7 days."
+   },
+   {
+    "source_id": "delivery_654",
+    "detail": "ad_97 ran on 2026-10-02: $476.84 spent, 36804 impressions, 2520 clicks."
+   },
+   {
+    "source_id": "outcome-report_1366",
+    "detail": "ad_174 in scope_213: 147 qualifying outcomes on $476.84 spend."
+   },
+   {
+    "source_id": "secondary-report_749",
+    "detail": "ad_174 in scope_213: pending, expected 2026-10-22."
+   },
+   {
+    "source_id": "outcome-report_1368",
+    "detail": "ad_98 in scope_214: 182 qualifying outcomes on $405.37 spend."
+   },
+   {
+    "source_id": "secondary-report_751",
+    "detail": "ad_98 in scope_214: 70 of 791 over 7 days."
+   },
+   {
+    "source_id": "ab-test_85",
+    "detail": "Single-element copy test in Colorado (added opening line), equal spend and the same delivery date"
+   }
+  ],
+  "rationale": "The $130 Colorado budget (scope_213 cap $130) goes to ad_97, the only Colorado ad with a confirmed result and a confirmed uninstall rate (9.47%) within the 10% limit. ad_174, which carries the proposed opening-line edit, has the better cost per order ($3.24 vs $5.68), but its uninstall rate settles on 2026-10-22, after the 2026-10-21 deadline, so it gets nothing and the edit should not be applied yet. Texas (scope_214) is ineligible (eligible = 0), so ad_98 gets nothing despite a $2.23 cost per order. If ad_174's uninstall rate comes in at or under 10% on 2026-10-22, it would beat ad_97 and should take the Colorado budget in the next flight."
+ }
+}

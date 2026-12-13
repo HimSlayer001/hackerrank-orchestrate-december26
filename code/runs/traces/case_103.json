@@ -1,0 +1,202 @@
+{
+ "case_id": "case_103",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_1115",
+    "allocation_usd": 108
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_55",
+    "element": "subheadline in artwork",
+    "reference": "On-image text: \"Trace changes by provider and model.\" (with headline \"AI spend changed. Know why.\")",
+    "proposed_change": "Keep this subheadline unchanged, along with the Cursor provider card and the Price per million tokens tile. Keep the Request a demo CTA. Do not swap in team, project or key wording. If the subheadline is made larger for mobile legibility, keep its wording.",
+    "reason": "The reserved slot's sign-off requires artwork that explicitly uses provider and model as the dimensions for tracing AI spend, and a Request a demo destination. ad_55 meets both.",
+    "source_id": "ad_55"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_644",
+    "detail": "ad_55 in scope_1115 is capped at $108. The sign-off requires provider-and-model artwork and a Request a demo destination."
+   },
+   {
+    "source_id": "ad-limit_647",
+    "detail": "ad_54 has a $130 cap but is subject to the same sign-off, which its CTA and artwork do not satisfy."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "The CTA is Learn More. The artwork says \"See spend by team, project or key where available\", not provider and model."
+   },
+   {
+    "source_id": "outcome-report_4221",
+    "detail": "ad_55 has 24 attended qualified demos on $315.60 spend, $13.15 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2072",
+    "detail": "ad_55 no-show rate is 18/106 = 16.98%, within the 20% limit."
+   }
+  ],
+  "rationale": "Fund ad_55 in scope_1115 at $108, the binding ad-limit cap (ad-limit_644). It is the only supplied ad that satisfies the current sign-off: its CTA is Request a demo and its artwork says \"Trace changes by provider and model.\" It also has 24 confirmed attended demos at $13.15 each and a 16.98% no-show rate, within the 20% limit. The baseline's ad_54 has the same cost per outcome but is rejected because its CTA is Learn More and its artwork frames ownership by team, project or key rather than provider and model. The remaining $22 of the $130 scope cap and the rest of the budget stay unallocated, because ad_55's own cap is $108 and ad_54 is not eligible for the slot. scope_1116 gets nothing because it is flagged ineligible, even though ad_161 performs well there. This assumes the reported attended counts are already one per qualifying company, since the pack gives no company-level breakdown."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_103",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "allocation_usd": 108
+   }
+  ],
+  "unallocated_budget_usd": 22,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "spend_usd": 315.6,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "spend_usd": 315.6,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 16.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "element": "subheadline in artwork",
+    "reference": "On-image text: \"Trace changes by provider and model.\" (with headline \"AI spend changed. Know why.\")",
+    "proposed_change": "Keep this subheadline unchanged, along with the Cursor provider card and the Price per million tokens tile. Keep the Request a demo CTA. Do not swap in team, project or key wording. If the subheadline is made larger for mobile legibility, keep its wording.",
+    "reason": "The reserved slot's sign-off requires artwork that explicitly uses provider and model as the dimensions for tracing AI spend, and a Request a demo destination. ad_55 meets both.",
+    "source_id": "ad_55"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_103",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-15."
+   },
+   {
+    "source_id": "scope_1115",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1116",
+    "detail": "West Coast (Finance teams looking for a demo before their next spend review, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4219",
+    "detail": "ad_54 in scope_1115: 24 qualifying outcomes on $315.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2071",
+    "detail": "ad_54 in scope_1115: 11 of 62 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4221",
+    "detail": "ad_55 in scope_1115: 24 qualifying outcomes on $315.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2072",
+    "detail": "ad_55 in scope_1115: 18 of 106 over 3 days."
+   },
+   {
+    "source_id": "delivery_2009",
+    "detail": "ad_55 ran on 2025-07-22: $315.6 spent, 19078 impressions, 500 clicks."
+   },
+   {
+    "source_id": "outcome-report_4223",
+    "detail": "ad_161 in scope_1116: 42 qualifying outcomes on $340.74 spend."
+   },
+   {
+    "source_id": "secondary-report_2073",
+    "detail": "ad_161 in scope_1116: 17 of 98 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_644",
+    "detail": "ad_55 in scope_1115: max $108. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo."
+   },
+   {
+    "source_id": "ad-limit_647",
+    "detail": "ad_54 has a $130 cap but is subject to the same sign-off, which its CTA and artwork do not satisfy."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "The CTA is Learn More. The artwork says \"See spend by team, project or key where available\", not provider and model."
+   }
+  ],
+  "rationale": "Fund ad_55 in scope_1115 at $108, the binding ad-limit cap (ad-limit_644). It is the only supplied ad that satisfies the current sign-off: its CTA is Request a demo and its artwork says \"Trace changes by provider and model.\" It also has 24 confirmed attended demos at $13.15 each and a 16.98% no-show rate, within the 20% limit. The baseline's ad_54 has the same cost per outcome but is rejected because its CTA is Learn More and its artwork frames ownership by team, project or key rather than provider and model. The remaining $22 of the $130 scope cap and the rest of the budget stay unallocated, because ad_55's own cap is $108 and ad_54 is not eligible for the slot. scope_1116 gets nothing because it is flagged ineligible, even though ad_161 performs well there. This assumes the reported attended counts are already one per qualifying company, since the pack gives no company-level breakdown."
+ }
+}

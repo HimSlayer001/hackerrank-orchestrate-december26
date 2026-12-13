@@ -1,0 +1,194 @@
+{
+ "case_id": "case_371",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_1261",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image: business-use context",
+    "reference": "ad_78 image: two workers unloading boxes from the E-Transit Custom's lit rear cargo area at dusk, under the headline \"CLOCK IN, FULLY CHARGED\"",
+    "proposed_change": "Replace the empty grey studio shot with a photo of a tradesperson or small-fleet driver loading the Kangoo E-Tech's cargo area on a street, with the headline \"Clock in, fully charged\" reworded for the Kangoo (for example \"Start the workday fully charged\"). Keep the CTA \"Book Now\" with the line \"Book a Kangoo E-Tech test drive with a participating Renault dealer\".",
+    "reason": "ad_75's media description says it has no people, no lifestyle context and no business-use context. The peer ad shows the van in real work use, which speaks to the owner-operator and small-fleet audience. This is an idea only, not a benchmark: the peer ad has a different goal and outcome (E-Transit enquiry) and a different vehicle.",
+    "source_id": "ad_78"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2211",
+    "detail": "Reference extract: ad_78 in scope_1260, 9,000 impressions, 270 outbound clicks, 316 interactions, $85 spend and 8 qualified_e_transit_enquiry. The outcome, vehicle and scope differ from this campaign, and it has no no-show secondary metric, so it is not used for a target."
+   },
+   {
+    "source_id": "ad_78",
+    "detail": "Peer creative detail (workers unloading the lit cargo area, \"CLOCK IN, FULLY CHARGED\") that inspired the creative idea."
+   },
+   {
+    "source_id": "outcome-report_4640",
+    "detail": "ad_75 in scope_1261: 120 confirmed attended eligible test drives on $600.88 spend, $5.01 each."
+   },
+   {
+    "source_id": "secondary-report_2239",
+    "detail": "ad_75 no-show rate 25/175 = 14.29%, within the 18% limit."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_75 in scope_1261, the only eligible scope and the one with the $155 cap. ad_75 has the lowest confirmed cost per attended eligible test drive ($5.01, against $6.83 for ad_76), and its no-show rate of 14.29% meets the 18% limit; ad_76 also meets it but costs more. scope_1262 gets nothing because it is flagged ineligible, even though ad_76 shows $3.54 there. Ford Pro UK delivery_2211 cannot set an engagement target: it measures E-Transit enquiries for a different vehicle, in a scope outside this request, and has no no-show metric, so it supplies only a creative idea."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_371",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "spend_usd": 600.88,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "spend_usd": 600.88,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image: business-use context",
+    "reference": "ad_78 image: two workers unloading boxes from the E-Transit Custom's lit rear cargo area at dusk, under the headline \"CLOCK IN, FULLY CHARGED\"",
+    "proposed_change": "Replace the empty grey studio shot with a photo of a tradesperson or small-fleet driver loading the Kangoo E-Tech's cargo area on a street, with the headline \"Clock in, fully charged\" reworded for the Kangoo (for example \"Start the workday fully charged\"). Keep the CTA \"Book Now\" with the line \"Book a Kangoo E-Tech test drive with a participating Renault dealer\".",
+    "reason": "ad_75's media description says it has no people, no lifestyle context and no business-use context. The peer ad shows the van in real work use, which speaks to the owner-operator and small-fleet audience. This is an idea only, not a benchmark: the peer ad has a different goal and outcome (E-Transit enquiry) and a different vehicle.",
+    "source_id": "ad_78"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_371",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-26."
+   },
+   {
+    "source_id": "scope_1261",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "scope_1262",
+    "detail": "West Midlands (Owner-operators looking up a participating Renault dealer, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4640",
+    "detail": "ad_75 in scope_1261: 120 qualifying outcomes on $600.88 spend."
+   },
+   {
+    "source_id": "secondary-report_2239",
+    "detail": "ad_75 in scope_1261: 25 of 175 over 3 days."
+   },
+   {
+    "source_id": "delivery_2208",
+    "detail": "ad_75 ran on 2026-04-15: $600.88 spent, 55760 impressions, 776 clicks."
+   },
+   {
+    "source_id": "outcome-report_4642",
+    "detail": "ad_76 in scope_1261: 88 qualifying outcomes on $600.88 spend."
+   },
+   {
+    "source_id": "secondary-report_2240",
+    "detail": "ad_76 in scope_1261: 27 of 192 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4644",
+    "detail": "ad_76 in scope_1262: 200 qualifying outcomes on $707.68 spend."
+   },
+   {
+    "source_id": "secondary-report_2241",
+    "detail": "ad_76 in scope_1262: 66 of 429 over 3 days."
+   },
+   {
+    "source_id": "delivery_2211",
+    "detail": "Reference extract: ad_78 in scope_1260, 9,000 impressions, 270 outbound clicks, 316 interactions, $85 spend and 8 qualified_e_transit_enquiry. The outcome, vehicle and scope differ from this campaign, and it has no no-show secondary metric, so it is not used for a target."
+   },
+   {
+    "source_id": "ad_78",
+    "detail": "Peer creative detail (workers unloading the lit cargo area, \"CLOCK IN, FULLY CHARGED\") that inspired the creative idea."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_75 in scope_1261, the only eligible scope and the one with the $155 cap. ad_75 has the lowest confirmed cost per attended eligible test drive ($5.01, against $6.83 for ad_76), and its no-show rate of 14.29% meets the 18% limit; ad_76 also meets it but costs more. scope_1262 gets nothing because it is flagged ineligible, even though ad_76 shows $3.54 there. Ford Pro UK delivery_2211 cannot set an engagement target: it measures E-Transit enquiries for a different vehicle, in a scope outside this request, and has no no-show metric, so it supplies only a creative idea."
+ }
+}

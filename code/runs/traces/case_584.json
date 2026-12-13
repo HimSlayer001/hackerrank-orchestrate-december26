@@ -1,0 +1,230 @@
+{
+ "case_id": "case_584",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 45.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_1033",
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_1034",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3962",
+    "detail": "The planning deck's 154 credited outcomes for ad_41 is a planning attribution. The confirmed reports show ad_41 with 88 retained outcomes (outcome-report_3957) and ad_42 with 154 (outcome-report_3959), so the deck credits the wrong creative."
+   },
+   {
+    "source_id": "outcome-report_3959",
+    "detail": "ad_42 in scope_1033: 154 retained eligible Fold8 switcher orders on $948.09 spend, which is $6.16 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1952",
+    "detail": "ad_42 in scope_1033 return rate is 43/688 = 6.25%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3961",
+    "detail": "ad_42 in scope_1034: 55 retained outcomes on $1,007.38 spend, which is $18.32 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1953",
+    "detail": "ad_42 in scope_1034 return rate is 35/483 = 7.25%, within the 10% limit."
+   },
+   {
+    "source_id": "ad-limit_457",
+    "detail": "ad_42 in scope_1033 is approved up to $80, effective 2026-03-24."
+   }
+  ],
+  "rationale": "Fund ad_42 (the Quick Share creative), not ad_41. The deck's 154 outcomes credited to ad_41 are a planning attribution; confirmed reports show ad_41 at 88 outcomes ($10.77 each) and ad_42 at 154 ($6.16 each). In California (scope_1033) ad_42 gets $80, which is the scope cap and the ad limit; its 6.25% return rate is within the 10% limit. In Texas (scope_1034) ad_42 is the only ad with results and meets the limit at 7.25%, so it gets the $35 scope cap, even though its $18.32 cost per outcome is higher. That leaves $45 of the $160 budget unallocated because no ad has supported room beyond the caps. The Pixel ad_44 records are peer ads with a different outcome and are not fundable."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_584",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 45,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "spend_usd": 948.09,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "spend_usd": 948.09,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "spend_usd": 1007.38,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 18.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_584",
+    "detail": "Budget $160, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, cutoff 2026-03-25."
+   },
+   {
+    "source_id": "scope_1033",
+    "detail": "Eligible placement in California. Spend cap $80."
+   },
+   {
+    "source_id": "scope_1034",
+    "detail": "Eligible placement in Texas. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3957",
+    "detail": "ad_41 in scope_1033: 88 qualifying outcomes on $948.09 spend."
+   },
+   {
+    "source_id": "secondary-report_1951",
+    "detail": "ad_41 in scope_1033: 42 of 595 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3959",
+    "detail": "ad_42 in scope_1033: 154 qualifying outcomes on $948.09 spend."
+   },
+   {
+    "source_id": "secondary-report_1952",
+    "detail": "ad_42 in scope_1033: 43 of 688 over 7 days."
+   },
+   {
+    "source_id": "delivery_1883",
+    "detail": "ad_42 ran on 2026-03-08: $948.09 spent, 66311 impressions, 3091 clicks."
+   },
+   {
+    "source_id": "outcome-report_3961",
+    "detail": "ad_42 in scope_1034: 55 qualifying outcomes on $1007.38 spend."
+   },
+   {
+    "source_id": "secondary-report_1953",
+    "detail": "ad_42 in scope_1034: 35 of 483 over 7 days."
+   },
+   {
+    "source_id": "delivery_1884",
+    "detail": "ad_42 ran on 2026-03-08: $1007.38 spent, 71946 impressions, 2321 clicks."
+   },
+   {
+    "source_id": "ad-limit_457",
+    "detail": "ad_42 in scope_1033: max $80. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3962",
+    "detail": "The planning deck's 154 credited outcomes for ad_41 is a planning attribution. The confirmed reports show ad_41 with 88 retained outcomes (outcome-report_3957) and ad_42 with 154 (outcome-report_3959), so the deck credits the wrong creative."
+   }
+  ],
+  "rationale": "Fund ad_42 (the Quick Share creative), not ad_41. The deck's 154 outcomes credited to ad_41 are a planning attribution; confirmed reports show ad_41 at 88 outcomes ($10.77 each) and ad_42 at 154 ($6.16 each). In California (scope_1033) ad_42 gets $80, which is the scope cap and the ad limit; its 6.25% return rate is within the 10% limit. In Texas (scope_1034) ad_42 is the only ad with results and meets the limit at 7.25%, so it gets the $35 scope cap, even though its $18.32 cost per outcome is higher. That leaves $45 of the $160 budget unallocated because no ad has supported room beyond the caps. The Pixel ad_44 records are peer ads with a different outcome and are not fundable."
+ }
+}

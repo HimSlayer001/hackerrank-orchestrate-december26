@@ -1,0 +1,168 @@
+{
+ "case_id": "case_521",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_598"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_598",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2562",
+    "detail": "ad_75 in scope_598: 110 attended eligible Kangoo E-Tech test drives on $484.15 spend, about $4.40 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1293",
+    "detail": "ad_75 in scope_598: dealer no-show rate 90/500 = 18.0%, exactly at the 18% limit, which passes under <=."
+   },
+   {
+    "source_id": "outcome-report_2564",
+    "detail": "ad_76 in scope_598: 85 attended outcomes on $484.15, about $5.70 per outcome, so it costs more than ad_75."
+   },
+   {
+    "source_id": "secondary-report_1294",
+    "detail": "ad_76 no-show rate is 68/425 = 16.0%, which meets the limit but does not offset its higher cost per outcome."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_75 in scope_598, the only eligible scope. ad_75 has the lowest confirmed cost per attended eligible test drive there (about $4.40 against $5.70 for ad_76), and its 18.0% no-show rate meets the <=18% limit because equality passes. Both ads are confirmed and within the limit, so cost per outcome decides. The $155 scope cap and the $155 request budget are both met, and no ad limits are published. Scope_599 gets nothing because it is flagged ineligible (eligible = 0, no spend cap), even though ad_75 showed about $4.32 per outcome there. The Ford peer ads are not comparable in goal, audience or measurement, so they are not used. Nothing is pending, so the plan would change only if new reports pushed ad_75's no-show rate above 18% or its cost per outcome above ad_76's."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_521",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_598"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_598"
+    },
+    "spend_usd": 484.15,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 18.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_598"
+    },
+    "spend_usd": 484.15,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_521",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-26."
+   },
+   {
+    "source_id": "scope_598",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "scope_599",
+    "detail": "West Midlands (Small fleet buyers who opened a participating dealer page, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2562",
+    "detail": "ad_75 in scope_598: 110 qualifying outcomes on $484.15 spend."
+   },
+   {
+    "source_id": "secondary-report_1293",
+    "detail": "ad_75 in scope_598: 90 of 500 over 3 days."
+   },
+   {
+    "source_id": "delivery_1224",
+    "detail": "ad_75 ran on 2026-04-05: $484.15 spent, 47252 impressions, 1778 clicks."
+   },
+   {
+    "source_id": "outcome-report_2564",
+    "detail": "ad_76 in scope_598: 85 qualifying outcomes on $484.15 spend."
+   },
+   {
+    "source_id": "secondary-report_1294",
+    "detail": "ad_76 in scope_598: 68 of 425 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2566",
+    "detail": "ad_75 in scope_599: 140 qualifying outcomes on $605.15 spend."
+   },
+   {
+    "source_id": "secondary-report_1295",
+    "detail": "ad_75 in scope_599: 85 of 500 over 3 days."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_75 in scope_598, the only eligible scope. ad_75 has the lowest confirmed cost per attended eligible test drive there (about $4.40 against $5.70 for ad_76), and its 18.0% no-show rate meets the <=18% limit because equality passes. Both ads are confirmed and within the limit, so cost per outcome decides. The $155 scope cap and the $155 request budget are both met, and no ad limits are published. Scope_599 gets nothing because it is flagged ineligible (eligible = 0, no spend cap), even though ad_75 showed about $4.32 per outcome there. The Ford peer ads are not comparable in goal, audience or measurement, so they are not used. Nothing is pending, so the plan would change only if new reports pushed ad_75's no-show rate above 18% or its cost per outcome above ad_76's."
+ }
+}

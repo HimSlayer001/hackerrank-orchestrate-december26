@@ -1,0 +1,328 @@
+{
+ "case_id": "case_612",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope_id": "scope_1371",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "offer card qualifier",
+    "reference": "00:08-00:11 on-screen text: 'AT&T Learn how to get AT&T unlimited starting at $25 mo per line for 4 lines'",
+    "proposed_change": "Keep the $25/mo per line price and 'for 4 lines' qualifier exactly as shown. In the follow-up test, add one short line under the price, 'Bring 4 eligible, unlocked phones', and change nothing else.",
+    "reason": "The cleared price-led slot needs the starting price and the four-line qualifier legible, and both are on screen from 00:08. The ad does not say the phones must be eligible and unlocked, and the ad copy only hints at it. The highest CTA-click segment for ad_197 (8607-10323 ms, 66 clicks) falls inside this offer card.",
+    "source_id": "ad_197",
+    "extra_evidence_refs": [
+     "video-segment_538",
+     "ad-limit_802"
+    ]
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_612",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "CTA button (Learn More on ad_196 vs Shop Now on ad_197)",
+     "footage that actually played: ad_196 played 1.7-5.4 s (headline and phones), ad_197 played 7.2-11.6 s (offer card with price)"
+    ],
+    "held_fixed": [
+     "same randomized audience, placement (scope_1371), delivery date 2025-07-13, qualifying cohort",
+     "same ad copy",
+     "same media file",
+     "same offer and destination"
+    ],
+    "finding": "arm_02 (ad_196, delivery_2360) spent $599.76 for 19 qualifying households, $31.57 each. Its number-transfer failure rate was 25/340 = 7.35%, within the 10% limit. arm_01 (ad_197, delivery_2361) spent $599.76 for 26 households, $23.07 each. Its failure rate was 24/372 = 6.45%, within the limit. Both arms are final as of 2026-03-13 and nothing is pending. The cost-per-outcome gap favors ad_197, but the test did not isolate one element. The planned change was the presentation, and the CTA and the played footage both differed. The played segments also differ in content: ad_196's segment (1.7-5.4 s) never reaches the 00:08 price and qualifier, while ad_197's (7.2-11.6 s) does. So the gain cannot be credited to the CTA wording alone. This supports ad_197 as the whole-ad winner and keeps the plan unchanged."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control: ad_197 as approved",
+     "variant: ad_197 plus 'Bring 4 eligible, unlocked phones' under the price"
+    ],
+    "varied": [
+     "one added eligibility line on the 00:08-00:11 offer card"
+    ],
+    "held_fixed": [
+     "Shop Now CTA",
+     "the played offer-card segment",
+     "ad copy",
+     "audience",
+     "placement scope_1371",
+     "offer ($25/mo per line for 4 lines)",
+     "destination",
+     "delivery dates",
+     "7-day four-line activation window"
+    ],
+    "decision_rule": "Switch to the variant only if cost per household with four active lines and completed transfers is lower than the control and the number-transfer failure rate stays at or below 10%. Otherwise keep ad_197 as approved."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_612",
+    "detail": "Completed two-arm pilot comparing ad_196 and ad_197 in scope_1371"
+   },
+   {
+    "source_id": "ad-limit_802",
+    "detail": "$145 cap for ad_197 in scope_1371; the price-led slot is cleared only if the starting price and four-line qualifier are legible in the footage that played"
+   },
+   {
+    "source_id": "ad-limit_801",
+    "detail": "Same $145 cap for ad_196; its played footage (1.7-5.4 s) does not include the 00:08 price offer"
+   },
+   {
+    "source_id": "video-segment_537",
+    "detail": "ad_197 played 7200-8607 ms, 40 CTA clicks"
+   },
+   {
+    "source_id": "video-segment_538",
+    "detail": "ad_197 played 8607-10323 ms, 66 CTA clicks, covering the offer text"
+   },
+   {
+    "source_id": "video-segment_539",
+    "detail": "ad_197 played 10323-11600 ms, 53 CTA clicks"
+   },
+   {
+    "source_id": "video-segment_541",
+    "detail": "ad_196 played 2883-4326 ms, 59 CTA clicks, headline only, no price"
+   },
+   {
+    "source_id": "outcome-report_5229",
+    "detail": "Final 26 qualifying households for ad_197, reported 2026-03-13"
+   },
+   {
+    "source_id": "outcome-report_5228",
+    "detail": "Final 19 qualifying households for ad_196, reported 2026-03-13"
+   }
+  ],
+  "rationale": "Fund ad_197 in scope_1371 at $145, which uses the full request budget and sits at both the scope cap and the ad-limit cap. It has the lowest confirmed cost per household ($23.07 vs $31.57 for ad_196) and a 6.45% transfer failure rate, within the 10% limit. The footage that played for ad_197 (7.2-11.6 s) shows the $25/mo price and the 'for 4 lines' qualifier from 00:08, which the trafficking handoff requires. ad_196's played footage (1.7-5.4 s) never reached that offer card, so it gets nothing. scope_1372 (Houston) gets nothing because it is flagged ineligible, so ad_151's low cost per outcome cannot be used. Nothing is pending, and the plan would change only if the proposed follow-up test shows a lower cost per household with transfer failures still at or below 10%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_612",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 31.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 23.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "offer card qualifier",
+    "reference": "00:08-00:11 on-screen text: 'AT&T Learn how to get AT&T unlimited starting at $25 mo per line for 4 lines'",
+    "proposed_change": "Keep the $25/mo per line price and 'for 4 lines' qualifier exactly as shown. In the follow-up test, add one short line under the price, 'Bring 4 eligible, unlocked phones', and change nothing else.",
+    "reason": "The cleared price-led slot needs the starting price and the four-line qualifier legible, and both are on screen from 00:08. The ad does not say the phones must be eligible and unlocked, and the ad copy only hints at it. The highest CTA-click segment for ad_197 (8607-10323 ms, 66 clicks) falls inside this offer card.",
+    "source_id": "ad_197",
+    "extra_evidence_refs": [
+     "video-segment_538",
+     "ad-limit_802"
+    ]
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_612",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "CTA button (Learn More on ad_196 vs Shop Now on ad_197)",
+     "footage that actually played: ad_196 played 1.7-5.4 s (headline and phones), ad_197 played 7.2-11.6 s (offer card with price)"
+    ],
+    "held_fixed": [
+     "same randomized audience, placement (scope_1371), delivery date 2025-07-13, qualifying cohort",
+     "same ad copy",
+     "same media file",
+     "same offer and destination"
+    ],
+    "finding": "arm_02 (ad_196, delivery_2360) spent $599.76 for 19 qualifying households, $31.57 each. Its number-transfer failure rate was 25/340 = 7.35%, within the 10% limit. arm_01 (ad_197, delivery_2361) spent $599.76 for 26 households, $23.07 each. Its failure rate was 24/372 = 6.45%, within the limit. Both arms are final as of 2026-03-13 and nothing is pending. The cost-per-outcome gap favors ad_197, but the test did not isolate one element. The planned change was the presentation, and the CTA and the played footage both differed. The played segments also differ in content: ad_196's segment (1.7-5.4 s) never reaches the 00:08 price and qualifier, while ad_197's (7.2-11.6 s) does. So the gain cannot be credited to the CTA wording alone. This supports ad_197 as the whole-ad winner and keeps the plan unchanged."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "control: ad_197 as approved",
+     "variant: ad_197 plus 'Bring 4 eligible, unlocked phones' under the price"
+    ],
+    "varied": [
+     "one added eligibility line on the 00:08-00:11 offer card"
+    ],
+    "held_fixed": [
+     "Shop Now CTA",
+     "the played offer-card segment",
+     "ad copy",
+     "audience",
+     "placement scope_1371",
+     "offer ($25/mo per line for 4 lines)",
+     "destination",
+     "delivery dates",
+     "7-day four-line activation window"
+    ],
+    "decision_rule": "Switch to the variant only if cost per household with four active lines and completed transfers is lower than the control and the number-transfer failure rate stays at or below 10%. Otherwise keep ad_197 as approved."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_612",
+    "detail": "Budget $145, objective cost_per_outcome, number_transfer_failure_rate <= 10%, cutoff 2026-03-13."
+   },
+   {
+    "source_id": "scope_1371",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1372",
+    "detail": "Houston (Households pricing a switch while keeping their four phones, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5228",
+    "detail": "ad_196 in scope_1371: 19 qualifying outcomes on $599.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2371",
+    "detail": "ad_196 in scope_1371: 25 of 340 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5229",
+    "detail": "ad_197 in scope_1371: 26 qualifying outcomes on $599.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2372",
+    "detail": "ad_197 in scope_1371: 24 of 372 over 3 days."
+   },
+   {
+    "source_id": "delivery_2361",
+    "detail": "ad_197 ran on 2025-07-13: $599.76 spent, 54460 impressions, 1336 clicks."
+   },
+   {
+    "source_id": "outcome-report_4960",
+    "detail": "ad_151 in scope_1372: 45 qualifying outcomes on $327.6 spend."
+   },
+   {
+    "source_id": "secondary-report_2373",
+    "detail": "ad_151 in scope_1372: 27 of 369 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_802",
+    "detail": "ad_197 in scope_1371: max $145. Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ab-test_612",
+    "detail": "Completed two-arm pilot comparing ad_196 and ad_197 in scope_1371"
+   },
+   {
+    "source_id": "ad-limit_801",
+    "detail": "Same $145 cap for ad_196; its played footage (1.7-5.4 s) does not include the 00:08 price offer"
+   },
+   {
+    "source_id": "video-segment_537",
+    "detail": "ad_197 played 7200-8607 ms, 40 CTA clicks"
+   },
+   {
+    "source_id": "video-segment_538",
+    "detail": "ad_197 played 8607-10323 ms, 66 CTA clicks, covering the offer text"
+   },
+   {
+    "source_id": "video-segment_539",
+    "detail": "ad_197 played 10323-11600 ms, 53 CTA clicks"
+   },
+   {
+    "source_id": "video-segment_541",
+    "detail": "ad_196 played 2883-4326 ms, 59 CTA clicks, headline only, no price"
+   }
+  ],
+  "rationale": "Fund ad_197 in scope_1371 at $145, which uses the full request budget and sits at both the scope cap and the ad-limit cap. It has the lowest confirmed cost per household ($23.07 vs $31.57 for ad_196) and a 6.45% transfer failure rate, within the 10% limit. The footage that played for ad_197 (7.2-11.6 s) shows the $25/mo price and the 'for 4 lines' qualifier from 00:08, which the trafficking handoff requires. ad_196's played footage (1.7-5.4 s) never reached that offer card, so it gets nothing. scope_1372 (Houston) gets nothing because it is flagged ineligible, so ad_151's low cost per outcome cannot be used. Nothing is pending, and the plan would change only if the proposed follow-up test shows a lower cost per household with transfer failures still at or below 10%."
+ }
+}

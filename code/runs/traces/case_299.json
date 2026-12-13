@@ -1,0 +1,151 @@
+{
+ "case_id": "case_299",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_478",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "The full $125 goes to ad_135 in scope_478, the only eligible scope. It has the lowest confirmed cost per outcome ($4.47 from 154 outcomes on $688.24 spend, vs $5.78 for ad_136). Its first-exercise test failure rate is 54/450 = 12.0%, which meets the 12% cap because equality passes. The scope cap of $125 binds, and no ad limits were published. scope_479 gets nothing because it is flagged ineligible, even though ad_135 looks cheaper there ($4.39). ad_136 passes the limit at 10.0% but costs more per outcome, so it is not funded. Nothing is pending, so the plan would change only if new evidence pushed ad_135's failure rate above 12%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_299",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "spend_usd": 688.24,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 12.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "spend_usd": 688.24,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_299",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-10."
+   },
+   {
+    "source_id": "scope_478",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_479",
+    "detail": "West Coast (Developers reviewing how to run the starter repo tests, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2155",
+    "detail": "ad_135 in scope_478: 154 qualifying outcomes on $688.24 spend."
+   },
+   {
+    "source_id": "secondary-report_1111",
+    "detail": "ad_135 in scope_478: 54 of 450 over 3 days."
+   },
+   {
+    "source_id": "delivery_1042",
+    "detail": "ad_135 ran on 2026-09-23: $688.24 spent, 37817 impressions, 1036 clicks."
+   },
+   {
+    "source_id": "outcome-report_2157",
+    "detail": "ad_136 in scope_478: 119 qualifying outcomes on $688.24 spend."
+   },
+   {
+    "source_id": "secondary-report_1112",
+    "detail": "ad_136 in scope_478: 49 of 490 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2159",
+    "detail": "ad_135 in scope_479: 196 qualifying outcomes on $860.3 spend."
+   },
+   {
+    "source_id": "secondary-report_1113",
+    "detail": "ad_135 in scope_479: 77 of 700 over 3 days."
+   }
+  ],
+  "rationale": "The full $125 goes to ad_135 in scope_478, the only eligible scope. It has the lowest confirmed cost per outcome ($4.47 from 154 outcomes on $688.24 spend, vs $5.78 for ad_136). Its first-exercise test failure rate is 54/450 = 12.0%, which meets the 12% cap because equality passes. The scope cap of $125 binds, and no ad limits were published. scope_479 gets nothing because it is flagged ineligible, even though ad_135 looks cheaper there ($4.39). ad_136 passes the limit at 10.0% but costs more per outcome, so it is not funded. Nothing is pending, so the plan would change only if new evidence pushed ad_135's failure rate above 12%."
+ }
+}

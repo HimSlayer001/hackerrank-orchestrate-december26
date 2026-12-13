@@ -1,0 +1,180 @@
+{
+ "case_id": "case_325",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1238"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope_id": "scope_1238",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2180",
+    "detail": "Reference extract is ad_46 in ineligible scope_1237 (2026-07-22). It reports only funnel events (landing_engaged_session 84, landing_page_session 2193), with no confirmed guide downloads and no failed-delivery rate, so it gives no cost per outcome. Its final day is also partial."
+   },
+   {
+    "source_id": "outcome-report_4573",
+    "detail": "ad_46 in scope_1238: 60 confirmed downloads on $291.36 spend, $4.86 per download."
+   },
+   {
+    "source_id": "secondary-report_2215",
+    "detail": "ad_46 in scope_1238: failed delivery rate 4/98 = 4.08%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4575",
+    "detail": "ad_47 in scope_1238: 48 confirmed downloads on $291.36 spend, $6.07 per download, so costlier than ad_46."
+   },
+   {
+    "source_id": "secondary-report_2217",
+    "detail": "ad_47 in scope_1239 has a strong $3.81 cost per download and a 5.51% failure rate, but scope_1239 is ineligible."
+   }
+  ],
+  "rationale": "The past report (delivery_2180) is not a usable benchmark. It sits in ineligible scope_1237, covers a different July window, and contains only landing-page funnel metrics, with no confirmed downloads and no failed-delivery rate. The full $120 goes to ad_46 in scope_1238, the only eligible scope. There ad_46 has the lowest confirmed cost per download ($4.86 vs $6.07 for ad_47) and a 4.08% failure rate against the 8% limit. The scope cap of $120 and the request budget of $120 both bind. scope_1237 and scope_1239 get nothing because they are flagged ineligible, even though ad_47 in scope_1239 had a cheaper $3.81 per download. The plan would change if those scopes become eligible or if new confirmed results appear."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_325",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1238"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1238"
+    },
+    "spend_usd": 291.36,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1238"
+    },
+    "spend_usd": 291.36,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_325",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-23."
+   },
+   {
+    "source_id": "scope_1237",
+    "detail": "Northeast (Data center architects sizing DGX capacity, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1238",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1239",
+    "detail": "West Coast (Data center architects sizing DGX capacity, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4573",
+    "detail": "ad_46 in scope_1238: 60 qualifying outcomes on $291.36 spend."
+   },
+   {
+    "source_id": "secondary-report_2215",
+    "detail": "ad_46 in scope_1238: 4 of 98 over 3 days."
+   },
+   {
+    "source_id": "delivery_2177",
+    "detail": "ad_46 ran on 2026-08-12: $291.36 spent, 19458 impressions, 333 clicks."
+   },
+   {
+    "source_id": "outcome-report_4575",
+    "detail": "ad_47 in scope_1238: 48 qualifying outcomes on $291.36 spend."
+   },
+   {
+    "source_id": "secondary-report_2216",
+    "detail": "ad_47 in scope_1238: 9 of 147 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4577",
+    "detail": "ad_47 in scope_1239: 90 qualifying outcomes on $343.17 spend."
+   },
+   {
+    "source_id": "secondary-report_2217",
+    "detail": "ad_47 in scope_1239: 7 of 127 over 3 days."
+   },
+   {
+    "source_id": "delivery_2180",
+    "detail": "Reference extract is ad_46 in ineligible scope_1237 (2026-07-22). It reports only funnel events (landing_engaged_session 84, landing_page_session 2193), with no confirmed guide downloads and no failed-delivery rate, so it gives no cost per outcome. Its final day is also partial."
+   }
+  ],
+  "rationale": "The past report (delivery_2180) is not a usable benchmark. It sits in ineligible scope_1237, covers a different July window, and contains only landing-page funnel metrics, with no confirmed downloads and no failed-delivery rate. The full $120 goes to ad_46 in scope_1238, the only eligible scope. There ad_46 has the lowest confirmed cost per download ($4.86 vs $6.07 for ad_47) and a 4.08% failure rate against the 8% limit. The scope cap of $120 and the request budget of $120 both bind. scope_1237 and scope_1239 get nothing because they are flagged ineligible, even though ad_47 in scope_1239 had a cheaper $3.81 per download. The plan would change if those scopes become eligible or if new confirmed results appear."
+ }
+}

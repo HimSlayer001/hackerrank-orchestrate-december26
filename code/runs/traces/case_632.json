@@ -1,0 +1,222 @@
+{
+ "case_id": "case_632",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope_id": "scope_194",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_632",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' (arm_02 / ad_168 only)"
+    ],
+    "held_fixed": [
+     "Audience eligibility (small fleet buyers planning a van replacement, randomized split)",
+     "Platform and placement (Instagram feed, Greater London)",
+     "Delivery date 2025-08-01",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label 'Learn More'",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_75, control, delivery_625) spent $461.32 and got 48 confirmed attended eligible Kangoo E-Tech test drives, or $9.61 per outcome. Arm B (ad_168, treatment, delivery_626) spent the same $461.32 and got 104, or $4.44 per outcome. The no-show rate was 63/378 = 16.67% for control and 72/420 = 17.14% for treatment. Both are within the 18% limit, so the improvement did not cost dealer attendance quality. Nothing is pending. Only the added opening line differs between the arms, so the claim that the single copy edit raised attended eligible test drives is supported for this setting. The evidence comes from one delivery on 2025-08-01 in Greater London, Instagram feed, iOS, en-GB. Treatment's no-show rate is slightly higher, though it is within the limit. The test confirms the current plan, which funds ad_168. The claim should not be stretched to other regions or platforms."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_632",
+    "detail": "Randomized control/treatment split isolating the added opening caption line; supports the single-edit claim for Greater London Instagram feed."
+   },
+   {
+    "source_id": "outcome-report_1306",
+    "detail": "Control: 48 attended eligible test drives."
+   },
+   {
+    "source_id": "outcome-report_1308",
+    "detail": "Treatment: 104 attended eligible test drives."
+   },
+   {
+    "source_id": "secondary-report_718",
+    "detail": "Control no-show 63/378 = 16.67%, within the 18% limit."
+   },
+   {
+    "source_id": "secondary-report_719",
+    "detail": "Treatment no-show 72/420 = 17.14%, within the 18% limit."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_168 in scope_194, which is the scope's max_spend_usd cap. ad_168 has the lowest confirmed cost per attended eligible test drive ($4.44 vs $9.61 for ad_75) and its 17.14% no-show rate is within the 18% limit, so the baseline plan is kept. scope_195 (West Midlands) gets nothing because it is flagged ineligible with no spend cap, so ad_76's lower cost ($3.16) cannot be funded. ad_76 also differs from the others in image, copy and CTA, so its result says nothing about the opening-line edit. The account team's claim holds only for the tested Greater London Instagram setting. Repeating it elsewhere, such as West Midlands, would need that scope to become eligible and a new test. Peer Ford ads run different goals and outcome events, so they are not evidence for this edit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_632",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "spend_usd": 461.32,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_168",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "spend_usd": 461.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 17.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_632",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line added to the caption: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' (arm_02 / ad_168 only)"
+    ],
+    "held_fixed": [
+     "Audience eligibility (small fleet buyers planning a van replacement, randomized split)",
+     "Platform and placement (Instagram feed, Greater London)",
+     "Delivery date 2025-08-01",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label 'Learn More'",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_75, control, delivery_625) spent $461.32 and got 48 confirmed attended eligible Kangoo E-Tech test drives, or $9.61 per outcome. Arm B (ad_168, treatment, delivery_626) spent the same $461.32 and got 104, or $4.44 per outcome. The no-show rate was 63/378 = 16.67% for control and 72/420 = 17.14% for treatment. Both are within the 18% limit, so the improvement did not cost dealer attendance quality. Nothing is pending. Only the added opening line differs between the arms, so the claim that the single copy edit raised attended eligible test drives is supported for this setting. The evidence comes from one delivery on 2025-08-01 in Greater London, Instagram feed, iOS, en-GB. Treatment's no-show rate is slightly higher, though it is within the limit. The test confirms the current plan, which funds ad_168. The claim should not be stretched to other regions or platforms."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_632",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-25."
+   },
+   {
+    "source_id": "scope_194",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "scope_195",
+    "detail": "West Midlands (Small fleet buyers planning a van replacement, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1306",
+    "detail": "ad_75 in scope_194: 48 qualifying outcomes on $461.32 spend."
+   },
+   {
+    "source_id": "secondary-report_718",
+    "detail": "ad_75 in scope_194: 63 of 378 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1308",
+    "detail": "ad_168 in scope_194: 104 qualifying outcomes on $461.32 spend."
+   },
+   {
+    "source_id": "secondary-report_719",
+    "detail": "ad_168 in scope_194: 72 of 420 over 3 days."
+   },
+   {
+    "source_id": "delivery_626",
+    "detail": "ad_168 ran on 2025-08-01: $461.32 spent, 32951 impressions, 1411 clicks."
+   },
+   {
+    "source_id": "outcome-report_1310",
+    "detail": "ad_76 in scope_195: 124 qualifying outcomes on $392.16 spend."
+   },
+   {
+    "source_id": "secondary-report_720",
+    "detail": "ad_76 in scope_195: 55 of 320 over 3 days."
+   },
+   {
+    "source_id": "ab-test_632",
+    "detail": "Randomized control/treatment split isolating the added opening caption line; supports the single-edit claim for Greater London Instagram feed."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_168 in scope_194, which is the scope's max_spend_usd cap. ad_168 has the lowest confirmed cost per attended eligible test drive ($4.44 vs $9.61 for ad_75) and its 17.14% no-show rate is within the 18% limit, so the baseline plan is kept. scope_195 (West Midlands) gets nothing because it is flagged ineligible with no spend cap, so ad_76's lower cost ($3.16) cannot be funded. ad_76 also differs from the others in image, copy and CTA, so its result says nothing about the opening-line edit. The account team's claim holds only for the tested Greater London Instagram setting. Repeating it elsewhere, such as West Midlands, would need that scope to become eligible and a new test. Peer Ford ads run different goals and outcome events, so they are not evidence for this edit."
+ }
+}

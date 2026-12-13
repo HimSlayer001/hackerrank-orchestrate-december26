@@ -1,0 +1,252 @@
+{
+ "case_id": "case_610",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_1369",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_123",
+    "element": "image and copy to keep visible",
+    "reference": "Still image: blue Sport Open Earbuds worn on the ear in the top panel, ear close-up with the Bose logo on the earbud in the bottom panel, 'BOSE' wordmark at the divider; copy line 'Bose Sport Open Earbuds in the Coastal Collection'",
+    "proposed_change": "Ship the image unchanged. Keep both panels, the 'Flex a cool hue' headline, the BOSE wordmark and the 'Sport Open Earbuds' product name visible. Keep 'Coastal Collection' and 'Sport Open Earbuds' in the primary text, because the image itself carries no Coastal label.",
+    "reason": "Placement approval requires the shipped creative to be a Coastal Collection open-ear earbuds still. ad_123 is the only campaign ad that is a still of open-ear earbuds. ad_124 is a video of over-ear QuietComfort headphones.",
+    "source_id": "ad_123"
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "primary text opening (availability before collection message)",
+    "reference": "Current copy: 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.'",
+    "proposed_change": "Test only: open with confirmed in-stock SKU colors and sizes (for example 'In stock now: Sport Open Earbuds, Coastal blue'), then the Coastal Collection line. Leave the still image unchanged and do not add other products.",
+    "reason": "The brief ties success to available stock and returns. No evidence in the pack shows that leading with availability changes retained orders or return rate, so this is a test and not a change to the shipped ad.",
+    "source_id": "ad_123"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_copy",
+     "availability_first_copy"
+    ],
+    "varied": [
+     "opening of primary text: collection message first vs actual SKU availability first"
+    ],
+    "held_fixed": [
+     "Coastal open-ear earbuds still image",
+     "Shop Now CTA",
+     "scope_1369 audience, platform, device, language",
+     "measurement window and success event"
+    ],
+    "decision_rule": "Switch to availability-first copy only if its cost per retained_eligible_coastal_collection_order is lower than the current copy's and its coastal_collection_return_rate stays at or below 8%, with both results confirmed."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_123",
+    "detail": "Image of open-ear earbuds with Coastal Collection copy; meets the placement requirement."
+   },
+   {
+    "source_id": "outcome-report_4950",
+    "detail": "112 retained eligible orders on $518.72 spend, $4.63 per outcome, confirmed on 2026-06-14."
+   },
+   {
+    "source_id": "secondary-report_2368",
+    "detail": "Return rate 18/360 = 5.0%, within the 8% limit."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "Video of over-ear QuietComfort headphones, not an open-ear earbuds still. It has the same cost per outcome ($4.63), so it was not chosen."
+   },
+   {
+    "source_id": "scope_1370",
+    "detail": "Marked eligible = 0, so ad_126 (cheaper at $3.50) cannot be funded there."
+   }
+  ],
+  "rationale": "Fund ad_123 in scope_1369 at $155, which is the scope cap and the full request budget. It has 112 confirmed retained orders at $4.63 each and a 5.0% return rate against the 8% limit. It is also the only campaign ad that is a Coastal open-ear earbuds still, so it meets the placement requirement; ad_124 ties on cost per outcome but is an over-ear headphones video. scope_1370 gets nothing because it is ineligible (eligible = 0), even though ad_126 is cheaper. The availability-first idea has no evidence behind it yet, so it is proposed as a copy test only and does not affect today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_610",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "spend_usd": 518.72,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 4185.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "spend_usd": 518.72,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 4185.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "element": "image and copy to keep visible",
+    "reference": "Still image: blue Sport Open Earbuds worn on the ear in the top panel, ear close-up with the Bose logo on the earbud in the bottom panel, 'BOSE' wordmark at the divider; copy line 'Bose Sport Open Earbuds in the Coastal Collection'",
+    "proposed_change": "Ship the image unchanged. Keep both panels, the 'Flex a cool hue' headline, the BOSE wordmark and the 'Sport Open Earbuds' product name visible. Keep 'Coastal Collection' and 'Sport Open Earbuds' in the primary text, because the image itself carries no Coastal label.",
+    "reason": "Placement approval requires the shipped creative to be a Coastal Collection open-ear earbuds still. ad_123 is the only campaign ad that is a still of open-ear earbuds. ad_124 is a video of over-ear QuietComfort headphones.",
+    "source_id": "ad_123"
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "primary text opening (availability before collection message)",
+    "reference": "Current copy: 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.'",
+    "proposed_change": "Test only: open with confirmed in-stock SKU colors and sizes (for example 'In stock now: Sport Open Earbuds, Coastal blue'), then the Coastal Collection line. Leave the still image unchanged and do not add other products.",
+    "reason": "The brief ties success to available stock and returns. No evidence in the pack shows that leading with availability changes retained orders or return rate, so this is a test and not a change to the shipped ad.",
+    "source_id": "ad_123"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_copy",
+     "availability_first_copy"
+    ],
+    "varied": [
+     "opening of primary text: collection message first vs actual SKU availability first"
+    ],
+    "held_fixed": [
+     "Coastal open-ear earbuds still image",
+     "Shop Now CTA",
+     "scope_1369 audience, platform, device, language",
+     "measurement window and success event"
+    ],
+    "decision_rule": "Switch to availability-first copy only if its cost per retained_eligible_coastal_collection_order is lower than the current copy's and its coastal_collection_return_rate stays at or below 8%, with both results confirmed."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_610",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-19."
+   },
+   {
+    "source_id": "scope_1369",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "scope_1370",
+    "detail": "Massachusetts (People checking delivery for limited-edition Bose headphones and earbuds, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4950",
+    "detail": "ad_123 in scope_1369: 112 qualifying outcomes on $518.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2368",
+    "detail": "ad_123 in scope_1369: 18 of 360 over 7 days."
+   },
+   {
+    "source_id": "delivery_2357",
+    "detail": "ad_123 ran on 2026-06-06: $518.72 spent, 49398 impressions, 1629 clicks."
+   },
+   {
+    "source_id": "outcome-report_4952",
+    "detail": "ad_124 in scope_1369: 112 qualifying outcomes on $518.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2369",
+    "detail": "ad_124 in scope_1369: 12 of 248 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4954",
+    "detail": "ad_126 in scope_1370: 160 qualifying outcomes on $560 spend."
+   },
+   {
+    "source_id": "secondary-report_2370",
+    "detail": "ad_126 in scope_1370: 28 of 496 over 7 days."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Image of open-ear earbuds with Coastal Collection copy; meets the placement requirement."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "Video of over-ear QuietComfort headphones, not an open-ear earbuds still. It has the same cost per outcome ($4.63), so it was not chosen."
+   }
+  ],
+  "rationale": "Fund ad_123 in scope_1369 at $155, which is the scope cap and the full request budget. It has 112 confirmed retained orders at $4.63 each and a 5.0% return rate against the 8% limit. It is also the only campaign ad that is a Coastal open-ear earbuds still, so it meets the placement requirement; ad_124 ties on cost per outcome but is an over-ear headphones video. scope_1370 gets nothing because it is ineligible (eligible = 0), even though ad_126 is cheaper. The availability-first idea has no evidence behind it yet, so it is proposed as a copy test only and does not affect today's allocation."
+ }
+}

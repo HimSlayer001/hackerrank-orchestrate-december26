@@ -1,0 +1,226 @@
+{
+ "case_id": "case_156",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_726"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 28.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_725",
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope_id": "scope_726",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2989",
+    "detail": "The planning deck credits ad_11 with 187 outcomes. This is a planning attribution, not a delivery record."
+   },
+   {
+    "source_id": "outcome-report_2984",
+    "detail": "The 187 confirmed net fulfilled units belong to ad_09 in scope_725 (delivery_1417). Its cost per outcome is $5.83 and its late-fulfillment rate is 22/913 = 2.41%."
+   },
+   {
+    "source_id": "outcome-report_2986",
+    "detail": "ad_11 in scope_725 has 121 confirmed units at $9.01 per outcome and a 3.70% late rate."
+   },
+   {
+    "source_id": "outcome-report_2988",
+    "detail": "ad_11 in scope_726 has 88 confirmed units at $13.17 per outcome and a 3.45% late rate. It is the only ad with data in that scope."
+   },
+   {
+    "source_id": "ad-limit_186",
+    "detail": "ad_09 in scope_725 is capped at $62, effective 2026-12-16."
+   }
+  ],
+  "rationale": "The deck's 187 units labeled ad_11 are actually ad_09's confirmed results in Twin Cities (scope_725), so ad_09 gets the full $62 there. It has the lowest cost per outcome ($5.83 vs $9.01) and a 2.41% late rate, within the 6% limit. The $62 is capped by the scope maximum and the ad limit. In Chicago (scope_726) only ad_11 has confirmed results ($13.17 per outcome, 3.45% late rate, within the limit), so it gets the $35 scope cap. The remaining $28 of the $125 budget is unallocated because both markets are at their caps and no other ad has data."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_156",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_726"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "spend_usd": 1090.65,
+    "qualifying_outcomes": 187,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 187,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "spend_usd": 1090.65,
+    "qualifying_outcomes": 121,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 121,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_726"
+    },
+    "spend_usd": 1158.85,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 88,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_156",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_725",
+    "detail": "Eligible placement in Twin Cities. Spend cap $62."
+   },
+   {
+    "source_id": "scope_726",
+    "detail": "Eligible placement in Chicago. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_2984",
+    "detail": "ad_09 in scope_725: 187 qualifying outcomes on $1090.65 spend."
+   },
+   {
+    "source_id": "secondary-report_1486",
+    "detail": "ad_09 in scope_725: 22 of 913 over 3 days."
+   },
+   {
+    "source_id": "delivery_1417",
+    "detail": "ad_09 ran on 2026-12-01: $1090.65 spent, 103226 impressions, 2457 clicks."
+   },
+   {
+    "source_id": "outcome-report_2986",
+    "detail": "ad_11 in scope_725: 121 qualifying outcomes on $1090.65 spend."
+   },
+   {
+    "source_id": "secondary-report_1487",
+    "detail": "ad_11 in scope_725: 52 of 1404 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2988",
+    "detail": "ad_11 in scope_726: 88 qualifying outcomes on $1158.85 spend."
+   },
+   {
+    "source_id": "secondary-report_1488",
+    "detail": "ad_11 in scope_726: 22 of 638 over 3 days."
+   },
+   {
+    "source_id": "delivery_1419",
+    "detail": "ad_11 ran on 2026-12-01: $1158.85 spent, 88193 impressions, 2672 clicks."
+   },
+   {
+    "source_id": "ad-limit_186",
+    "detail": "ad_09 in scope_725: max $62. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_2989",
+    "detail": "The planning deck credits ad_11 with 187 outcomes. This is a planning attribution, not a delivery record."
+   }
+  ],
+  "rationale": "The deck's 187 units labeled ad_11 are actually ad_09's confirmed results in Twin Cities (scope_725), so ad_09 gets the full $62 there. It has the lowest cost per outcome ($5.83 vs $9.01) and a 2.41% late rate, within the 6% limit. The $62 is capped by the scope maximum and the ad limit. In Chicago (scope_726) only ad_11 has confirmed results ($13.17 per outcome, 3.45% late rate, within the limit), so it gets the $35 scope cap. The remaining $28 of the $125 budget is unallocated because both markets are at their caps and no other ad has data."
+ }
+}

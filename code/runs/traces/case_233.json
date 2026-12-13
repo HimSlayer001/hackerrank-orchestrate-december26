@@ -1,0 +1,286 @@
+{
+ "case_id": "case_233",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "allocation_usd": 96
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated": 44.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_301",
+    "allocation_usd": 96
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_302",
+    "allocation_usd": 75
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": null,
+    "element": "new test-arm creative: household eligibility pre-check",
+    "reference": "ad_28 on-image text 'for 4 lines' and ad_28 copy 'Bring four eligible phones and see whether your household qualifies'",
+    "proposed_change": "Keep the ad_28 image and the offer terms. Change the copy to 'Not sure all four phones qualify? Check which of your household's phones work, and see what you need to unlock or add before you switch.' Use the CTA 'Check Eligibility'. Do not advertise the $25 price for fewer than four lines. The promotion still requires four eligible phones.",
+    "reason": "ad_28 states the four-phone requirement only in its copy, and its image has no button. A pre-check message could help households with fewer than four eligible phones find out what they need before they click. Whether that qualifies them earlier is untested.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_28 control",
+     "ad_28 eligibility pre-check copy"
+    ],
+    "varied": [
+     "ad copy and CTA (eligibility pre-check message vs current copy)"
+    ],
+    "held_fixed": [
+     "image",
+     "offer and terms",
+     "scope_301 audience, platform, device, OS and language",
+     "delivery dates",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch DFW to the pre-check arm only if it costs less per confirmed four-line household than ad_28's $3.58 and its number-transfer failure rate is at or below 10%. Both results must be confirmed after the seven-day activation window closes. Otherwise keep ad_28.",
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 44,
+    "fits_budget": false,
+    "fits_deadline": false,
+    "finding": "At least $32 of media per arm means $64 minimum. Only $44 of the $215 budget remains after rollout, and scope_301's cap leaves $18 beyond ad_28's $96. The test does not fit. Results for the 2026-03-15 decision deadline are also not possible, because a seven-day activation window plus reporting would run past that date."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "secondary-report_840",
+    "detail": "ad_28 in scope_301: 4 of 53 number-transfer failures (7.55%), within the 10% limit"
+   },
+   {
+    "source_id": "secondary-report_842",
+    "detail": "ad_29 in scope_301: 8 of 61 failures (13.11%), fails the limit despite the lowest cost per outcome"
+   },
+   {
+    "source_id": "secondary-report_841",
+    "detail": "ad_29 in scope_302: 4 of 51 failures (7.84%), within the limit"
+   },
+   {
+    "source_id": "ad-limit_31",
+    "detail": "ad_28 in scope_301 capped at $96, effective 2026-03-10"
+   }
+  ],
+  "rationale": "In Dallas–Fort Worth, ad_29 has the lowest cost per outcome ($2.82) but fails the transfer-failure limit at 13.11%. ad_28 passes at 7.55% with $3.58 per outcome, so it gets $96, the latest ad limit. In Houston, ad_29 is the only ad and passes the limit at $4.43 per outcome, so it gets the $75 scope cap. That leaves $44 of the $215 budget unallocated, which is below the $64 needed for two $32 test arms. The test also cannot report by the 2026-03-15 deadline because of the seven-day activation window. Funding the test would take at least $20 more budget and more time before the deadline, and the plan does not depend on it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_233",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "allocation_usd": 96
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 44,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_301"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 13.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_302"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "new test-arm creative: household eligibility pre-check",
+    "reference": "ad_28 on-image text 'for 4 lines' and ad_28 copy 'Bring four eligible phones and see whether your household qualifies'",
+    "proposed_change": "Keep the ad_28 image and the offer terms. Change the copy to 'Not sure all four phones qualify? Check which of your household's phones work, and see what you need to unlock or add before you switch.' Use the CTA 'Check Eligibility'. Do not advertise the $25 price for fewer than four lines. The promotion still requires four eligible phones.",
+    "reason": "ad_28 states the four-phone requirement only in its copy, and its image has no button. A pre-check message could help households with fewer than four eligible phones find out what they need before they click. Whether that qualifies them earlier is untested.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_28 control",
+     "ad_28 eligibility pre-check copy"
+    ],
+    "varied": [
+     "ad copy and CTA (eligibility pre-check message vs current copy)"
+    ],
+    "held_fixed": [
+     "image",
+     "offer and terms",
+     "scope_301 audience, platform, device, OS and language",
+     "delivery dates",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch DFW to the pre-check arm only if it costs less per confirmed four-line household than ad_28's $3.58 and its number-transfer failure rate is at or below 10%. Both results must be confirmed after the seven-day activation window closes. Otherwise keep ad_28.",
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 44,
+    "fits_budget": false,
+    "fits_deadline": false,
+    "finding": "At least $32 of media per arm means $64 minimum. Only $44 of the $215 budget remains after rollout, and scope_301's cap leaves $18 beyond ad_28's $96. The test does not fit. Results for the 2026-03-15 decision deadline are also not possible, because a seven-day activation window plus reporting would run past that date."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_233",
+    "detail": "Budget $215, objective cost_per_outcome, number_transfer_failure_rate <= 10%, cutoff 2026-03-11."
+   },
+   {
+    "source_id": "scope_301",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $114."
+   },
+   {
+    "source_id": "scope_302",
+    "detail": "Eligible placement in Houston. Spend cap $75."
+   },
+   {
+    "source_id": "outcome-report_1541",
+    "detail": "ad_28 in scope_301: 26 qualifying outcomes on $93 spend."
+   },
+   {
+    "source_id": "secondary-report_840",
+    "detail": "ad_28 in scope_301: 4 of 53 over 8 days."
+   },
+   {
+    "source_id": "delivery_771",
+    "detail": "ad_28 ran on 2026-02-27: $93 spent, 6440 impressions, 194 clicks."
+   },
+   {
+    "source_id": "outcome-report_1545",
+    "detail": "ad_29 in scope_301: 33 qualifying outcomes on $93 spend."
+   },
+   {
+    "source_id": "secondary-report_842",
+    "detail": "ad_29 in scope_301: 8 of 61 over 8 days."
+   },
+   {
+    "source_id": "outcome-report_1543",
+    "detail": "ad_29 in scope_302: 21 qualifying outcomes on $93 spend."
+   },
+   {
+    "source_id": "secondary-report_841",
+    "detail": "ad_29 in scope_302: 4 of 51 over 8 days."
+   },
+   {
+    "source_id": "delivery_772",
+    "detail": "ad_29 ran on 2026-02-27: $93 spent, 6850 impressions, 233 clicks."
+   },
+   {
+    "source_id": "ad-limit_31",
+    "detail": "ad_28 in scope_301: max $96. Signed placement clearance for the current rollout."
+   }
+  ],
+  "rationale": "In Dallas–Fort Worth, ad_29 has the lowest cost per outcome ($2.82) but fails the transfer-failure limit at 13.11%. ad_28 passes at 7.55% with $3.58 per outcome, so it gets $96, the latest ad limit. In Houston, ad_29 is the only ad and passes the limit at $4.43 per outcome, so it gets the $75 scope cap. That leaves $44 of the $215 budget unallocated, which is below the $64 needed for two $32 test arms. The test also cannot report by the 2026-03-15 deadline because of the seven-day activation window. Funding the test would take at least $20 more budget and more time before the deadline, and the plan does not depend on it."
+ }
+}

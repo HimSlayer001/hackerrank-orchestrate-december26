@@ -1,0 +1,240 @@
+{
+ "case_id": "case_565",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_184",
+    "scope_id": "scope_239",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_565",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption first sentence: arm_02 (ad_184) adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence; arm_01 (ad_131) keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Learn More)",
+     "Same media image",
+     "Same original body copy",
+     "Same market (Texas, scope_239) and channel",
+     "Same delivery date (2026-05-23)",
+     "Mutually exclusive assignment roster",
+     "Matched audit window"
+    ],
+    "finding": "Assigned-arm readout, reconstructed from the records. Arm_01 (ad_131, delivery_693) spent $615.90 and had 55 verified first sandbox campaigns published (report 1442, reported 2026-05-27), which is $11.20 per outcome. Its publish failure rate was 28/315 = 8.89% (3-day window), within the 10% limit. Arm_02 (ad_184) spans delivery_694 and delivery_695, which share the same scope, date and roster design, so they are pooled. Together they spent $615.90 (369.55 + 246.35) and had 110 verified publications (25 + 85, reports 1444 and 1446), which is $5.60 per outcome. Its failure rate was 50/570 = 8.77% (30/355 + 20/215), also within the limit. The arms spent the same amount and arm_02 had twice the verified publications at about half the cost per outcome. Both pass the secondary limit, with failure rates 0.12 points apart, so the failure rate does not separate them. The roster reconciliation found one eligible assignment per subject across both arms, with disjoint subjects and distinct eligible keys, so the counts are one first campaign per eligible marketer. Drafts created (354, 355 and 215) are funnel events and were not counted. Every outcome and secondary report was filed on or before the 2026-08-28 cutoff, nothing is pending, and nothing is due after the cutoff. The added first sentence is the only varied element, so the lift can be credited to it. This supports funding ad_184, and no revision to the comparison or waiting is needed."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_565",
+    "detail": "Arm assignment, varied element (added first caption sentence) and held-fixed design controls, including the roster reconciliation showing one eligible assignment per subject."
+   },
+   {
+    "source_id": "outcome-report_1442",
+    "detail": "ad_131 (arm_01): 55 verified first sandbox campaigns published, reported 2026-05-27."
+   },
+   {
+    "source_id": "outcome-report_1444",
+    "detail": "ad_184 (arm_02, delivery_694): 25 verified publications, reported 2026-05-27."
+   },
+   {
+    "source_id": "outcome-report_1446",
+    "detail": "ad_184 (arm_02, delivery_695): 85 verified publications, reported 2026-05-27."
+   },
+   {
+    "source_id": "secondary-report_791",
+    "detail": "ad_131 publish failure rate 28/315 = 8.89%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_792",
+    "detail": "ad_184 delivery_694 publish failure 30/355; pooled with report 793 gives 50/570 = 8.77%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_793",
+    "detail": "ad_184 delivery_695 publish failure 20/215; pooled with report 792 gives 50/570 = 8.77%."
+   }
+  ],
+  "rationale": "Texas should finance the newer ad_184 in scope_239: the full $120 budget goes to it, which equals the scope cap. It has the lowest confirmed cost per verified first sandbox campaign ($5.60 vs $11.20 for ad_131) and a publish failure rate of 8.77%, within the 10% limit. The first-publication outcomes are all confirmed and reported by the cutoff, with nothing pending, so there is no need to wait or revise the comparison. New York (scope_240) gets nothing because it is flagged ineligible, so ad_132's $3.78 cost per outcome there cannot be used. ad_131 gets nothing because it costs twice as much per outcome as ad_184. The plan would change only if a later report revised the ad_184 counts or pushed its failure rate above 10%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_565",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_565",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption first sentence: arm_02 (ad_184) adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence; arm_01 (ad_131) keeps the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Learn More)",
+     "Same media image",
+     "Same original body copy",
+     "Same market (Texas, scope_239) and channel",
+     "Same delivery date (2026-05-23)",
+     "Mutually exclusive assignment roster",
+     "Matched audit window"
+    ],
+    "finding": "Assigned-arm readout, reconstructed from the records. Arm_01 (ad_131, delivery_693) spent $615.90 and had 55 verified first sandbox campaigns published (report 1442, reported 2026-05-27), which is $11.20 per outcome. Its publish failure rate was 28/315 = 8.89% (3-day window), within the 10% limit. Arm_02 (ad_184) spans delivery_694 and delivery_695, which share the same scope, date and roster design, so they are pooled. Together they spent $615.90 (369.55 + 246.35) and had 110 verified publications (25 + 85, reports 1444 and 1446), which is $5.60 per outcome. Its failure rate was 50/570 = 8.77% (30/355 + 20/215), also within the limit. The arms spent the same amount and arm_02 had twice the verified publications at about half the cost per outcome. Both pass the secondary limit, with failure rates 0.12 points apart, so the failure rate does not separate them. The roster reconciliation found one eligible assignment per subject across both arms, with disjoint subjects and distinct eligible keys, so the counts are one first campaign per eligible marketer. Drafts created (354, 355 and 215) are funnel events and were not counted. Every outcome and secondary report was filed on or before the 2026-08-28 cutoff, nothing is pending, and nothing is due after the cutoff. The added first sentence is the only varied element, so the lift can be credited to it. This supports funding ad_184, and no revision to the comparison or waiting is needed."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_565",
+    "detail": "Budget $120, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28."
+   },
+   {
+    "source_id": "scope_239",
+    "detail": "Eligible placement in Texas. Spend cap $120."
+   },
+   {
+    "source_id": "scope_240",
+    "detail": "New York (B2B marketers building their first Campaign Manager draft, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1442",
+    "detail": "ad_131 in scope_239: 55 qualifying outcomes on $615.9 spend."
+   },
+   {
+    "source_id": "secondary-report_791",
+    "detail": "ad_131 in scope_239: 28 of 315 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1444",
+    "detail": "ad_184 in scope_239: 25 qualifying outcomes on $369.55 spend."
+   },
+   {
+    "source_id": "secondary-report_792",
+    "detail": "ad_184 in scope_239: 30 of 355 over 3 days."
+   },
+   {
+    "source_id": "delivery_694",
+    "detail": "ad_184 ran on 2026-05-23: $369.55 spent, 21310 impressions, 890 clicks."
+   },
+   {
+    "source_id": "outcome-report_1446",
+    "detail": "ad_184 in scope_239: 85 qualifying outcomes on $246.35 spend."
+   },
+   {
+    "source_id": "secondary-report_793",
+    "detail": "ad_184 in scope_239: 20 of 215 over 3 days."
+   },
+   {
+    "source_id": "delivery_695",
+    "detail": "ad_184 ran on 2026-05-23: $246.35 spent, 14209 impressions, 563 clicks."
+   },
+   {
+    "source_id": "outcome-report_1448",
+    "detail": "ad_132 in scope_240: 135 qualifying outcomes on $510.45 spend."
+   },
+   {
+    "source_id": "secondary-report_794",
+    "detail": "ad_132 in scope_240: 35 of 410 over 3 days."
+   },
+   {
+    "source_id": "ab-test_565",
+    "detail": "Arm assignment, varied element (added first caption sentence) and held-fixed design controls, including the roster reconciliation showing one eligible assignment per subject."
+   }
+  ],
+  "rationale": "Texas should finance the newer ad_184 in scope_239: the full $120 budget goes to it, which equals the scope cap. It has the lowest confirmed cost per verified first sandbox campaign ($5.60 vs $11.20 for ad_131) and a publish failure rate of 8.77%, within the 10% limit. The first-publication outcomes are all confirmed and reported by the cutoff, with nothing pending, so there is no need to wait or revise the comparison. New York (scope_240) gets nothing because it is flagged ineligible, so ad_132's $3.78 cost per outcome there cannot be used. ad_131 gets nothing because it costs twice as much per outcome as ad_184. The plan would change only if a later report revised the ad_184 counts or pushed its failure rate above 10%."
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "case_id": "case_219",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_137",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_219",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption first sentence: arm_02 (ad_146) adds 'Choose a pickup time in the Starbucks app before you leave.' ahead of the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Install Now)",
+     "Same video media and original body copy",
+     "Market, channel and delivery date (2025-12-04)"
+    ],
+    "finding": "Arm_01 (ad_13, delivery_539, scope_137) spent $880.16 for 104 first fulfilled attributed app orders, or $8.46 each. Its 7-day uninstall rate was 88/1008 = 8.73%, within the 10% limit. Arm_02 spans two deliveries. In delivery_540 (scope_137) ad_146 spent $528.08 for 48 orders, or $11.00 each, with uninstalls of 32/400 = 8.0%, which also meets the limit. In delivery_541 (scope_139, open prospecting outside the assigned cohort, ineligible) ad_146 spent $352.08 for 144 orders, or $2.44 each, with uninstalls of 32/320 = 10.0%, which meets the limit exactly. The lift cannot be credited to the new opening. Both arms were refilled by automatic audience expansion from the general Seattile install pool after the first treatment block. The late delivery never used the first-install assignment roster, and the retained treatment was paced to the high-intent pickup audience afterwards. The scope_139 delivery is a different audience and was recorded separately, so it is not comparable and was not pooled with scope_137. Like for like in scope_137, the new caption is more expensive per order ($11.00 vs $8.46). No result is pending. The plan stays on ad_13."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "original caption (ad_13)",
+     "pickup-time caption first (ad_146)"
+    ],
+    "varied": [
+     "Caption first sentence only"
+    ],
+    "held_fixed": [
+     "Same video, body copy, CTA and offer",
+     "Seattle scope_137 audience, channel and delivery dates",
+     "Assignment from the first-install roster, with no audience expansion or refill and the same pacing for both arms"
+    ],
+    "decision_rule": "Switch to ad_146 only if, on settled cohorts from the same roster, its cost per first fulfilled attributed app order is below ad_13's and its 7-day uninstall rate is at or below 10%. Otherwise keep ad_13."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_219",
+    "detail": "Both arms were refilled from the general Seattle pool outside the assignment roster, and arm_02 includes an ineligible-scope delivery, so the caption effect is not isolated."
+   },
+   {
+    "source_id": "delivery_541",
+    "detail": "The $2.44 cost per order is in ineligible scope_139 with a different audience, so it cannot support promoting ad_146."
+   },
+   {
+    "source_id": "delivery_539",
+    "detail": "ad_13 in scope_137: $880.16, 104 orders, 8.73% uninstall."
+   },
+   {
+    "source_id": "delivery_540",
+    "detail": "ad_146 in scope_137: $528.08, 48 orders, 8.0% uninstall."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_13 in scope_137, the only eligible scope. It has the lowest confirmed cost per order there ($8.46 vs $11.00 for ad_146) and meets the uninstall limit (8.73% vs 10%). The $130 scope cap and the $130 request budget are the binding limits, and no ad-level limits were published. Scope_138 and scope_139 get nothing because they are ineligible. The new caption cannot be credited or promoted: the test's assignment was contaminated by audience-expansion refills outside the roster, and ad_146's cheap $2.44 result comes from the ineligible, non-comparable scope_139. The next test needs a clean roster-based assignment, and a clear win under it would change the plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_219",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "spend_usd": 880.16,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "spend_usd": 528.08,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_219",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption first sentence: arm_02 (ad_146) adds 'Choose a pickup time in the Starbucks app before you leave.' ahead of the original first sentence"
+    ],
+    "held_fixed": [
+     "Offer and CTA (Install Now)",
+     "Same video media and original body copy",
+     "Market, channel and delivery date (2025-12-04)"
+    ],
+    "finding": "Arm_01 (ad_13, delivery_539, scope_137) spent $880.16 for 104 first fulfilled attributed app orders, or $8.46 each. Its 7-day uninstall rate was 88/1008 = 8.73%, within the 10% limit. Arm_02 spans two deliveries. In delivery_540 (scope_137) ad_146 spent $528.08 for 48 orders, or $11.00 each, with uninstalls of 32/400 = 8.0%, which also meets the limit. In delivery_541 (scope_139, open prospecting outside the assigned cohort, ineligible) ad_146 spent $352.08 for 144 orders, or $2.44 each, with uninstalls of 32/320 = 10.0%, which meets the limit exactly. The lift cannot be credited to the new opening. Both arms were refilled by automatic audience expansion from the general Seattile install pool after the first treatment block. The late delivery never used the first-install assignment roster, and the retained treatment was paced to the high-intent pickup audience afterwards. The scope_139 delivery is a different audience and was recorded separately, so it is not comparable and was not pooled with scope_137. Like for like in scope_137, the new caption is more expensive per order ($11.00 vs $8.46). No result is pending. The plan stays on ad_13."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "original caption (ad_13)",
+     "pickup-time caption first (ad_146)"
+    ],
+    "varied": [
+     "Caption first sentence only"
+    ],
+    "held_fixed": [
+     "Same video, body copy, CTA and offer",
+     "Seattle scope_137 audience, channel and delivery dates",
+     "Assignment from the first-install roster, with no audience expansion or refill and the same pacing for both arms"
+    ],
+    "decision_rule": "Switch to ad_146 only if, on settled cohorts from the same roster, its cost per first fulfilled attributed app order is below ad_13's and its 7-day uninstall rate is at or below 10%. Otherwise keep ad_13."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_219",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-05."
+   },
+   {
+    "source_id": "scope_137",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "scope_138",
+    "detail": "Boston (iPhone users browsing pickup at nearby Starbucks stores, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_139",
+    "detail": "Seattle (Open prospecting outside the assigned eligibility cohort, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1134",
+    "detail": "ad_13 in scope_137: 104 qualifying outcomes on $880.16 spend."
+   },
+   {
+    "source_id": "secondary-report_629",
+    "detail": "ad_13 in scope_137: 88 of 1008 over 7 days."
+   },
+   {
+    "source_id": "delivery_539",
+    "detail": "ad_13 ran on 2025-12-04: $880.16 spent, 65041 impressions, 3190 clicks."
+   },
+   {
+    "source_id": "outcome-report_1136",
+    "detail": "ad_146 in scope_137: 48 qualifying outcomes on $528.08 spend."
+   },
+   {
+    "source_id": "secondary-report_630",
+    "detail": "ad_146 in scope_137: 32 of 400 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1140",
+    "detail": "ad_12 in scope_138: 232 qualifying outcomes on $748 spend."
+   },
+   {
+    "source_id": "secondary-report_632",
+    "detail": "ad_12 in scope_138: 88 of 960 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1138",
+    "detail": "ad_146 in scope_139: 144 qualifying outcomes on $352.08 spend."
+   },
+   {
+    "source_id": "secondary-report_631",
+    "detail": "ad_146 in scope_139: 32 of 320 over 7 days."
+   },
+   {
+    "source_id": "ab-test_219",
+    "detail": "Both arms were refilled from the general Seattle pool outside the assignment roster, and arm_02 includes an ineligible-scope delivery, so the caption effect is not isolated."
+   },
+   {
+    "source_id": "delivery_541",
+    "detail": "The $2.44 cost per order is in ineligible scope_139 with a different audience, so it cannot support promoting ad_146."
+   },
+   {
+    "source_id": "delivery_540",
+    "detail": "ad_146 in scope_137: $528.08, 48 orders, 8.0% uninstall."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_13 in scope_137, the only eligible scope. It has the lowest confirmed cost per order there ($8.46 vs $11.00 for ad_146) and meets the uninstall limit (8.73% vs 10%). The $130 scope cap and the $130 request budget are the binding limits, and no ad-level limits were published. Scope_138 and scope_139 get nothing because they are ineligible. The new caption cannot be credited or promoted: the test's assignment was contaminated by audience-expansion refills outside the roster, and ad_146's cheap $2.44 result comes from the ineligible, non-comparable scope_139. The next test needs a clean roster-based assignment, and a clear win under it would change the plan."
+ }
+}

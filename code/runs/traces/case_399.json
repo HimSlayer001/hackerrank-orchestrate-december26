@@ -1,0 +1,222 @@
+{
+ "case_id": "case_399",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_233"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_233",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_399",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: arm B adds \"Check availability for the Coastal Collection open earbuds first.\" above the original copy"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Instagram feed placement in New York",
+     "Delivery date 2026-06-05",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (Shop Now)",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_123, control, delivery_684) spent $373.40 and had 65 confirmed retained eligible orders, or $5.74 per outcome. Its 7-day return rate is 16/242 = 6.61%, which meets the 8% limit. Arm B (ad_182, treatment, delivery_685) spent the same $373.40 and had 110 confirmed orders, or $3.39 per outcome. Its return rate is still pending: the denominator is 279, the numerator is null, and the report settles on 2026-06-24, one day after the 2026-06-23 decision deadline. The test isolated only the added opening line, so the outcome lift can be credited to that line. Because arm B's return rate is unconfirmed, it cannot be shown to meet the limit, and the edit cannot be approved for New York before the next flight. The plan stays on the control."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_399",
+    "detail": "Arms differ only by the added opening line in the ad copy; spend, audience, media and CTA are held fixed."
+   },
+   {
+    "source_id": "outcome-report_1424",
+    "detail": "ad_123 has 65 confirmed retained eligible orders."
+   },
+   {
+    "source_id": "outcome-report_1426",
+    "detail": "ad_182 has 110 confirmed retained eligible orders."
+   },
+   {
+    "source_id": "secondary-report_780",
+    "detail": "ad_123 return rate is 16/242 = 6.61%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_781",
+    "detail": "ad_182 return rate numerator is pending until 2026-06-24, after the decision deadline."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_123 in scope_233 (New York). It is the only ad there with a confirmed outcome count and a confirmed return rate within the limit (6.61% against the 8% maximum). At $42 per order and $5.74 per outcome its net contribution is clearly positive, and the budget and scope cap are both $155. ad_182 gets nothing because its return rate is pending until 2026-06-24, after the 2026-06-23 deadline. Its $3.39 cost per outcome is better, so it should be revisited once the return rate is reported and shows 8% or lower. scope_234 (Massachusetts) is ineligible, so ad_124 gets nothing there."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_399",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_233"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_233"
+    },
+    "spend_usd": 373.4,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "net_value",
+     "value": 2356.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_233"
+    },
+    "spend_usd": 373.4,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "net_value",
+     "value": 4246.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_399",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: arm B adds \"Check availability for the Coastal Collection open earbuds first.\" above the original copy"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Instagram feed placement in New York",
+     "Delivery date 2026-06-05",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (Shop Now)",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_123, control, delivery_684) spent $373.40 and had 65 confirmed retained eligible orders, or $5.74 per outcome. Its 7-day return rate is 16/242 = 6.61%, which meets the 8% limit. Arm B (ad_182, treatment, delivery_685) spent the same $373.40 and had 110 confirmed orders, or $3.39 per outcome. Its return rate is still pending: the denominator is 279, the numerator is null, and the report settles on 2026-06-24, one day after the 2026-06-23 decision deadline. The test isolated only the added opening line, so the outcome lift can be credited to that line. Because arm B's return rate is unconfirmed, it cannot be shown to meet the limit, and the edit cannot be approved for New York before the next flight. The plan stays on the control."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_399",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-20."
+   },
+   {
+    "source_id": "scope_233",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "scope_234",
+    "detail": "Massachusetts (Shoppers looking for Bose Coastal Collection stock, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1424",
+    "detail": "ad_123 in scope_233: 65 qualifying outcomes on $373.4 spend."
+   },
+   {
+    "source_id": "secondary-report_780",
+    "detail": "ad_123 in scope_233: 16 of 242 over 7 days."
+   },
+   {
+    "source_id": "delivery_684",
+    "detail": "ad_123 ran on 2026-06-05: $373.4 spent, 29722 impressions, 1226 clicks."
+   },
+   {
+    "source_id": "outcome-report_1426",
+    "detail": "ad_182 in scope_233: 110 qualifying outcomes on $373.4 spend."
+   },
+   {
+    "source_id": "secondary-report_781",
+    "detail": "ad_182 in scope_233: pending, expected 2026-06-24."
+   },
+   {
+    "source_id": "outcome-report_1428",
+    "detail": "ad_124 in scope_234: 135 qualifying outcomes on $317.45 spend."
+   },
+   {
+    "source_id": "secondary-report_783",
+    "detail": "ad_124 in scope_234: 30 of 415 over 7 days."
+   },
+   {
+    "source_id": "ab-test_399",
+    "detail": "Arms differ only by the added opening line in the ad copy; spend, audience, media and CTA are held fixed."
+   }
+  ],
+  "rationale": "The full $155 goes to ad_123 in scope_233 (New York). It is the only ad there with a confirmed outcome count and a confirmed return rate within the limit (6.61% against the 8% maximum). At $42 per order and $5.74 per outcome its net contribution is clearly positive, and the budget and scope cap are both $155. ad_182 gets nothing because its return rate is pending until 2026-06-24, after the 2026-06-23 deadline. Its $3.39 cost per outcome is better, so it should be revisited once the return rate is reported and shows 8% or lower. scope_234 (Massachusetts) is ineligible, so ad_124 gets nothing there."
+ }
+}

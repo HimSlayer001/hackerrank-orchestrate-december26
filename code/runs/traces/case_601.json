@@ -1,0 +1,242 @@
+{
+ "case_id": "case_601",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1361"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_1361",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "opening headline text (first 2 seconds)",
+    "reference": "Dunkin' ad_17 on-image text '$6 Meal Deal' states the value immediately. ad_13 00:01-00:02 reads 'Coffee break? We've got you.' and the concrete benefit only appears at 00:05-00:07 ('Pick the time that works for you').",
+    "proposed_change": "Move the concrete benefit into the first frames, for example the headline 'Order ahead. Pick your pickup time.' over the 00:00 shot, and keep the end card CTA 'Download the app and join' at 00:08. Do not add a price or offer that is not in the client's terms.",
+    "reason": "Dunkin's ad states its value in the headline text, so the viewer sees it immediately. ad_13 delays its specific benefit until about 00:05. Peer ads give ideas only: Dunkin' is a different brand and offer, and this is a static image, not a video.",
+    "source_id": "ad_17"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_13 opening",
+     "ad_13 with benefit-first opening"
+    ],
+    "varied": [
+     "headline text and timing of the pickup-time benefit in the first 2 seconds"
+    ],
+    "held_fixed": [
+     "scope_1361 audience",
+     "Facebook feed placement",
+     "iOS mobile",
+     "ad copy",
+     "CTA 'Install Now'",
+     "end card",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch to the new opening only if its cost per first_fulfilled_attributed_app_order is below ad_13's confirmed $4.58 and its seven_day_uninstall_rate stays at or below 10%. Use the engagement rate only as a diagnostic: the directional target is at least about 4.8% interactions per impression, taken from delivery_2348. ad_13 currently runs at about 2.2% and ad_12 at about 3.6%."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2348",
+    "detail": "Dunkin' reference extract: 1,554 interactions on 32,242 impressions (about 4.8%) and $486.43 spend (about $0.31 per interaction). It also has 70 first fulfilled orders (about $6.95 each), reported 2026-05-29. There is no uninstall report, and interactions are a funnel metric, so this is a directional engagement target, not a qualifying-outcome benchmark."
+   },
+   {
+    "source_id": "delivery_2345",
+    "detail": "ad_13 in scope_1361: $732.72 spend, 160 confirmed outcomes ($4.58 each), 6.52% 7-day uninstall rate, which meets the 10% limit. Interactions were 1,288 on 57,496 impressions (about 2.2%)."
+   },
+   {
+    "source_id": "delivery_2346",
+    "detail": "ad_12 in scope_1361: 128 outcomes ($5.72 each), 7.69% uninstall rate. It is more expensive than ad_13."
+   },
+   {
+    "source_id": "ad_17",
+    "detail": "Dunkin' peer creative: the '$6 Meal Deal' on-image text states the value immediately. It has no CTA or terms text."
+   }
+  ],
+  "rationale": "The $130 goes to ad_13 in scope_1361. It has the lowest confirmed cost per first fulfilled order ($4.58 vs $5.72 for ad_12), and its 6.52% uninstall rate meets the 10% limit. The allocation equals the scope's $130 cap, so nothing is left unallocated. scope_1362 (Boston) is ineligible, so ad_12's cheaper $3.60 result there gets nothing. Dunkin' delivery_2348 can set a directional engagement target of about 4.8% interactions per impression. It is a peer ad with no uninstall data and a different offer, so it is not a benchmark and does not change today's allocation. The plan would change only if the proposed opening test beats $4.58 per order while keeping uninstalls at or below 10%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_601",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1361"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1361"
+    },
+    "spend_usd": 732.72,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1361"
+    },
+    "spend_usd": 732.72,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "opening headline text (first 2 seconds)",
+    "reference": "Dunkin' ad_17 on-image text '$6 Meal Deal' states the value immediately. ad_13 00:01-00:02 reads 'Coffee break? We've got you.' and the concrete benefit only appears at 00:05-00:07 ('Pick the time that works for you').",
+    "proposed_change": "Move the concrete benefit into the first frames, for example the headline 'Order ahead. Pick your pickup time.' over the 00:00 shot, and keep the end card CTA 'Download the app and join' at 00:08. Do not add a price or offer that is not in the client's terms.",
+    "reason": "Dunkin's ad states its value in the headline text, so the viewer sees it immediately. ad_13 delays its specific benefit until about 00:05. Peer ads give ideas only: Dunkin' is a different brand and offer, and this is a static image, not a video.",
+    "source_id": "ad_17"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_13 opening",
+     "ad_13 with benefit-first opening"
+    ],
+    "varied": [
+     "headline text and timing of the pickup-time benefit in the first 2 seconds"
+    ],
+    "held_fixed": [
+     "scope_1361 audience",
+     "Facebook feed placement",
+     "iOS mobile",
+     "ad copy",
+     "CTA 'Install Now'",
+     "end card",
+     "budget per arm"
+    ],
+    "decision_rule": "Switch to the new opening only if its cost per first_fulfilled_attributed_app_order is below ad_13's confirmed $4.58 and its seven_day_uninstall_rate stays at or below 10%. Use the engagement rate only as a diagnostic: the directional target is at least about 4.8% interactions per impression, taken from delivery_2348. ad_13 currently runs at about 2.2% and ad_12 at about 3.6%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_601",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-06."
+   },
+   {
+    "source_id": "scope_1361",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1362",
+    "detail": "Boston (New iPhone customers checking the Starbucks Rewards offer, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4924",
+    "detail": "ad_13 in scope_1361: 160 qualifying outcomes on $732.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2359",
+    "detail": "ad_13 in scope_1361: 24 of 368 over 7 days."
+   },
+   {
+    "source_id": "delivery_2345",
+    "detail": "ad_13 ran on 2026-05-26: $732.72 spent, 57496 impressions, 944 clicks."
+   },
+   {
+    "source_id": "outcome-report_4926",
+    "detail": "ad_12 in scope_1361: 128 qualifying outcomes on $732.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2360",
+    "detail": "ad_12 in scope_1361: 31 of 403 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4928",
+    "detail": "ad_12 in scope_1362: 240 qualifying outcomes on $862.96 spend."
+   },
+   {
+    "source_id": "secondary-report_2361",
+    "detail": "ad_12 in scope_1362: 80 of 1016 over 7 days."
+   },
+   {
+    "source_id": "delivery_2348",
+    "detail": "Dunkin' reference extract: 1,554 interactions on 32,242 impressions (about 4.8%) and $486.43 spend (about $0.31 per interaction). It also has 70 first fulfilled orders (about $6.95 each), reported 2026-05-29. There is no uninstall report, and interactions are a funnel metric, so this is a directional engagement target, not a qualifying-outcome benchmark."
+   },
+   {
+    "source_id": "delivery_2346",
+    "detail": "ad_12 in scope_1361: 128 outcomes ($5.72 each), 7.69% uninstall rate. It is more expensive than ad_13."
+   },
+   {
+    "source_id": "ad_17",
+    "detail": "Dunkin' peer creative: the '$6 Meal Deal' on-image text states the value immediately. It has no CTA or terms text."
+   }
+  ],
+  "rationale": "The $130 goes to ad_13 in scope_1361. It has the lowest confirmed cost per first fulfilled order ($4.58 vs $5.72 for ad_12), and its 6.52% uninstall rate meets the 10% limit. The allocation equals the scope's $130 cap, so nothing is left unallocated. scope_1362 (Boston) is ineligible, so ad_12's cheaper $3.60 result there gets nothing. Dunkin' delivery_2348 can set a directional engagement target of about 4.8% interactions per impression. It is a peer ad with no uninstall data and a different offer, so it is not a benchmark and does not change today's allocation. The plan would change only if the proposed opening test beats $4.58 per order while keeping uninstalls at or below 10%."
+ }
+}

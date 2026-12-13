@@ -1,0 +1,164 @@
+{
+ "case_id": "case_453",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_558",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2433",
+    "detail": "ad_98 in scope_558: 128 confirmed fulfilled first app orders on $652.80 spend, $5.10 per outcome"
+   },
+   {
+    "source_id": "secondary-report_1233",
+    "detail": "ad_98 seven-day uninstall rate 46/575 = 8.0%, within the 10% limit"
+   },
+   {
+    "source_id": "secondary-report_1232",
+    "detail": "ad_97 in scope_558 uninstall rate 66/600 = 11.0%, above the 10% limit, so it is excluded"
+   }
+  ],
+  "rationale": "The $130 goes to ad_98 in scope_558, the only eligible scope: it has 128 confirmed fulfilled first app orders at $5.10 each and a seven-day uninstall rate of 8.0%, within the 10% cap. ad_97 is cheaper in scope_558 ($3.89 per order) but its uninstall rate is 11.0%, which fails the limit. ad_97 in scope_559 looks best on paper ($3.78 per order, 9.0% uninstalls), but scope_559 is flagged ineligible, so it gets nothing. No scope cap or ad limit is published, so the full $130 stays within the request budget. The plan would change if scope_559 became eligible or if ad_97's uninstall rate in scope_558 came in at or under 10%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_453",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "spend_usd": 652.8,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.89,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_558"
+    },
+    "spend_usd": 652.8,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_453",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-18."
+   },
+   {
+    "source_id": "scope_558",
+    "detail": "Eligible placement in Colorado."
+   },
+   {
+    "source_id": "scope_559",
+    "detail": "Texas (Mobile shoppers checking early access in the PUMA app, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2431",
+    "detail": "ad_97 in scope_558: 168 qualifying outcomes on $652.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1232",
+    "detail": "ad_97 in scope_558: 66 of 600 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2433",
+    "detail": "ad_98 in scope_558: 128 qualifying outcomes on $652.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1233",
+    "detail": "ad_98 in scope_558: 46 of 575 over 7 days."
+   },
+   {
+    "source_id": "delivery_1164",
+    "detail": "ad_98 ran on 2026-06-15: $652.8 spent, 62252 impressions, 1809 clicks."
+   },
+   {
+    "source_id": "outcome-report_2435",
+    "detail": "ad_97 in scope_559: 216 qualifying outcomes on $816 spend."
+   },
+   {
+    "source_id": "secondary-report_1234",
+    "detail": "ad_97 in scope_559: 54 of 600 over 7 days."
+   }
+  ],
+  "rationale": "The $130 goes to ad_98 in scope_558, the only eligible scope: it has 128 confirmed fulfilled first app orders at $5.10 each and a seven-day uninstall rate of 8.0%, within the 10% cap. ad_97 is cheaper in scope_558 ($3.89 per order) but its uninstall rate is 11.0%, which fails the limit. ad_97 in scope_559 looks best on paper ($3.78 per order, 9.0% uninstalls), but scope_559 is flagged ineligible, so it gets nothing. No scope cap or ad limit is published, so the full $130 stays within the request budget. The plan would change if scope_559 became eligible or if ad_97's uninstall rate in scope_558 came in at or under 10%."
+ }
+}

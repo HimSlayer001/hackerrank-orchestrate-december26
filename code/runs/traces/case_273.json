@@ -1,0 +1,180 @@
+{
+ "case_id": "case_273",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_1199",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2128",
+    "detail": "Reference extract for ad_50 in scope_1198 (ineligible). It has only funnel reports (landing_engaged_session 512 and landing_page_session 15,552, with a partial final day) and no retained_eligible_playset_order count or late-delivery rate, so it gives no cost per qualifying outcome and is not a usable benchmark."
+   },
+   {
+    "source_id": "outcome-report_4463",
+    "detail": "ad_50 in scope_1199: 288 confirmed retained eligible playset orders on $2,037.12 spend, about $7.07 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2173",
+    "detail": "ad_50 late gift delivery rate is 32/720 = 4.44%, within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4465",
+    "detail": "ad_51 in scope_1199: 224 confirmed outcomes on $2,037.12 spend, about $9.09 per outcome, which is worse than ad_50."
+   },
+   {
+    "source_id": "outcome-report_4467",
+    "detail": "ad_51 in scope_1200 shows $5.36 per outcome, but scope_1200 is ineligible and the delivery ran 2026-11-11 on Android in the Midwest, so it is not comparable and cannot be funded."
+   }
+  ],
+  "rationale": "The reference extract delivery_2128 (ad_50, scope_1198) is not a usable benchmark. It is an ineligible scope, and it reports only funnel sessions with a partial final day, with no retained-order count or late-delivery rate. The stronger-looking $5.36 per outcome for ad_51 comes from ineligible scope_1200, a different region, OS and November window, so it cannot be funded or compared. The full $125 goes to ad_50 in scope_1199, the only eligible scope. At about $7.07 per outcome and $26 of value per outcome, it returns about $3.68 of contribution per dollar, beating ad_51 at $9.09, and its 4.44% late-delivery rate is within the 8% limit. The $125 scope cap and request budget bind, and no ad-specific limits were published. Scopes 1198 and 1200 get nothing because they are flagged ineligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_273",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "spend_usd": 2037.12,
+    "qualifying_outcomes": 288,
+    "primary": {
+     "name": "net_value",
+     "value": 5450.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "spend_usd": 2037.12,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "net_value",
+     "value": 3786.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_273",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_1198",
+    "detail": "Northeast (Playset shoppers checking delivery before the holiday, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1199",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1200",
+    "detail": "Midwest (Playset shoppers checking delivery before the holiday, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4463",
+    "detail": "ad_50 in scope_1199: 288 qualifying outcomes on $2037.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2173",
+    "detail": "ad_50 in scope_1199: 32 of 720 over 3 days."
+   },
+   {
+    "source_id": "delivery_2125",
+    "detail": "ad_50 ran on 2026-12-09: $2037.12 spent, 119840 impressions, 2080 clicks."
+   },
+   {
+    "source_id": "outcome-report_4465",
+    "detail": "ad_51 in scope_1199: 224 qualifying outcomes on $2037.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2174",
+    "detail": "ad_51 in scope_1199: 48 of 736 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4467",
+    "detail": "ad_51 in scope_1200: 448 qualifying outcomes on $2399.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2175",
+    "detail": "ad_51 in scope_1200: 112 of 2032 over 3 days."
+   },
+   {
+    "source_id": "delivery_2128",
+    "detail": "Reference extract for ad_50 in scope_1198 (ineligible). It has only funnel reports (landing_engaged_session 512 and landing_page_session 15,552, with a partial final day) and no retained_eligible_playset_order count or late-delivery rate, so it gives no cost per qualifying outcome and is not a usable benchmark."
+   }
+  ],
+  "rationale": "The reference extract delivery_2128 (ad_50, scope_1198) is not a usable benchmark. It is an ineligible scope, and it reports only funnel sessions with a partial final day, with no retained-order count or late-delivery rate. The stronger-looking $5.36 per outcome for ad_51 comes from ineligible scope_1200, a different region, OS and November window, so it cannot be funded or compared. The full $125 goes to ad_50 in scope_1199, the only eligible scope. At about $7.07 per outcome and $26 of value per outcome, it returns about $3.68 of contribution per dollar, beating ad_51 at $9.09, and its 4.44% late-delivery rate is within the 8% limit. The $125 scope cap and request budget bind, and no ad-specific limits were published. Scopes 1198 and 1200 get nothing because they are flagged ineligible."
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "case_id": "case_200",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_200",
+    "allocation_usd": 160
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_200",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the caption: control (ad_81) has none, treatment (ad_170) adds 'Check grocery delivery for your ZIP code before building a basket.'"
+    ],
+    "held_fixed": [
+     "Audience eligibility (new Amazon Grocery customers checking ZIP-code delivery)",
+     "Instagram feed in Atlanta",
+     "Delivery date 2026-06-19",
+     "Same video asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Shop Now'",
+     "Total arm spend ($790.32 each)",
+     "Language en-US"
+    ],
+    "finding": "Arm A (ad_81, control, delivery_634) spent $790.32 and had 78 fulfilled eligible first grocery orders, or $10.13 per order. Its substitution rate is 60/678 = 8.85%, which meets the <=10% limit. Arm B (ad_170, treatment, delivery_635) spent the same $790.32 and had 132 orders, or $5.99 per order. Its substitution rate is still pending: the numerator is unreported (denominator 528) and settles on 2026-07-09, one day after the 2026-07-08 decision deadline. The test isolated the opening caption line, so the lower cost per order can be credited to that edit. The edit cannot be approved yet because it has no confirmed secondary result, so the plan does not change today."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_200",
+    "detail": "Randomized control vs treatment in Atlanta differing only in the added caption opening line; the treatment has a lower cost per order but a pending substitution rate."
+   },
+   {
+    "source_id": "secondary-report_728",
+    "detail": "ad_170 substitution numerator is pending and settles 2026-07-09, after the 2026-07-08 decision deadline."
+   },
+   {
+    "source_id": "secondary-report_727",
+    "detail": "ad_81 substitution rate is 60/678 = 8.85%, which meets the <=10% limit."
+   }
+  ],
+  "rationale": "No, the team should not apply the proposed edit in Atlanta yet. The edit (ad_170) is much cheaper per fulfilled first order ($5.99 vs $10.13), but its substitution rate is unconfirmed and only settles on 2026-07-09, after the 2026-07-08 deadline. The full $160 therefore goes to the confirmed control ad_81 in scope_200, which meets the substitution limit at 8.85% and is held to the $160 scope cap. Chicago (scope_201) gets $0 because it is flagged ineligible, so ad_82's strong numbers there are not usable. If ad_170's settled substitution rate comes in at or below 10%, it would beat ad_81 on cost per order and should replace it."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_200",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "spend_usd": 790.32,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "spend_usd": 790.32,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_200",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the caption: control (ad_81) has none, treatment (ad_170) adds 'Check grocery delivery for your ZIP code before building a basket.'"
+    ],
+    "held_fixed": [
+     "Audience eligibility (new Amazon Grocery customers checking ZIP-code delivery)",
+     "Instagram feed in Atlanta",
+     "Delivery date 2026-06-19",
+     "Same video asset",
+     "Offer",
+     "Original body copy",
+     "CTA 'Shop Now'",
+     "Total arm spend ($790.32 each)",
+     "Language en-US"
+    ],
+    "finding": "Arm A (ad_81, control, delivery_634) spent $790.32 and had 78 fulfilled eligible first grocery orders, or $10.13 per order. Its substitution rate is 60/678 = 8.85%, which meets the <=10% limit. Arm B (ad_170, treatment, delivery_635) spent the same $790.32 and had 132 orders, or $5.99 per order. Its substitution rate is still pending: the numerator is unreported (denominator 528) and settles on 2026-07-09, one day after the 2026-07-08 decision deadline. The test isolated the opening caption line, so the lower cost per order can be credited to that edit. The edit cannot be approved yet because it has no confirmed secondary result, so the plan does not change today."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_200",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-04."
+   },
+   {
+    "source_id": "scope_200",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "scope_201",
+    "detail": "Chicago (New Amazon Grocery customers checking ZIP-code delivery, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1324",
+    "detail": "ad_81 in scope_200: 78 qualifying outcomes on $790.32 spend."
+   },
+   {
+    "source_id": "secondary-report_727",
+    "detail": "ad_81 in scope_200: 60 of 678 over 3 days."
+   },
+   {
+    "source_id": "delivery_634",
+    "detail": "ad_81 ran on 2026-06-19: $790.32 spent, 46948 impressions, 2055 clicks."
+   },
+   {
+    "source_id": "outcome-report_1326",
+    "detail": "ad_170 in scope_200: 132 qualifying outcomes on $790.32 spend."
+   },
+   {
+    "source_id": "secondary-report_728",
+    "detail": "ad_170 in scope_200: pending, expected 2026-07-09."
+   },
+   {
+    "source_id": "outcome-report_1328",
+    "detail": "ad_82 in scope_201: 162 qualifying outcomes on $671.82 spend."
+   },
+   {
+    "source_id": "secondary-report_730",
+    "detail": "ad_82 in scope_201: 66 of 720 over 3 days."
+   },
+   {
+    "source_id": "ab-test_200",
+    "detail": "Randomized control vs treatment in Atlanta differing only in the added caption opening line; the treatment has a lower cost per order but a pending substitution rate."
+   }
+  ],
+  "rationale": "No, the team should not apply the proposed edit in Atlanta yet. The edit (ad_170) is much cheaper per fulfilled first order ($5.99 vs $10.13), but its substitution rate is unconfirmed and only settles on 2026-07-09, after the 2026-07-08 deadline. The full $160 therefore goes to the confirmed control ad_81 in scope_200, which meets the substitution limit at 8.85% and is held to the $160 scope cap. Chicago (scope_201) gets $0 because it is flagged ineligible, so ad_82's strong numbers there are not usable. If ad_170's settled substitution rate comes in at or below 10%, it would beat ad_81 on cost per order and should replace it."
+ }
+}

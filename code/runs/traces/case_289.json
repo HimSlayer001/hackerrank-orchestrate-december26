@@ -1,0 +1,225 @@
+{
+ "case_id": "case_289",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_822"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_822",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "Fund ad_136 in scope_822 (US Northeast, desktop/web, en-US, 18-24) for the full $125: it has the lowest confirmed cost per qualifying outcome of any eligible option ($3.11, 96 outcomes on $298.44) and its first-exercise test failure rate is 9.41% (32/340), within the 12% limit. The scope's $125 max_spend_usd cap and the $125 request budget both bind, so nothing is left unallocated. Scope_821 (iOS mobile) has a $0 cap, so nothing goes there even though ad_135 is cheap at $3.73 there. Scope_823 (West Coast) is flagged ineligible, so it gets nothing despite ad_136 showing $4.40 per outcome. The breakdown that matters is scope (region and device/OS): the same ads reversed rank between scope_821 (ad_135 better) and scope_822 (ad_136 better), so pooling across scopes would hide the better option. No ad limits were published and no reports are pending; the plan would change if scope_821's cap were raised or scope_823 became eligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_289",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_822"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_821"
+    },
+    "spend_usd": 298.44,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_821"
+    },
+    "spend_usd": 298.44,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_822"
+    },
+    "spend_usd": 298.44,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_822"
+    },
+    "spend_usd": 298.44,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.11,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_289",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-09."
+   },
+   {
+    "source_id": "scope_821",
+    "detail": "Eligible placement in Northeast. Spend cap $0."
+   },
+   {
+    "source_id": "scope_822",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_823",
+    "detail": "West Coast (Developers who cloned the starter repo and opened setup, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3317",
+    "detail": "ad_135 in scope_821: 80 qualifying outcomes on $298.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1645",
+    "detail": "ad_135 in scope_821: 12 of 116 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3319",
+    "detail": "ad_136 in scope_821: 48 qualifying outcomes on $298.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1646",
+    "detail": "ad_136 in scope_821: 32 of 336 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3321",
+    "detail": "ad_135 in scope_822: 44 qualifying outcomes on $298.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1647",
+    "detail": "ad_135 in scope_822: 24 of 244 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3323",
+    "detail": "ad_136 in scope_822: 96 qualifying outcomes on $298.44 spend."
+   },
+   {
+    "source_id": "secondary-report_1648",
+    "detail": "ad_136 in scope_822: 32 of 340 over 3 days."
+   },
+   {
+    "source_id": "delivery_1579",
+    "detail": "ad_136 ran on 2026-03-29: $298.44 spent, 24800 impressions, 936 clicks."
+   },
+   {
+    "source_id": "outcome-report_3325",
+    "detail": "ad_135 in scope_823: 92 qualifying outcomes on $795.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1649",
+    "detail": "ad_135 in scope_823: 28 of 296 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3327",
+    "detail": "ad_136 in scope_823: 128 qualifying outcomes on $563.72 spend."
+   },
+   {
+    "source_id": "secondary-report_1650",
+    "detail": "ad_136 in scope_823: 16 of 192 over 3 days."
+   }
+  ],
+  "rationale": "Fund ad_136 in scope_822 (US Northeast, desktop/web, en-US, 18-24) for the full $125: it has the lowest confirmed cost per qualifying outcome of any eligible option ($3.11, 96 outcomes on $298.44) and its first-exercise test failure rate is 9.41% (32/340), within the 12% limit. The scope's $125 max_spend_usd cap and the $125 request budget both bind, so nothing is left unallocated. Scope_821 (iOS mobile) has a $0 cap, so nothing goes there even though ad_135 is cheap at $3.73 there. Scope_823 (West Coast) is flagged ineligible, so it gets nothing despite ad_136 showing $4.40 per outcome. The breakdown that matters is scope (region and device/OS): the same ads reversed rank between scope_821 (ad_135 better) and scope_822 (ad_136 better), so pooling across scopes would hide the better option. No ad limits were published and no reports are pending; the plan would change if scope_821's cap were raised or scope_823 became eligible."
+ }
+}

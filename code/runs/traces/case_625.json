@@ -1,0 +1,218 @@
+{
+ "case_id": "case_625",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_1375",
+    "allocation_usd": 128
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "artwork trim text and CTA",
+    "reference": "On-image text reads 'RENAULT', 'KANGOO VAN', 'KANGOO VAN' (headline and bumper plate); CTA is 'Learn More'; copy says 'Kangoo E-Tech electric' only in the caption",
+    "proposed_change": "Not reservable as is. For any future dealer-calendar version, put the exact words 'E-TECH ELECTRIC' in the artwork itself, for example 'RENAULT KANGOO / E-TECH ELECTRIC' as the headline, show the electric trim van, and change the CTA to 'Book Now'. Keep the participating-dealer invitation.",
+    "reason": "The signed condition (ad-limit_695) requires Book Now and the exact E-Tech Electric trim in the artwork, and says a caption alone does not establish trim. ad_75 shows only 'KANGOO VAN' and uses Learn More.",
+    "source_id": "ad_75"
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "headline legibility on artwork",
+    "reference": "Headline 'RENAULT KANGOO / E-TECH ELECTRIC' at top left; the right edge of 'KANGOO' touches the blue building roofline",
+    "proposed_change": "Keep the 'E-TECH ELECTRIC' text and the Book Now CTA. Enlarge the headline and move it off the roofline, or add a dark band behind it, so the trim cue stays legible on mobile.",
+    "reason": "The trim cue is the condition that qualifies the placement, so it should be as legible as possible.",
+    "source_id": "ad_76"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_692",
+    "detail": "ad_76 in scope_1375: $128 cap effective 2026-04-23. Requires Book Now, exact E-Tech Electric trim in the artwork, and the participating-dealer invitation."
+   },
+   {
+    "source_id": "ad-limit_695",
+    "detail": "ad_75 in scope_1375: $155 cap with the same artwork and CTA conditions. ad_75 fails them."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Book Now CTA, artwork text 'E-TECH ELECTRIC', copy invites a participating Renault dealer. Meets all signed conditions."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Learn More CTA and artwork reads only 'KANGOO VAN', so it fails the trim and CTA conditions."
+   }
+  ],
+  "rationale": "Fund only ad_76 in Greater London (scope_1375) at $128, the signed cap on that ad. It shows 'E-TECH ELECTRIC' in the artwork, uses Book Now, and keeps the participating-dealer invitation. It has 60 confirmed attended test drives at $6.27 each and a 14.29% no-show rate (29/203), which is within the 18% limit. ad_75 has the same cost per outcome and a passing no-show rate (14.0%), so the baseline plan would have funded it. It is dropped because its artwork says only 'KANGOO VAN' and its CTA is Learn More, so it fails the signed conditions. The remaining $27 stays unallocated because $128 is the cap on the only qualifying ad. scope_1376 (West Midlands) is ineligible, so ad_169 gets nothing despite passing metrics. Future dealer-calendar artwork should put the exact words 'E-TECH ELECTRIC' on the image itself, with a Book Now CTA."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_625",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "allocation_usd": 128
+   }
+  ],
+  "unallocated_budget_usd": 27,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "spend_usd": 376.3,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "spend_usd": 376.3,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "artwork trim text and CTA",
+    "reference": "On-image text reads 'RENAULT', 'KANGOO VAN', 'KANGOO VAN' (headline and bumper plate); CTA is 'Learn More'; copy says 'Kangoo E-Tech electric' only in the caption",
+    "proposed_change": "Not reservable as is. For any future dealer-calendar version, put the exact words 'E-TECH ELECTRIC' in the artwork itself, for example 'RENAULT KANGOO / E-TECH ELECTRIC' as the headline, show the electric trim van, and change the CTA to 'Book Now'. Keep the participating-dealer invitation.",
+    "reason": "The signed condition (ad-limit_695) requires Book Now and the exact E-Tech Electric trim in the artwork, and says a caption alone does not establish trim. ad_75 shows only 'KANGOO VAN' and uses Learn More.",
+    "source_id": "ad_75"
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "headline legibility on artwork",
+    "reference": "Headline 'RENAULT KANGOO / E-TECH ELECTRIC' at top left; the right edge of 'KANGOO' touches the blue building roofline",
+    "proposed_change": "Keep the 'E-TECH ELECTRIC' text and the Book Now CTA. Enlarge the headline and move it off the roofline, or add a dark band behind it, so the trim cue stays legible on mobile.",
+    "reason": "The trim cue is the condition that qualifies the placement, so it should be as legible as possible.",
+    "source_id": "ad_76"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_625",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-24."
+   },
+   {
+    "source_id": "scope_1375",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "scope_1376",
+    "detail": "West Midlands (Local tradespeople weighing an electric van test drive, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4968",
+    "detail": "ad_75 in scope_1375: 60 qualifying outcomes on $376.3 spend."
+   },
+   {
+    "source_id": "secondary-report_2377",
+    "detail": "ad_75 in scope_1375: 35 of 250 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4970",
+    "detail": "ad_76 in scope_1375: 60 qualifying outcomes on $376.3 spend."
+   },
+   {
+    "source_id": "secondary-report_2378",
+    "detail": "ad_76 in scope_1375: 29 of 203 over 3 days."
+   },
+   {
+    "source_id": "delivery_2367",
+    "detail": "ad_76 ran on 2026-02-26: $376.3 spent, 45207 impressions, 869 clicks."
+   },
+   {
+    "source_id": "outcome-report_4972",
+    "detail": "ad_169 in scope_1376: 90 qualifying outcomes on $425.55 spend."
+   },
+   {
+    "source_id": "secondary-report_2379",
+    "detail": "ad_169 in scope_1376: 85 of 530 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_692",
+    "detail": "ad_76 in scope_1375: max $128. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation."
+   },
+   {
+    "source_id": "ad-limit_695",
+    "detail": "ad_75 in scope_1375: $155 cap with the same artwork and CTA conditions. ad_75 fails them."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Book Now CTA, artwork text 'E-TECH ELECTRIC', copy invites a participating Renault dealer. Meets all signed conditions."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Learn More CTA and artwork reads only 'KANGOO VAN', so it fails the trim and CTA conditions."
+   }
+  ],
+  "rationale": "Fund only ad_76 in Greater London (scope_1375) at $128, the signed cap on that ad. It shows 'E-TECH ELECTRIC' in the artwork, uses Book Now, and keeps the participating-dealer invitation. It has 60 confirmed attended test drives at $6.27 each and a 14.29% no-show rate (29/203), which is within the 18% limit. ad_75 has the same cost per outcome and a passing no-show rate (14.0%), so the baseline plan would have funded it. It is dropped because its artwork says only 'KANGOO VAN' and its CTA is Learn More, so it fails the signed conditions. The remaining $27 stays unallocated because $128 is the cap on the only qualifying ad. scope_1376 (West Midlands) is ineligible, so ad_169 gets nothing despite passing metrics. Future dealer-calendar artwork should put the exact words 'E-TECH ELECTRIC' on the image itself, with a Book Now CTA."
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "case_id": "case_99",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_1111",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2004",
+    "detail": "Reference extract (ad_67, scope_1110, 2026-11-18). It reports only funnel events: 322 engaged sessions out of 9,492 landing sessions, with a partial final day. It has no fulfilled_featured_multipack_order count and no stock_related_cancellation_rate, so it gives no cost per outcome and cannot serve as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4210",
+    "detail": "Engaged sessions are a funnel metric, not the success event. The final day is a partial export."
+   },
+   {
+    "source_id": "outcome-report_4211",
+    "detail": "The session denominator is incomplete for the final day."
+   },
+   {
+    "source_id": "outcome-report_4204",
+    "detail": "ad_67 in scope_1111 has 252 fulfilled orders on $1,406.72, which is $5.58 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2065",
+    "detail": "ad_67 in scope_1111 has a stock-related cancellation rate of 28/630 = 4.44%, which meets the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4206",
+    "detail": "ad_68 in scope_1111 has 196 fulfilled orders on $1,406.72, which is $7.18 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2066",
+    "detail": "ad_68 in scope_1111 has a stock-related cancellation rate of 42/658 = 6.38%, which meets the limit."
+   }
+  ],
+  "rationale": "The delivery_2004 extract is not a usable benchmark. It sits in scope_1110, which is ineligible, and it reports only engaged sessions and landing sessions (funnel events) with a partial final day. It has no fulfilled-order count and no cancellation rate, so it looks stronger only on funnel activity. All $145 goes to ad_67 in scope_1111, the only eligible scope, where it has the lowest confirmed cost per fulfilled order ($5.58 vs $7.18 for ad_68) and a 4.44% cancellation rate against the 8% limit. The scope cap of $145 binds, and no ad-level limits were published. ad_68 in scope_1112 has a cheaper $4.23 per outcome but gets nothing because that scope is ineligible. Nothing is left unallocated. The plan would change if scope_1112 became eligible or if new fulfilled-order data came in for scope_1110."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_99",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "spend_usd": 1406.72,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.44,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "spend_usd": 1406.72,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_99",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_1110",
+    "detail": "Greater London (Hosts checking multipack stock at participating retailers, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1111",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1112",
+    "detail": "West Midlands (Hosts checking multipack stock at participating retailers, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4204",
+    "detail": "ad_67 in scope_1111: 252 qualifying outcomes on $1406.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2065",
+    "detail": "ad_67 in scope_1111: 28 of 630 over 3 days."
+   },
+   {
+    "source_id": "delivery_2001",
+    "detail": "ad_67 ran on 2026-12-09: $1406.72 spent, 108052 impressions, 1988 clicks."
+   },
+   {
+    "source_id": "outcome-report_4206",
+    "detail": "ad_68 in scope_1111: 196 qualifying outcomes on $1406.72 spend."
+   },
+   {
+    "source_id": "secondary-report_2066",
+    "detail": "ad_68 in scope_1111: 42 of 658 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4208",
+    "detail": "ad_68 in scope_1112: 392 qualifying outcomes on $1656.62 spend."
+   },
+   {
+    "source_id": "secondary-report_2067",
+    "detail": "ad_68 in scope_1112: 60 of 1116 over 3 days."
+   },
+   {
+    "source_id": "delivery_2004",
+    "detail": "Reference extract (ad_67, scope_1110, 2026-11-18). It reports only funnel events: 322 engaged sessions out of 9,492 landing sessions, with a partial final day. It has no fulfilled_featured_multipack_order count and no stock_related_cancellation_rate, so it gives no cost per outcome and cannot serve as a benchmark."
+   },
+   {
+    "source_id": "outcome-report_4210",
+    "detail": "Engaged sessions are a funnel metric, not the success event. The final day is a partial export."
+   },
+   {
+    "source_id": "outcome-report_4211",
+    "detail": "The session denominator is incomplete for the final day."
+   }
+  ],
+  "rationale": "The delivery_2004 extract is not a usable benchmark. It sits in scope_1110, which is ineligible, and it reports only engaged sessions and landing sessions (funnel events) with a partial final day. It has no fulfilled-order count and no cancellation rate, so it looks stronger only on funnel activity. All $145 goes to ad_67 in scope_1111, the only eligible scope, where it has the lowest confirmed cost per fulfilled order ($5.58 vs $7.18 for ad_68) and a 4.44% cancellation rate against the 8% limit. The scope cap of $145 binds, and no ad-level limits were published. ad_68 in scope_1112 has a cheaper $4.23 per outcome but gets nothing because that scope is ineligible. Nothing is left unallocated. The plan would change if scope_1112 became eligible or if new fulfilled-order data came in for scope_1110."
+ }
+}

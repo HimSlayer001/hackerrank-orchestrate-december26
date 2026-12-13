@@ -1,0 +1,176 @@
+{
+ "case_id": "case_480",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_955"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_955",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_379",
+    "detail": "ad_58 in scope_955 is approved up to $135 effective 2026-04-07, and the capacity is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_381",
+    "detail": "ad_61 in scope_956 is capped at $67 by its latest limit, so it could absorb at most $67 if budget remained."
+   },
+   {
+    "source_id": "outcome-report_3726",
+    "detail": "ad_58 has 76 confirmed first two-channel cross-posts on $392.72 spend, or $5.17 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1842",
+    "detail": "ad_58 failure rate is 28/320 = 8.75%, which meets the 12% limit."
+   },
+   {
+    "source_id": "outcome-report_3728",
+    "detail": "ad_61 has 52 confirmed outcomes on $392.72 spend, or $7.55 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1843",
+    "detail": "ad_61 failure rate is 28/304 = 9.21%, which meets the 12% limit."
+   }
+  ],
+  "rationale": "The full $135 request budget goes to ad_58 in scope_955. It has the lowest confirmed cost per outcome ($5.17 vs $7.55 for ad_61), and its 8.75% failure rate is within the 12% limit. Its $135 scope cap and ad limit both allow the full amount, so the request budget is the binding constraint. ad_61 in scope_956 is eligible, confirmed and under the limit (9.21%), but it is costlier and gets $0 because the budget is exhausted; its $67 limit would cap it anyway. Both ads have confirmed results and no reports are pending. If more budget became available, ad_61 could take up to $67 in scope_956."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_480",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_955"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_955"
+    },
+    "spend_usd": 392.72,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_956"
+    },
+    "spend_usd": 392.72,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.21,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_480",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-08."
+   },
+   {
+    "source_id": "scope_955",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "scope_956",
+    "detail": "Eligible placement in US Pacific. Spend cap $135."
+   },
+   {
+    "source_id": "outcome-report_3726",
+    "detail": "ad_58 in scope_955: 76 qualifying outcomes on $392.72 spend."
+   },
+   {
+    "source_id": "secondary-report_1842",
+    "detail": "ad_58 in scope_955: 28 of 320 over 3 days."
+   },
+   {
+    "source_id": "delivery_1773",
+    "detail": "ad_58 ran on 2025-07-31: $392.72 spent, 32536 impressions, 1113 clicks."
+   },
+   {
+    "source_id": "outcome-report_3728",
+    "detail": "ad_61 in scope_956: 52 qualifying outcomes on $392.72 spend."
+   },
+   {
+    "source_id": "secondary-report_1843",
+    "detail": "ad_61 in scope_956: 28 of 304 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_379",
+    "detail": "ad_58 in scope_955: max $135. Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_381",
+    "detail": "ad_61 in scope_956 is capped at $67 by its latest limit, so it could absorb at most $67 if budget remained."
+   }
+  ],
+  "rationale": "The full $135 request budget goes to ad_58 in scope_955. It has the lowest confirmed cost per outcome ($5.17 vs $7.55 for ad_61), and its 8.75% failure rate is within the 12% limit. Its $135 scope cap and ad limit both allow the full amount, so the request budget is the binding constraint. ad_61 in scope_956 is eligible, confirmed and under the limit (9.21%), but it is costlier and gets $0 because the budget is exhausted; its $67 limit would cap it anyway. Both ads have confirmed results and no reports are pending. If more budget became available, ad_61 could take up to $67 in scope_956."
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "case_id": "case_444",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_926"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 25.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_925",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_926",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3635",
+    "detail": "The planning deck labels 147 credited outcomes as ad_86. This is only a planning attribution, and its own note says to confirm it against the delivery and outcome reports."
+   },
+   {
+    "source_id": "outcome-report_3632",
+    "detail": "ad_85 in scope_925 (delivery_1728) has 147 confirmed first paid delivered eligible app orders. So the 147 the deck credits to ad_86 belongs to ad_85."
+   },
+   {
+    "source_id": "outcome-report_3630",
+    "detail": "ad_86 in scope_925 (delivery_1727) has 105 confirmed outcomes, not 147."
+   },
+   {
+    "source_id": "secondary-report_1797",
+    "detail": "ad_85 in scope_925 has a delivery failure rate of 91/1190 = 7.65%, which is within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_3634",
+    "detail": "ad_86 in scope_926 has 84 confirmed outcomes at $7.12 each, and its failure rate of 42/567 = 7.41% is within the limit (secondary-report_1798)."
+   },
+   {
+    "source_id": "ad-limit_351",
+    "detail": "ad_85 in scope_925 is capped at $60, effective 2026-11-17."
+   }
+  ],
+  "rationale": "The deck credits ad_86 with 147 outcomes, but the delivery and outcome reports show those 147 belong to ad_85. In Hyderabad (scope_925), ad_85 costs $3.83 per confirmed outcome with a 7.65% failure rate, against $5.36 for ad_86, so I fund ad_85 up to the $60 scope and ad-limit cap. In Pune (scope_926), ad_86 is the only campaign ad with delivery data ($7.12 per outcome, 7.41% failure, within the 10% limit), so it gets the full $35 scope cap. The remaining $25 of the $120 budget stays unallocated because both scope caps bind, and no other campaign ad has confirmed results to fund. The Meesho peer ads are not campaign ads and are not funded."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_444",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_926"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "spend_usd": 562.73,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_925"
+    },
+    "spend_usd": 562.73,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_926"
+    },
+    "spend_usd": 597.94,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_444",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-18."
+   },
+   {
+    "source_id": "scope_925",
+    "detail": "Eligible placement in Hyderabad. Spend cap $60."
+   },
+   {
+    "source_id": "scope_926",
+    "detail": "Eligible placement in Pune. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3630",
+    "detail": "ad_86 in scope_925: 105 qualifying outcomes on $562.73 spend."
+   },
+   {
+    "source_id": "secondary-report_1796",
+    "detail": "ad_86 in scope_925: 54 of 756 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3632",
+    "detail": "ad_85 in scope_925: 147 qualifying outcomes on $562.73 spend."
+   },
+   {
+    "source_id": "secondary-report_1797",
+    "detail": "ad_85 in scope_925: 91 of 1190 over 3 days."
+   },
+   {
+    "source_id": "delivery_1728",
+    "detail": "ad_85 ran on 2026-02-06: $562.73 spent, 136308 impressions, 4408 clicks."
+   },
+   {
+    "source_id": "outcome-report_3634",
+    "detail": "ad_86 in scope_926: 84 qualifying outcomes on $597.94 spend."
+   },
+   {
+    "source_id": "secondary-report_1798",
+    "detail": "ad_86 in scope_926: 42 of 567 over 3 days."
+   },
+   {
+    "source_id": "delivery_1729",
+    "detail": "ad_86 ran on 2026-02-06: $597.94 spent, 139144 impressions, 4192 clicks."
+   },
+   {
+    "source_id": "ad-limit_351",
+    "detail": "ad_85 in scope_925: max $60. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3635",
+    "detail": "The planning deck labels 147 credited outcomes as ad_86. This is only a planning attribution, and its own note says to confirm it against the delivery and outcome reports."
+   }
+  ],
+  "rationale": "The deck credits ad_86 with 147 outcomes, but the delivery and outcome reports show those 147 belong to ad_85. In Hyderabad (scope_925), ad_85 costs $3.83 per confirmed outcome with a 7.65% failure rate, against $5.36 for ad_86, so I fund ad_85 up to the $60 scope and ad-limit cap. In Pune (scope_926), ad_86 is the only campaign ad with delivery data ($7.12 per outcome, 7.41% failure, within the 10% limit), so it gets the full $35 scope cap. The remaining $25 of the $120 budget stays unallocated because both scope caps bind, and no other campaign ad has confirmed results to fund. The Meesho peer ads are not campaign ads and are not funded."
+ }
+}

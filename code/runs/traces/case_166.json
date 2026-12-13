@@ -1,0 +1,278 @@
+{
+ "case_id": "case_166",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope_id": "scope_223",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_166",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: arm B (ad_179) adds 'Run the required workflow before publishing your first project.' ahead of the original caption"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement (YouTube in-feed, Northeast, mobile iOS, en-US)",
+     "Delivery date 2025-12-03",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (none)",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_113, delivery_669, control) spent $1,050.30 for 99 verified first published projects, or $10.61 each. Its post-publish verification failure rate was 99/1,125 = 8.8%, which meets the ≤10% limit. Arm B (ad_179, delivery_670, added opening line) spent the same $1,050.30 for 225 verified projects, or $4.67 each. Its failure rate was 63/738 = 8.54%, which also meets the limit. No results are pending. The test varied only the added opening line, so the improvement can be credited to that edit, but only as a single-day result in one scope (Northeast, YouTube in-feed, iOS, en-US, 35-44). Both arms passed the secondary limit, so it does not separate them. The funded plan already uses ad_179. Nothing here shows the edit works in other regions, devices or ages."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "West Coast control copy",
+     "West Coast copy with added opening line"
+    ],
+    "varied": [
+     "Opening line 'Run the required workflow before publishing your first project.' added to the ad copy"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Platform and placement",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Delivery dates",
+     "Arm spend"
+    ],
+    "decision_rule": "Run only if scope_224 becomes eligible. Extend the edit to the West Coast if the edited arm has a lower cost per verified first published project and a post-publish verification failure rate of 10% or lower. Otherwise keep the current West Coast ad."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_166",
+    "detail": "Randomized control vs treatment in Northeast, differing only by the added opening line; supports the claim that the edit lifted verified first published projects at equal spend."
+   },
+   {
+    "source_id": "outcome-report_1394",
+    "detail": "ad_113 control: 99 verified first published working projects."
+   },
+   {
+    "source_id": "outcome-report_1396",
+    "detail": "ad_179 treatment: 225 verified first published working projects."
+   },
+   {
+    "source_id": "secondary-report_764",
+    "detail": "ad_113 failure rate 99/1125 = 8.8%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_765",
+    "detail": "ad_179 failure rate 63/738 = 8.54%, within the 10% limit."
+   },
+   {
+    "source_id": "scope_224",
+    "detail": "West Coast scope is flagged ineligible with no spend cap, so nothing can be funded there."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "ad_114 has lower cost per outcome but different copy and no controlled test, and its scope is ineligible. It does not show the edit works on the West Coast."
+   }
+  ],
+  "rationale": "All $145 goes to ad_179 in scope_223. It is the cheapest confirmed ad in an eligible scope ($4.67 vs $10.61 for ad_113), its failure rate of 8.54% is within the 10% limit, and the $145 scope cap and request budget bind. scope_224 gets nothing because it is flagged ineligible, so ad_114 ($3.31 per outcome) is not funded. The account team can claim that adding the opening line lifted verified first published projects from 99 to 225 at equal spend in one Northeast test on one delivery day. It cannot claim the edit works on the West Coast until scope_224 is eligible and a test is run there."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_166",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "spend_usd": 1050.3,
+    "qualifying_outcomes": 99,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "spend_usd": 1050.3,
+    "qualifying_outcomes": 225,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_166",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the ad copy: arm B (ad_179) adds 'Run the required workflow before publishing your first project.' ahead of the original caption"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement (YouTube in-feed, Northeast, mobile iOS, en-US)",
+     "Delivery date 2025-12-03",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (none)",
+     "Total arm spend"
+    ],
+    "finding": "Arm A (ad_113, delivery_669, control) spent $1,050.30 for 99 verified first published projects, or $10.61 each. Its post-publish verification failure rate was 99/1,125 = 8.8%, which meets the ≤10% limit. Arm B (ad_179, delivery_670, added opening line) spent the same $1,050.30 for 225 verified projects, or $4.67 each. Its failure rate was 63/738 = 8.54%, which also meets the limit. No results are pending. The test varied only the added opening line, so the improvement can be credited to that edit, but only as a single-day result in one scope (Northeast, YouTube in-feed, iOS, en-US, 35-44). Both arms passed the secondary limit, so it does not separate them. The funded plan already uses ad_179. Nothing here shows the edit works in other regions, devices or ages."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "West Coast control copy",
+     "West Coast copy with added opening line"
+    ],
+    "varied": [
+     "Opening line 'Run the required workflow before publishing your first project.' added to the ad copy"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Platform and placement",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Delivery dates",
+     "Arm spend"
+    ],
+    "decision_rule": "Run only if scope_224 becomes eligible. Extend the edit to the West Coast if the edited arm has a lower cost per verified first published project and a post-publish verification failure rate of 10% or lower. Otherwise keep the current West Coast ad."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_166",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-07."
+   },
+   {
+    "source_id": "scope_223",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "scope_224",
+    "detail": "West Coast (New builders working from the supplied Lovable brief, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1394",
+    "detail": "ad_113 in scope_223: 99 qualifying outcomes on $1050.3 spend."
+   },
+   {
+    "source_id": "secondary-report_764",
+    "detail": "ad_113 in scope_223: 99 of 1125 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1396",
+    "detail": "ad_179 in scope_223: 225 qualifying outcomes on $1050.3 spend."
+   },
+   {
+    "source_id": "secondary-report_765",
+    "detail": "ad_179 in scope_223: 63 of 738 over 3 days."
+   },
+   {
+    "source_id": "delivery_670",
+    "detail": "ad_179 ran on 2025-12-03: $1050.3 spent, 97365 impressions, 4198 clicks."
+   },
+   {
+    "source_id": "outcome-report_1398",
+    "detail": "ad_114 in scope_224: 270 qualifying outcomes on $892.71 spend."
+   },
+   {
+    "source_id": "secondary-report_766",
+    "detail": "ad_114 in scope_224: 90 of 1044 over 3 days."
+   },
+   {
+    "source_id": "ab-test_166",
+    "detail": "Randomized control vs treatment in Northeast, differing only by the added opening line; supports the claim that the edit lifted verified first published projects at equal spend."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "ad_114 has lower cost per outcome but different copy and no controlled test, and its scope is ineligible. It does not show the edit works on the West Coast."
+   }
+  ],
+  "rationale": "All $145 goes to ad_179 in scope_223. It is the cheapest confirmed ad in an eligible scope ($4.67 vs $10.61 for ad_113), its failure rate of 8.54% is within the 10% limit, and the $145 scope cap and request budget bind. scope_224 gets nothing because it is flagged ineligible, so ad_114 ($3.31 per outcome) is not funded. The account team can claim that adding the opening line lifted verified first published projects from 99 to 225 at equal spend in one Northeast test on one delivery day. It cannot claim the edit works on the West Coast until scope_224 is eligible and a test is run there."
+ }
+}

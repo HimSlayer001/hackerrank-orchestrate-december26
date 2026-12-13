@@ -1,0 +1,194 @@
+{
+ "case_id": "case_188",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope_id": "scope_1156",
+    "allocation_usd": 118
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": null,
+    "element": "new single still for the Mumbai mobile placement",
+    "reference": "ad_34 image (stack-leatherette-fit-and-finish-...-03.jpg): a real hand holding the burgundy/oxblood case on a triple-camera phone, with the back, the camera cutout and the dot cutouts visible; caption 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.'",
+    "proposed_change": "Keep exactly one image. Keep a real hand holding the dark-red case, the camera cutout clearly visible, the Stack Leatherette product, and the shared caption unchanged. Do not use a multi-colorway cover or a carousel. The cropped face, muted backdrop and dark outfit can change, as long as the red case stays the strongest colour in the frame.",
+    "reason": "Limit ad-limit_662 says the paid unit accepts exactly one image, with a real hand holding the dark-red case and a visible camera cutout, and that the multi-colorway cover is not the accepted render. The ad_34 still meets this and is the only funded creative.",
+    "source_id": "ad-limit_662"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_662",
+    "detail": "Signed render requirement for the single image: real hand, dark-red case, visible camera cutout; the multi-colorway cover is not accepted. Sets the $118 cap on ad_34."
+   },
+   {
+    "source_id": "ad-limit_665",
+    "detail": "Repeats the same single-image placement sign-off for ad_33, whose creative is an 8-image set."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Single image of a hand holding a burgundy case with the camera cutout visible; confirmed 128 retained orders on $539.52 ($4.21 each); return rate 32/424 = 7.55%, within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_34 in Mumbai (scope_1156) at $118, the latest ad-limit cap. It has a confirmed $4.21 per retained eligible order and a 7.55% return rate against the 10% limit, and its single image matches the signed render (real hand, dark-red case, visible camera cutout). ad_33 has the same cost per order (and an 8.0% return rate that also passes), but it ships eight images including the multi-colorway set, and the sign-off accepts exactly one image, so the baseline's $150 for ad_33 is replaced. The remaining $32 stays unallocated because the ad_34 cap binds and ad_33 is not approved for this placement. Delhi NCR (scope_1157) gets nothing because it is flagged ineligible, despite ad_153's $3.73 cost per order. If ad_33 were cut to a single approved image, it could take the remaining $32."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_188",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "allocation_usd": 118
+   }
+  ],
+  "unallocated_budget_usd": 32,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "spend_usd": 539.52,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "spend_usd": 539.52,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": null,
+    "element": "new single still for the Mumbai mobile placement",
+    "reference": "ad_34 image (stack-leatherette-fit-and-finish-...-03.jpg): a real hand holding the burgundy/oxblood case on a triple-camera phone, with the back, the camera cutout and the dot cutouts visible; caption 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.'",
+    "proposed_change": "Keep exactly one image. Keep a real hand holding the dark-red case, the camera cutout clearly visible, the Stack Leatherette product, and the shared caption unchanged. Do not use a multi-colorway cover or a carousel. The cropped face, muted backdrop and dark outfit can change, as long as the red case stays the strongest colour in the frame.",
+    "reason": "Limit ad-limit_662 says the paid unit accepts exactly one image, with a real hand holding the dark-red case and a visible camera cutout, and that the multi-colorway cover is not the accepted render. The ad_34 still meets this and is the only funded creative.",
+    "source_id": "ad-limit_662"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_188",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-15."
+   },
+   {
+    "source_id": "scope_1156",
+    "detail": "Eligible placement in Mumbai. Spend cap $150."
+   },
+   {
+    "source_id": "scope_1157",
+    "detail": "Delhi NCR (iPhone owners comparing case sizes for their model, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4340",
+    "detail": "ad_33 in scope_1156: 128 qualifying outcomes on $539.52 spend."
+   },
+   {
+    "source_id": "secondary-report_2119",
+    "detail": "ad_33 in scope_1156: 32 of 400 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4342",
+    "detail": "ad_34 in scope_1156: 128 qualifying outcomes on $539.52 spend."
+   },
+   {
+    "source_id": "secondary-report_2120",
+    "detail": "ad_34 in scope_1156: 32 of 424 over 7 days."
+   },
+   {
+    "source_id": "delivery_2066",
+    "detail": "ad_34 ran on 2025-12-30: $539.52 spent, 98048 impressions, 2729 clicks."
+   },
+   {
+    "source_id": "outcome-report_4344",
+    "detail": "ad_153 in scope_1157: 176 qualifying outcomes on $657.2 spend."
+   },
+   {
+    "source_id": "secondary-report_2121",
+    "detail": "ad_153 in scope_1157: 80 of 1112 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_662",
+    "detail": "ad_34 in scope_1156: max $118. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render."
+   },
+   {
+    "source_id": "ad-limit_665",
+    "detail": "Repeats the same single-image placement sign-off for ad_33, whose creative is an 8-image set."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Single image of a hand holding a burgundy case with the camera cutout visible; confirmed 128 retained orders on $539.52 ($4.21 each); return rate 32/424 = 7.55%, within the 10% limit."
+   }
+  ],
+  "rationale": "Fund ad_34 in Mumbai (scope_1156) at $118, the latest ad-limit cap. It has a confirmed $4.21 per retained eligible order and a 7.55% return rate against the 10% limit, and its single image matches the signed render (real hand, dark-red case, visible camera cutout). ad_33 has the same cost per order (and an 8.0% return rate that also passes), but it ships eight images including the multi-colorway set, and the sign-off accepts exactly one image, so the baseline's $150 for ad_33 is replaced. The remaining $32 stays unallocated because the ad_34 cap binds and ad_33 is not approved for this placement. Delhi NCR (scope_1157) gets nothing because it is flagged ineligible, despite ad_153's $3.73 cost per order. If ad_33 were cut to a single approved image, it could take the remaining $32."
+ }
+}

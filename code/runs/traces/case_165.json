@@ -1,0 +1,241 @@
+{
+ "case_id": "case_165",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "allocation_usd": 53
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_1388",
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_1389",
+    "allocation_usd": 53
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "demo_first",
+     "passing_test_first"
+    ],
+    "varied": [
+     "order of opening: demo preview first vs. passing test result shown before the demo preview"
+    ],
+    "held_fixed": [
+     "campaign ad copy and CTA",
+     "scope (same region, LinkedIn feed, desktop, macOS, en-US)",
+     "audience",
+     "delivery dates and budget per arm",
+     "video length and end card",
+     "qualifying outcome definition and 3-day failure-rate window"
+    ],
+    "decision_rule": "Switch the plan to the passing-test-first variant only if its cost per first_submitted_review_of_passing_agent_change is lower than demo_first and its first_exercise_test_failure_rate is at or below 12%. Otherwise keep the current allocation. The test is awaiting approval, and no test prices or deadline were given, so cost and deadline fit are not estimated. The existing ads cannot answer this question. ad_135 and ad_136 differ in copy, CTA, creative and region, and neither shows a passing test result on screen."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_502",
+    "detail": "ad_135 in scope_1388 is capped at $72, effective 2026-10-05."
+   },
+   {
+    "source_id": "ad-limit_503",
+    "detail": "ad_136 in scope_1389 is capped at $53, effective 2026-10-05."
+   },
+   {
+    "source_id": "outcome-report_5006",
+    "detail": "ad_135 has 96 confirmed qualifying outcomes on $438.06 spend, a cost per outcome of $4.56."
+   },
+   {
+    "source_id": "outcome-report_5008",
+    "detail": "ad_136 has 60 confirmed qualifying outcomes on $438.06 spend, a cost per outcome of $7.30."
+   },
+   {
+    "source_id": "secondary-report_2396",
+    "detail": "ad_135 failure rate is 46/506 = 9.09%, within the 12% limit."
+   },
+   {
+    "source_id": "secondary-report_2397",
+    "detail": "ad_136 failure rate is 27/258 = 10.47%, within the 12% limit."
+   }
+  ],
+  "rationale": "The full $125 can go into next week's budget: $72 to ad_135 in scope_1388 and $53 to ad_136 in scope_1389. Both ads have confirmed results and meet the 12% failure-rate limit (9.09% and 10.47%), and both scopes are eligible. The shared cap effective 2026-10-05 is $125, which replaces the earlier $133. The ad limits ($72 and $53) sum exactly to $125, so nothing is left unallocated. ad_135 has the lower cost per outcome ($4.56 vs $7.30) and receives its full limit. The proposed test, passing test result first vs. demo first, would run later and is awaiting approval. It does not affect today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_165",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "allocation_usd": 53
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "demo_first",
+     "passing_test_first"
+    ],
+    "varied": [
+     "order of opening: demo preview first vs. passing test result shown before the demo preview"
+    ],
+    "held_fixed": [
+     "campaign ad copy and CTA",
+     "scope (same region, LinkedIn feed, desktop, macOS, en-US)",
+     "audience",
+     "delivery dates and budget per arm",
+     "video length and end card",
+     "qualifying outcome definition and 3-day failure-rate window"
+    ],
+    "decision_rule": "Switch the plan to the passing-test-first variant only if its cost per first_submitted_review_of_passing_agent_change is lower than demo_first and its first_exercise_test_failure_rate is at or below 12%. Otherwise keep the current allocation. The test is awaiting approval, and no test prices or deadline were given, so cost and deadline fit are not estimated. The existing ads cannot answer this question. ad_135 and ad_136 differ in copy, CTA, creative and region, and neither shows a passing test result on screen."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_165",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06."
+   },
+   {
+    "source_id": "scope_1388",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1389",
+    "detail": "Eligible placement in West Coast. Spend cap $125."
+   },
+   {
+    "source_id": "outcome-report_5006",
+    "detail": "ad_135 in scope_1388: 96 qualifying outcomes on $438.06 spend."
+   },
+   {
+    "source_id": "secondary-report_2396",
+    "detail": "ad_135 in scope_1388: 46 of 506 over 3 days."
+   },
+   {
+    "source_id": "delivery_2385",
+    "detail": "ad_135 ran on 2026-08-26: $438.06 spent, 43318 impressions, 1123 clicks."
+   },
+   {
+    "source_id": "outcome-report_5008",
+    "detail": "ad_136 in scope_1389: 60 qualifying outcomes on $438.06 spend."
+   },
+   {
+    "source_id": "secondary-report_2397",
+    "detail": "ad_136 in scope_1389: 27 of 258 over 3 days."
+   },
+   {
+    "source_id": "delivery_2386",
+    "detail": "ad_136 ran on 2026-08-26: $438.06 spent, 22282 impressions, 622 clicks."
+   },
+   {
+    "source_id": "ad-limit_502",
+    "detail": "ad_135 in scope_1388: max $72. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_503",
+    "detail": "ad_136 in scope_1389: max $53. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "The full $125 can go into next week's budget: $72 to ad_135 in scope_1388 and $53 to ad_136 in scope_1389. Both ads have confirmed results and meet the 12% failure-rate limit (9.09% and 10.47%), and both scopes are eligible. The shared cap effective 2026-10-05 is $125, which replaces the earlier $133. The ad limits ($72 and $53) sum exactly to $125, so nothing is left unallocated. ad_135 has the lower cost per outcome ($4.56 vs $7.30) and receives its full limit. The proposed test, passing test result first vs. demo first, would run later and is awaiting approval. It does not affect today's allocation."
+ }
+}

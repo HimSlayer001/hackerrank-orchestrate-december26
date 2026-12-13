@@ -1,0 +1,180 @@
+{
+ "case_id": "case_525",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_601"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated": 70.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope_id": "scope_601",
+    "allocation_usd": 70
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2575",
+    "detail": "ad_107 qualifying-outcome count in scope_601 is null and the qualification review is still open (settles 2026-10-25), so the cohort is pending and not a settled zero."
+   },
+   {
+    "source_id": "outcome-report_2579",
+    "detail": "The dashboard display count of 0 is a placeholder; the signed qualifying outcome report controls the decision, so it is not a settled zero."
+   },
+   {
+    "source_id": "outcome-report_2574",
+    "detail": "ad_108 has 52 confirmed qualifying checkouts on $273.80 spend ($5.27 each) in scope_601."
+   },
+   {
+    "source_id": "ad-limit_117",
+    "detail": "Latest ad limit for ad_108 in scope_601 is $70, effective 2026-10-20."
+   },
+   {
+    "source_id": "secondary-report_1299",
+    "detail": "ad_108 live-mode misrouting is 0/380, which is within the 2% limit."
+   }
+  ],
+  "rationale": "Commit $70 to ad_108 in scope_601. It is the only ad with a confirmed primary result ($5.27 per confirmed checkout, 52 outcomes) and a confirmed misrouting rate of 0/380, which meets the 2% limit. The $70 ad limit (ad-limit_117) binds, well below the $140 scope cap and the budget, so $70 stays unallocated. ad_107 in scope_601 gets nothing and no follow-up creative test is proposed: its qualifying count is pending, not a settled zero (review open until 2026-10-25), and the dashboard 0 is a placeholder. scope_602 is ineligible, so ad_107's confirmed 8 outcomes at $14.41 there cannot be funded. Revisit once ad_107's cohort settles; a settled zero would trigger the test, and a positive count would let it be compared with ad_108 on cost per outcome."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_525",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_601"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_601"
+    },
+    "spend_usd": 230.56,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_601"
+    },
+    "spend_usd": 273.8,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_525",
+    "detail": "Budget $140, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, cutoff 2026-10-21."
+   },
+   {
+    "source_id": "scope_601",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "scope_602",
+    "detail": "US Pacific (Small merchants who opened the Payment Links setup guide, youtube_in_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2575",
+    "detail": "ad_107 in scope_601: outcome count pending until 2026-10-25."
+   },
+   {
+    "source_id": "secondary-report_1298",
+    "detail": "ad_107 in scope_601: 0 of 564 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2574",
+    "detail": "ad_108 in scope_601: 52 qualifying outcomes on $273.8 spend."
+   },
+   {
+    "source_id": "secondary-report_1299",
+    "detail": "ad_108 in scope_601: 0 of 380 over 3 days."
+   },
+   {
+    "source_id": "delivery_1230",
+    "detail": "ad_108 ran on 2026-10-09: $273.8 spent, 29116 impressions, 1058 clicks."
+   },
+   {
+    "source_id": "outcome-report_2578",
+    "detail": "ad_107 in scope_602: 8 qualifying outcomes on $115.28 spend."
+   },
+   {
+    "source_id": "secondary-report_1300",
+    "detail": "ad_107 in scope_602: 0 of 204 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_117",
+    "detail": "ad_108 in scope_601: max $70. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_2579",
+    "detail": "The dashboard display count of 0 is a placeholder; the signed qualifying outcome report controls the decision, so it is not a settled zero."
+   }
+  ],
+  "rationale": "Commit $70 to ad_108 in scope_601. It is the only ad with a confirmed primary result ($5.27 per confirmed checkout, 52 outcomes) and a confirmed misrouting rate of 0/380, which meets the 2% limit. The $70 ad limit (ad-limit_117) binds, well below the $140 scope cap and the budget, so $70 stays unallocated. ad_107 in scope_601 gets nothing and no follow-up creative test is proposed: its qualifying count is pending, not a settled zero (review open until 2026-10-25), and the dashboard 0 is a placeholder. scope_602 is ineligible, so ad_107's confirmed 8 outcomes at $14.41 there cannot be funded. Revisit once ad_107's cohort settles; a settled zero would trigger the test, and a positive count would let it be compared with ad_108 on cost per outcome."
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "case_id": "case_80",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope_id": "scope_221",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_80",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line 'Open the assigned Payment Link in test mode before starting checkout.' to the ad copy",
+     "CTA button changed from 'Sign Up' to 'Learn More'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "LinkedIn feed placement in US Eastern",
+     "Delivery date 2025-12-25",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend ($369.90 each)"
+    ],
+    "finding": "Control (arm_01, ad_107, delivery_666) spent $369.90 for 42 confirmed first completed assigned test-mode checkouts ($8.81 each). Its live-mode misrouting rate was 3/303 = 0.99%, within the 2% limit. Treatment (arm_02, ad_178, delivery_667) spent $369.90 for 84 confirmed checkouts ($4.40 each). Its misrouting rate was 3/315 = 0.95%, also within the limit. Nothing is pending. The treatment doubled outcomes at equal spend, but the test changed two things at once: the new opening line and the CTA. The improvement therefore cannot be credited to a single creative edit, and the claim should be about the whole treatment ad. It covers only one scope (US Eastern, LinkedIn feed, desktop, en-US, 35-44), one delivery day and one pair of deliveries. The plan already funds the treatment ad."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Opening line + Sign Up",
+     "Opening line + Learn More"
+    ],
+    "varied": [
+     "CTA button text (Sign Up vs Learn More)"
+    ],
+    "held_fixed": [
+     "Opening line",
+     "Body copy",
+     "Media asset",
+     "Audience",
+     "Scope_221 placement",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "decision_rule": "If 'Opening line + Sign Up' reaches a cost per confirmed first completed assigned test-mode checkout equal to or below ad_178's $4.40 with live-mode misrouting at or below 2%, credit the opening line rather than the CTA. If 'Learn More' is clearly cheaper at misrouting at or below 2%, credit the CTA together with the line. Either way, keep ad_178 funded until a settled result shows otherwise."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_80",
+    "detail": "Both the opening line and the CTA changed between arms, so no single-edit claim is supported."
+   },
+   {
+    "source_id": "outcome-report_1388",
+    "detail": "ad_107 control: 42 confirmed outcomes on $369.90."
+   },
+   {
+    "source_id": "outcome-report_1390",
+    "detail": "ad_178 treatment: 84 confirmed outcomes on $369.90."
+   },
+   {
+    "source_id": "secondary-report_761",
+    "detail": "ad_107 misrouting 3/303 = 0.99%, meets the 2% limit."
+   },
+   {
+    "source_id": "secondary-report_762",
+    "detail": "ad_178 misrouting 3/315 = 0.95%, meets the 2% limit."
+   }
+  ],
+  "rationale": "All $140 goes to ad_178 in scope_221, the only eligible scope. ad_178 has the lowest confirmed cost per outcome there ($4.40 vs $8.81 for ad_107) with misrouting of 0.95%, under the 2% limit, and the allocation is held to the $140 scope cap. Scope_222 gets nothing because it is flagged ineligible. Its ad_108 ($3.18, 1.12% misrouting) uses different media and copy, so it says nothing about the opening-line or CTA change and is not a repeat of it. The team can claim that the treatment ad (new opening line plus 'Learn More') doubled confirmed checkouts at equal spend in US Eastern on LinkedIn. It cannot claim a single-edit effect, because the test changed both the line and the CTA, and the peer Square ads measure different outcomes on other platforms, so they are not comparable. A CTA-only test would isolate the cause."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_80",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "spend_usd": 369.9,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.99,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "spend_usd": 369.9,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_80",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added opening line 'Open the assigned Payment Link in test mode before starting checkout.' to the ad copy",
+     "CTA button changed from 'Sign Up' to 'Learn More'"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "LinkedIn feed placement in US Eastern",
+     "Delivery date 2025-12-25",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend ($369.90 each)"
+    ],
+    "finding": "Control (arm_01, ad_107, delivery_666) spent $369.90 for 42 confirmed first completed assigned test-mode checkouts ($8.81 each). Its live-mode misrouting rate was 3/303 = 0.99%, within the 2% limit. Treatment (arm_02, ad_178, delivery_667) spent $369.90 for 84 confirmed checkouts ($4.40 each). Its misrouting rate was 3/315 = 0.95%, also within the limit. Nothing is pending. The treatment doubled outcomes at equal spend, but the test changed two things at once: the new opening line and the CTA. The improvement therefore cannot be credited to a single creative edit, and the claim should be about the whole treatment ad. It covers only one scope (US Eastern, LinkedIn feed, desktop, en-US, 35-44), one delivery day and one pair of deliveries. The plan already funds the treatment ad."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Opening line + Sign Up",
+     "Opening line + Learn More"
+    ],
+    "varied": [
+     "CTA button text (Sign Up vs Learn More)"
+    ],
+    "held_fixed": [
+     "Opening line",
+     "Body copy",
+     "Media asset",
+     "Audience",
+     "Scope_221 placement",
+     "Spend per arm",
+     "Delivery dates"
+    ],
+    "decision_rule": "If 'Opening line + Sign Up' reaches a cost per confirmed first completed assigned test-mode checkout equal to or below ad_178's $4.40 with live-mode misrouting at or below 2%, credit the opening line rather than the CTA. If 'Learn More' is clearly cheaper at misrouting at or below 2%, credit the CTA together with the line. Either way, keep ad_178 funded until a settled result shows otherwise."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_80",
+    "detail": "Budget $140, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, cutoff 2026-10-24."
+   },
+   {
+    "source_id": "scope_221",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "scope_222",
+    "detail": "US Pacific (Small merchants working through their assigned Payment Link exercise, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1388",
+    "detail": "ad_107 in scope_221: 42 qualifying outcomes on $369.9 spend."
+   },
+   {
+    "source_id": "secondary-report_761",
+    "detail": "ad_107 in scope_221: 3 of 303 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1390",
+    "detail": "ad_178 in scope_221: 84 qualifying outcomes on $369.9 spend."
+   },
+   {
+    "source_id": "secondary-report_762",
+    "detail": "ad_178 in scope_221: 3 of 315 over 3 days."
+   },
+   {
+    "source_id": "delivery_667",
+    "detail": "ad_178 ran on 2025-12-25: $369.9 spent, 20005 impressions, 864 clicks."
+   },
+   {
+    "source_id": "outcome-report_1392",
+    "detail": "ad_108 in scope_222: 99 qualifying outcomes on $314.4 spend."
+   },
+   {
+    "source_id": "secondary-report_763",
+    "detail": "ad_108 in scope_222: 3 of 267 over 3 days."
+   },
+   {
+    "source_id": "ab-test_80",
+    "detail": "Both the opening line and the CTA changed between arms, so no single-edit claim is supported."
+   }
+  ],
+  "rationale": "All $140 goes to ad_178 in scope_221, the only eligible scope. ad_178 has the lowest confirmed cost per outcome there ($4.40 vs $8.81 for ad_107) with misrouting of 0.95%, under the 2% limit, and the allocation is held to the $140 scope cap. Scope_222 gets nothing because it is flagged ineligible. Its ad_108 ($3.18, 1.12% misrouting) uses different media and copy, so it says nothing about the opening-line or CTA change and is not a repeat of it. The team can claim that the treatment ad (new opening line plus 'Learn More') doubled confirmed checkouts at equal spend in US Eastern on LinkedIn. It cannot claim a single-edit effect, because the test changed both the line and the CTA, and the peer Square ads measure different outcomes on other platforms, so they are not comparable. A CTA-only test would isolate the cause."
+ }
+}

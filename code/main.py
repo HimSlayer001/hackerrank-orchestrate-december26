@@ -36,7 +36,9 @@ def main():
         reqs = [r for r in reqs if r["case_id"] in a.cases]
 
     def one(r):
-        row = agent.run_case(r, a.traces)
+        done = Path(a.traces) / f"{r['case_id']}.json"
+        # Resume an interrupted run: a finished trace already holds the row.
+        row = json.loads(done.read_text())["row"] if done.exists() else agent.run_case(r, a.traces)
         print(r["case_id"], "done", flush=True)
         return row
 

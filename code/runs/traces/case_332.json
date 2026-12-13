@@ -1,0 +1,259 @@
+{
+ "case_id": "case_332",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope_id": "scope_1411",
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_1412",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "image on-image text and ad copy opening",
+    "reference": "ad_47 media_description.on_image_text is empty; the copy opens 'Sizing your next AI deployment?'",
+    "proposed_change": "For the test arm only, add a short audience line such as 'For data center planners sizing power and rack capacity' as an overlay on the image and as the first line of the copy. Keep the CTA 'Download' and the aisle image unchanged.",
+    "reason": "The image has no text, people or logo, and the copy never names who the guide is for. The scope audience is data center planners comparing power and rack requirements, so naming them tests the draft question directly.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_47 current",
+     "ad_47 explicit audience"
+    ],
+    "varied": [
+     "explicit audience wording ('for data center planners sizing power and rack capacity') in the on-image text and the first line of the copy"
+    ],
+    "held_fixed": [
+     "same aisle image",
+     "'Download' CTA",
+     "same guide and success event",
+     "scope_1412 (West Coast, Facebook feed, Android, en-US)",
+     "equal budget and flight dates",
+     "same 3-day failed-delivery window"
+    ],
+    "decision_rule": "Run after approval. Switch the ad_47 rollout to the explicit-audience arm only if its cost per unique confirmed AI factory guide download is lower than the current arm's and its failed_guide_delivery_rate is at or below 8%. Otherwise keep the current ad_47. No test prices or result-needed date were given, so cost and deadline fit are not estimated."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_546",
+    "detail": "ad_46 in scope_1411 is capped at $70 effective 2026-08-18."
+   },
+   {
+    "source_id": "ad-limit_547",
+    "detail": "ad_47 in scope_1412 is capped at $50 effective 2026-08-18."
+   },
+   {
+    "source_id": "outcome-report_5068",
+    "detail": "ad_46 had 96 confirmed downloads on $464.12, or $4.83 each."
+   },
+   {
+    "source_id": "outcome-report_5070",
+    "detail": "ad_47 had 72 confirmed downloads on $464.12, or $6.45 each."
+   },
+   {
+    "source_id": "secondary-report_2427",
+    "detail": "ad_46 failed delivery rate was 4/132 = 3.03%, within the 8% limit."
+   },
+   {
+    "source_id": "secondary-report_2428",
+    "detail": "ad_47 failed delivery rate was 20/380 = 5.26%, within the 8% limit."
+   }
+  ],
+  "rationale": "Both campaign ads have confirmed downloads and failed-delivery rates under the 8% limit, so both are fundable. The shared ad_46/ad_47 cap that applies at the 2026-08-19 cutoff is $105 (the $128 cap is superseded), and it binds below the $120 budget and the $70 + $50 ad limits. ad_46 has the lower cost per download ($4.83 vs $6.45), so it gets its full $70 and ad_47 gets the remaining $35. That puts $105 into next week's budget and leaves $15 unallocated. The explicit-audience test of ad_47 is proposed only, awaiting approval, and today's allocation does not depend on it. A comparison between ad_46 and ad_47 would not isolate audience wording, because their image, copy, CTA and scope all differ."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_332",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "spend_usd": 464.12,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 3.03,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "spend_usd": 464.12,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "image on-image text and ad copy opening",
+    "reference": "ad_47 media_description.on_image_text is empty; the copy opens 'Sizing your next AI deployment?'",
+    "proposed_change": "For the test arm only, add a short audience line such as 'For data center planners sizing power and rack capacity' as an overlay on the image and as the first line of the copy. Keep the CTA 'Download' and the aisle image unchanged.",
+    "reason": "The image has no text, people or logo, and the copy never names who the guide is for. The scope audience is data center planners comparing power and rack requirements, so naming them tests the draft question directly.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_47 current",
+     "ad_47 explicit audience"
+    ],
+    "varied": [
+     "explicit audience wording ('for data center planners sizing power and rack capacity') in the on-image text and the first line of the copy"
+    ],
+    "held_fixed": [
+     "same aisle image",
+     "'Download' CTA",
+     "same guide and success event",
+     "scope_1412 (West Coast, Facebook feed, Android, en-US)",
+     "equal budget and flight dates",
+     "same 3-day failed-delivery window"
+    ],
+    "decision_rule": "Run after approval. Switch the ad_47 rollout to the explicit-audience arm only if its cost per unique confirmed AI factory guide download is lower than the current arm's and its failed_guide_delivery_rate is at or below 8%. Otherwise keep the current ad_47. No test prices or result-needed date were given, so cost and deadline fit are not estimated."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_332",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-19."
+   },
+   {
+    "source_id": "scope_1411",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1412",
+    "detail": "Eligible placement in West Coast. Spend cap $85."
+   },
+   {
+    "source_id": "outcome-report_5068",
+    "detail": "ad_46 in scope_1411: 96 qualifying outcomes on $464.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2427",
+    "detail": "ad_46 in scope_1411: 4 of 132 over 3 days."
+   },
+   {
+    "source_id": "delivery_2416",
+    "detail": "ad_46 ran on 2026-05-27: $464.12 spent, 24978 impressions, 496 clicks."
+   },
+   {
+    "source_id": "outcome-report_5070",
+    "detail": "ad_47 in scope_1412: 72 qualifying outcomes on $464.12 spend."
+   },
+   {
+    "source_id": "secondary-report_2428",
+    "detail": "ad_47 in scope_1412: 20 of 380 over 3 days."
+   },
+   {
+    "source_id": "delivery_2417",
+    "detail": "ad_47 ran on 2026-05-27: $464.12 spent, 37797 impressions, 1050 clicks."
+   },
+   {
+    "source_id": "ad-limit_546",
+    "detail": "ad_46 in scope_1411: max $70. Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_547",
+    "detail": "ad_47 in scope_1412: max $50. Current signed spend clearance for this placement."
+   }
+  ],
+  "rationale": "Both campaign ads have confirmed downloads and failed-delivery rates under the 8% limit, so both are fundable. The shared ad_46/ad_47 cap that applies at the 2026-08-19 cutoff is $105 (the $128 cap is superseded), and it binds below the $120 budget and the $70 + $50 ad limits. ad_46 has the lower cost per download ($4.83 vs $6.45), so it gets its full $70 and ad_47 gets the remaining $35. That puts $105 into next week's budget and leaves $15 unallocated. The explicit-audience test of ad_47 is proposed only, awaiting approval, and today's allocation does not depend on it. A comparison between ad_46 and ad_47 would not isolate audience wording, because their image, copy, CTA and scope all differ."
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "case_id": "case_622",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1070"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1070",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_476",
+    "detail": "Latest limit for ad_97 in scope_1070 is $130, effective 2026-10-14. It matches the scope cap and the request budget."
+   },
+   {
+    "source_id": "ad-limit_478",
+    "detail": "Latest limit for ad_98 in scope_1071 is $65, effective 2026-10-14. It would only apply if budget remained after ad_97."
+   },
+   {
+    "source_id": "outcome-report_4089",
+    "detail": "315 confirmed fulfilled first app orders from new installs for ad_97 on $1,642.35 spend, or $5.21 per outcome."
+   },
+   {
+    "source_id": "outcome-report_4091",
+    "detail": "225 confirmed fulfilled first app orders from new installs for ad_98 on $1,642.35 spend, or $7.30 per outcome."
+   },
+   {
+    "source_id": "secondary-report_2014",
+    "detail": "ad_97 seven-day uninstall rate is 45/735 = 6.12%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_2015",
+    "detail": "ad_98 seven-day uninstall rate is 60/930 = 6.45%, within the 10% limit."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_97 in scope_1070. It has the lowest confirmed cost per fulfilled first app order ($5.21 vs $7.30), and its 6.12% seven-day uninstall rate is within the 10% limit. The $130 ad limit, the $130 scope cap and the $130 request budget all bind at the same amount. ad_98 in scope_1071 is eligible and also passes the uninstall limit (6.45%), but it gets $0 because the budget is already used by the cheaper ad. Its $65 limit is not binding. Both ads have confirmed results and nothing is pending, so the baseline plan is unchanged. The plan would change only if more budget became available, in which case ad_98 could take up to $65."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_622",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1070"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1070"
+    },
+    "spend_usd": 1642.35,
+    "qualifying_outcomes": 315,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1071"
+    },
+    "spend_usd": 1642.35,
+    "qualifying_outcomes": 225,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_622",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-15."
+   },
+   {
+    "source_id": "scope_1070",
+    "detail": "Eligible placement in Colorado. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1071",
+    "detail": "Eligible placement in Texas. Spend cap $115."
+   },
+   {
+    "source_id": "outcome-report_4089",
+    "detail": "ad_97 in scope_1070: 315 qualifying outcomes on $1642.35 spend."
+   },
+   {
+    "source_id": "secondary-report_2014",
+    "detail": "ad_97 in scope_1070: 45 of 735 over 7 days."
+   },
+   {
+    "source_id": "delivery_1945",
+    "detail": "ad_97 ran on 2026-07-08: $1642.35 spent, 109174 impressions, 3060 clicks."
+   },
+   {
+    "source_id": "outcome-report_4091",
+    "detail": "ad_98 in scope_1071: 225 qualifying outcomes on $1642.35 spend."
+   },
+   {
+    "source_id": "secondary-report_2015",
+    "detail": "ad_98 in scope_1071: 60 of 930 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_476",
+    "detail": "ad_97 in scope_1070: max $130. Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred."
+   },
+   {
+    "source_id": "ad-limit_478",
+    "detail": "Latest limit for ad_98 in scope_1071 is $65, effective 2026-10-14. It would only apply if budget remained after ad_97."
+   }
+  ],
+  "rationale": "The full $130 goes to ad_97 in scope_1070. It has the lowest confirmed cost per fulfilled first app order ($5.21 vs $7.30), and its 6.12% seven-day uninstall rate is within the 10% limit. The $130 ad limit, the $130 scope cap and the $130 request budget all bind at the same amount. ad_98 in scope_1071 is eligible and also passes the uninstall limit (6.45%), but it gets $0 because the budget is already used by the cheaper ad. Its $65 limit is not binding. Both ads have confirmed results and nothing is pending, so the baseline plan is unchanged. The plan would change only if more budget became available, in which case ad_98 could take up to $65."
+ }
+}

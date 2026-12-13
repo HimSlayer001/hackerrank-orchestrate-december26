@@ -1,0 +1,226 @@
+{
+ "case_id": "case_552",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 35.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_1013",
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope_id": "scope_1014",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3905",
+    "detail": "ad_63 in scope_1013 delivered 210 eligible attributed first app opens on $1,118.74 ($5.33 each), with a 2.56% rejection rate (14/546)."
+   },
+   {
+    "source_id": "outcome-report_3907",
+    "detail": "ad_64 in scope_1013 delivered 126 qualifying outcomes on $1,118.74 ($8.88 each), with a 2.61% rejection rate (30/1150)."
+   },
+   {
+    "source_id": "outcome-report_3910",
+    "detail": "The planning deck's credit of 210 outcomes to ad_64 is a planning attribution. The delivery and outcome reports show that the 210 belong to ad_63, not ad_64."
+   },
+   {
+    "source_id": "outcome-report_3909",
+    "detail": "ad_64 in scope_1014 delivered 84 qualifying outcomes on $1,188.60 ($14.15 each), with a 1.89% rejection rate (14/742)."
+   },
+   {
+    "source_id": "ad-limit_424",
+    "detail": "Placement approval for ad_63 in scope_1013, capped at $70."
+   }
+  ],
+  "rationale": "Fund ad_63 in scope_1013 with $70 and ad_64 in scope_1014 with $35. The deck's credit of 210 outcomes to ad_64 is a planning attribution; the delivery and outcome reports show those 210 came from ad_63 at $5.33 each, against $8.88 for ad_64 in the same scope. ad_63 gets the full $70 scope and ad limit in scope_1013, which leaves nothing for ad_64 there. ad_64 is the only ad with confirmed results in scope_1014 (cost per outcome $14.15, rejection rate 1.89% against the 5% limit), so it gets the $35 scope cap, as no ad-level limit is published there. $35 of the $140 budget stays unallocated because the scope caps are binding, and the plan would change only if the caps were raised or ad_63 were tested in scope_1014."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_552",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "spend_usd": 1118.74,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "spend_usd": 1118.74,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "spend_usd": 1188.6,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_552",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-16."
+   },
+   {
+    "source_id": "scope_1013",
+    "detail": "Eligible placement in designated area A. Spend cap $70."
+   },
+   {
+    "source_id": "scope_1014",
+    "detail": "Eligible placement in designated area B. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3905",
+    "detail": "ad_63 in scope_1013: 210 qualifying outcomes on $1118.74 spend."
+   },
+   {
+    "source_id": "secondary-report_1927",
+    "detail": "ad_63 in scope_1013: 14 of 546 over 3 days."
+   },
+   {
+    "source_id": "delivery_1858",
+    "detail": "ad_63 ran on 2026-05-27: $1118.74 spent, 75132 impressions, 2871 clicks."
+   },
+   {
+    "source_id": "outcome-report_3907",
+    "detail": "ad_64 in scope_1013: 126 qualifying outcomes on $1118.74 spend."
+   },
+   {
+    "source_id": "secondary-report_1928",
+    "detail": "ad_64 in scope_1013: 30 of 1150 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3909",
+    "detail": "ad_64 in scope_1014: 84 qualifying outcomes on $1188.6 spend."
+   },
+   {
+    "source_id": "secondary-report_1929",
+    "detail": "ad_64 in scope_1014: 14 of 742 over 3 days."
+   },
+   {
+    "source_id": "delivery_1860",
+    "detail": "ad_64 ran on 2026-05-27: $1188.6 spent, 104816 impressions, 2807 clicks."
+   },
+   {
+    "source_id": "ad-limit_424",
+    "detail": "ad_63 in scope_1013: max $70. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3910",
+    "detail": "The planning deck's credit of 210 outcomes to ad_64 is a planning attribution. The delivery and outcome reports show that the 210 belong to ad_63, not ad_64."
+   }
+  ],
+  "rationale": "Fund ad_63 in scope_1013 with $70 and ad_64 in scope_1014 with $35. The deck's credit of 210 outcomes to ad_64 is a planning attribution; the delivery and outcome reports show those 210 came from ad_63 at $5.33 each, against $8.88 for ad_64 in the same scope. ad_63 gets the full $70 scope and ad limit in scope_1013, which leaves nothing for ad_64 there. ad_64 is the only ad with confirmed results in scope_1014 (cost per outcome $14.15, rejection rate 1.89% against the 5% limit), so it gets the $35 scope cap, as no ad-level limit is published there. $35 of the $140 budget stays unallocated because the scope caps are binding, and the plan would change only if the caps were raised or ad_63 were tested in scope_1014."
+ }
+}

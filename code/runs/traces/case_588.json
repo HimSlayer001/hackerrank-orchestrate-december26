@@ -1,0 +1,288 @@
+{
+ "case_id": "case_588",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_218",
+    "scope_id": "scope_1353",
+    "allocation_usd": 125
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_218",
+    "element": "ad copy (second line only)",
+    "reference": "Current copy: \"See available sizes for the Nike Air Monarch IV before ordering.\" The image is the all-black Air Monarch IV packshot, which has no on-image text and no on/off-field cue.",
+    "proposed_change": "Keep the all-black image, the \"Shop Now\" CTA, the offer and the destination unchanged. Add one line below the existing copy: \"A trainer for days on and off the field.\" Do not swap or recolor the shoe.",
+    "reason": "The media filename and campaign theme point to an on/off-field angle, but nothing in the black-shoe ad states it. The copy edit leaves the approved all-black SKU presentation untouched, as the signed handoff requires.",
+    "source_id": "ad_218"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_588",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Shoe image / presentation: white-and-navy Air Monarch IV (ad_219, arm_02) vs all-black Air Monarch IV (ad_218, arm_01), which also changes the media file"
+    ],
+    "held_fixed": [
+     "Ad copy: \"See available sizes for the Nike Air Monarch IV before ordering.\"",
+     "CTA: Shop Now",
+     "Scope_1353 audience and placement",
+     "Delivery date 2026-07-26",
+     "Offer and destination"
+    ],
+    "finding": "arm_02 (ad_219, white/navy shoe, delivery_2336) spent $518.14 and had 93 retained eligible orders ($5.57 per outcome). Its return rate was 28/399 = 7.02%, within the 10% limit. arm_01 (ad_218, all-black shoe, delivery_2337) spent $518.14 and had 69 retained orders ($7.51 per outcome). Its return rate was 23/322 = 7.14%, also within the limit. The only change was the shoe image, meaning colorway plus the media file, so the lift cannot be credited to any one visual element. Both arms are settled with nothing pending. The result does not change the plan: the signed handoff (ad-limit_933/934) reserves this placement for the all-black shoe and bars the white SKU, so ad_219 cannot go live even though it was cheaper. The white-shoe result is not evidence for the black-SKU placement. Impressions also differed (66,481 vs 35,907), so exposure was not identical across arms."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_copy",
+     "on_off_field_line"
+    ],
+    "varied": [
+     "Ad copy: add the line \"A trainer for days on and off the field.\" to the ad_218 copy"
+    ],
+    "held_fixed": [
+     "All-black Air Monarch IV image (ad_218 media)",
+     "CTA: Shop Now",
+     "Audience and placement (scope_1353)",
+     "Offer and destination",
+     "Randomized assignment and the same settlement window"
+    ],
+    "decision_rule": "Switch to the on/off-field copy if its cost per retained eligible Air Monarch IV order is lower than the current copy's and its eligible return rate stays at or below 10%. Otherwise keep the current copy."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_934",
+    "detail": "The signed handoff reserves the placement for the all-black shoe shown in the image and bars the white SKU. ad_218 is the matching ad."
+   },
+   {
+    "source_id": "ad-limit_933",
+    "detail": "ad_219 shows a white and navy shoe, so it cannot be used in this booking despite the better cost per outcome. The $125 cap is the same for both ads."
+   },
+   {
+    "source_id": "ab-test_588",
+    "detail": "Completed pilot comparing the white/navy shoe image (arm_02, ad_219) with the all-black shoe image (arm_01, ad_218)."
+   },
+   {
+    "source_id": "outcome-report_5273",
+    "detail": "ad_218 final settled count: 69 retained eligible orders."
+   },
+   {
+    "source_id": "secondary-report_2351",
+    "detail": "ad_218 return rate 23/322 = 7.14%, within the 10% limit."
+   },
+   {
+    "source_id": "ad_173",
+    "detail": "ad_173 carries the on/off-field copy but uses the white shoe and runs in the ineligible scope_1354. It is not fundable and is not an isolated copy test."
+   }
+  ],
+  "rationale": "Fund ad_218 in scope_1353 at $125, the ad cap and also the scope cap. Its all-black shoe matches the signed handoff for the black SKU placement, and it has a confirmed 69 retained orders at $7.51 each with a 7.14% return rate, within the 10% limit. The baseline pick, ad_219, was cheaper at $5.57 but shows the white and navy shoe, which the handoff bars for this booking, so it gets $0. scope_1354 (New York) gets nothing because it is flagged ineligible, which also rules out ad_173. The remaining $0 of the $125 request budget is allocated and none is left over. The copy test on ad_218 would only change the plan if the new copy lowers cost per outcome while the return rate stays within the limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_588",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_218",
+    "element": "ad copy (second line only)",
+    "reference": "Current copy: \"See available sizes for the Nike Air Monarch IV before ordering.\" The image is the all-black Air Monarch IV packshot, which has no on-image text and no on/off-field cue.",
+    "proposed_change": "Keep the all-black image, the \"Shop Now\" CTA, the offer and the destination unchanged. Add one line below the existing copy: \"A trainer for days on and off the field.\" Do not swap or recolor the shoe.",
+    "reason": "The media filename and campaign theme point to an on/off-field angle, but nothing in the black-shoe ad states it. The copy edit leaves the approved all-black SKU presentation untouched, as the signed handoff requires.",
+    "source_id": "ad_218"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_588",
+    "arms": [
+     "arm_02",
+     "arm_01"
+    ],
+    "varied": [
+     "Shoe image / presentation: white-and-navy Air Monarch IV (ad_219, arm_02) vs all-black Air Monarch IV (ad_218, arm_01), which also changes the media file"
+    ],
+    "held_fixed": [
+     "Ad copy: \"See available sizes for the Nike Air Monarch IV before ordering.\"",
+     "CTA: Shop Now",
+     "Scope_1353 audience and placement",
+     "Delivery date 2026-07-26",
+     "Offer and destination"
+    ],
+    "finding": "arm_02 (ad_219, white/navy shoe, delivery_2336) spent $518.14 and had 93 retained eligible orders ($5.57 per outcome). Its return rate was 28/399 = 7.02%, within the 10% limit. arm_01 (ad_218, all-black shoe, delivery_2337) spent $518.14 and had 69 retained orders ($7.51 per outcome). Its return rate was 23/322 = 7.14%, also within the limit. The only change was the shoe image, meaning colorway plus the media file, so the lift cannot be credited to any one visual element. Both arms are settled with nothing pending. The result does not change the plan: the signed handoff (ad-limit_933/934) reserves this placement for the all-black shoe and bars the white SKU, so ad_219 cannot go live even though it was cheaper. The white-shoe result is not evidence for the black-SKU placement. Impressions also differed (66,481 vs 35,907), so exposure was not identical across arms."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current_copy",
+     "on_off_field_line"
+    ],
+    "varied": [
+     "Ad copy: add the line \"A trainer for days on and off the field.\" to the ad_218 copy"
+    ],
+    "held_fixed": [
+     "All-black Air Monarch IV image (ad_218 media)",
+     "CTA: Shop Now",
+     "Audience and placement (scope_1353)",
+     "Offer and destination",
+     "Randomized assignment and the same settlement window"
+    ],
+    "decision_rule": "Switch to the on/off-field copy if its cost per retained eligible Air Monarch IV order is lower than the current copy's and its eligible return rate stays at or below 10%. Otherwise keep the current copy."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_588",
+    "detail": "Budget $125, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25."
+   },
+   {
+    "source_id": "scope_1353",
+    "detail": "Eligible placement in California. Spend cap $125."
+   },
+   {
+    "source_id": "scope_1354",
+    "detail": "New York (Shoppers comparing everyday trainers for walking and errands, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5272",
+    "detail": "ad_219 in scope_1353: 93 qualifying outcomes on $518.14 spend."
+   },
+   {
+    "source_id": "secondary-report_2350",
+    "detail": "ad_219 in scope_1353: 28 of 399 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5273",
+    "detail": "ad_218 in scope_1353: 69 qualifying outcomes on $518.14 spend."
+   },
+   {
+    "source_id": "secondary-report_2351",
+    "detail": "ad_218 in scope_1353: 23 of 322 over 7 days."
+   },
+   {
+    "source_id": "delivery_2337",
+    "detail": "ad_218 ran on 2026-07-26: $518.14 spent, 35907 impressions, 705 clicks."
+   },
+   {
+    "source_id": "outcome-report_4910",
+    "detail": "ad_173 in scope_1354: 132 qualifying outcomes on $469.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2352",
+    "detail": "ad_173 in scope_1354: 44 of 576 over 7 days."
+   },
+   {
+    "source_id": "ad-limit_934",
+    "detail": "ad_218 in scope_1353: max $125. Signed trafficking handoff for both trial variants in this placement. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ad-limit_933",
+    "detail": "ad_219 shows a white and navy shoe, so it cannot be used in this booking despite the better cost per outcome. The $125 cap is the same for both ads."
+   },
+   {
+    "source_id": "ab-test_588",
+    "detail": "Completed pilot comparing the white/navy shoe image (arm_02, ad_219) with the all-black shoe image (arm_01, ad_218)."
+   },
+   {
+    "source_id": "ad_173",
+    "detail": "ad_173 carries the on/off-field copy but uses the white shoe and runs in the ineligible scope_1354. It is not fundable and is not an isolated copy test."
+   }
+  ],
+  "rationale": "Fund ad_218 in scope_1353 at $125, the ad cap and also the scope cap. Its all-black shoe matches the signed handoff for the black SKU placement, and it has a confirmed 69 retained orders at $7.51 each with a 7.14% return rate, within the 10% limit. The baseline pick, ad_219, was cheaper at $5.57 but shows the white and navy shoe, which the handoff bars for this booking, so it gets $0. scope_1354 (New York) gets nothing because it is flagged ineligible, which also rules out ad_173. The remaining $0 of the $125 request budget is allocated and none is left over. The copy test on ad_218 would only change the plan if the new copy lowers cost per outcome while the return rate stays within the limit."
+ }
+}

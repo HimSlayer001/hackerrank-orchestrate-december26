@@ -1,0 +1,266 @@
+{
+ "case_id": "case_598",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_304"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated": 65.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_303",
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope_id": "scope_304",
+    "allocation_usd": 82
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Compatibility-first",
+     "Colour-first (control)"
+    ],
+    "varied": [
+     "Opening message and first line of copy: 'Check your iPhone model first, then pick your colour' vs a colour-led opener"
+    ],
+    "held_fixed": [
+     "Mumbai scope_303 Facebook feed, mobile iOS, en-IN, 18+",
+     "Same Stack Leatherette image",
+     "Same CTA",
+     "Same budget per arm ($20 minimum)",
+     "Same run dates and the same success event and return-rate window"
+    ],
+    "decision_rule": "Switch to compatibility-first only if its cost per retained eligible Stack Leatherette order is lower than the control's AND its eligible_case_return_rate is <= 10%. Otherwise keep the current plan. Pending or unconfirmed results do not trigger a switch.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 65,
+    "fits_budget": true,
+    "fits_deadline": false
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_34",
+    "detail": "Caps ad_33 in scope_303 at $60 from 2026-05-12."
+   },
+   {
+    "source_id": "secondary-report_843",
+    "detail": "ad_33 Mumbai return rate 3/47 = 6.38%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_845",
+    "detail": "ad_34 Mumbai return rate 7/55 = 12.73%, over the limit, so ad_34 gets nothing in Mumbai despite its lower cost per outcome."
+   },
+   {
+    "source_id": "secondary-report_844",
+    "detail": "ad_34 Delhi NCR return rate 3/44 = 6.82%, within the limit."
+   }
+  ],
+  "rationale": "Mumbai funds ad_33 at $60 ($5.00 per retained order, 6.38% returns), capped by its signed ad limit. ad_34 is cheaper there ($3.70) but fails the 10% return limit at 12.73%. Delhi NCR funds ad_34 at its full $82 scope cap ($7.14 per order, 6.82% returns), the only ad with evidence there. That leaves $65 of the $207 budget. The test costs 2 x $20 + $16 = $56, so it fits the balance, though Mumbai's scope cap leaves only $46 beyond the $60 rollout, so a test run there would need that cap confirmed or raised. It does not fit the May 15 deadline: the retained-order and 7-day return results reported about 7 days after delivery in the existing data, so results would arrive after the deadline. Existing ads ad_33 and ad_34 use identical copy and differ in media, so they do not isolate compatibility-first messaging, which is why a new test is needed."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_598",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_304"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 12.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_304"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Compatibility-first",
+     "Colour-first (control)"
+    ],
+    "varied": [
+     "Opening message and first line of copy: 'Check your iPhone model first, then pick your colour' vs a colour-led opener"
+    ],
+    "held_fixed": [
+     "Mumbai scope_303 Facebook feed, mobile iOS, en-IN, 18+",
+     "Same Stack Leatherette image",
+     "Same CTA",
+     "Same budget per arm ($20 minimum)",
+     "Same run dates and the same success event and return-rate window"
+    ],
+    "decision_rule": "Switch to compatibility-first only if its cost per retained eligible Stack Leatherette order is lower than the control's AND its eligible_case_return_rate is <= 10%. Otherwise keep the current plan. Pending or unconfirmed results do not trigger a switch.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 65,
+    "fits_budget": true,
+    "fits_deadline": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_598",
+    "detail": "Budget $207, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-13."
+   },
+   {
+    "source_id": "scope_303",
+    "detail": "Eligible placement in Mumbai. Spend cap $106."
+   },
+   {
+    "source_id": "scope_304",
+    "detail": "Eligible placement in Delhi NCR. Spend cap $82."
+   },
+   {
+    "source_id": "outcome-report_1547",
+    "detail": "ad_33 in scope_303: 20 qualifying outcomes on $100 spend."
+   },
+   {
+    "source_id": "secondary-report_843",
+    "detail": "ad_33 in scope_303: 3 of 47 over 7 days."
+   },
+   {
+    "source_id": "delivery_774",
+    "detail": "ad_33 ran on 2026-05-02: $100 spent, 6655 impressions, 198 clicks."
+   },
+   {
+    "source_id": "outcome-report_1551",
+    "detail": "ad_34 in scope_303: 27 qualifying outcomes on $100 spend."
+   },
+   {
+    "source_id": "secondary-report_845",
+    "detail": "ad_34 in scope_303: 7 of 55 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1549",
+    "detail": "ad_34 in scope_304: 14 qualifying outcomes on $100 spend."
+   },
+   {
+    "source_id": "secondary-report_844",
+    "detail": "ad_34 in scope_304: 3 of 44 over 7 days."
+   },
+   {
+    "source_id": "delivery_775",
+    "detail": "ad_34 ran on 2026-05-02: $100 spent, 7065 impressions, 237 clicks."
+   },
+   {
+    "source_id": "ad-limit_34",
+    "detail": "ad_33 in scope_303: max $60. Signed placement clearance for the current rollout."
+   }
+  ],
+  "rationale": "Mumbai funds ad_33 at $60 ($5.00 per retained order, 6.38% returns), capped by its signed ad limit. ad_34 is cheaper there ($3.70) but fails the 10% return limit at 12.73%. Delhi NCR funds ad_34 at its full $82 scope cap ($7.14 per order, 6.82% returns), the only ad with evidence there. That leaves $65 of the $207 budget. The test costs 2 x $20 + $16 = $56, so it fits the balance, though Mumbai's scope cap leaves only $46 beyond the $60 rollout, so a test run there would need that cap confirmed or raised. It does not fit the May 15 deadline: the retained-order and 7-day return results reported about 7 days after delivery in the existing data, so results would arrive after the deadline. Existing ads ad_33 and ad_34 use identical copy and differ in media, so they do not isolate compatibility-first messaging, which is why a new test is needed."
+ }
+}

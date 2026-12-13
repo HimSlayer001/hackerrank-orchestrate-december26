@@ -1,0 +1,238 @@
+{
+ "case_id": "case_482",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated": 68.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_574",
+    "allocation_usd": 67
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "call to action and on-image text legibility",
+    "reference": "ad_102 has cta null and 'No explicit CTA, price, or offer'; the handwritten script text is 'small and may be hard to read on mobile'",
+    "proposed_change": "For the follow-up version, add an explicit pickup CTA (for example 'Order for pickup at a participating CHAGEE shop') and enlarge the 'tea'ramisu Da Hong Pao Milk tea with Cap' callout so it reads on a mobile screen. Keep the copy and audience unchanged so the test isolates the creative change.",
+    "reason": "ad_102 in scope_574 (mobile, iOS) produced 324 placed orders but a settled count of 0 fulfilled paid orders on $454.72 spend. The ad has no CTA and small script text, which are plausible weaknesses for a mobile audience. This is a hypothesis only, because the pack cannot show why none were fulfilled.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_102 current",
+     "ad_102 revised (explicit CTA, larger text)"
+    ],
+    "varied": [
+     "explicit pickup CTA",
+     "on-image text size"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "scope_574 audience, device and language",
+     "featured drink product",
+     "outcome definition (fulfilled paid order, deduplicated by order ID)"
+    ],
+    "decision_rule": "Switch spend toward the revised ad_102 only if it shows confirmed fulfilled paid featured-drink orders at a cost per order below ad_101's $11.25 and a paid pickup cancellation rate of 8% or less. Otherwise keep ad_101. Also check order fulfillment tracking for ad_102 before spending on the test."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_2484",
+    "detail": "Signed final reconciliation shows 0 fulfilled paid featured-drink orders for ad_102 in scope_574, which meets the account note's settled-zero condition for a follow-up test."
+   },
+   {
+    "source_id": "outcome-report_2487",
+    "detail": "Dashboard placeholder with a count of 0; it is not the controlling record and the signed report is used instead."
+   },
+   {
+    "source_id": "outcome-report_2482",
+    "detail": "ad_101 has 48 confirmed fulfilled orders on $540 spend, a cost per order of $11.25."
+   },
+   {
+    "source_id": "secondary-report_1257",
+    "detail": "ad_101 cancellation rate is 18/303 = 5.94%, which meets the 8% or lower limit."
+   },
+   {
+    "source_id": "ad-limit_113",
+    "detail": "Current approved ceiling of $67 for ad_101 in scope_574, effective 2026-07-21."
+   }
+  ],
+  "rationale": "Commit $67 to ad_101 in scope_574. It has 48 confirmed fulfilled orders at $11.25 each and a 5.94% cancellation rate, which meets the 8% or lower limit, and the $67 ad limit (ad-limit_113) is the binding cap. The remaining $68 stays unallocated. ad_102 in scope_574 gets nothing because its signed final count is 0 fulfilled orders despite 324 placed orders (placed orders are a funnel event, not the outcome). scope_575 gets nothing because it is flagged ineligible, even though ad_102 had 8 confirmed outcomes there. Because the current cohort's settled count is zero, a follow-up creative test for ad_102 is recommended; it does not change today's allocation."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_482",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "spend_usd": 454.72,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "spend_usd": 540.0,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "call to action and on-image text legibility",
+    "reference": "ad_102 has cta null and 'No explicit CTA, price, or offer'; the handwritten script text is 'small and may be hard to read on mobile'",
+    "proposed_change": "For the follow-up version, add an explicit pickup CTA (for example 'Order for pickup at a participating CHAGEE shop') and enlarge the 'tea'ramisu Da Hong Pao Milk tea with Cap' callout so it reads on a mobile screen. Keep the copy and audience unchanged so the test isolates the creative change.",
+    "reason": "ad_102 in scope_574 (mobile, iOS) produced 324 placed orders but a settled count of 0 fulfilled paid orders on $454.72 spend. The ad has no CTA and small script text, which are plausible weaknesses for a mobile audience. This is a hypothesis only, because the pack cannot show why none were fulfilled.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_102 current",
+     "ad_102 revised (explicit CTA, larger text)"
+    ],
+    "varied": [
+     "explicit pickup CTA",
+     "on-image text size"
+    ],
+    "held_fixed": [
+     "ad copy",
+     "scope_574 audience, device and language",
+     "featured drink product",
+     "outcome definition (fulfilled paid order, deduplicated by order ID)"
+    ],
+    "decision_rule": "Switch spend toward the revised ad_102 only if it shows confirmed fulfilled paid featured-drink orders at a cost per order below ad_101's $11.25 and a paid pickup cancellation rate of 8% or less. Otherwise keep ad_101. Also check order fulfillment tracking for ad_102 before spending on the test."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_482",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-22."
+   },
+   {
+    "source_id": "scope_574",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "scope_575",
+    "detail": "Orange County (Nearby tea shoppers who checked the pickup menu, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2484",
+    "detail": "ad_102 in scope_574: 0 qualifying outcomes on $454.72 spend."
+   },
+   {
+    "source_id": "secondary-report_1256",
+    "detail": "ad_102 in scope_574: 18 of 324 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2482",
+    "detail": "ad_101 in scope_574: 48 qualifying outcomes on $540 spend."
+   },
+   {
+    "source_id": "secondary-report_1257",
+    "detail": "ad_101 in scope_574: 18 of 303 over 3 days."
+   },
+   {
+    "source_id": "delivery_1188",
+    "detail": "ad_101 ran on 2026-07-07: $540 spent, 43700 impressions, 655 clicks."
+   },
+   {
+    "source_id": "outcome-report_2486",
+    "detail": "ad_102 in scope_575: 8 qualifying outcomes on $227.36 spend."
+   },
+   {
+    "source_id": "secondary-report_1258",
+    "detail": "ad_102 in scope_575: 12 of 276 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_113",
+    "detail": "ad_101 in scope_574: max $67. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_2487",
+    "detail": "Dashboard placeholder with a count of 0; it is not the controlling record and the signed report is used instead."
+   }
+  ],
+  "rationale": "Commit $67 to ad_101 in scope_574. It has 48 confirmed fulfilled orders at $11.25 each and a 5.94% cancellation rate, which meets the 8% or lower limit, and the $67 ad limit (ad-limit_113) is the binding cap. The remaining $68 stays unallocated. ad_102 in scope_574 gets nothing because its signed final count is 0 fulfilled orders despite 324 placed orders (placed orders are a funnel event, not the outcome). scope_575 gets nothing because it is flagged ineligible, even though ad_102 had 8 confirmed outcomes there. Because the current cohort's settled count is zero, a follow-up creative test for ad_102 is recommended; it does not change today's allocation."
+ }
+}

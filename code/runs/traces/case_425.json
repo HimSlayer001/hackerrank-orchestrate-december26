@@ -1,0 +1,200 @@
+{
+ "case_id": "case_425",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1287",
+    "allocation_usd": 130
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2248",
+    "detail": "Reference extract is ad_97 in scope_1286 (ineligible scope). It has only funnel reports, with no fulfilled-order count, so it gives no cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4724",
+    "detail": "Landing engaged sessions (216) are a funnel event. The final day is a partial export, so this is not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_4725",
+    "detail": "Landing page sessions (8,388) are only a session denominator on an incomplete final day and cannot support a benchmark."
+   },
+   {
+    "source_id": "delivery_2247",
+    "detail": "ad_98 in scope_1288 shows the strongest cost per outcome ($3.89), but the scope is ineligible and the delivery is from 2026-09-09, so it cannot be funded or used as a benchmark for scope_1287."
+   },
+   {
+    "source_id": "outcome-report_4718",
+    "detail": "ad_97 in scope_1287 had 168 fulfilled first app orders on $951.36, or $5.66 each."
+   },
+   {
+    "source_id": "secondary-report_2272",
+    "detail": "ad_97 seven-day uninstall rate is 48/564 = 8.51%, within the 10% limit."
+   },
+   {
+    "source_id": "outcome-report_4720",
+    "detail": "ad_98 in scope_1287 had 120 fulfilled first app orders on $951.36, or $7.93 each, costlier than ad_97."
+   }
+  ],
+  "rationale": "The reference extract delivery_2248 is not a usable benchmark. It sits in ineligible scope_1286 and reports only landing engaged sessions and page sessions, with a partial final day and no fulfilled first app orders, so ad_97's $898.44 has no confirmed outcome behind it. The stronger-looking past result (ad_98 in scope_1288 at $3.89) is also in an ineligible scope and covers a different date and OS, so it is not comparable either. Only scope_1287 is eligible, with a $130 cap equal to the budget. There ad_97 has the lowest confirmed cost per fulfilled first order ($5.66 vs $7.93 for ad_98) and passes the uninstall limit (8.51% vs a 10% maximum), so the full $130 goes to ad_97. Scopes 1286 and 1288 get $0 because they are ineligible. This plan would change only if new confirmed outcomes in an eligible scope showed another ad costing less per fulfilled order."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_425",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "spend_usd": 951.36,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "spend_usd": 951.36,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_425",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-18."
+   },
+   {
+    "source_id": "scope_1286",
+    "detail": "Colorado (PUMA app users who have yet to place their first order, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1287",
+    "detail": "Eligible placement in Colorado. Spend cap $130."
+   },
+   {
+    "source_id": "scope_1288",
+    "detail": "Texas (PUMA app users who have yet to place their first order, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4718",
+    "detail": "ad_97 in scope_1287: 168 qualifying outcomes on $951.36 spend."
+   },
+   {
+    "source_id": "secondary-report_2272",
+    "detail": "ad_97 in scope_1287: 48 of 564 over 7 days."
+   },
+   {
+    "source_id": "delivery_2245",
+    "detail": "ad_97 ran on 2026-10-07: $951.36 spent, 83664 impressions, 1860 clicks."
+   },
+   {
+    "source_id": "outcome-report_4720",
+    "detail": "ad_98 in scope_1287: 120 qualifying outcomes on $951.36 spend."
+   },
+   {
+    "source_id": "secondary-report_2273",
+    "detail": "ad_98 in scope_1287: 48 of 612 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4722",
+    "detail": "ad_98 in scope_1288: 288 qualifying outcomes on $1120.32 spend."
+   },
+   {
+    "source_id": "secondary-report_2274",
+    "detail": "ad_98 in scope_1288: 87 of 1160 over 7 days."
+   },
+   {
+    "source_id": "delivery_2248",
+    "detail": "Reference extract is ad_97 in scope_1286 (ineligible scope). It has only funnel reports, with no fulfilled-order count, so it gives no cost per outcome."
+   },
+   {
+    "source_id": "outcome-report_4724",
+    "detail": "Landing engaged sessions (216) are a funnel event. The final day is a partial export, so this is not a qualifying outcome."
+   },
+   {
+    "source_id": "outcome-report_4725",
+    "detail": "Landing page sessions (8,388) are only a session denominator on an incomplete final day and cannot support a benchmark."
+   },
+   {
+    "source_id": "delivery_2247",
+    "detail": "ad_98 in scope_1288 shows the strongest cost per outcome ($3.89), but the scope is ineligible and the delivery is from 2026-09-09, so it cannot be funded or used as a benchmark for scope_1287."
+   }
+  ],
+  "rationale": "The reference extract delivery_2248 is not a usable benchmark. It sits in ineligible scope_1286 and reports only landing engaged sessions and page sessions, with a partial final day and no fulfilled first app orders, so ad_97's $898.44 has no confirmed outcome behind it. The stronger-looking past result (ad_98 in scope_1288 at $3.89) is also in an ineligible scope and covers a different date and OS, so it is not comparable either. Only scope_1287 is eligible, with a $130 cap equal to the budget. There ad_97 has the lowest confirmed cost per fulfilled first order ($5.66 vs $7.93 for ad_98) and passes the uninstall limit (8.51% vs a 10% maximum), so the full $130 goes to ad_97. Scopes 1286 and 1288 get $0 because they are ineligible. This plan would change only if new confirmed outcomes in an eligible scope showed another ad costing less per fulfilled order."
+ }
+}

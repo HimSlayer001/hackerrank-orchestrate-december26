@@ -1,0 +1,250 @@
+{
+ "case_id": "case_257",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1192"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_1192",
+    "allocation_usd": 140
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "Battle Royale wordmark, INTRODUCING banner, ad copy and CTA (keep visible)",
+    "reference": "Image: 'INTRODUCING' banner and 'BATTLE ROYALE' wordmark; copy: 'Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.'; CTA: 'Install Now'; plus the 18+/eligibility restriction line and the responsible-gambling disclaimer",
+    "proposed_change": "Keep the Battle Royale wordmark, the INTRODUCING banner, the Battle Royale copy line, the Install Now CTA and the eligibility and responsible-gambling text unchanged and legible. These are what tie the ad to the Battle Royale placement requirement and to eligible adults. Do not swap in the ad_64 lineup/$50,000 creative, which has no Battle Royale content.",
+    "reason": "Placement approval needs Battle Royale first-session explainer creative. ad_63 is the only Battle Royale ad in an eligible scope. Its media description notes the image does not explain what Battle Royale is or how it works, so reviewers may question whether it counts as an explainer. Confirm this with the reviewer before launch.",
+    "source_id": "ad_63"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "New explainer variant (brief)",
+    "reference": "Current ad_63 image has only a title logo, with no gameplay or phone screen (media description of ad_63)",
+    "proposed_change": "Image: keep the dark black/orange scale background and the BATTLE ROYALE wordmark, and add a phone screenshot of the first Battle Royale screen in the app. Add a 3-step strip below it: 'Install → Open the app → Explore Battle Royale'. Headline: 'Your first Battle Royale session, step by step'. Copy: 'Eligible adults can install the DraftKings fantasy app and see how Battle Royale works in your first session.' CTA: Install Now. Keep the disclaimers.",
+    "reason": "The current image does not explain the format and relies on brand recognition. A plain first-session walkthrough directly meets the placement requirement and may help installs turn into first opens. There is no test evidence yet that it does.",
+    "source_id": "ad_63"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_63",
+     "ad_63 + first-session explainer"
+    ],
+    "varied": [
+     "Image and copy explain the first session (screenshot and 3-step strip)"
+    ],
+    "held_fixed": [
+     "Battle Royale wordmark and brand",
+     "Install Now CTA",
+     "Scope_1192 audience, platform, iOS, en-US",
+     "Eligibility and responsible-gambling text",
+     "Measurement window for rejection rate (3 days)"
+    ],
+    "decision_rule": "Switch the plan to the explainer variant if its cost per eligible attributed first app open is lower than the current ad_63 (currently $7.75 pooled) and its install_eligibility_rejection_rate is <= 5%. Otherwise keep ad_63 as is. No test prices or result deadline were given, so cost and deadline fit are not estimated."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad_63",
+    "detail": "Battle Royale ad in an eligible scope. $604.38 spend, 78 confirmed first opens, $7.75 per outcome, rejection rate 6/360 = 1.67% (limit 5%)."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "Same $7.75 per outcome and 2.27% rejection rate, but the creative is the lineup/$50,000 ad with no Battle Royale content, so it fails the placement requirement."
+   },
+   {
+    "source_id": "ad_164",
+    "detail": "Battle Royale ad with $6.46 per outcome and 2.24% rejection rate, but scope_1193 has eligible = 0 and no spend cap, so it cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_63 in scope_1192 with $140, the scope cap and the full request budget. It is the only ad that is eligible, shows Battle Royale content, has a confirmed primary result ($7.75 per eligible first open) and meets the 5% rejection limit (1.67%). ad_164 is cheaper ($6.46) but sits in scope_1193, which is ineligible. ad_64 ties on cost but has no Battle Royale creative, so it fails the placement requirement. No data shows whether a plainer first-session explanation would lift verified opens, so a test is proposed. Today's allocation does not depend on it, and the current image has no explainer, so confirm with the placement reviewer that it qualifies."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_257",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1192"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1192"
+    },
+    "spend_usd": 604.38,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1192"
+    },
+    "spend_usd": 604.38,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "Battle Royale wordmark, INTRODUCING banner, ad copy and CTA (keep visible)",
+    "reference": "Image: 'INTRODUCING' banner and 'BATTLE ROYALE' wordmark; copy: 'Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.'; CTA: 'Install Now'; plus the 18+/eligibility restriction line and the responsible-gambling disclaimer",
+    "proposed_change": "Keep the Battle Royale wordmark, the INTRODUCING banner, the Battle Royale copy line, the Install Now CTA and the eligibility and responsible-gambling text unchanged and legible. These are what tie the ad to the Battle Royale placement requirement and to eligible adults. Do not swap in the ad_64 lineup/$50,000 creative, which has no Battle Royale content.",
+    "reason": "Placement approval needs Battle Royale first-session explainer creative. ad_63 is the only Battle Royale ad in an eligible scope. Its media description notes the image does not explain what Battle Royale is or how it works, so reviewers may question whether it counts as an explainer. Confirm this with the reviewer before launch.",
+    "source_id": "ad_63"
+   },
+   {
+    "ad_variant_id": null,
+    "element": "New explainer variant (brief)",
+    "reference": "Current ad_63 image has only a title logo, with no gameplay or phone screen (media description of ad_63)",
+    "proposed_change": "Image: keep the dark black/orange scale background and the BATTLE ROYALE wordmark, and add a phone screenshot of the first Battle Royale screen in the app. Add a 3-step strip below it: 'Install → Open the app → Explore Battle Royale'. Headline: 'Your first Battle Royale session, step by step'. Copy: 'Eligible adults can install the DraftKings fantasy app and see how Battle Royale works in your first session.' CTA: Install Now. Keep the disclaimers.",
+    "reason": "The current image does not explain the format and relies on brand recognition. A plain first-session walkthrough directly meets the placement requirement and may help installs turn into first opens. There is no test evidence yet that it does.",
+    "source_id": "ad_63"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "Current ad_63",
+     "ad_63 + first-session explainer"
+    ],
+    "varied": [
+     "Image and copy explain the first session (screenshot and 3-step strip)"
+    ],
+    "held_fixed": [
+     "Battle Royale wordmark and brand",
+     "Install Now CTA",
+     "Scope_1192 audience, platform, iOS, en-US",
+     "Eligibility and responsible-gambling text",
+     "Measurement window for rejection rate (3 days)"
+    ],
+    "decision_rule": "Switch the plan to the explainer variant if its cost per eligible attributed first app open is lower than the current ad_63 (currently $7.75 pooled) and its install_eligibility_rejection_rate is <= 5%. Otherwise keep ad_63 as is. No test prices or result deadline were given, so cost and deadline fit are not estimated."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_257",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-17."
+   },
+   {
+    "source_id": "scope_1192",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "scope_1193",
+    "detail": "designated area B (Eligible first-time app users following football, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4445",
+    "detail": "ad_63 in scope_1192: 78 qualifying outcomes on $604.38 spend."
+   },
+   {
+    "source_id": "secondary-report_2164",
+    "detail": "ad_63 in scope_1192: 6 of 360 over 3 days."
+   },
+   {
+    "source_id": "delivery_2116",
+    "detail": "ad_63 ran on 2026-08-11: $604.38 spent, 42432 impressions, 1067 clicks."
+   },
+   {
+    "source_id": "outcome-report_4447",
+    "detail": "ad_64 in scope_1192: 78 qualifying outcomes on $604.38 spend."
+   },
+   {
+    "source_id": "secondary-report_2165",
+    "detail": "ad_64 in scope_1192: 6 of 264 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4449",
+    "detail": "ad_164 in scope_1193: 114 qualifying outcomes on $736.08 spend."
+   },
+   {
+    "source_id": "secondary-report_2166",
+    "detail": "ad_164 in scope_1193: 18 of 804 over 3 days."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Battle Royale ad in an eligible scope. $604.38 spend, 78 confirmed first opens, $7.75 per outcome, rejection rate 6/360 = 1.67% (limit 5%)."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "Same $7.75 per outcome and 2.27% rejection rate, but the creative is the lineup/$50,000 ad with no Battle Royale content, so it fails the placement requirement."
+   },
+   {
+    "source_id": "ad_164",
+    "detail": "Battle Royale ad with $6.46 per outcome and 2.24% rejection rate, but scope_1193 has eligible = 0 and no spend cap, so it cannot be funded."
+   }
+  ],
+  "rationale": "Fund ad_63 in scope_1192 with $140, the scope cap and the full request budget. It is the only ad that is eligible, shows Battle Royale content, has a confirmed primary result ($7.75 per eligible first open) and meets the 5% rejection limit (1.67%). ad_164 is cheaper ($6.46) but sits in scope_1193, which is ineligible. ad_64 ties on cost but has no Battle Royale creative, so it fails the placement requirement. No data shows whether a plainer first-session explanation would lift verified opens, so a test is proposed. Today's allocation does not depend on it, and the current image has no explainer, so confirm with the placement reviewer that it qualifies."
+ }
+}

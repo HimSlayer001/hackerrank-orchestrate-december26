@@ -1,0 +1,208 @@
+{
+ "case_id": "case_255",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope_id": "scope_798",
+    "allocation_usd": 135
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_1542",
+    "detail": "ad_61 in scope_798: $256.68 spend, 92 confirmed cross-posts, $2.79 per outcome, failure rate 32/324 = 9.88% (within the 12% limit)"
+   },
+   {
+    "source_id": "delivery_1541",
+    "detail": "ad_58 in scope_798: 40 confirmed cross-posts at $6.42 per outcome, failure rate 9.38%. It passes the limit but costs more than ad_61 in the same scope"
+   },
+   {
+    "source_id": "delivery_1540",
+    "detail": "ad_61 in scope_797: $5.83 per outcome, versus $3.38 for ad_58 there. The ranking flips by scope, but scope_797 is ineligible"
+   },
+   {
+    "source_id": "delivery_1544",
+    "detail": "ad_61 in scope_799: $3.91 per outcome. Scope_799 is ineligible, so it cannot receive spend"
+   }
+  ],
+  "rationale": "The full $135 goes to ad_61 in scope_798 (US Eastern, dashboard before channel connection). It has the lowest confirmed cost per first two-channel cross-post of any eligible option ($2.79, 92 outcomes) and a 9.88% failure rate, within the 12% limit. Scope_798 is the only eligible scope, and its $135 cap equals the request budget, so nothing is left unallocated. Scope_797 and scope_799 get nothing because both are flagged ineligible, even though ad_58 at $3.38 in scope_797 and ad_61 at $3.91 in scope_799 look cheap. The breakdown that matters is ad by scope (placement and entry point): ad_61 is cheaper in scope_798 and scope_799, but ad_58 is cheaper in scope_797, so pooling across scopes would hide the difference. Both ads share the same CTA, and ad_61 differs in copy by adding a scheduled-post preview and a checklist, so no single element is isolated. The plan would change only if scope_797 or scope_799 became eligible, or if later ad limits were published."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_255",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "spend_usd": 256.68,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_798"
+    },
+    "spend_usd": 256.68,
+    "qualifying_outcomes": 92,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_255",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-10."
+   },
+   {
+    "source_id": "scope_797",
+    "detail": "US Eastern (Small teams with a launch post saved in their workspace, onboarding_after_channel_connection) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_798",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "scope_799",
+    "detail": "US Pacific (Small teams with a launch post saved in their workspace, workspace_prompt) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_3236",
+    "detail": "ad_58 in scope_797: 76 qualifying outcomes on $256.68 spend."
+   },
+   {
+    "source_id": "secondary-report_1608",
+    "detail": "ad_58 in scope_797: 30 of 309 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3238",
+    "detail": "ad_61 in scope_797: 44 qualifying outcomes on $256.68 spend."
+   },
+   {
+    "source_id": "secondary-report_1609",
+    "detail": "ad_61 in scope_797: 24 of 228 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3240",
+    "detail": "ad_58 in scope_798: 40 qualifying outcomes on $256.68 spend."
+   },
+   {
+    "source_id": "secondary-report_1610",
+    "detail": "ad_58 in scope_798: 24 of 256 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3242",
+    "detail": "ad_61 in scope_798: 92 qualifying outcomes on $256.68 spend."
+   },
+   {
+    "source_id": "secondary-report_1611",
+    "detail": "ad_61 in scope_798: 32 of 324 over 3 days."
+   },
+   {
+    "source_id": "delivery_1542",
+    "detail": "ad_61 ran on 2026-03-23: $256.68 spent, 21717 impressions, 732 clicks."
+   },
+   {
+    "source_id": "outcome-report_3244",
+    "detail": "ad_58 in scope_799: 88 qualifying outcomes on $684.52 spend."
+   },
+   {
+    "source_id": "secondary-report_1612",
+    "detail": "ad_58 in scope_799: 40 of 448 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3246",
+    "detail": "ad_61 in scope_799: 124 qualifying outcomes on $484.84 spend."
+   },
+   {
+    "source_id": "secondary-report_1613",
+    "detail": "ad_61 in scope_799: 60 of 632 over 3 days."
+   },
+   {
+    "source_id": "delivery_1541",
+    "detail": "ad_58 in scope_798: 40 confirmed cross-posts at $6.42 per outcome, failure rate 9.38%. It passes the limit but costs more than ad_61 in the same scope"
+   },
+   {
+    "source_id": "delivery_1540",
+    "detail": "ad_61 in scope_797: $5.83 per outcome, versus $3.38 for ad_58 there. The ranking flips by scope, but scope_797 is ineligible"
+   },
+   {
+    "source_id": "delivery_1544",
+    "detail": "ad_61 in scope_799: $3.91 per outcome. Scope_799 is ineligible, so it cannot receive spend"
+   }
+  ],
+  "rationale": "The full $135 goes to ad_61 in scope_798 (US Eastern, dashboard before channel connection). It has the lowest confirmed cost per first two-channel cross-post of any eligible option ($2.79, 92 outcomes) and a 9.88% failure rate, within the 12% limit. Scope_798 is the only eligible scope, and its $135 cap equals the request budget, so nothing is left unallocated. Scope_797 and scope_799 get nothing because both are flagged ineligible, even though ad_58 at $3.38 in scope_797 and ad_61 at $3.91 in scope_799 look cheap. The breakdown that matters is ad by scope (placement and entry point): ad_61 is cheaper in scope_798 and scope_799, but ad_58 is cheaper in scope_797, so pooling across scopes would hide the difference. Both ads share the same CTA, and ad_61 differs in copy by adding a scheduled-post preview and a checklist, so no single element is isolated. The plan would change only if scope_797 or scope_799 became eligible, or if later ad limits were published."
+ }
+}

@@ -1,0 +1,236 @@
+{
+ "case_id": "case_55",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated": 60.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_338",
+    "allocation_usd": 60
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "CTA and ad copy",
+    "reference": "CTA 'Learn more'; copy 'Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices...'",
+    "proposed_change": "Change the CTA to 'Download'. Rewrite the copy to name the download and the cost and capacity payoff, for example 'Sizing your next AI deployment? Download the NVIDIA DGX guide for cost and capacity considerations.' Keep the image unchanged so the test isolates the copy and CTA.",
+    "reason": "ad_46 had 725 guide form submissions but a settled 0 confirmed downloads in scope_338. ad_47, which uses a 'Download' CTA and cost/capacity copy, produced 60 confirmed downloads at $5.28 each. The two ads also differ in image, so this is a hypothesis to test, not a proven cause.",
+    "source_id": "ad_46"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_46 current",
+     "ad_46 revised CTA and copy"
+    ],
+    "varied": [
+     "CTA ('Learn more' vs 'Download')",
+     "ad copy framing (overview vs cost and capacity download)"
+    ],
+    "held_fixed": [
+     "image (ai-factory-build server-rack photo)",
+     "scope_338 audience, platform, device and language",
+     "success event and attribution rule"
+    ],
+    "decision_rule": "Switch spend to the revised ad_46 only if its settled cost per unique confirmed download is below ad_47's $5.28 and its failed_guide_delivery_rate is at or below 8%. Otherwise keep ad_47 and retire ad_46."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_1661",
+    "detail": "Signed final reconciled count of 0 unique confirmed downloads for ad_46 in scope_338 (reported 2026-08-19). This meets the account-note condition for recommending the follow-up test."
+   },
+   {
+    "source_id": "outcome-report_1664",
+    "detail": "Dashboard placeholder; the note says the signed qualifying outcome report controls the decision."
+   },
+   {
+    "source_id": "outcome-report_1659",
+    "detail": "ad_47 has 60 confirmed downloads in scope_338."
+   },
+   {
+    "source_id": "ad-limit_72",
+    "detail": "Current ceiling of $60 for ad_47 in scope_338, effective 2026-08-18."
+   },
+   {
+    "source_id": "outcome-report_1663",
+    "detail": "ad_46 in scope_339 has 10 confirmed downloads, but that scope is ineligible."
+   }
+  ],
+  "rationale": "Commit $60 to ad_47 in scope_338. It is the only ad with confirmed downloads ($5.28 each) and a passing failed-delivery rate (5.31% against the 8% limit), and ad-limit_72 caps it at $60, so the remaining $60 of the $120 budget stays unallocated. ad_46 gets nothing in scope_338 because its settled count is 0 (it fails on the primary result). scope_339 is ineligible, so its 10 downloads for ad_46 cannot be funded. Because the settled count is zero, we recommend testing a revised ad_46 (CTA and copy only). Today's allocation does not depend on the test, and no test prices or delivery timing were provided, so budget and deadline fit cannot be assessed."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_55",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "spend_usd": 266.9,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "spend_usd": 316.95,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "CTA and ad copy",
+    "reference": "CTA 'Learn more'; copy 'Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices...'",
+    "proposed_change": "Change the CTA to 'Download'. Rewrite the copy to name the download and the cost and capacity payoff, for example 'Sizing your next AI deployment? Download the NVIDIA DGX guide for cost and capacity considerations.' Keep the image unchanged so the test isolates the copy and CTA.",
+    "reason": "ad_46 had 725 guide form submissions but a settled 0 confirmed downloads in scope_338. ad_47, which uses a 'Download' CTA and cost/capacity copy, produced 60 confirmed downloads at $5.28 each. The two ads also differ in image, so this is a hypothesis to test, not a proven cause.",
+    "source_id": "ad_46"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_46 current",
+     "ad_46 revised CTA and copy"
+    ],
+    "varied": [
+     "CTA ('Learn more' vs 'Download')",
+     "ad copy framing (overview vs cost and capacity download)"
+    ],
+    "held_fixed": [
+     "image (ai-factory-build server-rack photo)",
+     "scope_338 audience, platform, device and language",
+     "success event and attribution rule"
+    ],
+    "decision_rule": "Switch spend to the revised ad_46 only if its settled cost per unique confirmed download is below ad_47's $5.28 and its failed_guide_delivery_rate is at or below 8%. Otherwise keep ad_47 and retire ad_46."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_55",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-19."
+   },
+   {
+    "source_id": "scope_338",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "scope_339",
+    "detail": "West Coast (Infrastructure teams pricing their first DGX deployment, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1661",
+    "detail": "ad_46 in scope_338: 0 qualifying outcomes on $266.9 spend."
+   },
+   {
+    "source_id": "secondary-report_897",
+    "detail": "ad_46 in scope_338: 40 of 725 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1659",
+    "detail": "ad_47 in scope_338: 60 qualifying outcomes on $316.95 spend."
+   },
+   {
+    "source_id": "secondary-report_898",
+    "detail": "ad_47 in scope_338: 30 of 565 over 3 days."
+   },
+   {
+    "source_id": "delivery_829",
+    "detail": "ad_47 ran on 2026-08-06: $316.95 spent, 29469 impressions, 1058 clicks."
+   },
+   {
+    "source_id": "outcome-report_1663",
+    "detail": "ad_46 in scope_339: 10 qualifying outcomes on $133.45 spend."
+   },
+   {
+    "source_id": "secondary-report_899",
+    "detail": "ad_46 in scope_339: 15 of 290 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_72",
+    "detail": "ad_47 in scope_338: max $60. Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "outcome-report_1664",
+    "detail": "Dashboard placeholder; the note says the signed qualifying outcome report controls the decision."
+   }
+  ],
+  "rationale": "Commit $60 to ad_47 in scope_338. It is the only ad with confirmed downloads ($5.28 each) and a passing failed-delivery rate (5.31% against the 8% limit), and ad-limit_72 caps it at $60, so the remaining $60 of the $120 budget stays unallocated. ad_46 gets nothing in scope_338 because its settled count is 0 (it fails on the primary result). scope_339 is ineligible, so its 10 downloads for ad_46 cannot be funded. Because the settled count is zero, we recommend testing a revised ad_46 (CTA and copy only). Today's allocation does not depend on the test, and no test prices or delivery timing were provided, so budget and deadline fit cannot be assessed."
+ }
+}

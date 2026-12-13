@@ -1,0 +1,194 @@
+{
+ "case_id": "case_162",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_1146",
+    "allocation_usd": 155
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "caption and CTA button",
+    "reference": "Caption: \"Could the Kangoo E-Tech electric work for your next route?\"; CTA: Learn More",
+    "proposed_change": "Change nothing in the caption or button. Keep the \"Learn More\" button and keep the route-fit question naming the exact Kangoo E-Tech electric trim. The generic \"KANGOO VAN\" title on the image may stay. Do not switch to a Book Now button or dealer-calendar booking wording, because that is a separate placement.",
+    "reason": "The signed limit for this slot says the consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. ad_75 already meets both conditions. ad_76 uses Book Now and its copy pushes a direct test-drive booking.",
+    "source_id": "ad-limit_686"
+   }
+  ],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_686",
+    "detail": "Caps ad_75 at $155 in scope_1146 and sets the Learn More button and route-fit caption conditions for the consideration slot."
+   },
+   {
+    "source_id": "ad-limit_689",
+    "detail": "Applies the same placement sign-off to ad_76 and says direct dealer-calendar bookings are a separate placement."
+   },
+   {
+    "source_id": "outcome-report_4310",
+    "detail": "ad_75 has 72 confirmed attended eligible Kangoo E-Tech test drives on $455.64 spend, which is $6.33 each."
+   },
+   {
+    "source_id": "secondary-report_2107",
+    "detail": "ad_75 no-show rate is 42/300 = 14.0%, within the 18% limit."
+   }
+  ],
+  "rationale": "I reserved the full $155 for ad_75 in Greater London (scope_1146). It ties with ad_76 on confirmed cost per attended drive ($6.33, 72 outcomes each), and both meet the no-show limit (14.0% and 14.29% against 18%). Only ad_75 fits the signed slot conditions: its Learn More button and route-fit caption naming the exact Kangoo E-Tech electric trim match, while ad_76 uses Book Now and booking copy, which belongs to a separate placement. The slot cap is $155. The West Midlands scope (scope_1147) is ineligible, so ad_169 gets nothing despite its lower cost per outcome."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_162",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "spend_usd": 455.64,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "spend_usd": 455.64,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "caption and CTA button",
+    "reference": "Caption: \"Could the Kangoo E-Tech electric work for your next route?\"; CTA: Learn More",
+    "proposed_change": "Change nothing in the caption or button. Keep the \"Learn More\" button and keep the route-fit question naming the exact Kangoo E-Tech electric trim. The generic \"KANGOO VAN\" title on the image may stay. Do not switch to a Book Now button or dealer-calendar booking wording, because that is a separate placement.",
+    "reason": "The signed limit for this slot says the consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. ad_75 already meets both conditions. ad_76 uses Book Now and its copy pushes a direct test-drive booking.",
+    "source_id": "ad-limit_686"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_162",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-24."
+   },
+   {
+    "source_id": "scope_1146",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "scope_1147",
+    "detail": "West Midlands (Local tradespeople weighing an electric van test drive, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4310",
+    "detail": "ad_75 in scope_1146: 72 qualifying outcomes on $455.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2107",
+    "detail": "ad_75 in scope_1146: 42 of 300 over 3 days."
+   },
+   {
+    "source_id": "delivery_2051",
+    "detail": "ad_75 ran on 2026-02-25: $455.64 spent, 62786 impressions, 1353 clicks."
+   },
+   {
+    "source_id": "outcome-report_4312",
+    "detail": "ad_76 in scope_1146: 72 qualifying outcomes on $455.64 spend."
+   },
+   {
+    "source_id": "secondary-report_2108",
+    "detail": "ad_76 in scope_1146: 39 of 273 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4314",
+    "detail": "ad_169 in scope_1147: 108 qualifying outcomes on $515.28 spend."
+   },
+   {
+    "source_id": "secondary-report_2109",
+    "detail": "ad_169 in scope_1147: 85 of 530 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_686",
+    "detail": "ad_75 in scope_1146: max $155. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement."
+   },
+   {
+    "source_id": "ad-limit_689",
+    "detail": "Applies the same placement sign-off to ad_76 and says direct dealer-calendar bookings are a separate placement."
+   }
+  ],
+  "rationale": "I reserved the full $155 for ad_75 in Greater London (scope_1146). It ties with ad_76 on confirmed cost per attended drive ($6.33, 72 outcomes each), and both meet the no-show limit (14.0% and 14.29% against 18%). Only ad_75 fits the signed slot conditions: its Learn More button and route-fit caption naming the exact Kangoo E-Tech electric trim match, while ad_76 uses Book Now and booking copy, which belongs to a separate placement. The slot cap is $155. The West Midlands scope (scope_1147) is ineligible, so ad_169 gets nothing despite its lower cost per outcome."
+ }
+}

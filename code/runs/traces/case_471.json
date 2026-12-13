@@ -1,0 +1,222 @@
+{
+ "case_id": "case_471",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope_id": "scope_152",
+    "allocation_usd": 150
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_471",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the caption. Arm A (ad_33, control) has no added line. Arm B (ad_153) opens with \"Check your iPhone model before choosing a Stack Leatherette color.\""
+    ],
+    "held_fixed": [
+     "Audience (iPhone owners browsing Stack Leatherette colors)",
+     "Instagram feed placement in Mumbai",
+     "Delivery date 2025-12-14",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (none)",
+     "Total arm spend ($981.60 each)"
+    ],
+    "finding": "Arm B (delivery_562, ad_153) spent $981.60 and produced 184 retained eligible Stack Leatherette orders, or $5.33 per outcome. Arm A (delivery_561, ad_33) spent $981.60 and produced 112, or $8.76 per outcome. On the secondary metric, Arm B's 7-day eligible case return rate was 64/696 = 9.20% and Arm A's was 72/824 = 8.74%. Both are within the 10% limit (<=). Nothing is pending and no reports fall after the cutoff. The test isolated the added opening line, so the edit can be credited for the lower cost per retained order, and the result supports applying it in Mumbai (scope_152). Arm B's return rate is slightly higher than Arm A's but still passes. The test ran on a single delivery date (2025-12-14), so it is a single-flight result."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_471",
+    "detail": "Same-spend randomized test in Mumbai isolating the added caption opening line; supports applying the edit."
+   },
+   {
+    "source_id": "outcome-report_1180",
+    "detail": "ad_153 confirmed 184 retained eligible Stack case orders."
+   },
+   {
+    "source_id": "outcome-report_1178",
+    "detail": "ad_33 confirmed 112 retained eligible Stack case orders."
+   },
+   {
+    "source_id": "secondary-report_652",
+    "detail": "ad_153 return rate 64/696 = 9.20%, within the 10% limit."
+   },
+   {
+    "source_id": "secondary-report_651",
+    "detail": "ad_33 return rate 72/824 = 8.74%, within the 10% limit."
+   }
+  ],
+  "rationale": "Yes, the team can apply the edit in Mumbai: the ad with the added opening line (ad_153) delivered retained eligible orders at $5.33 each versus $8.76 for the control (ad_33), with a 9.20% return rate under the 10% limit, so the full $150 goes to ad_153 in scope_152, which is also that scope's $150 cap and the request budget. Delhi NCR (scope_153) gets nothing because it is flagged ineligible, even though ad_34 looks cheap there. The request budget of $150 was used rather than the brief's $460 total. The result rests on a single delivery from 2025-12-14, so a new flight showing a higher return rate or higher cost per order would change the plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_471",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "spend_usd": 981.6,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "spend_usd": 981.6,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 9.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_471",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening line of the caption. Arm A (ad_33, control) has no added line. Arm B (ad_153) opens with \"Check your iPhone model before choosing a Stack Leatherette color.\""
+    ],
+    "held_fixed": [
+     "Audience (iPhone owners browsing Stack Leatherette colors)",
+     "Instagram feed placement in Mumbai",
+     "Delivery date 2025-12-14",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label (none)",
+     "Total arm spend ($981.60 each)"
+    ],
+    "finding": "Arm B (delivery_562, ad_153) spent $981.60 and produced 184 retained eligible Stack Leatherette orders, or $5.33 per outcome. Arm A (delivery_561, ad_33) spent $981.60 and produced 112, or $8.76 per outcome. On the secondary metric, Arm B's 7-day eligible case return rate was 64/696 = 9.20% and Arm A's was 72/824 = 8.74%. Both are within the 10% limit (<=). Nothing is pending and no reports fall after the cutoff. The test isolated the added opening line, so the edit can be credited for the lower cost per retained order, and the result supports applying it in Mumbai (scope_152). Arm B's return rate is slightly higher than Arm A's but still passes. The test ran on a single delivery date (2025-12-14), so it is a single-flight result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_471",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-16."
+   },
+   {
+    "source_id": "scope_152",
+    "detail": "Eligible placement in Mumbai. Spend cap $150."
+   },
+   {
+    "source_id": "scope_153",
+    "detail": "Delhi NCR (iPhone owners browsing Stack Leatherette colors, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_1178",
+    "detail": "ad_33 in scope_152: 112 qualifying outcomes on $981.6 spend."
+   },
+   {
+    "source_id": "secondary-report_651",
+    "detail": "ad_33 in scope_152: 72 of 824 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1180",
+    "detail": "ad_153 in scope_152: 184 qualifying outcomes on $981.6 spend."
+   },
+   {
+    "source_id": "secondary-report_652",
+    "detail": "ad_153 in scope_152: 64 of 696 over 7 days."
+   },
+   {
+    "source_id": "delivery_562",
+    "detail": "ad_153 ran on 2025-12-14: $981.6 spent, 127649 impressions, 5611 clicks."
+   },
+   {
+    "source_id": "outcome-report_1182",
+    "detail": "ad_34 in scope_153: 224 qualifying outcomes on $834.4 spend."
+   },
+   {
+    "source_id": "secondary-report_653",
+    "detail": "ad_34 in scope_153: 88 of 944 over 7 days."
+   },
+   {
+    "source_id": "ab-test_471",
+    "detail": "Same-spend randomized test in Mumbai isolating the added caption opening line; supports applying the edit."
+   }
+  ],
+  "rationale": "Yes, the team can apply the edit in Mumbai: the ad with the added opening line (ad_153) delivered retained eligible orders at $5.33 each versus $8.76 for the control (ad_33), with a 9.20% return rate under the 10% limit, so the full $150 goes to ad_153 in scope_152, which is also that scope's $150 cap and the request budget. Delhi NCR (scope_153) gets nothing because it is flagged ineligible, even though ad_34 looks cheap there. The request budget of $150 was used rather than the brief's $460 total. The result rests on a single delivery from 2025-12-14, so a new flight showing a higher return rate or higher cost per order would change the plan."
+ }
+}

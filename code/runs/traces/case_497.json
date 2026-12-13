@@ -1,0 +1,151 @@
+{
+ "case_id": "case_497",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_581",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [],
+  "rationale": "The full $145 goes to ad_113 in scope_581, the only eligible scope. It has the lowest confirmed cost per verified first published project there ($4.48 on 152 outcomes, versus $6.08 for ad_114), and its 10.0% post-publish verification failure rate (80/800) meets the <=10% limit because equality passes. scope_582 gets nothing because it is flagged ineligible (eligible = 0), even though ad_113 shows $4.25 and a 9.0% failure rate there. No scope cap or ad limit binds, so the whole budget is allocated; ad_114 also meets the limit (8.0%) but costs more per outcome. Nothing is pending, so the plan would change only if later reports moved ad_113's failure rate above 10% or scope_582 became eligible."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_497",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "spend_usd": 680.48,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "spend_usd": 680.48,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_497",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-08."
+   },
+   {
+    "source_id": "scope_581",
+    "detail": "Eligible placement in Northeast."
+   },
+   {
+    "source_id": "scope_582",
+    "detail": "West Coast (New Lovable users with a draft they have yet to publish, linkedin_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_2506",
+    "detail": "ad_113 in scope_581: 152 qualifying outcomes on $680.48 spend."
+   },
+   {
+    "source_id": "secondary-report_1267",
+    "detail": "ad_113 in scope_581: 80 of 800 over 3 days."
+   },
+   {
+    "source_id": "delivery_1198",
+    "detail": "ad_113 ran on 2025-09-25: $680.48 spent, 49519 impressions, 1382 clicks."
+   },
+   {
+    "source_id": "outcome-report_2508",
+    "detail": "ad_114 in scope_581: 112 qualifying outcomes on $680.48 spend."
+   },
+   {
+    "source_id": "secondary-report_1268",
+    "detail": "ad_114 in scope_581: 40 of 500 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2510",
+    "detail": "ad_113 in scope_582: 200 qualifying outcomes on $850.56 spend."
+   },
+   {
+    "source_id": "secondary-report_1269",
+    "detail": "ad_113 in scope_582: 54 of 600 over 3 days."
+   }
+  ],
+  "rationale": "The full $145 goes to ad_113 in scope_581, the only eligible scope. It has the lowest confirmed cost per verified first published project there ($4.48 on 152 outcomes, versus $6.08 for ad_114), and its 10.0% post-publish verification failure rate (80/800) meets the <=10% limit because equality passes. scope_582 gets nothing because it is flagged ineligible (eligible = 0), even though ad_113 shows $4.25 and a 9.0% failure rate there. No scope cap or ad limit binds, so the whole budget is allocated; ad_114 also meets the limit (8.0%) but costs more per outcome. Nothing is pending, so the plan would change only if later reports moved ad_113's failure rate above 10% or scope_582 became eligible."
+ }
+}

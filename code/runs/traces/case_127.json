@@ -1,0 +1,312 @@
+{
+ "case_id": "case_127",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope_id": "scope_1122",
+    "allocation_usd": 145
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_196",
+    "element": "headline reveal 'Same phones. New plan.' where the phone fan covers the text",
+    "reference": "00:05 – a hand holds a fan of cased phones that partly covers 'Same phones. New plan.'; the headline is fully visible only at 00:02-00:04",
+    "proposed_change": "Hold the full headline clear of the phones through 00:05, or slide the phone fan in below the text. Keep the 'Same phones' proposition visible, since the trafficking handoff requires it. Leave the CTA, offer, copy and destination unchanged.",
+    "reason": "The handoff limit reserves only creative where 'Same phones' is visible in the footage that played. In ad_196 that footage (1.7-5.4s) has the highest CTA clicks per playback in its last segment: 47 clicks on 7,182 starting playbacks in 4.3-5.4s, against 35 on 11,585 in 1.7-2.9s. This is a small difference and is not proof that the headline caused the clicks.",
+    "source_id": "video-segment_533"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_127",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "CTA label (Learn More vs Shop Now)",
+     "footage window that actually played (arm_01 1.7-5.4s, the 'Same phones. New plan.' opening; arm_02 7.2-11.6s, the $25 offer layout)"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement scope_1122",
+     "delivery date 2025-07-13",
+     "offer",
+     "destination",
+     "ad copy",
+     "media file"
+    ],
+    "finding": "arm_01 (ad_196, Learn More, delivery_2018) spent $599.76 for 19 qualifying households, $31.57 each. Its number-transfer failure rate was 25/340 = 7.35%, which meets the <=10% limit. arm_02 (ad_197, Shop Now, delivery_2019) spent $599.76 for 26 households, $23.07 each, with a failure rate of 24/372 = 6.45%, also within the limit. Nothing is pending; both final outcome reports are dated 2026-03-13. arm_02 is cheaper by about $8.50 per household, but two things changed at once: the CTA label and the footage that played. The difference cannot be credited to the CTA or to any single element. The delivered footage for arm_02 started at 7.2s, so 'Same phones. New plan.' (00:02-00:05) never played. That arm therefore fails the handoff condition for the reserve. This changes the plan: the baseline's ad_197 is replaced by ad_196."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_196 with 'Learn More'",
+     "ad_196 with 'Shop Now'"
+    ],
+    "varied": [
+     "CTA label only"
+    ],
+    "held_fixed": [
+     "the same footage window including 'Same phones. New plan.' at 00:02-00:05",
+     "ad copy",
+     "audience",
+     "placement scope_1122",
+     "offer",
+     "destination",
+     "delivery dates",
+     "randomized mutually exclusive assignment"
+    ],
+    "decision_rule": "Switch the rollout CTA to Shop Now only if its cost per household with four lines active and ports complete (seven-day closed cohort) is lower than Learn More's and its number-transfer failure rate is <=10%. Otherwise keep Learn More.",
+    "available_for_test_usd": 0,
+    "extra_note": "The full $145 request budget goes to the rollout, so the test needs a separate approved allowance from the campaign's $350 testing budget before it can run."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_127",
+    "detail": "Both arms were randomized and eligible before assignment. The changed element is reported as presentation plus a CTA difference, so the result is not a clean CTA test."
+   },
+   {
+    "source_id": "ad-limit_795",
+    "detail": "Caps ad_196 at $145 in scope_1122 and reserves only the creative with 'Same phones' visible in the footage that actually played."
+   },
+   {
+    "source_id": "ad-limit_796",
+    "detail": "Same $145 cap for ad_197, but the same footage condition fails because its played window (7.2-11.6s) shows only the offer layout."
+   },
+   {
+    "source_id": "video-segment_531",
+    "detail": "ad_196 played from 1.7s, covering the 'Same phones. New plan.' headline at 00:02-00:05."
+   },
+   {
+    "source_id": "video-segment_534",
+    "detail": "ad_197 played from 7.2s, which is after the headline."
+   },
+   {
+    "source_id": "ad_196",
+    "detail": "Ad copy 'Check which of your household's unlocked phones qualify before transferring four lines.' with CTA Learn More; 'Same phones. New plan.' shown 00:02-00:05."
+   }
+  ],
+  "rationale": "Fund ad_196 in scope_1122 at $145, which is both the ad limit and the request budget. ad_197 has the lower cost per household ($23.07 vs $31.57) and passes the failure limit (6.45%), but the handoff reserves only creative with 'Same phones' visible in the footage that played. ad_197 played 7.2-11.6s, after the 00:02-00:05 headline, so it is not reservable and the baseline is changed. ad_196 is confirmed at $31.57 per household with a 7.35% failure rate, meeting the <=10% limit. scope_1123 (Houston) is ineligible (eligible = 0, no cap), so ad_151 gets nothing despite its $7.03 result. Revisit if a CTA-only test shows Shop Now lowers cost per household while staying within the limit, or if the rate-card renewal changes the limits."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_127",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 31.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 23.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_196",
+    "element": "headline reveal 'Same phones. New plan.' where the phone fan covers the text",
+    "reference": "00:05 – a hand holds a fan of cased phones that partly covers 'Same phones. New plan.'; the headline is fully visible only at 00:02-00:04",
+    "proposed_change": "Hold the full headline clear of the phones through 00:05, or slide the phone fan in below the text. Keep the 'Same phones' proposition visible, since the trafficking handoff requires it. Leave the CTA, offer, copy and destination unchanged.",
+    "reason": "The handoff limit reserves only creative where 'Same phones' is visible in the footage that played. In ad_196 that footage (1.7-5.4s) has the highest CTA clicks per playback in its last segment: 47 clicks on 7,182 starting playbacks in 4.3-5.4s, against 35 on 11,585 in 1.7-2.9s. This is a small difference and is not proof that the headline caused the clicks.",
+    "source_id": "video-segment_533"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_127",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "CTA label (Learn More vs Shop Now)",
+     "footage window that actually played (arm_01 1.7-5.4s, the 'Same phones. New plan.' opening; arm_02 7.2-11.6s, the $25 offer layout)"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement scope_1122",
+     "delivery date 2025-07-13",
+     "offer",
+     "destination",
+     "ad copy",
+     "media file"
+    ],
+    "finding": "arm_01 (ad_196, Learn More, delivery_2018) spent $599.76 for 19 qualifying households, $31.57 each. Its number-transfer failure rate was 25/340 = 7.35%, which meets the <=10% limit. arm_02 (ad_197, Shop Now, delivery_2019) spent $599.76 for 26 households, $23.07 each, with a failure rate of 24/372 = 6.45%, also within the limit. Nothing is pending; both final outcome reports are dated 2026-03-13. arm_02 is cheaper by about $8.50 per household, but two things changed at once: the CTA label and the footage that played. The difference cannot be credited to the CTA or to any single element. The delivered footage for arm_02 started at 7.2s, so 'Same phones. New plan.' (00:02-00:05) never played. That arm therefore fails the handoff condition for the reserve. This changes the plan: the baseline's ad_197 is replaced by ad_196."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_196 with 'Learn More'",
+     "ad_196 with 'Shop Now'"
+    ],
+    "varied": [
+     "CTA label only"
+    ],
+    "held_fixed": [
+     "the same footage window including 'Same phones. New plan.' at 00:02-00:05",
+     "ad copy",
+     "audience",
+     "placement scope_1122",
+     "offer",
+     "destination",
+     "delivery dates",
+     "randomized mutually exclusive assignment"
+    ],
+    "decision_rule": "Switch the rollout CTA to Shop Now only if its cost per household with four lines active and ports complete (seven-day closed cohort) is lower than Learn More's and its number-transfer failure rate is <=10%. Otherwise keep Learn More.",
+    "available_for_test_usd": 0,
+    "extra_note": "The full $145 request budget goes to the rollout, so the test needs a separate approved allowance from the campaign's $350 testing budget before it can run."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_127",
+    "detail": "Budget $145, objective cost_per_outcome, number_transfer_failure_rate <= 10%, cutoff 2026-03-13."
+   },
+   {
+    "source_id": "scope_1122",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $145."
+   },
+   {
+    "source_id": "scope_1123",
+    "detail": "Houston (Households pricing a switch while keeping their four phones, instagram_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5226",
+    "detail": "ad_196 in scope_1122: 19 qualifying outcomes on $599.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2080",
+    "detail": "ad_196 in scope_1122: 25 of 340 over 3 days."
+   },
+   {
+    "source_id": "delivery_2018",
+    "detail": "ad_196 ran on 2025-07-13: $599.76 spent, 50368 impressions, 1194 clicks."
+   },
+   {
+    "source_id": "outcome-report_5227",
+    "detail": "ad_197 in scope_1122: 26 qualifying outcomes on $599.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2081",
+    "detail": "ad_197 in scope_1122: 24 of 372 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4244",
+    "detail": "ad_151 in scope_1123: 90 qualifying outcomes on $633.06 spend."
+   },
+   {
+    "source_id": "secondary-report_2082",
+    "detail": "ad_151 in scope_1123: 42 of 574 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_795",
+    "detail": "ad_196 in scope_1122: max $145. Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+   },
+   {
+    "source_id": "ab-test_127",
+    "detail": "Both arms were randomized and eligible before assignment. The changed element is reported as presentation plus a CTA difference, so the result is not a clean CTA test."
+   },
+   {
+    "source_id": "ad-limit_796",
+    "detail": "Same $145 cap for ad_197, but the same footage condition fails because its played window (7.2-11.6s) shows only the offer layout."
+   },
+   {
+    "source_id": "video-segment_531",
+    "detail": "ad_196 played from 1.7s, covering the 'Same phones. New plan.' headline at 00:02-00:05."
+   },
+   {
+    "source_id": "video-segment_534",
+    "detail": "ad_197 played from 7.2s, which is after the headline."
+   },
+   {
+    "source_id": "ad_196",
+    "detail": "Ad copy 'Check which of your household's unlocked phones qualify before transferring four lines.' with CTA Learn More; 'Same phones. New plan.' shown 00:02-00:05."
+   }
+  ],
+  "rationale": "Fund ad_196 in scope_1122 at $145, which is both the ad limit and the request budget. ad_197 has the lower cost per household ($23.07 vs $31.57) and passes the failure limit (6.45%), but the handoff reserves only creative with 'Same phones' visible in the footage that played. ad_197 played 7.2-11.6s, after the 00:02-00:05 headline, so it is not reservable and the baseline is changed. ad_196 is confirmed at $31.57 per household with a 7.35% failure rate, meeting the <=10% limit. scope_1123 (Houston) is ineligible (eligible = 0, no cap), so ad_151 gets nothing despite its $7.03 result. Revisit if a CTA-only test shows Shop Now lowers cost per household while staying within the limit, or if the rate-card renewal changes the limits."
+ }
+}

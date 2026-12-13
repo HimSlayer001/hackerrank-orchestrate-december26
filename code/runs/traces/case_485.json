@@ -1,0 +1,176 @@
+{
+ "case_id": "case_485",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope_id": "scope_1315",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "delivery_2286",
+    "detail": "The reference extract (scope_1314, ad_46) contains only an outbound_click funnel report (776 clicks, outcome-report_4801). It has no confirmed guide downloads and no failed-delivery rate, so it gives no cost per outcome to use as a benchmark. Scope_1314 is also ineligible."
+   },
+   {
+    "source_id": "outcome-report_4799",
+    "detail": "The stronger-looking past result is ad_47 in scope_1316: 120 downloads on $452 spend, $3.77 each, with a 5.51% failure rate (secondary-report_2307). It ran on 2026-07-15 on Android in the West Coast, and scope_1316 is ineligible. It is not comparable to the current Northeast iOS scope, so it cannot be a benchmark or receive funding."
+   },
+   {
+    "source_id": "outcome-report_4795",
+    "detail": "ad_46 in scope_1315: 80 confirmed downloads on $383.76, $4.80 each, with a failed-delivery rate of 6/147 = 4.08% (secondary-report_2305), which is within the 8% limit."
+   },
+   {
+    "source_id": "outcome-report_4797",
+    "detail": "ad_47 in scope_1315: 64 confirmed downloads on $383.76, $6.00 each, with a failed-delivery rate of 12/196 = 6.12% (secondary-report_2306), which is within the 8% limit but at a higher cost per download than ad_46."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_46 in scope_1315, the only eligible scope. ad_46 has the lowest confirmed cost per download there ($4.80 vs $6.00 for ad_47) and passes the 8% failed-delivery limit at 4.08%. The scope's $120 cap binds, and no ad limits were published. The past $3.77 result (ad_47, scope_1316) is not a usable benchmark because that scope is ineligible and it ran on a different OS and date. delivery_2286 (scope_1314, also ineligible) has only click data and no confirmed downloads or secondary result. The plan would change if scope_1314 or scope_1316 became eligible, or if new reports showed a different cost per download in scope_1315."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_485",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "spend_usd": 383.76,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "spend_usd": 383.76,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_485",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-23."
+   },
+   {
+    "source_id": "scope_1314",
+    "detail": "Northeast (Data center architects sizing DGX capacity, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "scope_1315",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1316",
+    "detail": "West Coast (Data center architects sizing DGX capacity, facebook_feed) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_4795",
+    "detail": "ad_46 in scope_1315: 80 qualifying outcomes on $383.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2305",
+    "detail": "ad_46 in scope_1315: 6 of 147 over 3 days."
+   },
+   {
+    "source_id": "delivery_2283",
+    "detail": "ad_46 ran on 2026-08-12: $383.76 spent, 32568 impressions, 444 clicks."
+   },
+   {
+    "source_id": "outcome-report_4797",
+    "detail": "ad_47 in scope_1315: 64 qualifying outcomes on $383.76 spend."
+   },
+   {
+    "source_id": "secondary-report_2306",
+    "detail": "ad_47 in scope_1315: 12 of 196 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4799",
+    "detail": "ad_47 in scope_1316: 120 qualifying outcomes on $452 spend."
+   },
+   {
+    "source_id": "secondary-report_2307",
+    "detail": "ad_47 in scope_1316: 14 of 254 over 3 days."
+   },
+   {
+    "source_id": "delivery_2286",
+    "detail": "The reference extract (scope_1314, ad_46) contains only an outbound_click funnel report (776 clicks, outcome-report_4801). It has no confirmed guide downloads and no failed-delivery rate, so it gives no cost per outcome to use as a benchmark. Scope_1314 is also ineligible."
+   }
+  ],
+  "rationale": "The full $120 goes to ad_46 in scope_1315, the only eligible scope. ad_46 has the lowest confirmed cost per download there ($4.80 vs $6.00 for ad_47) and passes the 8% failed-delivery limit at 4.08%. The scope's $120 cap binds, and no ad limits were published. The past $3.77 result (ad_47, scope_1316) is not a usable benchmark because that scope is ineligible and it ran on a different OS and date. delivery_2286 (scope_1314, also ineligible) has only click data and no confirmed downloads or secondary result. The plan would change if scope_1314 or scope_1316 became eligible, or if new reports showed a different cost per download in scope_1315."
+ }
+}

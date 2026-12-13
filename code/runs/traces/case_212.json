@@ -1,0 +1,226 @@
+{
+ "case_id": "case_212",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated": 43.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_772",
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope_id": "scope_773",
+    "allocation_usd": 35
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "outcome-report_3149",
+    "detail": "ad_123 in scope_772 has 176 confirmed retained Coastal orders (delivery_1497), so the 176 the deck credits to ad_124 belong to ad_123."
+   },
+   {
+    "source_id": "outcome-report_3152",
+    "detail": "The planning deck's 176 credited to ad_124 is a funnel-stage planning attribution, not a confirmed outcome for ad_124. ad_124 has 110 confirmed in scope_772."
+   },
+   {
+    "source_id": "secondary-report_1566",
+    "detail": "ad_123 return rate in scope_772 is 66/1056 = 6.25%, within the 8% limit."
+   },
+   {
+    "source_id": "ad-limit_217",
+    "detail": "ad_123 in scope_772 is capped at $77 as of 2026-06-17."
+   },
+   {
+    "source_id": "secondary-report_1567",
+    "detail": "ad_124 return rate in scope_773 is 33/726 = 4.55%, within the 8% limit."
+   }
+  ],
+  "rationale": "Fund ad_123 in scope_772 ($77) and ad_124 in scope_773 ($35), for $112 of the $155 budget. The deck's credit to ad_124 is wrong. The 176 confirmed retained orders were delivered by ad_123 at $7.01 per outcome and a 6.25% return rate, versus ad_124 in the same scope at $11.22 per outcome. Each outcome is worth $42 against a cost of $7.01 to $17.02, so net value is positive in both funded cells. The scope_772 cap of $77 and the scope_773 cap of $35 bind, so the remaining $43 stays unallocated. Only ad_124 has delivery data in scope_773, and it meets the return limit."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_212",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 43,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "spend_usd": 1233.76,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "net_value",
+     "value": 3386.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "spend_usd": 1233.76,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "value": 6158.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "spend_usd": 1310.87,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 1923.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_212",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-18."
+   },
+   {
+    "source_id": "scope_772",
+    "detail": "Eligible placement in New York. Spend cap $77."
+   },
+   {
+    "source_id": "scope_773",
+    "detail": "Eligible placement in Massachusetts. Spend cap $35."
+   },
+   {
+    "source_id": "outcome-report_3147",
+    "detail": "ad_124 in scope_772: 110 qualifying outcomes on $1233.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1565",
+    "detail": "ad_124 in scope_772: 42 of 756 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3149",
+    "detail": "ad_123 in scope_772: 176 qualifying outcomes on $1233.76 spend."
+   },
+   {
+    "source_id": "secondary-report_1566",
+    "detail": "ad_123 in scope_772: 66 of 1056 over 7 days."
+   },
+   {
+    "source_id": "delivery_1497",
+    "detail": "ad_123 ran on 2026-06-03: $1233.76 spent, 85315 impressions, 3800 clicks."
+   },
+   {
+    "source_id": "outcome-report_3151",
+    "detail": "ad_124 in scope_773: 77 qualifying outcomes on $1310.87 spend."
+   },
+   {
+    "source_id": "secondary-report_1567",
+    "detail": "ad_124 in scope_773: 33 of 726 over 7 days."
+   },
+   {
+    "source_id": "delivery_1498",
+    "detail": "ad_124 ran on 2026-06-03: $1310.87 spent, 96425 impressions, 2931 clicks."
+   },
+   {
+    "source_id": "ad-limit_217",
+    "detail": "ad_123 in scope_772: max $77. Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "outcome-report_3152",
+    "detail": "The planning deck's 176 credited to ad_124 is a funnel-stage planning attribution, not a confirmed outcome for ad_124. ad_124 has 110 confirmed in scope_772."
+   }
+  ],
+  "rationale": "Fund ad_123 in scope_772 ($77) and ad_124 in scope_773 ($35), for $112 of the $155 budget. The deck's credit to ad_124 is wrong. The 176 confirmed retained orders were delivered by ad_123 at $7.01 per outcome and a 6.25% return rate, versus ad_124 in the same scope at $11.22 per outcome. Each outcome is worth $42 against a cost of $7.01 to $17.02, so net value is positive in both funded cells. The scope_772 cap of $77 and the scope_773 cap of $35 bind, so the remaining $43 stays unallocated. Only ad_124 has delivery data in scope_773, and it meets the return limit."
+ }
+}

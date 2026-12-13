@@ -1,0 +1,306 @@
+{
+ "case_id": "case_305",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated": 0.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope_id": "scope_1229",
+    "allocation_usd": 120
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "on-image text under the approved headline",
+    "reference": "Upper-left headline 'Anchoring furniture keeps homes safer'; no logo, no offer line and no button visible in the image; ad copy line 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+    "proposed_change": "Keep the headline, photo, copy, CTA 'Learn More', audience, placement, offer and destination as they are. Add one short line under the headline: 'Check your dresser model first.' This is the only change.",
+    "reason": "The trafficking handoff requires the written safety headline and a model-check caption in this slot. The image carries the headline but nothing about checking the model, so the model-check message appears only in the copy. Repeating it on the image could cut ineligible requests (rejection rate currently 8.82% against the 12% limit) without touching the approved cue.",
+    "source_id": "ad_213"
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "element": "tilting-dresser image",
+    "reference": "Dresser tipping forward with drawers open and a stuffed toy falling out; the image has no on-image text",
+    "proposed_change": "Do not ship in this slot.",
+    "reason": "It is the demonstration-only tilt visual that the signed handoff (ad-limit_892) excludes, and it has no written anchoring safety headline.",
+    "source_id": "ad_212"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_305",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered image / presentation: arm_01 (ad_213) shows the woman with the drill, a toddler and the on-image headline 'Anchoring furniture keeps homes safer'. arm_02 (ad_212) shows the dresser tipping with open drawers and no on-image text."
+    ],
+    "held_fixed": [
+     "Ad copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+     "CTA Learn More",
+     "Same randomized eligible audience, placement (scope_1229), delivery dates, offer and destination"
+    ],
+    "finding": "arm_01 (delivery_2166, ad_213) spent $689.43 for 49 confirmed eligible kit requests, $14.07 each. Its rejection rate was 42/476 = 8.82%, within the 12% limit. arm_02 (delivery_2167, ad_212) spent $689.43 for 36 confirmed requests, $19.15 each, with a rejection rate of 35/357 = 9.80%, also within the limit. Nothing is pending. Spend was equal, so arm_01 produced 13 more outcomes at about 27% lower cost per outcome. The image changed in several ways at once: headline text, people, drill and tilting dresser. The test therefore supports ad_213 as a whole ad over ad_212 and does not isolate the headline or any other single element. The result matches the trafficking note, which clears ad_213 and excludes the tilt visual, and it keeps the plan on ad_213."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_213 as delivered",
+     "ad_213 plus on-image 'Check your dresser model first.' line"
+    ],
+    "varied": [
+     "Presence of a one-line model-check message on the image, under the headline"
+    ],
+    "held_fixed": [
+     "Headline 'Anchoring furniture keeps homes safer'",
+     "Photo",
+     "Ad copy",
+     "CTA Learn More",
+     "Audience (dresser owners checking their model, NYC, iOS mobile, en-US, 45-54)",
+     "Placement",
+     "Offer",
+     "Destination"
+    ],
+    "decision_rule": "Switch the rollout to the edited version only if its cost per confirmed eligible kit request is lower than ad_213's $14.07 and its kit_eligibility_rejection_rate stays at or below 12%. Otherwise keep ad_213 as delivered. The result is needed by 2026-02-01 and no test prices were given, so cost and deadline fit are not estimated. Today's allocation does not depend on this test."
+   }
+  ],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ab-test_305",
+    "detail": "Completed randomized comparison of ad_213 and ad_212 in scope_1229; the arms differ only in the delivered image."
+   },
+   {
+    "source_id": "ad-limit_891",
+    "detail": "Signed handoff: $120 cap for ad_213, written safety headline and model-check caption required, tilt visual not allowed."
+   },
+   {
+    "source_id": "ad-limit_892",
+    "detail": "Same handoff applied to ad_212: its tilt visual has no headline and cannot ship in this slot."
+   },
+   {
+    "source_id": "outcome-report_5258",
+    "detail": "ad_213 final confirmed outcomes: 49."
+   },
+   {
+    "source_id": "outcome-report_5259",
+    "detail": "ad_212 final confirmed outcomes: 36."
+   },
+   {
+    "source_id": "secondary-report_2206",
+    "detail": "ad_213 rejection rate 42/476 = 8.82%."
+   },
+   {
+    "source_id": "secondary-report_2207",
+    "detail": "ad_212 rejection rate 35/357 = 9.80%."
+   }
+  ],
+  "rationale": "ad_213 gets the full $120 in scope_1229, the single eligible New York placement and its per-ad cap. It has the lowest confirmed cost per outcome ($14.07 vs $19.15) with an 8.82% rejection rate under the 12% limit, and it meets the handoff by carrying the on-image headline 'Anchoring furniture keeps homes safer' and the model-check copy. ad_212 is not funded because the signed handoff excludes the demonstration-only tilt visual and it has no written headline, even though it passes the rejection limit. scope_1230 (Chicago) gets nothing because it is flagged ineligible, so ad_02's $5.08 cost per outcome there is not usable. The plan would change if the proposed on-image model-check test lowers cost per outcome while keeping rejections at or below 12%."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_305",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 49,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 19.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "on-image text under the approved headline",
+    "reference": "Upper-left headline 'Anchoring furniture keeps homes safer'; no logo, no offer line and no button visible in the image; ad copy line 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+    "proposed_change": "Keep the headline, photo, copy, CTA 'Learn More', audience, placement, offer and destination as they are. Add one short line under the headline: 'Check your dresser model first.' This is the only change.",
+    "reason": "The trafficking handoff requires the written safety headline and a model-check caption in this slot. The image carries the headline but nothing about checking the model, so the model-check message appears only in the copy. Repeating it on the image could cut ineligible requests (rejection rate currently 8.82% against the 12% limit) without touching the approved cue.",
+    "source_id": "ad_213"
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "element": "tilting-dresser image",
+    "reference": "Dresser tipping forward with drawers open and a stuffed toy falling out; the image has no on-image text",
+    "proposed_change": "Do not ship in this slot.",
+    "reason": "It is the demonstration-only tilt visual that the signed handoff (ad-limit_892) excludes, and it has no written anchoring safety headline.",
+    "source_id": "ad_212"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_305",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered image / presentation: arm_01 (ad_213) shows the woman with the drill, a toddler and the on-image headline 'Anchoring furniture keeps homes safer'. arm_02 (ad_212) shows the dresser tipping with open drawers and no on-image text."
+    ],
+    "held_fixed": [
+     "Ad copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+     "CTA Learn More",
+     "Same randomized eligible audience, placement (scope_1229), delivery dates, offer and destination"
+    ],
+    "finding": "arm_01 (delivery_2166, ad_213) spent $689.43 for 49 confirmed eligible kit requests, $14.07 each. Its rejection rate was 42/476 = 8.82%, within the 12% limit. arm_02 (delivery_2167, ad_212) spent $689.43 for 36 confirmed requests, $19.15 each, with a rejection rate of 35/357 = 9.80%, also within the limit. Nothing is pending. Spend was equal, so arm_01 produced 13 more outcomes at about 27% lower cost per outcome. The image changed in several ways at once: headline text, people, drill and tilting dresser. The test therefore supports ad_213 as a whole ad over ad_212 and does not isolate the headline or any other single element. The result matches the trafficking note, which clears ad_213 and excludes the tilt visual, and it keeps the plan on ad_213."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_213 as delivered",
+     "ad_213 plus on-image 'Check your dresser model first.' line"
+    ],
+    "varied": [
+     "Presence of a one-line model-check message on the image, under the headline"
+    ],
+    "held_fixed": [
+     "Headline 'Anchoring furniture keeps homes safer'",
+     "Photo",
+     "Ad copy",
+     "CTA Learn More",
+     "Audience (dresser owners checking their model, NYC, iOS mobile, en-US, 45-54)",
+     "Placement",
+     "Offer",
+     "Destination"
+    ],
+    "decision_rule": "Switch the rollout to the edited version only if its cost per confirmed eligible kit request is lower than ad_213's $14.07 and its kit_eligibility_rejection_rate stays at or below 12%. Otherwise keep ad_213 as delivered. The result is needed by 2026-02-01 and no test prices were given, so cost and deadline fit are not estimated. Today's allocation does not depend on this test."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_305",
+    "detail": "Budget $120, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-29."
+   },
+   {
+    "source_id": "scope_1229",
+    "detail": "Eligible placement in New York City. Spend cap $120."
+   },
+   {
+    "source_id": "scope_1230",
+    "detail": "Chicago (Dresser owners checking whether their model qualifies, google_display) is not eligible for this booking."
+   },
+   {
+    "source_id": "outcome-report_5258",
+    "detail": "ad_213 in scope_1229: 49 qualifying outcomes on $689.43 spend."
+   },
+   {
+    "source_id": "secondary-report_2206",
+    "detail": "ad_213 in scope_1229: 42 of 476 over 3 days."
+   },
+   {
+    "source_id": "delivery_2166",
+    "detail": "ad_213 ran on 2026-01-02: $689.43 spent, 61055 impressions, 1192 clicks."
+   },
+   {
+    "source_id": "outcome-report_5259",
+    "detail": "ad_212 in scope_1229: 36 qualifying outcomes on $689.43 spend."
+   },
+   {
+    "source_id": "secondary-report_2207",
+    "detail": "ad_212 in scope_1229: 35 of 357 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4554",
+    "detail": "ad_02 in scope_1230: 161 qualifying outcomes on $818.65 spend."
+   },
+   {
+    "source_id": "secondary-report_2208",
+    "detail": "ad_02 in scope_1230: 70 of 693 over 3 days."
+   },
+   {
+    "source_id": "ad-limit_891",
+    "detail": "ad_213 in scope_1229: max $120. Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+   },
+   {
+    "source_id": "ab-test_305",
+    "detail": "Completed randomized comparison of ad_213 and ad_212 in scope_1229; the arms differ only in the delivered image."
+   },
+   {
+    "source_id": "ad-limit_892",
+    "detail": "Same handoff applied to ad_212: its tilt visual has no headline and cannot ship in this slot."
+   }
+  ],
+  "rationale": "ad_213 gets the full $120 in scope_1229, the single eligible New York placement and its per-ad cap. It has the lowest confirmed cost per outcome ($14.07 vs $19.15) with an 8.82% rejection rate under the 12% limit, and it meets the handoff by carrying the on-image headline 'Anchoring furniture keeps homes safer' and the model-check copy. ad_212 is not funded because the signed handoff excludes the demonstration-only tilt visual and it has no written headline, even though it passes the rejection limit. scope_1230 (Chicago) gets nothing because it is flagged ineligible, so ad_02's $5.08 cost per outcome there is not usable. The plan would change if the proposed on-image model-check test lowers cost per outcome while keeping rejections at or below 12%."
+ }
+}

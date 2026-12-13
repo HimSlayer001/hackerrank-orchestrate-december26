@@ -1,0 +1,168 @@
+{
+ "case_id": "case_462",
+ "tools_called": [
+  "get_request",
+  "get_brief",
+  "get_scopes",
+  "deliveries",
+  "outcomes",
+  "secondaries",
+  "ad_limits",
+  "ab_arms",
+  "video_segments",
+  "get_ad",
+  "peer_ads",
+  "media_descriptions"
+ ],
+ "baseline": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_939"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated": 63.0
+ },
+ "model_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope_id": "scope_939",
+    "allocation_usd": 62
+   }
+  ],
+  "unit_values": {},
+  "creative_recommendations": [],
+  "comparisons": [],
+  "extra_evidence_refs": [
+   {
+    "source_id": "ad-limit_357",
+    "detail": "Latest ad limit for ad_11 in scope_939 caps spend at $62 effective 2026-12-16."
+   },
+   {
+    "source_id": "ad-limit_355",
+    "detail": "Latest ad limit for ad_09 in scope_938 is $0 effective 2026-12-16, so nothing can be funded there."
+   },
+   {
+    "source_id": "outcome-report_3682",
+    "detail": "ad_11 has 110 confirmed net fulfilled featured Apple units on $994.18 spend, about $9.04 per outcome."
+   },
+   {
+    "source_id": "secondary-report_1821",
+    "detail": "ad_11 late gift fulfillment rate is 18/711 = 2.53%, within the 6% limit."
+   }
+  ],
+  "rationale": "Fund ad_11 in scope_939 with $62, the full amount of its latest ad limit. It has a confirmed primary result at $9.04 per net fulfilled unit and a late fulfillment rate of 2.53% against the 6% limit. ad_09 in scope_938 is cheaper at $5.65 per unit and passes the limit at 1.96%, but its latest limit (ad-limit_355) is $0 and the scope cap is $10, so no money can go there. The remaining $63 of the $125 budget is left unallocated because no other eligible campaign ad has supporting capacity; peer ads (ad_10) are not fundable. Capacity in scope_938 reopening for ad_09 would change the plan."
+ },
+ "verifier_problems": [],
+ "final_source": "model",
+ "row": {
+  "case_id": "case_462",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_939"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_938"
+    },
+    "spend_usd": 994.18,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 176,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 1.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_939"
+    },
+    "spend_usd": 994.18,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 110,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_462",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "scope_938",
+    "detail": "Eligible placement in Twin Cities. Spend cap $10."
+   },
+   {
+    "source_id": "scope_939",
+    "detail": "Eligible placement in Chicago."
+   },
+   {
+    "source_id": "outcome-report_3680",
+    "detail": "ad_09 in scope_938: 176 qualifying outcomes on $994.18 spend."
+   },
+   {
+    "source_id": "secondary-report_1820",
+    "detail": "ad_09 in scope_938: 11 of 561 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3682",
+    "detail": "ad_11 in scope_939: 110 qualifying outcomes on $994.18 spend."
+   },
+   {
+    "source_id": "secondary-report_1821",
+    "detail": "ad_11 in scope_939: 18 of 711 over 3 days."
+   },
+   {
+    "source_id": "delivery_1752",
+    "detail": "ad_11 ran on 2026-12-06: $994.18 spent, 96388 impressions, 2143 clicks."
+   },
+   {
+    "source_id": "ad-limit_357",
+    "detail": "ad_11 in scope_939: max $62. Approved local backup capacity."
+   },
+   {
+    "source_id": "ad-limit_355",
+    "detail": "Latest ad limit for ad_09 in scope_938 is $0 effective 2026-12-16, so nothing can be funded there."
+   }
+  ],
+  "rationale": "Fund ad_11 in scope_939 with $62, the full amount of its latest ad limit. It has a confirmed primary result at $9.04 per net fulfilled unit and a late fulfillment rate of 2.53% against the 6% limit. ad_09 in scope_938 is cheaper at $5.65 per unit and passes the limit at 1.96%, but its latest limit (ad-limit_355) is $0 and the scope cap is $10, so no money can go there. The remaining $63 of the $125 budget is left unallocated because no other eligible campaign ad has supporting capacity; peer ads (ad_10) are not fundable. Capacity in scope_938 reopening for ad_09 would change the plan."
+ }
+}
